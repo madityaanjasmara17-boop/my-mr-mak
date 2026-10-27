@@ -65,7 +65,7 @@ test('accepting a handoff asks the chat, saves its summary and opens a new chat 
   assert.equal(path.dirname(job.file), path.join(repo, 'inbox', 'handoffs'));
   assert.match(await readFile(job.file, 'utf8'), /^# Handoff\n## Next\nAdd parry timing\n/);
   assert.equal(created.length, 1);
-  assert.deepEqual({ ...created[0], initialPrompt: undefined }, { agent: 'claude', cwd: session.cwd, bypass: false, effort: 'xhigh', name: 'Dream Game Combat · continued', initialPrompt: undefined, readDir: path.join(repo, 'inbox', 'handoffs') });
+  assert.deepEqual({ ...created[0], initialPrompt: undefined }, { agent: 'claude', cwd: session.cwd, bypass: false, effort: 'xhigh', group: undefined, name: 'Dream Game Combat · continued', initialPrompt: undefined, readDir: path.join(repo, 'inbox', 'handoffs') });
   assert.ok(created[0].initialPrompt.includes(job.file));
   assert.equal(initialPromptArgument(created[0].initialPrompt), created[0].initialPrompt);
 });

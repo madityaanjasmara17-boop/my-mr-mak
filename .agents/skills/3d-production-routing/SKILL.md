@@ -5,6 +5,15 @@ description: Choose a workflow for 3D concepts, meshes, materials, animation, ga
 
 # Route 3D production
 
+Default routes (from `processes/mandatory-workflow.md`), always in the user's
+signed-in Chrome, never through a terminal or headless browser: images and
+video in Google Flow, every 3D model in one Hunyuan 3D batch
+(https://3d.hunyuan.tencent.com/creation), sound and music in ElevenLabs. Then
+animate in Blender, upload with `scripts/roblox-upload.mjs` and finish in
+Roblox Studio. Use the providers in the table below only when the user asks for
+them. A blocker (no credits, a sign-in, a captcha) means one `BLOCKED:` line to
+the user and a stop, not another provider.
+
 Start with the intended deliverable: image reference, editable geometry,
 textured mesh, material maps, rigged character or engine-ready animation.
 Inspect the supplied assets and the target engine before selecting a route.

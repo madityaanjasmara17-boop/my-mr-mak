@@ -22,13 +22,14 @@ const fileName = (name, at) => `${at.toISOString().slice(0, 10)}-${(name.toLower
 // Asks a long chat for its own summary, saves it in inbox/handoffs and opens a
 // new chat in the same project that starts by reading it. One job per chat.
 export class Handoffs {
-  constructor({ repo, sessions, transcripts, opened, changed }) {
-    Object.assign(this, { repo, sessions, transcripts, opened, changed });
+  constructor({ repo, sessions, transcripts, opened, changed, card = async () => null, continued = () => {} }) {
+    Object.assign(this, { repo, sessions, transcripts, opened, changed, card, continued });
     this.jobs = new Map();
   }
   state(id) { return this.jobs.get(id) || null; }
   update(id, value) { const job = { ...this.jobs.get(id), ...value, at: new Date().toISOString() }; this.jobs.set(id, job); this.changed(id, job); return job; }
-  start(id) {
+  // carry: the remaining work-guard time the new chat continues with.
+  start(id, { carry = null } = {}) {
     const session = this.sessions.get(id);
     if (!['claude', 'codex'].includes(session.agent)) throw new Error('A handoff is available for Claude Code and Codex chats.');
     if (!session.process) throw new Error('Reconnect this chat before asking for a handoff.');
@@ -37,10 +38,10 @@ export class Handoffs {
     const baseline = session.completionVersion;
     this.sessions.input(id, HANDOFF_REQUEST, { coordinator: true, submit: true });
     const job = this.update(id, { status: 'summarizing', error: null, sessionId: null, file: null });
-    this.finish(id, baseline).catch(error => this.update(id, { status: 'failed', error: error.message }));
+    this.finish(id, baseline, carry).catch(error => this.update(id, { status: 'failed', error: error.message }));
     return job;
   }
-  async finish(id, baseline) {
+  async finish(id, baseline, carry) {
     await this.completed(id, baseline);
     const session = this.sessions.get(id);
     const text = handoffText((await this.transcripts.read(session)).messages);
@@ -50,12 +51,16 @@ export class Handoffs {
     const file = path.join(folder, fileName(session.name, now));
     await writeFile(file, `${text}\n\n---\nFrom the ${session.agent === 'claude' ? 'Claude Code' : 'Codex'} chat "${session.name}" in ${session.cwd}, ${now.toISOString()}.\n`, 'utf8');
     this.update(id, { status: 'opening', file });
+    // The new chat reads the handoff and the project's plan and log, nothing else.
+    const card = await this.card(session).catch(() => null);
+    const documents = card ? [card.plan?.path, card.log].filter(Boolean).map(relative => `\`${path.join(this.repo, relative)}\``) : [];
     const next = await this.sessions.create({
-      agent: session.agent, cwd: session.cwd, bypass: session.bypass, effort: session.effort,
+      agent: session.agent, cwd: session.cwd, bypass: session.bypass, effort: session.effort, group: session.group,
       name: englishTitle(`${session.name.replace(/ · continued$/, '')} · continued`, session.name),
-      initialPrompt: `Continue the work from the previous chat '${session.name.replace(/"/g, "'")}'. First read its handoff: \`${file}\`. Then state the next step in one sentence and continue.`,
-      readDir: folder,
+      initialPrompt: `Continue the work from the previous chat '${session.name.replace(/"/g, "'")}'. First read its handoff: \`${file}\`${documents.length ? ` and the Workspace documents ${documents.join(' and ')}` : ''}. Do not read other files until the next step needs them. Then state the next step in one sentence and continue working without stopping.`,
+      readDir: card ? this.repo : folder,
     });
+    this.continued(next, session, carry);
     this.update(id, { status: 'done', sessionId: next.id });
     this.opened(next.id);
   }

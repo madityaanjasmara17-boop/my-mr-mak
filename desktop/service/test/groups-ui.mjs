@@ -166,11 +166,11 @@ try {
   assert.deepEqual(await page.locator('.chat-group-chip .chip-name').allTextContents(), ['Dungeon', 'Studio']);
   assert.equal(await page.locator('.chat-tab-group.collapsed').count(), 0);
 
-  // Right-click a chip to delete the group: the open tab and the History chat lose it, both chats stay.
+  // Right-click a chip to remove only the group: the open tab and the History chat lose it, both chats stay.
   await chip('Dungeon').click({ button: 'right' });
   await page.locator('.tab-menu [role=menuitem]', { hasText: 'Delete group…' }).click();
-  assert.match(await page.locator('.tab-menu-confirm p').textContent(), /1 open tab and 1 chat in History/);
-  await page.locator('.tab-menu-confirm button.danger').click();
+  assert.match(await page.locator('.tab-menu-confirm p').textContent(), /its 2 chats \(1 in History\)/);
+  await page.locator('.tab-menu-confirm button', { hasText: 'Only remove group' }).click();
   await chip('Dungeon').waitFor({ state: 'detached' });
   assert.equal(service.sessions.get('g-3').group, null);
   assert.equal(service.sessions.get('g-4').group, null);
@@ -182,12 +182,25 @@ try {
   await page.locator('.history-filters button', { hasText: 'Archive' }).click();
   assert.match(await page.locator('.history-group-bar').textContent(), /Archive · 0 open · 1 in History/);
   assert.deepEqual(await page.locator('.history-item strong').allTextContents(), ['Scout']);
-  await page.locator('.history-group-bar button', { hasText: 'Delete group…' }).click();
-  await page.locator('.history-group-bar button.danger').click();
+  await page.locator('.history-group-bar button', { hasText: 'Ungroup…' }).click();
+  await page.locator('.history-group-bar button.danger', { hasText: 'Remove group' }).click();
   await page.locator('.history-filters button', { hasText: 'Archive' }).waitFor({ state: 'detached' });
   assert.equal(service.sessions.get('g-4').group, null);
   assert.equal(await page.locator('.history-filters button.selected').textContent(), 'All');
   await page.locator('.history-button').click();
+
+  // The Groups panel searches groups and deletes one together with its chats; other chats stay.
+  const studioChats = service.sessions.list().filter(item => item.group === 'Studio').map(item => item.id);
+  assert.ok(studioChats.length > 0);
+  await page.locator('.groups-button').click();
+  await page.locator('.groups-panel input[aria-label="Search groups"]').fill('stud');
+  assert.deepEqual(await page.locator('.group-row-head strong').allTextContents(), ['Studio']);
+  await page.locator('.group-row-actions button.danger').click();
+  await page.locator('.group-confirm button.danger', { hasText: 'Delete group and chats' }).click();
+  await page.waitForFunction(() => !document.querySelector('.group-row'));
+  assert.deepEqual(studioChats.filter(id => service.sessions.items.has(id)), [], 'the group\'s chats are deleted');
+  assert.ok(service.sessions.items.has('g-4'), 'chats outside the group stay');
+  await page.locator('.groups-panel button[aria-label="Close groups"]').click();
 
   assert.equal(await page.locator('.desktop-error').count(), 0);
   assert.deepEqual(errors, []);

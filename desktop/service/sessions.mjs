@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
-import { mkdir, realpath, stat } from 'node:fs/promises';
+import { mkdir, realpath, stat, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import pty from 'node-pty';
 import headless from '@xterm/headless';
@@ -24,8 +24,8 @@ async function workingFolder(value) {
   return process.platform === 'win32' ? folder : realpath(folder).catch(() => folder);
 }
 const publicSession = session => {
-  const { id, name, agent, cwd, bypass, effort, status, createdAt, lastOutputAt, lastInputAt, exitCode, nativeId, attention, activity, unread, completionVersion, lastCompletedId, cols, rows, open, pinned, tabOrder, tabColor, group, updatedAt, preview, hasConversation, restoreError } = session;
-  return { id, name, agent, cwd, bypass, effort, status, createdAt, lastOutputAt, lastInputAt, exitCode, nativeId, attention, activity, unread, completionVersion, lastCompletedId, cols, rows, open, pinned, tabOrder, tabColor, group, updatedAt, preview, hasConversation, restoreError };
+  const { id, name, agent, cwd, bypass, effort, status, createdAt, lastOutputAt, lastInputAt, exitCode, nativeId, attention, activity, unread, completionVersion, lastCompletedId, cols, rows, open, pinned, tabOrder, tabColor, group, updatedAt, preview, hasConversation, restoreError, workGuard = null } = session;
+  return { id, name, agent, cwd, bypass, effort, status, createdAt, lastOutputAt, lastInputAt, exitCode, nativeId, attention, activity, unread, completionVersion, lastCompletedId, cols, rows, open, pinned, tabOrder, tabColor, group, updatedAt, preview, hasConversation, restoreError, workGuard };
 };
 
 // Grouped tabs sit together at the position of their earliest open member; a tab
@@ -49,6 +49,8 @@ export class Sessions extends EventEmitter {
     this.saveChain = Promise.resolve();
     this.dirty = false;
     this.closed = false;
+    // Whether Claude Code chats start with Claude in Chrome; the service reads it from settings.
+    this.claudeChrome = () => false;
   }
 
   async init() {
@@ -179,7 +181,7 @@ export class Sessions extends EventEmitter {
     const antigravityLog = session.agent === 'antigravity' ? await prepareAntigravityLog(this.stateDir, session.id) : undefined;
     const noDaemon = session.agent === 'codex' && await codexSupportsNoDaemon(env);
     if (this.closed || !session.open) throw new Error('The chat was closed before its terminal started.');
-    const command = terminalCommand(session.agent, { bypass: session.bypass, resumeId, nativeId: session.nativeId, effort: session.effort, opencodeMajor, antigravityLog, noDaemon, ...first });
+    const command = terminalCommand(session.agent, { bypass: session.bypass, resumeId, nativeId: session.nativeId, effort: session.effort, opencodeMajor, antigravityLog, noDaemon, chrome: session.agent === 'claude' && this.claudeChrome(), ...first });
     if (session.agent === 'codex') env.CODEX_INTERNAL_ORIGINATOR_OVERRIDE = `mrmak_chat_${session.id}`;
     if (session.terminal) this.resetTerminal(session);
     const proc = pty.spawn(command.file, command.args, ptyOptions({ cwd: session.cwd, env, cols: session.cols, rows: session.rows }));
@@ -505,13 +507,33 @@ export class Sessions extends EventEmitter {
   // Deleting a group ungroups every chat that carries it, History included;
   // the chats themselves stay. Unlike ungrouping from a chip, this also
   // reaches a group that no open tab shows any more.
-  async deleteGroup(name) {
+  // With chats: true, the group's chats are deleted from Mr. Mak as well (tabs,
+  // History and saved screens). Their working folders and project files stay.
+  async deleteGroup(name, { chats = false } = {}) {
     const label = groupLabel(name);
     if (!label) throw new Error('Name the group.');
     const members = [...this.items.values()].filter(item => item.group === label);
+    if (chats) {
+      for (const session of members) await this.purge(session.id);
+      return { removed: members.length, deleted: members.map(item => item.id) };
+    }
     for (const session of members) { session.group = null; this.changed(session); }
     if (members.length) await this.persist();
     return { removed: members.length, history: members.filter(item => !item.open).length };
+  }
+  // Deletes one chat from Mr. Mak. The native CLI keeps its own transcript.
+  async purge(id) {
+    const session = this.get(id);
+    if (session.process) await this.remove(id).catch(() => { try { session.process?.kill(); } catch { /* Already closed. */ } });
+    session.stopNativeWatch?.(); session.stopNativeWatch = null;
+    clearTimeout(session.outputTimer);
+    this.items.delete(id);
+    session.deviceReplies?.dispose();
+    session.terminal?.dispose();
+    await unlink(path.join(this.stateDir, `screen-${id}.json`)).catch(() => {});
+    await this.persist();
+    this.emit('removed', { id });
+    return { deleted: id };
   }
   async clearScreen(id) {
     const session = this.get(id); await this.hydrate(session);

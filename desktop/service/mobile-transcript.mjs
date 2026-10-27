@@ -95,6 +95,35 @@ export function transcriptModel(records, agent) {
   return null;
 }
 
+// How full the model's context window is after the latest reply. Codex records
+// it in token_count events with the window size; Claude Code records the usage
+// of every reply, and its window is 200K unless a reply already went past that
+// (a 1M-context model) or the user chose the size in Settings.
+export function transcriptContext(records, agent, claudeWindow = 'auto') {
+  if (agent === 'codex') {
+    for (let index = records.length - 1; index >= 0; index--) {
+      const info = records[index].type === 'event_msg' && records[index].payload?.type === 'token_count' ? records[index].payload.info : null;
+      const usage = info?.last_token_usage, window = Number(info?.model_context_window);
+      if (!usage || !window) continue;
+      const used = Number(usage.total_tokens) || (Number(usage.input_tokens) || 0) + (Number(usage.output_tokens) || 0);
+      return { used, window, percent: Math.min(100, Math.round(used / window * 100)) };
+    }
+    return null;
+  }
+  if (agent !== 'claude') return null;
+  let used = null, largest = 0, model = '';
+  for (const record of records) {
+    const usage = record.type === 'assistant' && !record.isSidechain ? record.message?.usage : null;
+    if (!usage) continue;
+    const total = ['input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens'].reduce((sum, key) => sum + (Number(usage[key]) || 0), 0);
+    if (!total) continue;
+    used = total; largest = Math.max(largest, total); model = record.message?.model || model;
+  }
+  if (used === null) return null;
+  const window = Number(claudeWindow) > 0 ? Number(claudeWindow) : largest > 200000 || /\[1m\]|-1m\b/i.test(model) ? 1000000 : 200000;
+  return { used, window, percent: Math.min(100, Math.round(used / window * 100)) };
+}
+
 // A Claude Code rewind keeps the session file: the new prompt gets the same parent
 // as the prompt it replaces, and what was written from that prompt on is no longer
 // part of the conversation. Parallel tool calls also branch, so the chain from the
@@ -256,6 +285,7 @@ export function subagentStep(records) {
 export class ConversationTranscripts {
   cache = new Map();
   subagents = new Map();
+  constructor({ claudeWindow = () => 'auto' } = {}) { this.claudeWindow = claudeWindow; }
   async read(session) {
     if (!['codex', 'claude'].includes(session.agent) || !session.nativeId) return { supported: false, messages: [] };
     const files = session.agent === 'claude' ? [await claudeTranscript(session.cwd, session.nativeId)] : await codexSegments(session.nativeId);
@@ -263,14 +293,14 @@ export class ConversationTranscripts {
     try {
       const info = await stat(files.at(-1));
       let cached = this.cache.get(session.id);
-      const key = `${files.join('|')}:${info.size}:${info.mtimeMs}`;
+      const key = `${files.join('|')}:${info.size}:${info.mtimeMs}:${this.claudeWindow()}`;
       if (cached?.key !== key) {
         const { text, truncated } = await transcriptText(files);
         const records = text.split('\n').flatMap(line => { try { return [JSON.parse(line)]; } catch { return []; } });
         const messages = transcriptMessages(records, session.agent, Infinity);
         // Prompts the user sent; it measures how long a conversation has become.
         const userMessages = messages.filter(item => item.role === 'user').length;
-        const value = { supported: true, messages: messages.slice(-100), userMessages, activity: transcriptActivity(records, session.agent), model: transcriptModel(records, session.agent), truncated };
+        const value = { supported: true, messages: messages.slice(-100), userMessages, activity: transcriptActivity(records, session.agent), model: transcriptModel(records, session.agent), context: transcriptContext(records, session.agent, this.claudeWindow()), truncated };
         const claude = session.agent === 'claude';
         cached = { key, value, stops: claude ? taskStops(records) : new Map(), commands: claude ? backgroundCommands(records) : [] };
         this.cache.set(session.id, cached);

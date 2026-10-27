@@ -1,8 +1,35 @@
 # Mr. Mak Workspace
 
 This repository is a desktop workspace and a starter context for its owner.
-Read `context/preferences.md`, `context/goals.md`, and the relevant project before
-working. Ask for missing personal preferences; do not invent a biography.
+
+## Mandatory workflow — read first, never skip
+
+Follow [processes/mandatory-workflow.md](processes/mandatory-workflow.md) for
+every task. In short:
+
+1. **Five documents for every project**, even when only one is requested
+   ("make a GDD" means all five): GDD, visuals of every NPC/model/prop,
+   execution log (updated after every finished item), map blueprint, and the
+   execution plan from start to finish. Start with
+   `node scripts/new-project-card.mjs --title "<Project>" --group "<Chat group>"`.
+2. **Fixed tools, in the user's signed-in Chrome only** (never a terminal or a
+   headless browser): Google Flow for images and video, Hunyuan 3D
+   (https://3d.hunyuan.tencent.com/creation) for all 3D models in one batch,
+   ElevenLabs for sound and music. Then Blender for animation,
+   `scripts/roblox-upload.mjs` for the Roblox upload, Roblox Studio for the rest.
+3. **Blockers stop the work:** credits or tokens used up, a sign-in, a captcha,
+   a missing tool or key. Tell the user in one short line starting with
+   `BLOCKED:` and stop. Do not look for alternatives unless the user asks.
+4. **Do not stop early.** Game work runs for hours (Mr. Mak's work guard: 2 h by
+   default, 3 h+ with 3D and animation). Never call it done while the plan has
+   unticked items or code, models or animations are unfinished.
+5. **Save tokens:** at the start of a chat read only the previous-chat digest and
+   the plan that Mr. Mak names. Do not explore or read other files unless the
+   user asks or the current plan item needs that exact file.
+
+Read `context/preferences.md` and `context/goals.md` only when a task depends on
+the owner's preferences. Ask for missing personal preferences; do not invent a
+biography.
 
 ## Working rules
 

@@ -32,6 +32,10 @@ import { rewindToMessage } from './message-edit.mjs';
 import { LocalReadAloud } from './local-read-aloud.mjs';
 import { Handoffs } from './handoff.mjs';
 import { chatCommands } from './chat-commands.mjs';
+import { ApiKeys } from './api-keys.mjs';
+import { GUARD_MINUTES, WorkGuard } from './work-guard.mjs';
+import { checkProjectCard, scaffoldProjectCard } from './project-card.mjs';
+import { briefPrompt, previousChat, writeDigest } from './chat-digest.mjs';
 
 const listen = server => new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${server.address().port}`)); });
 
@@ -49,13 +53,14 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   const integrations = await new IntegrationManager(stateDir).init();
   const mcp = new McpInventory(repo, mcpOptions);
   const sessions = await new Sessions(repo, stateDir).init();
-  const transcripts = new ConversationTranscripts();
+  const transcripts = new ConversationTranscripts({ claudeWindow: () => settings.claudeContextWindow || 'auto' });
   const conversationMedia = new ConversationMedia();
   const readAloud = mobileOptions?.readAloud || new LocalReadAloud(repo);
   const environment = parseEnv(await readFile(path.join(repo, '.env'), 'utf8').catch(() => ''));
   const settingsPath = path.join(stateDir, 'settings.json');
   const savedSettings = await readJson(settingsPath, null);
-  let settings = { defaultAgent: 'codex', defaultBypass: false, coordinatorModel: environment.MRMAK_COORDINATOR_MODEL?.trim() || null, terminalFontSize: 13, terminalAppearance: 'original', workspaceTheme: 'dark', coordinatorEffort: 'medium', voiceName: 'cedar', voiceStyle: defaultVoiceStyle, handoffAfter: 40, groupTabsByProject: false, systemEvents: 'compact', ...savedSettings };
+  let settings = { defaultAgent: 'codex', defaultBypass: false, coordinatorModel: environment.MRMAK_COORDINATOR_MODEL?.trim() || null, terminalFontSize: 13, terminalAppearance: 'original', workspaceTheme: 'dark', coordinatorEffort: 'medium', voiceName: 'cedar', voiceStyle: defaultVoiceStyle, handoffAfter: 40, groupTabsByProject: false, systemEvents: 'compact', autoHandoffPercent: 70, claudeContextWindow: 'auto', defaultWorkGuard: 120, briefNewChats: true, claudeChrome: true, ...savedSettings };
+  sessions.claudeChrome = () => settings.claudeChrome !== false;
   if (await dictation.initializeProvider?.(settings, savedSettings !== null)) await saveJson(settingsPath, settings);
   dictation.providerChoice = () => settings.transcribeProvider || null;
   const chooseDictation = async provider => {
@@ -94,7 +99,42 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
     if (selectedId === id) { selectedId = sessions.active()[0]?.id || null; settings.selectedId = selectedId; scheduleSettings(); broadcast('selection', { selectedId }); }
     return { closed: true, savedInHistory: true };
   };
-  const handoffs = new Handoffs({ repo, sessions, transcripts, opened: id => focus(id), changed: (id, handoff) => broadcast('handoff', { id, handoff }) });
+  // A chat's Workspace card: the card linked to its group, otherwise the card whose folder it works in.
+  const cardFor = async session => {
+    let entity = await workspace.cardForGroup(session.group);
+    if (!entity) {
+      const folder = path.relative(path.join(repo, 'workspace'), session.cwd);
+      const top = folder && !folder.startsWith('..') && !path.isAbsolute(folder) ? folder.split(/[\\/]/)[0] : null;
+      entity = top ? (await registry()).entities.find(item => item.folder === top) : null;
+    }
+    return entity ? checkProjectCard(repo, entity) : null;
+  };
+  const handoffs = new Handoffs({
+    repo, sessions, transcripts, card: cardFor, opened: id => focus(id), changed: (id, handoff) => broadcast('handoff', { id, handoff }),
+    continued: (next, _previous, carry) => { if (carry) workGuard.set(next.id, carry.minutes, { active: carry.active }); },
+  });
+  const workGuard = new WorkGuard({ repo, sessions, transcripts, handoffs, settings: () => settings, card: cardFor }).start();
+  const apiKeys = new ApiKeys(repo);
+  // A new chat starts from a digest of the previous chat in its group or folder,
+  // instead of exploring the repository, and gets the default minimum work time.
+  const openChat = async options => {
+    const agent = String(options.agent || settings.defaultAgent);
+    let initialPrompt, readDir, brief = false;
+    if (!options.resumeId && settings.briefNewChats !== false && ['claude', 'codex'].includes(agent)) {
+      try {
+        const previous = previousChat(sessions.list(), { group: groupLabel(options.group), cwd: options.cwd || repo });
+        if (previous) {
+          const card = await cardFor(previous).catch(() => null);
+          const digest = await writeDigest({ repo, session: sessions.get(previous.id), transcripts, card });
+          if (digest) { initialPrompt = briefPrompt({ digest, previous, card, repo }); readDir = repo; brief = true; }
+        }
+      } catch { /* A chat without a digest still opens. */ }
+    }
+    const session = await sessions.create({ ...options, agent, initialPrompt, readDir });
+    const minutes = Number.isInteger(options.workMinutes) ? options.workMinutes : settings.defaultWorkGuard;
+    if (minutes > 0 && ['claude', 'codex'].includes(agent)) workGuard.set(session.id, minutes, { brief });
+    return sessions.list().find(item => item.id === session.id) || session;
+  };
   const attach = async (id, paths, coordinator = false) => {
     const session = sessions.get(id);
     const verified = await attachments.paths(paths);
@@ -116,7 +156,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
         case 'open_chat': {
           args = openChatArguments(args);
           if (args.bypass === true && settings.defaultBypass !== true) throw new Error('To enable bypass, choose it yourself in New chat or Settings. Mr. Mak cannot raise the selected permission level.');
-          const session = await sessions.create({ agent: args.agent, cwd: args.cwd, name: taskTitle(args.name), effort: taskEffort(latestRequest, args.effort), bypass: args.bypass === false ? false : settings.defaultBypass === true });
+          const session = await openChat({ agent: args.agent, cwd: args.cwd, name: taskTitle(args.name), effort: taskEffort(latestRequest, args.effort), bypass: args.bypass === false ? false : settings.defaultBypass === true });
           focus(session.id); return session;
         }
         case 'read_chat': return sessions.read(args.id);
@@ -164,6 +204,10 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   coordinator.on('error-detail', error => broadcast('service-error', { error }));
   sessions.on('session', session => { broadcast('session', { session }); integrations.publish('session', { event: session.status, session }).catch(() => {}); });
   sessions.on('screen-cleared', ({ id }) => broadcast('screen-cleared', { id }));
+  sessions.on('removed', ({ id }) => {
+    broadcast('removed', { id });
+    if (selectedId === id) { selectedId = sessions.active()[0]?.id || null; settings.selectedId = selectedId; scheduleSettings(); broadcast('selection', { selectedId }); }
+  });
   sessions.on('service-error', error => broadcast('service-error', { error: publicError(error) }));
   sessions.on('output', output => {
     for (const ws of clients) {
@@ -227,6 +271,8 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
           return json(response, 200, { repo, contentBase: `${files.origin}/view/${files.repoGrant}`, agents: inventory(), sessions: sessions.list(), settings, selectedId, notices, coordinator: coordinator.state, voice: { configured: !!(keys.OPENAI_API_KEY || keys.OPENAI_KEY || process.env.OPENAI_API_KEY), owner: voiceOwner }, voiceHistory, operations: [...coordinator.operations.values(), ...quick.operations.values()].sort((a, b) => a.at.localeCompare(b.at)).slice(-30) });
         }
         if (method === 'GET' && url.pathname === '/api/workspace') return json(response, 200, await registry());
+        const cardCheck = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)\/check$/);
+        if (method === 'GET' && cardCheck) { const entity = (await registry()).entities.find(item => item.id === decodeURIComponent(cardCheck[1])); if (!entity) throw Object.assign(new Error('Workspace card was not found.'), { status: 404 }); return json(response, 200, await checkProjectCard(repo, entity)); }
         const cardMetadata = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)$/);
         if (method === 'PATCH' && cardMetadata) return json(response, 200, await workspace.update(decodeURIComponent(cardMetadata[1]), metadataPatch(data)));
         if (method === 'GET' && url.pathname === '/api/projects') {
@@ -306,10 +352,40 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
           if (['medium', 'high'].includes(data.coordinatorEffort)) settings.coordinatorEffort = data.coordinatorEffort;
           if (['cedar', 'marin'].includes(data.voiceName)) settings.voiceName = data.voiceName;
           if (data.groupColors && typeof data.groupColors === 'object' && !Array.isArray(data.groupColors)) settings.groupColors = Object.fromEntries(Object.entries(data.groupColors).filter(([name, value]) => name.length <= 60 && typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)).slice(0, 200).map(([name, value]) => [name, value.toLowerCase()]));
+          if ([0, 50, 60, 70, 80, 90].includes(data.autoHandoffPercent)) settings.autoHandoffPercent = data.autoHandoffPercent;
+          if (['auto', 200000, 1000000].includes(data.claudeContextWindow)) settings.claudeContextWindow = data.claudeContextWindow;
+          if (GUARD_MINUTES.includes(data.defaultWorkGuard)) settings.defaultWorkGuard = data.defaultWorkGuard;
+          if (typeof data.briefNewChats === 'boolean') settings.briefNewChats = data.briefNewChats;
+          if (typeof data.claudeChrome === 'boolean') settings.claudeChrome = data.claudeChrome;
           if (Array.isArray(data.collapsedGroups)) settings.collapsedGroups = [...new Set(data.collapsedGroups.filter(item => typeof item === 'string' && item.length <= 60))].slice(0, 200);
           await saveSettings(); broadcast('settings', { settings }); return json(response, 200, settings);
         }
-        if (method === 'POST' && url.pathname === '/api/sessions') { const session = await sessions.create({ ...data, bypass: data.bypass ?? settings.defaultBypass }); await integrations.publish('session', { event: 'started', session }); focus(session.id); return json(response, 201, session); }
+        if (method === 'POST' && url.pathname === '/api/sessions') {
+          if (data.workMinutes !== undefined && !GUARD_MINUTES.includes(data.workMinutes)) throw new Error('Choose one of the listed work times.');
+          const session = await openChat({ ...data, bypass: data.bypass ?? settings.defaultBypass }); await integrations.publish('session', { event: 'started', session }); focus(session.id); return json(response, 201, session);
+        }
+        if (method === 'GET' && url.pathname === '/api/keys') return json(response, 200, await apiKeys.list());
+        if (method === 'POST' && url.pathname === '/api/keys') { const key = await apiKeys.set(data.name, data.value); broadcast('keys-changed', {}); return json(response, 200, key); }
+        if (method === 'POST' && url.pathname === '/api/workspace/scaffold') { const result = await scaffoldProjectCard(repo, { id: data.id, title: data.title, description: data.description, chatGroup: data.chatGroup ? groupLabel(data.chatGroup) : null }); broadcast('workspace-changed', {}); return json(response, 200, result); }
+        if (method === 'POST' && url.pathname === '/api/groups/open') {
+          // Opens every chat of the group, History included, and shows Chats.
+          const name = groupLabel(data.name);
+          const members = sessions.list().filter(item => item.group === name);
+          if (!name || !members.length) throw Object.assign(new Error('That group has no chats yet. Start a chat in it first.'), { status: 404 });
+          const failed = [];
+          for (const item of members) { try { if (!item.open || !['running', 'starting'].includes(item.status)) await sessions.resume(item.id); } catch (error) { failed.push({ id: item.id, name: item.name, error: publicError(error) }); } }
+          if ((settings.collapsedGroups || []).includes(name)) { settings.collapsedGroups = settings.collapsedGroups.filter(item => item !== name); await saveSettings(); broadcast('settings', { settings }); }
+          const first = sessions.active().find(item => item.group === name);
+          if (first) focus(first.id); else show('chats');
+          return json(response, 200, { opened: members.length - failed.length, failed });
+        }
+        if (method === 'POST' && url.pathname === '/api/workspace/show') return json(response, 200, await coordinator.execute('show_workspace', { entityId: String(data.entityId || '') }));
+        if (method === 'POST' && url.pathname === '/api/groups/link') {
+          const name = data.group ? groupLabel(data.group) : null;
+          if (typeof data.entityId !== 'string') throw new Error('Choose a Workspace card.');
+          if (!name) { const card = (await registry()).entities.find(item => item.id === data.entityId); if (card?.chatGroup) await workspace.update(data.entityId, { chatGroup: null }); return json(response, 200, { linked: null }); }
+          return json(response, 200, await workspace.update(data.entityId, { chatGroup: name }));
+        }
         if (method === 'POST' && url.pathname === '/api/groups/move') return json(response, 200, await sessions.moveGroup(data.group, data.pinned, data.targetId, data.position));
         if (method === 'POST' && url.pathname === '/api/groups/rename') {
           // A renamed group keeps its color and collapsed state; merging into an
@@ -317,6 +393,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
           const from = groupLabel(data.from), to = groupLabel(data.to);
           const merging = sessions.list().some(item => item.group === to);
           const result = await sessions.renameGroup(from, to);
+          if (from !== to) await workspace.relinkGroup(from, to).catch(() => {});
           if (from !== to) {
             const { [from]: color, ...colors } = settings.groupColors || {};
             settings.groupColors = color && !merging ? { ...colors, [to]: color } : colors;
@@ -329,7 +406,8 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
         if (method === 'POST' && url.pathname === '/api/groups/delete') {
           // The group's color and collapsed state go with it; the chats stay.
           const name = groupLabel(data.name);
-          const result = await sessions.deleteGroup(name);
+          const result = await sessions.deleteGroup(name, { chats: data.chats === true });
+          await workspace.relinkGroup(name, null).catch(() => {});
           const colors = { ...(settings.groupColors || {}) }; delete colors[name];
           settings.groupColors = colors;
           settings.collapsedGroups = (settings.collapsedGroups || []).filter(item => item !== name);
@@ -347,10 +425,17 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
           }
           if (method === 'GET' && action === 'commands') { const session = sessions.get(id); return json(response, 200, await chatCommands(session.agent, session.cwd, mcpOptions)); }
           if (method === 'GET' && action === 'stats') {
-            const { supported, userMessages = 0, truncated = false, model = null } = await transcripts.read(sessions.get(id));
-            return json(response, 200, { supported, userMessages, truncated, model, handoff: handoffs.state(id) });
+            const { supported, userMessages = 0, truncated = false, model = null, context = null } = await transcripts.read(sessions.get(id));
+            return json(response, 200, { supported, userMessages, truncated, model, context, autoHandoffPercent: settings.autoHandoffPercent ?? 70, handoff: handoffs.state(id) });
           }
           if (method === 'POST' && action === 'handoff') return json(response, 200, handoffs.start(id));
+          if (method === 'POST' && action === 'guard') {
+            if (data.action === 'pause') return json(response, 200, { workGuard: workGuard.pause(id) });
+            if (data.action === 'resume') return json(response, 200, { workGuard: workGuard.resume(id) });
+            if (!GUARD_MINUTES.includes(data.minutes)) throw new Error('Choose one of the listed work times.');
+            return json(response, 200, { workGuard: workGuard.set(id, data.minutes) });
+          }
+          if (method === 'DELETE' && action === 'purge') { await sessions.purge(id); return json(response, 200, { deleted: id }); }
           if (method === 'POST' && action === 'prompt') return json(response, 200, await answerPrompt(sessions, id, data.id, data.choice));
           if (method === 'POST' && action === 'rewind') return json(response, 200, await rewindToMessage(sessions, transcripts, id, String(data.messageId || '')));
           if (method === 'POST' && action === 'speak') {
@@ -475,7 +560,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
       nativeMessage: event => nativeSettings.receive(event),
       async close() {
         if (closing) return; closing = true; mcp.close(); nativeSettings.close(); await files.writes.catch(() => {});
-      watcher?.close(); clearTimeout(restoreTimer); coordinator.close(); clearTimeout(settingsTimer); await saveSettings(); await transcriptSave; await quick.saves; await workspace.writes;
+      watcher?.close(); clearTimeout(restoreTimer); workGuard.close(); coordinator.close(); clearTimeout(settingsTimer); await saveSettings(); await transcriptSave; await quick.saves; await workspace.writes;
       dictation.close(); await mobile.close();
       for (const ws of wss.clients) ws.terminate();
       wss.close(); await sessions.close();

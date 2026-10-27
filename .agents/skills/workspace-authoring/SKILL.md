@@ -6,6 +6,11 @@ description: Create or maintain Workspace cards, report tabs and Markdown delive
 # Workspace authoring
 
 Read `AGENTS.md` and [the workflow](../../../processes/workspace-authoring.md).
+A project card always has the five tabs of
+[the mandatory workflow](../../../processes/mandatory-workflow.md): GDD,
+visuals and models, execution log, map blueprint and execution plan. Create
+them with `node scripts/new-project-card.mjs`, replace every `MRMAK-TODO`
+block and add a log entry after each finished item.
 Keep authored content in English unless the user explicitly requests another
 language. Put related iterations in an existing card rather than creating
 several cards for one task. Do not reorganize unrelated projects.

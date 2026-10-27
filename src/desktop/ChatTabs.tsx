@@ -61,7 +61,7 @@ export default function ChatTabs({ items, selectedId, agents, groups, collapsed,
   const patch = (id: string, data: object) => { setMenu(null); api(`/sessions/${id}`, data, 'PATCH').catch(reportError) }
   const ungroup = (group: TabGroup) => { setMenu(null); Promise.all(group.items.map(item => api(`/sessions/${item.id}`, { group: null }, 'PATCH'))).catch(reportError) }
   const renameGroup = (from: string, to: string) => { setMenu(null); setRename(null); if (to !== from) api('/groups/rename', { from, to }).catch(reportError) }
-  const deleteGroup = (name: string) => { setMenu(null); setConfirm(false); api('/groups/delete', { name }).catch(reportError) }
+  const deleteGroup = (name: string, chats: boolean) => { setMenu(null); setConfirm(false); api('/groups/delete', { name, chats }).catch(reportError) }
   function begin(event: React.PointerEvent<HTMLButtonElement>, item: ChatSession, group?: string) {
     if (event.button !== 0) return
     suppressClick.current = false
@@ -139,7 +139,7 @@ export default function ChatTabs({ items, selectedId, agents, groups, collapsed,
     })}
     {dragging && dragged && <div className="chat-tab-ghost" style={{ left: dragging.x + 13, top: dragging.y + 13, color: dragged.tabColor || '#d8c9da' }} aria-hidden="true"><SessionLogo session={dragged} /><span>{dragged.name}</span>{dragged.pinned && <Icon name="pin" size={12} />}</div>}
     {dragging && draggedGroup && <div className="chat-tab-ghost group-ghost" style={{ left: dragging.x + 13, top: dragging.y + 13, color: draggedGroup.color }} aria-hidden="true"><span className="chip-caret">▾</span><span>{draggedGroup.name}</span><small>{draggedGroup.items.length}</small></div>}
-    {menu && <div className="tab-menu" role="menu" style={{ left: Math.max(4, Math.min(menu.x, window.innerWidth - 260)), top: Math.max(4, Math.min(menu.y, window.innerHeight - (menu.kind === 'tab' ? 470 : 290))) }}>
+    {menu && <div className="tab-menu" role="menu" style={{ left: Math.max(4, Math.min(menu.x, window.innerWidth - 260)), top: Math.max(4, Math.min(menu.y, window.innerHeight - (menu.kind === 'tab' ? 470 : 330))) }}>
       {menu.kind === 'tab' ? <>
         <strong>{menu.item.name}</strong>
         {rename === null ? <button type="button" role="menuitem" onClick={() => setRename(menu.item.name)}>Rename chat</button> : <form className="tab-menu-rename" onSubmit={event => { event.preventDefault(); if (rename.trim()) patch(menu.item.id, { name: rename.trim() }) }}><input autoFocus value={rename} maxLength={100} aria-label="English chat name" onChange={event => setRename(event.target.value)} /><button type="submit">Save</button></form>}
@@ -165,6 +165,7 @@ export default function ChatTabs({ items, selectedId, agents, groups, collapsed,
         })()}
         <button type="button" role="menuitem" onClick={() => { setMenu(null); toggleGroup(menu.group.name!) }}>{collapsed.includes(menu.group.name!) ? 'Expand group' : 'Collapse group'}</button>
         <button type="button" role="menuitem" onClick={() => { setMenu(null); collapseOthers(menu.group.name!) }}>Collapse other groups</button>
+        <button type="button" role="menuitem" title="Reopen the group's chats from History too" onClick={() => { setMenu(null); api('/groups/open', { name: menu.group.name }).catch(reportError) }}>Open all chats{historyCounts[menu.group.name!] ? ` (+${historyCounts[menu.group.name!]} from History)` : ''}</button>
         <span>Group color</span>
         <Swatches label="Group color" value={groupColors[menu.group.name!] || null} onChange={value => { setMenu(null); setGroupColor(menu.group.name!, value) }} />
         <hr />
@@ -172,7 +173,8 @@ export default function ChatTabs({ items, selectedId, agents, groups, collapsed,
         {confirm ? (() => {
           // Ungroup only reaches the open tabs; deleting also clears the group from History chats and forgets its color.
           const history = historyCounts[menu.group.name!] || 0
-          return <div className="tab-menu-confirm"><p>Remove the {menu.group.name} group from {menu.group.items.length} open {menu.group.items.length === 1 ? 'tab' : 'tabs'}{history ? ` and ${history} ${history === 1 ? 'chat' : 'chats'} in History` : ''}. The chats stay where they are.</p><button type="button" className="danger" onClick={() => deleteGroup(menu.group.name!)}>Delete group</button><button type="button" onClick={() => setConfirm(false)}>Cancel</button></div>
+          const total = menu.group.items.length + history
+          return <div className="tab-menu-confirm"><p>Delete the {menu.group.name} group and its {total} {total === 1 ? 'chat' : 'chats'}{history ? ` (${history} in History)` : ''}. Tabs and History entries are removed; project files and folders stay.</p><button type="button" className="danger" onClick={() => deleteGroup(menu.group.name!, true)}>Delete group and chats</button><button type="button" onClick={() => deleteGroup(menu.group.name!, false)} title="Keep the chats, without a group">Only remove group</button><button type="button" onClick={() => setConfirm(false)}>Cancel</button></div>
         })() : <button type="button" role="menuitem" className="danger" onClick={() => setConfirm(true)}>Delete group…</button>}
       </>}
     </div>}

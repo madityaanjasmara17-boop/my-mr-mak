@@ -28,6 +28,8 @@ export interface WorkspaceEntity {
   pinned?: boolean
   /** Starter examples remain visible until explicitly archived. */
   sample?: boolean
+  /** The chat group whose chats "Open group" opens in Chats. */
+  chatGroup?: string
 }
 
 export interface WorkspaceState {

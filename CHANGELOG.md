@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased (update fork)
+
+- Mandatory agent workflow (`processes/mandatory-workflow.md`, linked from AGENTS.md, CLAUDE.md and GEMINI.md): every project has five documents — GDD, visuals, execution log, map blueprint and execution plan — created with `scripts/new-project-card.mjs`. Workspace cards show an "n/5 docs" badge that adds missing documents.
+- Fixed generation routes in the user's signed-in Chrome: Google Flow (images, video), Hunyuan 3D (all models in one batch), ElevenLabs (audio); Blender for animation; `scripts/roblox-upload.mjs` uploads through Roblox Open Cloud. Blockers end with a `BLOCKED:` line and a stop. Claude Code chats start with Claude in Chrome (Settings).
+- Minimum work time per chat (default 2 hours): an agent that ends its turn early is told to continue with the next execution-plan item. It pauses on `BLOCKED:`, Ctrl+C or an open permission prompt.
+- Context meter in the chat status bar. At 70% (configurable) the chat writes a handoff and a fresh chat continues in the same group with the remaining work time, reading only the handoff, plan and log.
+- New Claude Code and Codex chats read a digest of the previous chat in their group or folder instead of exploring the repository.
+- Groups panel with search, Open all chats, rename and delete. Deleting a group can delete its chats too; project files stay. A Workspace card links one chat group and opens all of its chats.
+- API keys panel (Workspace rail) stores keys in the repository `.env`; values are never shown again.
+
 ## 0.5.2 - 2026-10-18
 
 - Group chat tabs with named, coloured headers. Drag or collapse a group, manage it from a tab's right-click menu, and find groups in History. Deleting a group keeps its chats. Pinned tabs retain their separate order.

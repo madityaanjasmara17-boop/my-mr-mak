@@ -1,6 +1,11 @@
 @echo off
 setlocal
 set "MRMAK_LAUNCH_ROOT=%~dp0"
+rem This update fork runs its own service and UI (scripts\deploy-update-app.mjs).
+if exist "%LOCALAPPDATA%\Mr. Mak Workspace Update\mrmak-workspace.exe" (
+  start "" "%LOCALAPPDATA%\Mr. Mak Workspace Update\mrmak-workspace.exe" --repo "%MRMAK_LAUNCH_ROOT%."
+  exit /b 0
+)
 if exist "%LOCALAPPDATA%\Mr. Mak Workspace\mrmak-workspace.exe" (
   start "" "%LOCALAPPDATA%\Mr. Mak Workspace\mrmak-workspace.exe" --repo "%MRMAK_LAUNCH_ROOT%."
   exit /b 0

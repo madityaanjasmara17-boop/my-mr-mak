@@ -6,7 +6,7 @@ import { realFile, saveJson, sleep } from './util.mjs';
 
 const execute = promisify(execFile);
 export const localDay = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-const brief = ({ id, title, description, status, category, created, updated, pinned, steps }) => ({ id, title, description, status, category, created, updated, pinned: !!pinned, steps: (steps || []).map(({ name }, index) => ({ name, index })) });
+const brief = ({ id, title, description, status, category, created, updated, pinned, steps, chatGroup }) => ({ id, title, description, status, category, created, updated, pinned: !!pinned, chatGroup: chatGroup || null, steps: (steps || []).map(({ name }, index) => ({ name, index })) });
 const invalid = message => Object.assign(new Error(message), { status: 400 });
 
 // Removes <script> and <style> blocks in one pass. A lazy regex up to the closing
@@ -29,8 +29,8 @@ export function stripCodeBlocks(text) {
 
 // UI requests can only change card metadata, never report paths or contents.
 export function metadataPatch(value) {
-  if (!value || typeof value !== 'object' || Array.isArray(value) || !Object.keys(value).length || Object.keys(value).some(key => !['status', 'category', 'pinned'].includes(key))) {
-    throw invalid('Choose a status, category or pin change.');
+  if (!value || typeof value !== 'object' || Array.isArray(value) || !Object.keys(value).length || Object.keys(value).some(key => !['status', 'category', 'pinned', 'chatGroup'].includes(key))) {
+    throw invalid('Choose a status, category, pin or chat group change.');
   }
   return value;
 }
@@ -68,21 +68,49 @@ export class Workspace {
     const cards = registry.entities.filter(item => item.created === date || item.updated === date || paths.some(file => file.startsWith(`workspace/${item.folder}/`))).map(brief);
     return { date, cards, commits: [...new Set(lines.filter(line => !line.startsWith('workspace/')))].slice(0, 15), basis: 'Workspace dates and recorded Git changes; not a complete record of unsaved work.' };
   }
+  // The card a chat group belongs to, by its chatGroup link (names compare without case).
+  async cardForGroup(group) {
+    if (!group) return null;
+    const { entities } = await this.registry().catch(() => ({ entities: [] }));
+    return entities.find(item => typeof item.chatGroup === 'string' && item.chatGroup.toLowerCase() === group.toLowerCase()) || null;
+  }
+  // A renamed group keeps its card; a deleted group leaves it.
+  relinkGroup(from, to) {
+    return this.edit(registry => {
+      const linked = registry.entities.filter(item => item.chatGroup && item.chatGroup.toLowerCase() === String(from).toLowerCase());
+      for (const entity of linked) { if (to) entity.chatGroup = to; else delete entity.chatGroup; }
+      return linked.length ? linked.map(brief) : null;
+    });
+  }
   update(id, patch) {
+    if (patch.status !== undefined && !['active', 'done', 'archived'].includes(patch.status)) return Promise.reject(invalid('Use active, done or archived status.'));
+    if (patch.pinned !== undefined && typeof patch.pinned !== 'boolean') return Promise.reject(invalid('Pinned must be true or false.'));
+    if (patch.category !== undefined && (typeof patch.category !== 'string' || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(patch.category))) return Promise.reject(invalid('Use a category with lowercase letters, numbers and hyphens.'));
+    if (patch.chatGroup !== undefined && patch.chatGroup !== null && (typeof patch.chatGroup !== 'string' || !patch.chatGroup.trim() || patch.chatGroup.length > 60)) return Promise.reject(invalid('Choose a chat group.'));
+    if (patch.status === undefined && patch.pinned === undefined && patch.category === undefined && patch.chatGroup === undefined) return Promise.reject(invalid('Choose a status, category, pin or chat group change.'));
+    return this.edit(registry => {
+      const entity = registry.entities.find(item => item.id === id);
+      if (!entity) throw Object.assign(new Error('Workspace card was not found.'), { status: 404 });
+      if (patch.status !== undefined) entity.status = patch.status;
+      if (patch.pinned !== undefined) entity.pinned = patch.pinned;
+      if (patch.category !== undefined) entity.category = patch.category;
+      if (patch.chatGroup !== undefined) {
+        // One group opens one card.
+        const group = patch.chatGroup?.trim().replace(/\s+/g, ' ') || null;
+        for (const other of registry.entities) if (other !== entity && group && other.chatGroup?.toLowerCase() === group.toLowerCase()) delete other.chatGroup;
+        if (group) entity.chatGroup = group; else delete entity.chatGroup;
+      }
+      entity.updated = localDay();
+      return brief(entity);
+    });
+  }
+  edit(change) {
     const operation = this.writes.catch(() => {}).then(async () => {
-      if (patch.status !== undefined && !['active', 'done', 'archived'].includes(patch.status)) throw invalid('Use active, done or archived status.');
-      if (patch.pinned !== undefined && typeof patch.pinned !== 'boolean') throw invalid('Pinned must be true or false.');
-      if (patch.category !== undefined && (typeof patch.category !== 'string' || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(patch.category))) throw invalid('Use a category with lowercase letters, numbers and hyphens.');
-      if (patch.status === undefined && patch.pinned === undefined && patch.category === undefined) throw invalid('Choose a status, category or pin change.');
       for (let attempt = 0; attempt < 6; attempt++) {
         const source = await readFile(this.file, 'utf8');
         const registry = JSON.parse(source);
-        const entity = registry.entities.find(item => item.id === id);
-        if (!entity) throw Object.assign(new Error('Workspace card was not found.'), { status: 404 });
-        if (patch.status !== undefined) entity.status = patch.status;
-        if (patch.pinned !== undefined) entity.pinned = patch.pinned;
-        if (patch.category !== undefined) entity.category = patch.category;
-        entity.updated = localDay();
+        const result = change(registry);
+        if (result === null) return null;
         // Preserve other agents' latest registry changes instead of saving a stale snapshot.
         if (await readFile(this.file, 'utf8') !== source) continue;
         try { await saveJson(this.file, registry); }
@@ -94,11 +122,12 @@ export class Workspace {
           continue;
         }
         this.changed();
-        return brief(entity);
+        return result;
       }
       throw new Error('Workspace is being updated by another task. Try the change again.');
     });
-    this.writes = operation;
+    // Closing waits for pending writes, never for their errors.
+    this.writes = operation.catch(() => {});
     return operation;
   }
 }

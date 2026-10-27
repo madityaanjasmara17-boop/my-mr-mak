@@ -2,6 +2,7 @@ import type { WorkspaceEntity } from '../types'
 import { isDesktop } from '../desktop/client'
 import BrowserSettings from './BrowserSettings'
 import { EntityStatusButton } from './EntityControls'
+import { OpenGroupControl } from '../desktop/Workflow'
 
 interface TopbarProps {
   entity: WorkspaceEntity | null
@@ -30,6 +31,7 @@ export default function Topbar({ entity, stepIndex, onStep, onHome, reportUrl }:
 
       {entity && (
         <div className="topbar-right">
+          {isDesktop && <OpenGroupControl entity={entity} />}
           {entity.steps.length > 0 && (
             <div className="step-tabs" role="tablist">
               {entity.steps.map((s, i) => (
