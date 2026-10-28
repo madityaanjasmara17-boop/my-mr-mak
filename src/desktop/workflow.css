@@ -56,3 +56,8 @@
 .api-keys-saved{color:#9fdcb8!important}
 /* The report below the bar would otherwise paint over an open menu. */
 .topbar:has(.open-group-menu){position:relative;z-index:50}
+
+/* IDE chats: the tab opens the IDE window. */
+.ide-open-button{display:flex;align-items:center;gap:5px;height:22px;padding:0 9px;border:1px solid #8ab4f840;border-radius:11px;background:#8ab4f812;color:#b9d3fb;font-size:10px;cursor:pointer;flex-shrink:0}
+.ide-open-button:hover{background:#8ab4f822}
+.ide-note{border-left:2px solid #8ab4f860;padding-left:10px}

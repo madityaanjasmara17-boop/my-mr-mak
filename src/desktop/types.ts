@@ -1,5 +1,5 @@
-export type AgentId = 'codex' | 'claude' | 'antigravity' | 'opencode' | 'kimi' | 'shell'
-export interface AgentInfo { id: AgentId; label: string; color: string; available: boolean; subscription: boolean }
+export type AgentId = 'codex' | 'claude' | 'antigravity' | 'opencode' | 'kimi' | 'antigravity-ide' | 'vscode' | 'claude-ide' | 'shell'
+export interface AgentInfo { id: AgentId; label: string; color: string; available: boolean; subscription: boolean; ide?: boolean }
 export interface ChatSession {
   id: string; name: string; agent: AgentId; cwd: string; bypass: boolean
   effort?: 'medium' | 'high' | 'xhigh' | 'max'

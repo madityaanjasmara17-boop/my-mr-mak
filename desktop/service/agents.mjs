@@ -5,6 +5,7 @@ import { promisify } from 'node:util';
 import { parse as parseEnv } from 'dotenv';
 import { isWindows, macLocale, resolveCommand, shellCommand, shellLabel } from './platform.mjs';
 import { validAntigravityId } from './antigravity.mjs';
+import { ideInstall, isIde } from './ide.mjs';
 
 export { shellCommand };
 
@@ -21,6 +22,10 @@ export const AGENTS = [
   { id: 'antigravity', label: 'Antigravity', color: '#8ab4f8', command: 'agy', subscription: true },
   { id: 'opencode', label: 'OpenCode', color: '#c8d2dc', command: 'opencode', subscription: false },
   { id: 'kimi', label: 'Kimi', color: '#b3a3f7', command: 'kimi', subscription: true },
+  // IDE chats: the agent runs in the IDE (which can use a browser); the tab opens it.
+  { id: 'antigravity-ide', label: 'Antigravity IDE', color: '#8ab4f8', command: 'antigravity-ide', subscription: true, ide: true },
+  { id: 'vscode', label: 'VS Code', color: '#5fb3f5', command: 'code', subscription: false, ide: true },
+  { id: 'claude-ide', label: 'Claude Code IDE', color: '#dba68c', command: 'claude', subscription: true, ide: true },
   { id: 'shell', label: shellLabel(), color: '#89b7ed', command: 'shell', subscription: false },
 ];
 
@@ -31,7 +36,7 @@ export function commandPath(name, env = process.env, home) {
 export function inventory(env = process.env) {
   const shell = shellCommand(env);
   const shellAvailable = path.isAbsolute(shell.file) ? existsSync(shell.file) : !!commandPath(shell.file, env);
-  return AGENTS.map(agent => ({ ...agent, available: agent.id === 'shell' ? shellAvailable : !!commandPath(agent.command, env) }));
+  return AGENTS.map(agent => ({ ...agent, available: agent.id === 'shell' ? shellAvailable : isIde(agent.id) ? !!ideInstall(agent.id, env) : !!commandPath(agent.command, env) }));
 }
 
 // Resolve the real Codex binary when available so JSON-RPC does not pass through a shell.

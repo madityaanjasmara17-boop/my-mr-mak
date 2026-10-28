@@ -1,0 +1,54 @@
+{
+  "name": "mrmak-ide",
+  "displayName": "Mr. Mak IDE",
+  "description": "Opens Mr. Mak chats with only the agent chat visible.",
+  "version": "1.0.2",
+  "publisher": "mrmak",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mrmak.chatOnly",
+        "title": "Mr. Mak: Show Only the Agent Chat"
+      }
+    ],
+    "configuration": {
+      "title": "Mr. Mak",
+      "properties": {
+        "mrmak.chatOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show only the agent chat when this workspace opens."
+        },
+        "mrmak.chatName": {
+          "type": "string",
+          "default": "",
+          "description": "The Mr. Mak chat this window belongs to."
+        },
+        "mrmak.briefFile": {
+          "type": "string",
+          "default": "",
+          "description": "Mr. Mak brief copied to the clipboard once."
+        },
+        "mrmak.terminal": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "default": null,
+          "description": "A terminal agent Mr. Mak opens instead of a chat panel."
+        }
+      }
+    }
+  }
+}

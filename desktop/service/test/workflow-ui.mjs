@@ -68,7 +68,20 @@ try {
   await chats.locator('.guard-menu select').selectOption('180');
   await chats.locator('.guard-chip', { hasText: '0m / 3h' }).waitFor();
   assert.equal(service.sessions.get('w-0').workGuard.minutes, 180);
-  await chats.screenshot({ path: path.join(chats === page ? repo : repo, 'work-guard.png') });
+  await chats.screenshot({ path: path.join(repo, 'work-guard.png') });
+
+  // New chat offers the IDE agents; choosing one explains the chat-only window and hides CLI-only options.
+  await chats.keyboard.press('Escape');
+  await chats.locator('.new-chat-button').click();
+  const ide = chats.locator('.agent-choice', { hasText: 'Antigravity IDE' });
+  assert.equal(await ide.count(), 1);
+  if (await ide.isEnabled()) {
+    await ide.click();
+    await chats.locator('.ide-note').waitFor();
+    assert.equal(await chats.locator('.desk-check').count(), 0, 'no CLI permission bypass for an IDE chat');
+    assert.match(await chats.locator('.desk-primary').textContent(), /Open in Antigravity IDE/);
+    await chats.screenshot({ path: path.join(repo, 'new-ide-chat.png') });
+  }
 
   assert.deepEqual(errors, []);
   console.log(`Workflow UI passed: Workspace link and Open group, five-document badge, API keys, work time chip. Screenshots: ${repo}`);

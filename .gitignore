@@ -41,3 +41,6 @@ Thumbs.db
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Local copy of the desktop app running this fork (scripts/deploy-update-app.mjs).
+/app-update/

@@ -12,8 +12,8 @@ every task. In short:
    execution log (updated after every finished item), map blueprint, and the
    execution plan from start to finish. Start with
    `node scripts/new-project-card.mjs --title "<Project>" --group "<Chat group>"`.
-2. **Fixed tools, in the user's signed-in Chrome only** (never a terminal or a
-   headless browser): Google Flow for images and video, Hunyuan 3D
+2. **Fixed tools, in a signed-in browser the agent drives** (an Antigravity IDE
+   chat, or Claude Code with Claude in Chrome; never a terminal or a headless browser): Google Flow for images and video, Hunyuan 3D
    (https://3d.hunyuan.tencent.com/creation) for all 3D models in one batch,
    ElevenLabs for sound and music. Then Blender for animation,
    `scripts/roblox-upload.mjs` for the Roblox upload, Roblox Studio for the rest.

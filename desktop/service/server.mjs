@@ -11,7 +11,7 @@ import { importFile, dragFiles, moveFile, recyclePath, MAX_FILE_BYTES } from './
 import { inventory } from './agents.mjs';
 import { Attachments, attachmentText, MAX_IMAGE_BYTES } from './attachments.mjs';
 import { ContextLibrary } from './context.mjs';
-import { groupLabel, taskTitle } from './titles.mjs';
+import { englishTitle, groupLabel, taskTitle } from './titles.mjs';
 import { taskEffort } from './effort.mjs';
 import { Workspace, localDay, metadataPatch } from './workspace.mjs';
 import { QuickActions } from './quick-actions.mjs';
@@ -36,6 +36,7 @@ import { ApiKeys } from './api-keys.mjs';
 import { GUARD_MINUTES, WorkGuard } from './work-guard.mjs';
 import { checkProjectCard, scaffoldProjectCard } from './project-card.mjs';
 import { briefPrompt, previousChat, writeDigest } from './chat-digest.mjs';
+import { ideBrief, ideInstall, isIde, openIde, writeWorkspace } from './ide.mjs';
 
 const listen = server => new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${server.address().port}`)); });
 
@@ -119,18 +120,20 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   // instead of exploring the repository, and gets the default minimum work time.
   const openChat = async options => {
     const agent = String(options.agent || settings.defaultAgent);
-    let initialPrompt, readDir, brief = false;
-    if (!options.resumeId && settings.briefNewChats !== false && ['claude', 'codex'].includes(agent)) {
+    let initialPrompt, readDir, brief = false, digest = null, previous = null;
+    if (!options.resumeId && settings.briefNewChats !== false && (['claude', 'codex'].includes(agent) || isIde(agent))) {
       try {
-        const previous = previousChat(sessions.list(), { group: groupLabel(options.group), cwd: options.cwd || repo });
+        previous = previousChat(sessions.list(), { group: groupLabel(options.group), cwd: options.cwd || repo });
         if (previous) {
           const card = await cardFor(previous).catch(() => null);
-          const digest = await writeDigest({ repo, session: sessions.get(previous.id), transcripts, card });
-          if (digest) { initialPrompt = briefPrompt({ digest, previous, card, repo }); readDir = repo; brief = true; }
+          digest = await writeDigest({ repo, session: sessions.get(previous.id), transcripts, card });
+          if (digest && (!isIde(agent) || agent === 'claude-ide')) { initialPrompt = briefPrompt({ digest, previous, card, repo }); readDir = repo; brief = true; }
         }
       } catch { /* A chat without a digest still opens. */ }
     }
-    const session = await sessions.create({ ...options, agent, initialPrompt, readDir });
+    // An IDE chat cannot take a first message: its brief goes to the clipboard when the IDE opens.
+    const ideText = isIde(agent) && agent !== 'claude-ide' ? await ideBrief({ repo, digest, previous }) : undefined;
+    const session = await sessions.create({ ...options, agent, initialPrompt, readDir, ideBrief: ideText });
     const minutes = Number.isInteger(options.workMinutes) ? options.workMinutes : settings.defaultWorkGuard;
     if (minutes > 0 && ['claude', 'codex'].includes(agent)) workGuard.set(session.id, minutes, { brief });
     return sessions.list().find(item => item.id === session.id) || session;
@@ -434,6 +437,23 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
             if (data.action === 'resume') return json(response, 200, { workGuard: workGuard.resume(id) });
             if (!GUARD_MINUTES.includes(data.minutes)) throw new Error('Choose one of the listed work times.');
             return json(response, 200, { workGuard: workGuard.set(id, data.minutes) });
+          }
+          if (method === 'POST' && action === 'switch') {
+            // A terminal chat continues as an IDE chat in the same folder and group;
+            // the terminal tab is closed and stays in History.
+            const session = sessions.get(id), agent = ['vscode', 'claude-ide'].includes(data.agent) ? data.agent : session.agent === 'claude' ? 'claude-ide' : 'antigravity-ide';
+            if (isIde(session.agent) || session.agent === 'shell') throw new Error('Choose an agent chat that runs in a terminal.');
+            if (!ideInstall(agent)) throw new Error(`${agent === 'vscode' ? 'VS Code' : agent === 'claude-ide' ? 'Claude Code or an IDE' : 'Antigravity IDE'} is not installed on this computer.`);
+            const next = await openChat({ agent, cwd: session.cwd, group: session.group || undefined, name: englishTitle(`${session.name.replace(/ · (IDE|continued)$/, '').slice(0, 90)} · IDE`, 'IDE chat') });
+            await closeChat(id).catch(() => {});
+            focus(next.id);
+            return json(response, 200, next);
+          }
+          if (method === 'POST' && action === 'ide') {
+            const session = sessions.get(id), install = isIde(session.agent) && ideInstall(session.agent);
+            if (!install) throw new Error('This chat does not run in an IDE.');
+            openIde(install, await writeWorkspace({ stateDir, repo, session }));
+            return json(response, 200, { opened: install.label });
           }
           if (method === 'DELETE' && action === 'purge') { await sessions.purge(id); return json(response, 200, { deleted: id }); }
           if (method === 'POST' && action === 'prompt') return json(response, 200, await answerPrompt(sessions, id, data.id, data.choice));

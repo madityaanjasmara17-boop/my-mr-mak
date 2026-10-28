@@ -14,6 +14,7 @@ import { defaultWorkerEffort, workerEfforts } from './effort.mjs';
 import { ptyOptions } from './platform.mjs';
 import { opencodeVersion, opencodeEnvironment, readOpencodeState, watchOpencode } from './opencode.mjs';
 import { prepareAntigravityLog, readAntigravityConversation, validAntigravityId, watchAntigravity } from './antigravity.mjs';
+import { ensureChrome, ensureHelper, ideInstall, ideTerminalCommand, isIde, writeWorkspace } from './ide.mjs';
 
 const { Terminal } = headless;
 // Native CLIs record getcwd(): symlinks resolved (/tmp -> /private/tmp, cloud
@@ -124,14 +125,14 @@ export class Sessions extends EventEmitter {
       tabOrder: Math.max(-1, ...this.list().map(item => item.tabOrder)) + 1,
       cwd, bypass: options.bypass === true, createdAt: now, lastInputAt: null, lastOutputAt: null,
       effort: options.effort, group: groupLabel(options.group),
-      status: 'starting', nativeId: options.resumeId || (agent === 'claude' ? randomUUID() : null),
+      status: 'starting', nativeId: options.resumeId || (['claude', 'claude-ide'].includes(agent) ? randomUUID() : null),
       open: true, pinned: false, updatedAt: now, preview: '', hasConversation: !!options.resumeId || !!options.initialPrompt, restoreError: null,
       attention: false, cols: Math.min(500, Math.max(20, options.cols || 90)), rows: Math.min(200, Math.max(5, options.rows || 32)),
     });
     this.items.set(session.id, session);
     await this.hydrate(session);
     // A first message and its readable folder apply to this launch only, never to a resume.
-    const first = { initialPrompt: options.initialPrompt, readDir: options.readDir };
+    const first = { initialPrompt: options.initialPrompt, readDir: options.readDir, ideBrief: options.ideBrief, open: true };
     try { await this.launch(session, options.resumeId, await this.nativeBoundary(session, options.resumeId), first); }
     catch (error) { this.items.delete(session.id); session.terminal.dispose(); throw error; }
     await this.persist();
@@ -181,7 +182,9 @@ export class Sessions extends EventEmitter {
     const antigravityLog = session.agent === 'antigravity' ? await prepareAntigravityLog(this.stateDir, session.id) : undefined;
     const noDaemon = session.agent === 'codex' && await codexSupportsNoDaemon(env);
     if (this.closed || !session.open) throw new Error('The chat was closed before its terminal started.');
-    const command = terminalCommand(session.agent, { bypass: session.bypass, resumeId, nativeId: session.nativeId, effort: session.effort, opencodeMajor, antigravityLog, noDaemon, chrome: session.agent === 'claude' && this.claudeChrome(), ...first });
+    if (session.agent === 'claude' && this.claudeChrome() && !process.env.NODE_TEST_CONTEXT) await ensureChrome().catch(() => {});
+    const command = isIde(session.agent) ? await this.ideCommand(session, first) : terminalCommand(session.agent, { bypass: session.bypass, resumeId, nativeId: session.nativeId, effort: session.effort, opencodeMajor, antigravityLog, noDaemon, chrome: session.agent === 'claude' && this.claudeChrome(), ...first });
+    if (this.closed || !session.open) throw new Error('The chat was closed before its terminal started.');
     if (session.agent === 'codex') env.CODEX_INTERNAL_ORIGINATOR_OVERRIDE = `mrmak_chat_${session.id}`;
     if (session.terminal) this.resetTerminal(session);
     const proc = pty.spawn(command.file, command.args, ptyOptions({ cwd: session.cwd, env, cols: session.cols, rows: session.rows }));
@@ -252,6 +255,24 @@ export class Sessions extends EventEmitter {
     else if (session.agent === 'claude' && session.nativeId) claudeTranscript(session.cwd, session.nativeId).then(file => {
       if (session.process === proc) this.watchNative(session, file);
     }).catch(() => {});
+  }
+
+  // An IDE chat's tab runs a helper that opens the IDE with only the agent chat.
+  // Only a new chat opens the IDE by itself; a restored tab waits for Enter.
+  async ideCommand(session, { ideBrief, initialPrompt, readDir, open = false } = {}) {
+    const install = ideInstall(session.agent);
+    if (!install) throw new Error(`${session.agent === 'vscode' ? 'VS Code' : session.agent === 'claude-ide' ? 'Claude Code or an IDE' : 'Antigravity IDE'} is not installed on this computer`);
+    await ensureHelper(install, this.stateDir).catch(error => this.emit('service-error', error));
+    // Claude Code runs in the IDE's terminal with Claude in Chrome; its first
+    // start sends the brief, later starts resume the same conversation.
+    const terminal = session.agent === 'claude-ide' ? {
+      name: session.name, command: install.claude, sessionId: session.nativeId, prompt: initialPrompt || null, readDir: readDir || null,
+      args: [...(this.claudeChrome() ? ['--chrome'] : []), ...(session.bypass ? ['--dangerously-skip-permissions'] : []), ...(session.effort ? ['--effort', session.effort] : [])],
+      stateFile: path.join(this.stateDir, 'ide', `${session.id}.started`),
+    } : null;
+    if (terminal && this.claudeChrome() && !process.env.NODE_TEST_CONTEXT) await ensureChrome().catch(() => {});
+    const workspaceFile = await writeWorkspace({ stateDir: this.stateDir, repo: this.repo, session, brief: ideBrief, terminal });
+    return ideTerminalCommand({ install, workspaceFile, name: session.name, open });
   }
 
   beginDiscovery(session) {
@@ -383,6 +404,7 @@ export class Sessions extends EventEmitter {
     const session = this.get(id);
     if (!session.process) throw new Error('This terminal is stopped. Resume it before sending a message.');
     if (coordinator && session.agent === 'shell') throw new Error('Mr. Mak can send messages to agent chats; type shell commands directly in the local shell.');
+    if (coordinator && isIde(session.agent)) throw new Error('This chat runs in the IDE. Type in the IDE\'s agent chat.');
     if (typeof data !== 'string' || data.length > 64000) throw new Error('Message is too large');
     if (coordinator && Date.now() - Date.parse(session.lastInputAt || 0) < 2500) throw new Error('You are typing in this chat. Wait a moment before sending through Mr. Mak.');
     if (coordinator) {
@@ -401,7 +423,7 @@ export class Sessions extends EventEmitter {
       this.beginDiscovery(session);
       // Antigravity's first Enter can be login, theme or workspace-trust setup.
       // Only its native conversation event proves there is history to resume.
-      if (!['shell', 'antigravity'].includes(session.agent)) session.hasConversation = true;
+      if (!['shell', 'antigravity'].includes(session.agent) && !isIde(session.agent)) session.hasConversation = true;
       session.updatedAt = new Date().toISOString();
     }
     this.changed(session);

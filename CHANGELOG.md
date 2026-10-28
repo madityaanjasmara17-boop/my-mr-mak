@@ -2,6 +2,11 @@
 
 ## Unreleased (update fork)
 
+- Claude Code IDE chats: an IDE window (Antigravity IDE, else VS Code) shows only Claude Code, started with Claude in Chrome so generation uses the user's own signed-in Chrome; reopening resumes the same conversation. `Start Mr. Mak IDE.cmd` now makes it the default; `node scripts/start-mode.mjs gemini` picks Antigravity IDE instead. Switch to IDE moves a Claude Code terminal chat here.
+- Terminal chats get a Switch to IDE button: the chat continues in Antigravity IDE in the same folder and group, and the terminal tab stays in History. New chat labels say which agents can use a browser (Antigravity CLI: none; Claude Code: your Chrome).
+- Claude Code chats open Chrome when it is closed, so Claude in Chrome can connect and use the user's own signed-in Chrome.
+- IDE chats: New chat → Antigravity IDE or VS Code opens the IDE with only the agent chat (no explorer, editors, terminal or status bar) through the bundled Mr. Mak IDE helper, with the brief on the clipboard. The tab stays in Mr. Mak for groups and History and reopens the IDE on Enter. `Start Mr. Mak IDE.cmd` makes Antigravity IDE the default for new chats. The IDE agent can use a browser, which terminal CLIs cannot.
+- The update app runs from `app-update/` in the repository; `Start Mr. Mak.cmd` opens only that copy.
 - Mandatory agent workflow (`processes/mandatory-workflow.md`, linked from AGENTS.md, CLAUDE.md and GEMINI.md): every project has five documents — GDD, visuals, execution log, map blueprint and execution plan — created with `scripts/new-project-card.mjs`. Workspace cards show an "n/5 docs" badge that adds missing documents.
 - Fixed generation routes in the user's signed-in Chrome: Google Flow (images, video), Hunyuan 3D (all models in one batch), ElevenLabs (audio); Blender for animation; `scripts/roblox-upload.mjs` uploads through Roblox Open Cloud. Blockers end with a `BLOCKED:` line and a stop. Claude Code chats start with Claude in Chrome (Settings).
 - Minimum work time per chat (default 2 hours): an agent that ends its turn early is told to continue with the next execution-plan item. It pauses on `BLOCKED:`, Ctrl+C or an open permission prompt.

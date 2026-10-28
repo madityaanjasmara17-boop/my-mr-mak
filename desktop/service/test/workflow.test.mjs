@@ -203,3 +203,91 @@ test('a nearly full context hands the chat over with the remaining work time', a
   assert.equal(session.workGuard.status, 'handed-off');
   assert.equal(inputs.length, 0);
 });
+
+test('an IDE chat gets a chat-only workspace, a brief with the rules and a helper VSIX the IDE accepts', async () => {
+  const { buildVsix, guiEnvironment, ideBrief, ideTerminalCommand, writeWorkspace, workspacePath, zip } = await import('../ide.mjs');
+  const repo = await temp('mrmak-ide-');
+  await mkdir(path.join(repo, 'processes'));
+  await writeFile(path.join(repo, 'processes', 'mandatory-workflow.md'), '# Mandatory workflow\nFive documents.');
+  const project = path.join(repo, 'race');
+  await mkdir(project);
+  const session = { id: '0123abcd-0000-4000-8000-000000000000', name: 'Race · Track', cwd: project };
+  const file = await writeWorkspace({ stateDir: path.join(repo, '.mrmak'), repo, session, brief: 'Brief text' });
+  assert.equal(file, workspacePath(path.join(repo, '.mrmak'), session));
+  assert.match(path.basename(file), /^race-track-0123abcd\.code-workspace$/);
+  const workspace = JSON.parse(await readFile(file, 'utf8'));
+  assert.deepEqual(workspace.folders.map(item => item.path), [project, path.join(repo, 'inbox', 'handoffs')]);
+  assert.equal(workspace.settings['mrmak.chatOnly'], true);
+  assert.equal(workspace.settings['workbench.activityBar.location'], 'hidden');
+  assert.equal(await readFile(workspace.settings['mrmak.briefFile'], 'utf8'), 'Brief text');
+  const brief = await ideBrief({ repo, digest: 'D:/digest.md', previous: { name: 'Old chat' } });
+  assert.match(brief, /digest of the previous chat "Old chat": D:\/digest\.md/);
+  assert.match(brief, /BLOCKED:/);
+  assert.match(brief, /Five documents/);
+  const command = ideTerminalCommand({ install: { label: 'Antigravity IDE', exe: 'C:/ide.exe' }, workspaceFile: file, name: session.name, open: true });
+  assert.equal(command.file, process.execPath);
+  assert.ok(command.args[0].endsWith('ide-chat.mjs') && command.args.includes('--open') && command.args.includes(file));
+  assert.ok(!ideTerminalCommand({ install: { label: 'x', exe: 'y' }, workspaceFile: file, name: 'n', open: false }).args.includes('--open'), 'a restored tab does not pop the IDE open');
+  assert.deepEqual(Object.keys(guiEnvironment({ ELECTRON_RUN_AS_NODE: '', VSCODE_DEV: '', PATH: 'x' })), ['PATH'], 'even an empty ELECTRON_RUN_AS_NODE makes Electron run as Node');
+
+  // The VSIX is a valid ZIP with the manifest, content types and the extension.
+  const { file: vsix } = await buildVsix(path.join(repo, 'helper.vsix'));
+  const data = await readFile(vsix);
+  const end = data.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  assert.ok(end > 0);
+  const names = [];
+  for (let offset = data.readUInt32LE(end + 16); data.readUInt32LE(offset) === 0x02014b50; offset += 46 + data.readUInt16LE(offset + 28)) names.push(data.subarray(offset + 46, offset + 46 + data.readUInt16LE(offset + 28)).toString());
+  assert.deepEqual(names.sort(), ['[Content_Types].xml', 'extension.vsixmanifest', 'extension/extension.js', 'extension/package.json']);
+  assert.equal(zip([['a.txt', 'hello']]).readUInt32LE(0), 0x04034b50);
+});
+
+test('IDE agents are listed and a coordinator message is refused for an IDE tab', async () => {
+  const { inventory } = await import('../agents.mjs');
+  const ids = inventory().map(item => item.id);
+  assert.ok(ids.includes('antigravity-ide') && ids.includes('vscode'));
+  assert.ok(inventory().filter(item => item.ide).every(item => typeof item.available === 'boolean'));
+  const repo = await temp('mrmak-ide-input-');
+  const sessions = await new Sessions(repo, path.join(repo, '.mrmak')).init();
+  try {
+    sessions.items.set('i', sessions.make({ id: 'i', name: 'IDE', agent: 'antigravity-ide', cwd: repo, open: true, status: 'running', createdAt: '2026-10-28', updatedAt: '2026-10-28', cols: 80, rows: 24 }));
+    sessions.get('i').process = { write() {} };
+    assert.throws(() => sessions.input('i', 'hello', { coordinator: true, submit: true }), /runs in the IDE/);
+    sessions.input('i', '\r');
+    assert.ok(!sessions.get('i').hasConversation, 'pressing Enter to reopen the IDE is not a conversation to resume');
+  } finally { sessions.get('i').process = null; await sessions.close(); }
+});
+
+test('Switch to IDE continues a terminal chat as an IDE chat in the same folder and group', async t => {
+  const { ideInstall } = await import('../ide.mjs');
+  if (!ideInstall('antigravity-ide')) { t.skip('Antigravity IDE is not installed'); return; }
+  const { createService } = await import('../server.mjs');
+  const repo = await temp('mrmak-to-ide-');
+  await mkdir(path.join(repo, 'workspace'));
+  await writeFile(path.join(repo, 'workspace', 'workspace.json'), '{"entities":[]}');
+  await mkdir(path.join(repo, '.mrmak'));
+  await writeFile(path.join(repo, '.mrmak', 'sessions.json'), JSON.stringify([{ id: 'cli', name: 'Parasite Build', agent: 'antigravity', cwd: repo, group: 'Parasite', open: true, pinned: false, status: 'stopped', createdAt: '2026-10-28', updatedAt: '2026-10-28', cols: 80, rows: 24, tabOrder: 0 }]));
+  const service = await createService({ repo, uiDir: path.join(repo, 'ui'), mcpOptions: { home: repo, env: {} } });
+  const launched = [];
+  service.sessions.launch = async session => { launched.push(session.agent); session.status = 'running'; session.process = { write() {}, resize() {}, kill() { session.process = null; }, onExit() { return { dispose() {} }; } }; service.sessions.changed(session); };
+  try {
+    const response = await fetch(`${service.origin}/api/sessions/cli/switch`, { method: 'POST', headers: { Authorization: `Bearer ${service.token}`, 'Content-Type': 'application/json' }, body: '{}' });
+    const next = await response.json();
+    assert.equal(response.status, 200, JSON.stringify(next));
+    assert.deepEqual([next.agent, next.group, next.cwd, next.name], ['antigravity-ide', 'Parasite', repo, 'Parasite Build · IDE']);
+    assert.equal(service.sessions.get('cli').open, false, 'the terminal tab is closed and kept in History');
+    assert.deepEqual(launched, ['antigravity-ide']);
+  } finally { await service.close(); }
+});
+
+test('a Claude Code IDE chat fills the IDE with Claude Code started with Claude in Chrome', async () => {
+  const { writeWorkspace } = await import('../ide.mjs');
+  const repo = await temp('mrmak-claude-ide-');
+  const session = { id: 'abcdef12-0000-4000-8000-000000000000', name: 'Race', cwd: repo };
+  const terminal = { name: 'Race', command: 'C:/claude.exe', sessionId: 'n1', prompt: 'Brief', readDir: repo, args: ['--chrome'], stateFile: path.join(repo, 'x.started') };
+  const workspace = JSON.parse(await readFile(await writeWorkspace({ stateDir: path.join(repo, '.mrmak'), repo, session, terminal }), 'utf8'));
+  assert.deepEqual(workspace.settings['mrmak.terminal'], terminal);
+  assert.equal(workspace.settings['mrmak.chatOnly'], true);
+  assert.equal(JSON.parse(await readFile(await writeWorkspace({ stateDir: path.join(repo, '.mrmak'), repo, session }), 'utf8')).settings['mrmak.terminal'], null, 'other IDE chats use the IDE\'s own chat panel');
+  const { inventory } = await import('../agents.mjs');
+  assert.ok(inventory().some(item => item.id === 'claude-ide' && item.ide));
+});

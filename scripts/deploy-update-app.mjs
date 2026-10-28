@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 // Windows: puts this repository's service and UI into a separate copy of the
-// installed desktop app, "%LOCALAPPDATA%\Mr. Mak Workspace Update", so the
-// original installation and its runtime stay unchanged. Run `npm run build`
-// first. "Start Mr. Mak.cmd" in this repository prefers the Update copy.
+// installed desktop app in `app-update/` (Git ignores it), so the original
+// installation and its runtime stay unchanged. Run `npm run build` first.
+// "Start Mr. Mak.cmd" in this repository opens that copy.
+//
+// The copy lives in the repository, not in %LOCALAPPDATA%: a packaged app such
+// as Claude desktop sees a private, redirected AppData, so a copy written there
+// from an agent's terminal is invisible to Explorer.
 import { access, cp, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +15,7 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const local = process.env.LOCALAPPDATA;
 if (process.platform !== 'win32' || !local) throw new Error('This script prepares the Windows desktop app.');
 const installed = path.join(local, 'Mr. Mak Workspace');
-const target = path.join(local, 'Mr. Mak Workspace Update');
+const target = path.join(repo, 'app-update');
 await access(path.join(installed, 'mrmak-workspace.exe')).catch(() => { throw new Error(`Install Mr. Mak first: ${installed} was not found.`); });
 await access(path.join(repo, 'dist', 'index.html')).catch(() => { throw new Error('Run npm run build first.'); });
 

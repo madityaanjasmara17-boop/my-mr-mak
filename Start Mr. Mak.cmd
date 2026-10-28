@@ -1,20 +1,12 @@
 @echo off
 setlocal
 set "MRMAK_LAUNCH_ROOT=%~dp0"
-rem This update fork runs its own service and UI (scripts\deploy-update-app.mjs).
-if exist "%LOCALAPPDATA%\Mr. Mak Workspace Update\mrmak-workspace.exe" (
-  start "" "%LOCALAPPDATA%\Mr. Mak Workspace Update\mrmak-workspace.exe" --repo "%MRMAK_LAUNCH_ROOT%."
+rem This update fork runs its own service and UI from app-update (scripts\deploy-update-app.mjs),
+rem never the original installation, so the update is always what opens.
+if exist "%MRMAK_LAUNCH_ROOT%app-update\mrmak-workspace.exe" (
+  start "" "%MRMAK_LAUNCH_ROOT%app-update\mrmak-workspace.exe" --repo "%MRMAK_LAUNCH_ROOT%."
   exit /b 0
 )
-if exist "%LOCALAPPDATA%\Mr. Mak Workspace\mrmak-workspace.exe" (
-  start "" "%LOCALAPPDATA%\Mr. Mak Workspace\mrmak-workspace.exe" --repo "%MRMAK_LAUNCH_ROOT%."
-  exit /b 0
-)
-if exist "%MRMAK_LAUNCH_ROOT%src-tauri\target\release\mrmak-workspace.exe" (
-  start "" "%MRMAK_LAUNCH_ROOT%src-tauri\target\release\mrmak-workspace.exe" --repo "%MRMAK_LAUNCH_ROOT%."
-  exit /b 0
-)
-echo Install Mr. Mak Workspace from this project's GitHub Releases.
-echo Or build with: powershell -NoProfile -ExecutionPolicy Bypass -File Setup.ps1 -Mode Desktop
-echo See docs\getting-started.md for agent-guided setup.
+echo The update app is missing. Run: npm run build ^&^& node scripts\deploy-update-app.mjs
 pause
+exit /b 1
