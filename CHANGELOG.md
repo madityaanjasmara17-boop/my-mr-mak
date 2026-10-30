@@ -2,6 +2,7 @@
 
 ## Unreleased (update fork)
 
+- Antigravity IDE chats: the window now gets the whole brief as the agent's first message and starts on it. The IDE helper (1.0.9) pastes it into the chat box with `antigravity.addContext`, which waits for the agent panel, and sends it with `antigravity.triggerSend`, trying again until the agent's conversation starts. The old `sendPromptToAgentPanel` reached only Antigravity's earlier panel, so the brief never arrived; the brief stays on the clipboard, with Send again if the agent never took it.
 - Claude Code IDE chats: an IDE window (Antigravity IDE, else VS Code) shows only Claude Code, started with Claude in Chrome so generation uses the user's own signed-in Chrome; reopening resumes the same conversation. `Start Mr. Mak IDE.cmd` now makes it the default; `node scripts/start-mode.mjs gemini` picks Antigravity IDE instead. Switch to IDE moves a Claude Code terminal chat here.
 - Terminal chats get a Switch to IDE button: the chat continues in Antigravity IDE in the same folder and group, and the terminal tab stays in History. New chat labels say which agents can use a browser (Antigravity CLI: none; Claude Code: your Chrome).
 - Claude Code chats open Chrome when it is closed, so Claude in Chrome can connect and use the user's own signed-in Chrome.

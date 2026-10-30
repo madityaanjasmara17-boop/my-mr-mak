@@ -2,7 +2,7 @@
   "name": "mrmak-ide",
   "displayName": "Mr. Mak IDE",
   "description": "Opens Mr. Mak chats with only the agent chat visible.",
-  "version": "1.0.2",
+  "version": "1.0.9",
   "publisher": "mrmak",
   "license": "MIT",
   "engines": {
@@ -38,7 +38,12 @@
         "mrmak.briefFile": {
           "type": "string",
           "default": "",
-          "description": "Mr. Mak brief copied to the clipboard once."
+          "description": "Mr. Mak brief sent to the agent (or copied to the clipboard) once."
+        },
+        "mrmak.sendDelay": {
+          "type": "number",
+          "default": 3000,
+          "description": "Milliseconds to wait before the first try to send the brief to the Antigravity agent. It tries again until the agent's conversation starts."
         },
         "mrmak.terminal": {
           "type": [

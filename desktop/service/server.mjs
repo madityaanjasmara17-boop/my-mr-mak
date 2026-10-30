@@ -131,7 +131,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
         }
       } catch { /* A chat without a digest still opens. */ }
     }
-    // An IDE chat cannot take a first message: its brief goes to the clipboard when the IDE opens.
+    // An IDE chat takes no first message here: the IDE helper sends its brief to the agent when the window opens.
     const ideText = isIde(agent) && agent !== 'claude-ide' ? await ideBrief({ repo, digest, previous }) : undefined;
     const session = await sessions.create({ ...options, agent, initialPrompt, readDir, ideBrief: ideText });
     const minutes = Number.isInteger(options.workMinutes) ? options.workMinutes : settings.defaultWorkGuard;

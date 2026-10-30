@@ -237,7 +237,7 @@ test('an IDE chat gets a chat-only workspace, a brief with the rules and a helpe
   assert.ok(end > 0);
   const names = [];
   for (let offset = data.readUInt32LE(end + 16); data.readUInt32LE(offset) === 0x02014b50; offset += 46 + data.readUInt16LE(offset + 28)) names.push(data.subarray(offset + 46, offset + 46 + data.readUInt16LE(offset + 28)).toString());
-  assert.deepEqual(names.sort(), ['[Content_Types].xml', 'extension.vsixmanifest', 'extension/extension.js', 'extension/package.json']);
+  assert.deepEqual(names.sort(), ['[Content_Types].xml', 'extension.vsixmanifest', 'extension/deliver.js', 'extension/extension.js', 'extension/package.json']);
   assert.equal(zip([['a.txt', 'hello']]).readUInt32LE(0), 0x04034b50);
 });
 
