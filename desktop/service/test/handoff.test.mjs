@@ -33,8 +33,23 @@ test('a first message is one safe argument, placed before Claude\'s variadic --a
     // Codex runs in the terminal's own process only when it offers --no-daemon.
     assert.ok(!codex.args.includes('--no-daemon') && terminalCommand('codex', { noDaemon: true }).args.includes('--no-daemon'));
     for (const initialPrompt of ['--dangerously-skip-permissions', 'two\nlines', 'say "hi"', 'x'.repeat(4001), '   ']) assert.throws(() => terminalCommand('claude', { initialPrompt }), /first message/);
-    assert.throws(() => terminalCommand('claude', { initialPrompt: prompt, resumeId: '019a0000-1111-4222-8333-444455556666' }), /new Codex or Claude/);
+    assert.throws(() => terminalCommand('claude', { initialPrompt: prompt, resumeId: '019a0000-1111-4222-8333-444455556666' }), /new Codex, Claude or Command Code/);
     assert.throws(() => terminalCommand('claude', { readDir: 'relative' }), /absolute folder/);
+  } finally { process.env.PATH = previous; }
+});
+
+test('a Command Code chat is named after its Mr. Mak id, resumes by that name and takes a first message', async () => {
+  const bin = await mkdtemp(path.join(os.tmpdir(), 'mrmak-command-code-'));
+  await writeFile(path.join(bin, process.platform === 'win32' ? 'command-code.exe' : 'command-code'), '', { mode: 0o755 });
+  const previous = process.env.PATH;
+  process.env.PATH = bin;
+  try {
+    const prompt = 'Read your brief: `C:/handoffs/a b.md`.';
+    const fresh = terminalCommand('commandcode', { nativeId: 'mrmak-019a0000-1111-4222-8333-444455556666', bypass: true, readDir: bin, initialPrompt: prompt });
+    assert.match(fresh.file, /command-code/);
+    assert.deepEqual(fresh.args, ['--name', 'mrmak-019a0000-1111-4222-8333-444455556666', '--yolo', '--add-dir', bin, prompt]);
+    assert.deepEqual(terminalCommand('commandcode', { resumeId: 'mrmak-019a0000-1111-4222-8333-444455556666', nativeId: 'mrmak-019a0000-1111-4222-8333-444455556666' }).args, ['--resume', 'mrmak-019a0000-1111-4222-8333-444455556666']);
+    assert.throws(() => terminalCommand('commandcode', { resumeId: 'mrmak-x', initialPrompt: prompt }), /new Codex, Claude or Command Code/);
   } finally { process.env.PATH = previous; }
 });
 

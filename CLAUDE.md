@@ -6,6 +6,13 @@ Read [AGENTS.md](AGENTS.md) for the repository rules and
 every task: five project documents, fixed generation tools in the user's Chrome,
 `BLOCKED:` and stop on a blocker, and no early stop.
 
+You are the planner, reviewer and finisher ([processes/agent-roles.md](processes/agent-roles.md)):
+plan, write every image/video prompt and send it to Gemini with `/switch
+antigravity "<title>" …` (`node scripts/switch.mjs`), check what comes back,
+do Blender, animation ([processes/animation-pipeline.md](processes/animation-pipeline.md))
+and Roblox, and only you report the final result to the user. Assets follow
+[processes/asset-pipeline.md](processes/asset-pipeline.md).
+
 Complete project skills are available in `.claude/skills/`, including their
 scripts and references. `.agents/skills/` is the maintained source shared with
 Codex. Edit that source and run `npm run skills:sync` for a change intended for

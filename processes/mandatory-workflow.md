@@ -1,9 +1,16 @@
 # Mandatory workflow (every agent, every project)
 
 These rules override any default habit. They apply to Claude Code, Codex,
-Antigravity/Gemini, OpenCode and Kimi alike. A short request does not shorten
+Antigravity/Gemini, OpenCode, Kimi and Command Code alike. A short request does not shorten
 the workflow: "make a GDD for a war game" still means all five documents below,
 complete, with real images.
+
+**Roles ([agent-roles.md](agent-roles.md)).** Claude plans, writes the
+prompts, checks results, does Blender, animation and Roblox, and is the only
+agent that reports the final result and ends the work. Gemini (Antigravity
+IDE) does the long browser generation work; when its tasks are done, or it is
+blocked, it **must** hand back to Claude — never stop or go idle. Hand work over with
+`/switch <agent> "<title>" <task>` (`node scripts/switch.mjs …`).
 
 ## 1. The five documents — always all five
 
@@ -25,8 +32,8 @@ node scripts/new-project-card.mjs --title "War Game" --group "War Game"
 
 The script never overwrites existing files and adds only the missing tabs to
 an existing card (`--id <card-id>`). Replace every `MRMAK-TODO` starter block
-with real content. Mr. Mak shows "n/5 docs" on the card and its work guard keeps
-reminding the agent until nothing is missing or unfinished.
+with real content. Mr. Mak shows "n/5 docs" on the card until nothing is
+missing or unfinished.
 
 Update the execution log **every time** something is finished — not at the end.
 
@@ -48,35 +55,63 @@ Use these services in a **signed-in browser the agent can drive**. Never drive
 them through a terminal, curl, a headless browser or an API wrapper: that loses
 the user's sign-in.
 
-- **Claude Code IDE chat** (New chat → Claude Code IDE, or `Start Mr. Mak IDE.cmd`):
-  Claude Code fills an IDE window and uses the user's **own Chrome** with its
-  existing sign-ins through Claude in Chrome. This is the default route.
+- **Claude Code chat** (New chat → Claude Code, or `Start Mr. Mak IDE.cmd`) with
+  Claude in Chrome (Settings → Claude in Chrome): the user's **own Chrome** with
+  its existing sign-ins. Mr. Mak opens Chrome when the chat starts; if the
+  extension still is not connected, reply `BLOCKED:` and stop. This is the
+  default route.
 - **Antigravity IDE chat** (New chat → Antigravity IDE):
   the agent uses the IDE's browser tool. The user signs in to Google Flow,
   Hunyuan 3D and ElevenLabs once in that browser window; it stays signed in.
-- **Claude Code chat** with Claude in Chrome (Settings → Claude in Chrome): the
-  user's own Chrome with its existing sign-ins. Mr. Mak opens Chrome when the
-  chat starts; if the extension still is not connected, reply `BLOCKED:` and stop.
 - A terminal chat without browser control (Antigravity CLI, Codex, OpenCode,
-  Kimi) cannot generate there: reply `BLOCKED: this chat has no browser — open
+  Kimi, Command Code) cannot generate there: reply `BLOCKED: this chat has no browser — open
   it as an Antigravity IDE chat` and stop.
 
 | Need | Where | How |
 | --- | --- | --- |
-| Images (concepts, NPCs, props, maps, UI) and video for animation reference | Google Flow — https://labs.google/fx/tools/flow | Write every prompt first, then submit them all in one session; download into the card folder (`visuals/`) |
-| 3D models | Hunyuan 3D — https://3d.hunyuan.tencent.com/creation | Queue **every** model at once (batch), not one by one; download GLB/FBX/OBJ into `assets/models/` |
+| Images (concepts, NPCs, props, maps, UI) and video for animation reference | Google Flow — https://labs.google/fx/tools/flow | Write every prompt first; one tab, one job in flight, next prompt as soon as Flow accepts it; download into the card folder (`visuals/`) |
+| 3D models | Hunyuan 3D — https://3d.hunyuan.tencent.com/creation | Image to 3D → **single image**: upload the one approved front T-pose image per model, generate all models together, download into the card's `3d/` |
 | Sound effects, voices, music | ElevenLabs — https://elevenlabs.io | Generate all sounds in one session; download into `assets/audio/` |
+
+How every asset is made is in [asset-pipeline.md](asset-pipeline.md). Follow
+it step by step:
+
+1. Claude writes the prompts — the character image and one video per
+   animation (for example "bite") — and sends them to Gemini with `/switch`.
+2. Gemini makes the character image in Flow: **front view only, T-pose**, saved
+   in the card. Each video is made **from that image**; before submitting,
+   Gemini checks that the attached reference is the right character.
+3. Claude checks image and videos; when they are good, Claude tells Gemini to
+   make the 3D model.
+4. Gemini uploads that **one** image to Hunyuan 3D (single image) and downloads
+   the model into the card's `3d/` folder.
+5. Claude checks the model, rigs it with Mixamo, animates it from the videos
+   (Motion2MixamoRig), looks at the result and fixes what is not right, saves
+   everything in `assets/<game>/<asset>/`, uploads with the API and inserts it
+   into the Roblox Studio place that is open.
+
+**Batch rule:** when two or more items need the same step, submit all of them
+(A, then B right away, …), wait until every one is finished and checked, then
+move all of them to the next step together. Hunyuan runs jobs in parallel (2
+verified); Google Flow does not (one tab, one job in flight — two tabs
+triggered "unusual activity").
 
 Then:
 
-1. **Animation:** rig and animate the downloaded models in Blender
-   (`blender-game-animation` skill); export FBX per clip set.
+1. **Animation:** [animation-pipeline.md](animation-pipeline.md) — one Flow
+   video per clip made from the front T-pose image (only that action moves;
+   front angle, the camera follows the character and keeps it centred, whole
+   body in frame). Claude rigs the model with Mixamo, turns each video into
+   motion with Motion2MixamoRig, checks it and fixes every flaw in Blender
+   (`blender-game-animation` skill). Export FBX per asset.
 2. **Roblox upload:** upload meshes, audio and images with the user's Open Cloud
    key (API keys button in Mr. Mak):
-   `node scripts/roblox-upload.mjs --file assets/models/zombie.fbx --type Model --name "Zombie"`.
-   Record every returned asset ID in the execution log.
-3. **Finish in Roblox Studio** (Roblox Studio MCP): insert the assets, build the
-   map from the blueprint, write the scripts, playtest.
+   `node scripts/roblox-upload.mjs --file assets/<game>/zombie/zombie.fbx --type Model --name "Zombie"`.
+   Record every returned asset ID in `assets/<game>/roblox-ids.md` and the
+   execution log.
+3. **Into the open Roblox Studio** (Roblox Studio MCP): insert every uploaded
+   asset into the Workspace of the place that is open now, build the map from
+   the blueprint, write the scripts, playtest.
 
 Other providers (fal.ai, Higgsfield, procedural stand-ins) only when the user
 asks for them.
@@ -94,16 +129,17 @@ another model, placeholder art, a terminal workaround) unless the user asks:
 
 Reply with one line that starts with `BLOCKED:` and the reason, for example
 `BLOCKED: Hunyuan 3D shows "no credits left" — top up or tell me to wait.`
-Mr. Mak's work guard pauses on that line and alerts the user.
+Mr. Mak alerts the user on that line. A worker chat
+(Gemini) writes the `BLOCKED:` line and then still switches back to Claude
+with the blocker in its report, so Claude knows where the work stands.
 
 ## 5. Working time — do not stop early
 
-Game projects take hours. Mr. Mak's work guard sets a minimum per chat
-(default 2 hours; 3 hours or more when 3D generation and animation are
-involved) and tells an agent that stops early to continue.
+Game projects take hours.
 
 - Never say "done" while an execution plan item is unticked, code is untested,
-  a model is missing or an animation is not in the engine.
+  a model is missing or an animation is not in the engine. Only Claude says it,
+  after checking; every other agent hands back with `/switch claude`.
 - When every item is ticked, verify: playtest, compare with the GDD, fix bugs,
   improve quality, and log it.
 - Keep going without asking for confirmation between plan items. Ask only for

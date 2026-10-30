@@ -8,7 +8,7 @@ import { Sessions } from '../sessions.mjs';
 import { transcriptContext } from '../mobile-transcript.mjs';
 import { checkProjectCard, scaffoldProjectCard, TODO_MARKER } from '../project-card.mjs';
 import { ApiKeys } from '../api-keys.mjs';
-import { WorkGuard, guardElapsed } from '../work-guard.mjs';
+import { AutoHandoff } from '../auto-handoff.mjs';
 import { briefPrompt, previousChat, writeDigest } from '../chat-digest.mjs';
 import { initialPromptArgument, terminalCommand } from '../agents.mjs';
 import { Workspace } from '../workspace.mjs';
@@ -140,68 +140,33 @@ test('Claude in Chrome is a flag before the variadic --add-dir', async () => {
   } finally { process.env.PATH = previous; }
 });
 
-function guardFixture({ reply = 'Finished the menu.', context = null, prompt = null } = {}) {
-  const sessions = new EventEmitter(), inputs = [], attended = [], notices = [], handoffStarts = [];
-  const session = { id: 'g', agent: 'claude', name: 'Race', cwd: '/p', status: 'running', activity: 'idle', completionVersion: 1, process: {}, workGuard: null, lastOutputAt: null, lastInputAt: null };
+function handoffFixture({ reply = 'Finished the menu.', context = null } = {}) {
+  const sessions = new EventEmitter(), attended = [], notices = [], handoffStarts = [];
+  const session = { id: 'g', agent: 'claude', name: 'Race', cwd: '/p', status: 'running', activity: 'idle', completionVersion: 1, process: {} };
   sessions.items = new Map([['g', session]]);
   sessions.get = () => session;
-  sessions.changed = () => {};
-  sessions.input = (id, text) => inputs.push(text);
   sessions.attend = (id, reason) => attended.push(reason);
-  sessions.read = async () => ({ screen: prompt || 'Done.' });
   sessions.on('notice', notice => notices.push(notice.text));
-  const handoffs = { state: () => null, start: (id, options) => handoffStarts.push(options) };
+  const handoffs = { state: () => null, start: id => handoffStarts.push(id) };
   const transcripts = { read: async () => ({ messages: [{ role: 'assistant', text: reply }], context }) };
-  const card = async () => ({ folder: 'workspace/race', missing: [], unfinished: ['2 · Visuals & models (no images yet)'], plan: { path: 'workspace/race/execution-plan.md', done: 3, total: 10, next: 'Lap timer' }, log: 'workspace/race/execution-log.md' });
-  const guard = new WorkGuard({ repo: '/repo', sessions, transcripts, handoffs, settings: () => ({ autoHandoffPercent: 70 }), card });
-  return { guard, session, inputs, attended, notices, handoffStarts };
+  return { auto: new AutoHandoff({ sessions, transcripts, handoffs, settings: () => ({ autoHandoffPercent: 70 }) }), attended, notices, handoffStarts };
 }
 
-test('the work guard tells an agent that stops early to continue with the plan', async () => {
-  const { guard, session, inputs } = guardFixture();
-  guard.set('g', 120, { active: true });
-  await guard.decide('g', 'completed');
-  assert.equal(inputs.length, 1);
-  assert.match(inputs[0], /0 of 120 minutes worked/);
-  assert.match(inputs[0], /Next unchecked item: Lap timer/);
-  assert.match(inputs[0], /no images yet/);
-  assert.match(inputs[0], /BLOCKED:/);
-  assert.equal(session.workGuard.nudges, 1);
-  // Time reached: the guard finishes instead of nudging.
-  session.workGuard.workedMs = 121 * 60000;
-  await guard.decide('g', 'completed');
-  assert.equal(session.workGuard.status, 'done');
-  assert.equal(inputs.length, 1);
+test('a finished turn never gets a reminder to keep working', async () => {
+  const { auto, attended, notices, handoffStarts } = handoffFixture();
+  await auto.decide('g');
+  assert.deepEqual([attended, notices, handoffStarts], [[], [], []]);
 });
 
-test('the work guard stops on BLOCKED, waits for an open prompt and stays armed through the brief', async () => {
-  const blocked = guardFixture({ reply: 'BLOCKED: Hunyuan 3D shows no credits left.' });
-  blocked.guard.set('g', 180, { active: true });
-  await blocked.guard.decide('g', 'completed');
-  assert.equal(blocked.session.workGuard.status, 'blocked');
+test('a nearly full context hands the chat over, and BLOCKED alerts the user', async () => {
+  const full = handoffFixture({ context: { used: 150000, window: 200000, percent: 75 } });
+  await full.auto.decide('g');
+  assert.deepEqual(full.handoffStarts, ['g']);
+  assert.match(full.notices[0], /75% full/);
+  const blocked = handoffFixture({ reply: 'BLOCKED: Hunyuan 3D shows no credits left.' });
+  await blocked.auto.decide('g');
   assert.match(blocked.attended[0], /no credits/);
-  assert.equal(blocked.inputs.length, 0);
-
-  const asking = guardFixture({ prompt: 'Allow this edit?\n❯ 1. Yes\n  2. No' });
-  asking.guard.set('g', 60, { active: true });
-  await asking.guard.decide('g', 'completed');
-  assert.equal(asking.inputs.length, 0, 'a permission prompt is the user\'s to answer');
-
-  const brief = guardFixture();
-  brief.guard.set('g', 120, { brief: true });
-  assert.equal(brief.session.workGuard.status, 'armed');
-  await brief.guard.decide('g', 'completed');
-  assert.deepEqual([brief.session.workGuard.status, brief.session.workGuard.brief, brief.inputs.length], ['armed', false, 0]);
-  assert.equal(guardElapsed(brief.session.workGuard), 0, 'the brief does not count as work');
-});
-
-test('a nearly full context hands the chat over with the remaining work time', async () => {
-  const { guard, session, handoffStarts, inputs } = guardFixture({ context: { used: 150000, window: 200000, percent: 75 } });
-  guard.set('g', 180, { active: true, workedMs: 60 * 60000 });
-  await guard.decide('g', 'completed');
-  assert.deepEqual(handoffStarts, [{ carry: { minutes: 120, active: true } }]);
-  assert.equal(session.workGuard.status, 'handed-off');
-  assert.equal(inputs.length, 0);
+  assert.deepEqual(blocked.handoffStarts, []);
 });
 
 test('an IDE chat gets a chat-only workspace, a brief with the rules and a helper VSIX the IDE accepts', async () => {
@@ -279,15 +244,20 @@ test('Switch to IDE continues a terminal chat as an IDE chat in the same folder 
   } finally { await service.close(); }
 });
 
-test('a Claude Code IDE chat fills the IDE with Claude Code started with Claude in Chrome', async () => {
-  const { writeWorkspace } = await import('../ide.mjs');
-  const repo = await temp('mrmak-claude-ide-');
-  const session = { id: 'abcdef12-0000-4000-8000-000000000000', name: 'Race', cwd: repo };
-  const terminal = { name: 'Race', command: 'C:/claude.exe', sessionId: 'n1', prompt: 'Brief', readDir: repo, args: ['--chrome'], stateFile: path.join(repo, 'x.started') };
-  const workspace = JSON.parse(await readFile(await writeWorkspace({ stateDir: path.join(repo, '.mrmak'), repo, session, terminal }), 'utf8'));
-  assert.deepEqual(workspace.settings['mrmak.terminal'], terminal);
-  assert.equal(workspace.settings['mrmak.chatOnly'], true);
-  assert.equal(JSON.parse(await readFile(await writeWorkspace({ stateDir: path.join(repo, '.mrmak'), repo, session }), 'utf8')).settings['mrmak.terminal'], null, 'other IDE chats use the IDE\'s own chat panel');
-  const { inventory } = await import('../agents.mjs');
-  assert.ok(inventory().some(item => item.id === 'claude-ide' && item.ide));
+test('saved Claude Code IDE and Claude app chats reopen as Claude Code chats', async () => {
+  const stateDir = await temp('mrmak-removed-agents-');
+  const base = { cwd: stateDir, open: false, createdAt: '2026-10-29T00:00:00Z', hasConversation: true };
+  await writeFile(path.join(stateDir, 'sessions.json'), JSON.stringify([
+    { ...base, id: 'aaaaaaaa-0000-4000-8000-000000000001', name: 'Race', agent: 'claude-ide', nativeId: 'bbbbbbbb-0000-4000-8000-000000000001' },
+    { ...base, id: 'aaaaaaaa-0000-4000-8000-000000000002', name: 'App', agent: 'claude-desktop', nativeId: null },
+  ]));
+  const sessions = await new Sessions(stateDir, stateDir).init();
+  try {
+    const [ide, app] = ['aaaaaaaa-0000-4000-8000-000000000001', 'aaaaaaaa-0000-4000-8000-000000000002'].map(id => sessions.get(id));
+    assert.deepEqual([ide.agent, ide.nativeId, ide.hasConversation], ['claude', 'bbbbbbbb-0000-4000-8000-000000000001', false], 'the IDE chat keeps its Claude Code conversation id');
+    assert.equal(app.agent, 'claude');
+    assert.match(app.nativeId, /^[0-9a-f-]{36}$/);
+    const { inventory } = await import('../agents.mjs');
+    assert.ok(!inventory().some(item => ['claude-ide', 'claude-desktop'].includes(item.id)));
+  } finally { await sessions.close(); }
 });

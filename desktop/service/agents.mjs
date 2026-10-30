@@ -22,10 +22,11 @@ export const AGENTS = [
   { id: 'antigravity', label: 'Antigravity', color: '#8ab4f8', command: 'agy', subscription: true },
   { id: 'opencode', label: 'OpenCode', color: '#c8d2dc', command: 'opencode', subscription: false },
   { id: 'kimi', label: 'Kimi', color: '#b3a3f7', command: 'kimi', subscription: true },
+  // Not `cmd`: on Windows that name opens cmd.exe instead of Command Code.
+  { id: 'commandcode', label: 'Command Code', color: '#f2c94c', command: 'command-code', subscription: true },
   // IDE chats: the agent runs in the IDE (which can use a browser); the tab opens it.
   { id: 'antigravity-ide', label: 'Antigravity IDE', color: '#8ab4f8', command: 'antigravity-ide', subscription: true, ide: true },
   { id: 'vscode', label: 'VS Code', color: '#5fb3f5', command: 'code', subscription: false, ide: true },
-  { id: 'claude-ide', label: 'Claude Code IDE', color: '#dba68c', command: 'claude', subscription: true, ide: true },
   { id: 'shell', label: shellLabel(), color: '#89b7ed', command: 'shell', subscription: false },
 ];
 
@@ -98,7 +99,7 @@ export function terminalCommand(agent, { bypass = false, resumeId, nativeId, eff
   if (!AGENTS.some(item => item.id === agent)) throw new Error('Unknown agent');
   resumeId = nativeConversationId(resumeId); nativeId = nativeConversationId(nativeId);
   initialPrompt = initialPromptArgument(initialPrompt);
-  if (initialPrompt && (resumeId || !['codex', 'claude'].includes(agent))) throw new Error('Only a new Codex or Claude chat can start with a message.');
+  if (initialPrompt && (resumeId || !['codex', 'claude', 'commandcode'].includes(agent))) throw new Error('Only a new Codex, Claude or Command Code chat can start with a message.');
   if (readDir != null && (typeof readDir !== 'string' || !path.isAbsolute(readDir) || /[\x00-\x1f]/.test(readDir))) throw new Error('Choose an absolute folder.');
   const command = agent === 'shell' ? shellCommand() : { file: commandPath(AGENTS.find(item => item.id === agent).command), args: [] };
   if (!command || !command.file) throw new Error(`${agent} is not installed on this computer`);
@@ -131,6 +132,13 @@ export function terminalCommand(agent, { bypass = false, resumeId, nativeId, eff
     if (bypass) args.push('--dangerously-skip-permissions');
     if (effort) args.push('--effort', effort);
     if (antigravityLog) args.push('--log-file', antigravityLog);
+  } else if (agent === 'commandcode') {
+    // A new chat is named after its Mr. Mak id, so it resumes by that name.
+    if (resumeId) args.push('--resume', resumeId);
+    else if (nativeId) args.push('--name', nativeId);
+    if (bypass) args.push('--yolo');
+    if (readDir) args.push('--add-dir', readDir);
+    if (initialPrompt) args.push(initialPrompt);
   } else if (agent === 'kimi') {
     if (resumeId) args.push('--session', resumeId);
     if (bypass) args.push('--yolo');

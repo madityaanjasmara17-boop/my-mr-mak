@@ -11,8 +11,9 @@ import { resolveCommand } from './platform.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const EXTENSION = path.join(here, 'ide-extension');
 const EXTENSION_ID = 'mrmak.mrmak-ide';
-export const IDE_AGENT_IDS = ['antigravity-ide', 'vscode', 'claude-ide'];
+export const IDE_AGENT_IDS = ['antigravity-ide', 'vscode'];
 export const isIde = agent => IDE_AGENT_IDS.includes(agent);
+
 
 // Where each IDE is installed. Windows installs per user under Programs; other
 // systems use the command on PATH.
@@ -24,12 +25,6 @@ const IDES = {
 // The executable and its command-line script. The Windows .cmd runs the IDE as
 // Node with its cli.js; doing the same here avoids a shell.
 export function ideInstall(agent, env = process.env) {
-  // Claude Code IDE: Claude Code fills an IDE window (Antigravity IDE, else VS
-  // Code) and reaches the user's own Chrome through Claude in Chrome.
-  if (agent === 'claude-ide') {
-    const host = ideInstall('antigravity-ide', env) || ideInstall('vscode', env), claude = resolveCommand('claude', env);
-    return host && claude ? { ...host, label: `Claude Code in ${host.label}`, claude } : null;
-  }
   const ide = IDES[agent];
   if (!ide) return null;
   if (process.platform === 'win32') {
@@ -105,7 +100,7 @@ export const workspacePath = (stateDir, session) => path.join(stateDir, 'ide', `
 // A workspace per chat: the project folder plus the handoff folder, set to show
 // only the agent chat. Mr. Mak's own rules travel in the brief, not in files
 // added to the project.
-export async function writeWorkspace({ stateDir, repo, session, brief, terminal = null }) {
+export async function writeWorkspace({ stateDir, repo, session, brief }) {
   const folder = path.join(stateDir, 'ide');
   await mkdir(folder, { recursive: true });
   const briefFile = path.join(folder, `${session.id}.brief.md`);
@@ -115,7 +110,7 @@ export async function writeWorkspace({ stateDir, repo, session, brief, terminal 
   const workspace = {
     folders: [{ path: session.cwd }, ...(path.resolve(session.cwd) === path.resolve(repo) ? [] : [{ path: handoffs, name: 'Mr. Mak handoffs' }])],
     settings: {
-      'mrmak.chatOnly': true, 'mrmak.chatName': session.name, 'mrmak.briefFile': brief ? briefFile : '', 'mrmak.terminal': terminal,
+      'mrmak.chatOnly': true, 'mrmak.chatName': session.name, 'mrmak.briefFile': brief ? briefFile : '',
       'window.title': `${session.name} · Mr. Mak`,
       'workbench.startupEditor': 'none', 'workbench.activityBar.location': 'hidden', 'workbench.statusBar.visible': false,
       'workbench.layoutControl.enabled': false, 'workbench.editor.showTabs': 'none', 'breadcrumbs.enabled': false,
@@ -137,6 +132,7 @@ export async function ideBrief({ repo, digest, previous }) {
     digest ? `First read only the digest of the previous chat "${previous.name}": ${digest}\nReply in my language with at most 6 short lines: what that chat did, where it stopped and the next step. Do not explore or read other files now. Then wait for my task.` : 'Do not explore or read other files now. Reply "Ready" and wait for my task.',
     '',
     'Use your browser tool for Google Flow, Hunyuan 3D and ElevenLabs. If a site needs a sign-in, a captcha or credits, reply with one line starting with BLOCKED: and stop.',
+    `When your tasks are done, or you are blocked, hand back to Claude with node "${path.join(repo, 'scripts', 'switch.mjs')}" claude "<title> · report" --file <report.md> (see processes/agent-roles.md). Only Claude ends the work.`,
     '',
     rules,
   ].join('\n');

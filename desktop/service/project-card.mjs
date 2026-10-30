@@ -26,13 +26,13 @@ const starters = {
   visuals: project => report('Visuals: NPCs, models and props', project, '<p class="subtitle">Every NPC, character, model and prop as a generated image (Google Flow in Chrome), with its prompt. 3D models from Hunyuan 3D get a preview and their file path.</p>\n<div class="grid"></div>'),
   log: project => `# ${project} · Execution log\n\n> **${TODO_MARKER}:** add the first entry, then delete this line.\n\nNewest entry first. Add an entry after every finished piece of work: time, what was done, files and assets, how it was checked, and the next step.\n\n| Time | Done | Files / assets | Checked | Next |\n| --- | --- | --- | --- | --- |\n`,
   map: project => report('Map blueprint', project, '<p class="subtitle">Top-down map with zones, coordinates or stud sizes, spawn points, paths, landmarks and where each NPC and prop is placed.</p>'),
-  plan: project => `# ${project} · Execution plan\n\n> **${TODO_MARKER}:** write the full plan from start to finish, then delete this line.\n\nTick an item (\`- [x]\`) only after it works and is checked. Keep every phase until the project is finished.\n\n## Phase 1 · Design\n- [ ] GDD\n- [ ] Visuals for every NPC, model and prop\n- [ ] Map blueprint\n\n## Phase 2 · Assets\n- [ ] Generate every 3D model in one batch (Hunyuan 3D)\n- [ ] Animate in Blender\n- [ ] Upload to Roblox (Open Cloud)\n- [ ] Sound and music (ElevenLabs)\n\n## Phase 3 · Build\n- [ ] Map in the engine\n- [ ] Core systems\n- [ ] UI\n\n## Phase 4 · Verify\n- [ ] Playtest every feature\n- [ ] Fix every bug found\n`,
+  plan: project => `# ${project} · Execution plan\n\n> **${TODO_MARKER}:** write the full plan from start to finish, then delete this line.\n\nTick an item (\`- [x]\`) only after it works and is checked. Keep every phase until the project is finished.\n\n## Phase 1 · Design\n- [ ] GDD\n- [ ] Visuals for every NPC, model and prop\n- [ ] Map blueprint\n\n## Phase 2 · Assets\n- [ ] Front T-pose image of every character and prop (Google Flow)\n- [ ] One video per animation from that image (Google Flow)\n- [ ] Every 3D model from its one image in one batch (Hunyuan 3D, single image)\n- [ ] Mixamo rig, animation from the videos, fixes (Blender)\n- [ ] Save in assets/<game>/, upload (Open Cloud) and insert into the open Roblox Studio\n- [ ] Sound and music (ElevenLabs)\n\n## Phase 3 · Build\n- [ ] Map in the engine\n- [ ] Core systems\n- [ ] UI\n\n## Phase 4 · Verify\n- [ ] Playtest every feature\n- [ ] Fix every bug found\n`,
 };
 
 const stepKind = step => WORKFLOW.find(item => item.match.test(`${step.name || ''} ${step.path || ''}`))?.key;
 
 // Which of the five documents a card has, which are still starters, and how far
-// its execution plan is ticked. Read-only; used by the work guard and the UI.
+// its execution plan is ticked. Read-only; used by handoffs, digests and the UI.
 export async function checkProjectCard(repo, entity) {
   const root = path.join(repo, 'workspace', entity.folder || '');
   const found = {};

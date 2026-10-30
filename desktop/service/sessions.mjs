@@ -25,8 +25,8 @@ async function workingFolder(value) {
   return process.platform === 'win32' ? folder : realpath(folder).catch(() => folder);
 }
 const publicSession = session => {
-  const { id, name, agent, cwd, bypass, effort, status, createdAt, lastOutputAt, lastInputAt, exitCode, nativeId, attention, activity, unread, completionVersion, lastCompletedId, cols, rows, open, pinned, tabOrder, tabColor, group, updatedAt, preview, hasConversation, restoreError, workGuard = null } = session;
-  return { id, name, agent, cwd, bypass, effort, status, createdAt, lastOutputAt, lastInputAt, exitCode, nativeId, attention, activity, unread, completionVersion, lastCompletedId, cols, rows, open, pinned, tabOrder, tabColor, group, updatedAt, preview, hasConversation, restoreError, workGuard };
+  const { id, name, agent, cwd, bypass, effort, status, createdAt, lastOutputAt, lastInputAt, exitCode, nativeId, attention, activity, unread, completionVersion, lastCompletedId, cols, rows, open, pinned, tabOrder, tabColor, group, updatedAt, preview, hasConversation, restoreError } = session;
+  return { id, name, agent, cwd, bypass, effort, status, createdAt, lastOutputAt, lastInputAt, exitCode, nativeId, attention, activity, unread, completionVersion, lastCompletedId, cols, rows, open, pinned, tabOrder, tabColor, group, updatedAt, preview, hasConversation, restoreError };
 };
 
 // Grouped tabs sit together at the position of their earliest open member; a tab
@@ -57,7 +57,11 @@ export class Sessions extends EventEmitter {
   async init() {
     await mkdir(this.stateDir, { recursive: true });
     const saved = await readJson(path.join(this.stateDir, 'sessions.json'), []);
-    for (const [index, metadata] of saved.entries()) {
+    for (const [index, entry] of saved.entries()) {
+      // Claude Code IDE and Claude app chats were removed: they continue as Claude
+      // Code chats. An IDE chat's conversation id resumes when its transcript exists.
+      const removed = ['claude-ide', 'claude-desktop'].includes(entry.agent);
+      const metadata = removed ? { ...entry, agent: 'claude', nativeId: entry.nativeId || randomUUID(), hasConversation: false } : entry;
       const item = this.make({ ...metadata, name: restoredTitle(metadata.name, index), open: metadata.open ?? metadata.agent !== 'kimi', pinned: !!metadata.pinned, updatedAt: metadata.updatedAt || metadata.lastInputAt || metadata.createdAt, hasConversation: metadata.hasConversation ?? (metadata.agent === 'codex' && !!metadata.nativeId), status: 'stopped', activity: 'idle', attention: !!metadata.unread });
       this.items.set(item.id, item);
       if (item.open) await this.hydrate(item);
@@ -121,11 +125,12 @@ export class Sessions extends EventEmitter {
     if (!(await stat(cwd)).isDirectory()) throw new Error('Working folder must be a directory');
     const now = new Date().toISOString();
     const session = this.make({
-      id: randomUUID(), agent, name: englishTitle(options.name, `Conversation ${this.items.size + 1}`),
+      // A switched chat's id is chosen first: its brief names it.
+      id: typeof options.id === 'string' && /^[0-9a-f-]{36}$/.test(options.id) && !this.items.has(options.id) ? options.id : randomUUID(), agent, name: englishTitle(options.name, `Conversation ${this.items.size + 1}`),
       tabOrder: Math.max(-1, ...this.list().map(item => item.tabOrder)) + 1,
       cwd, bypass: options.bypass === true, createdAt: now, lastInputAt: null, lastOutputAt: null,
       effort: options.effort, group: groupLabel(options.group),
-      status: 'starting', nativeId: options.resumeId || (['claude', 'claude-ide'].includes(agent) ? randomUUID() : null),
+      status: 'starting', nativeId: options.resumeId || (agent === 'claude' ? randomUUID() : agent === 'commandcode' ? `mrmak-${randomUUID()}` : null),
       open: true, pinned: false, updatedAt: now, preview: '', hasConversation: !!options.resumeId || !!options.initialPrompt, restoreError: null,
       attention: false, cols: Math.min(500, Math.max(20, options.cols || 90)), rows: Math.min(200, Math.max(5, options.rows || 32)),
     });
@@ -140,7 +145,7 @@ export class Sessions extends EventEmitter {
   }
 
   async importConversation({ agent, nativeId, name, cwd, pinned = false, bypass = false, group = null }) {
-    if (!['codex', 'claude', 'antigravity', 'opencode', 'kimi'].includes(agent) || typeof nativeId !== 'string' || !nativeId.trim()) throw new Error('Choose an agent and its native conversation ID.');
+    if (!['codex', 'claude', 'antigravity', 'opencode', 'kimi', 'commandcode'].includes(agent) || typeof nativeId !== 'string' || !nativeId.trim()) throw new Error('Choose an agent and its native conversation ID.');
     nativeId = nativeConversationId(nativeId.trim());
     if (agent === 'antigravity' && !validAntigravityId(nativeId)) throw new Error('Use the Antigravity conversation UUID from its /resume picker.');
     cwd = await workingFolder(cwd || this.repo);
@@ -186,6 +191,8 @@ export class Sessions extends EventEmitter {
     const command = isIde(session.agent) ? await this.ideCommand(session, first) : terminalCommand(session.agent, { bypass: session.bypass, resumeId, nativeId: session.nativeId, effort: session.effort, opencodeMajor, antigravityLog, noDaemon, chrome: session.agent === 'claude' && this.claudeChrome(), ...first });
     if (this.closed || !session.open) throw new Error('The chat was closed before its terminal started.');
     if (session.agent === 'codex') env.CODEX_INTERNAL_ORIGINATOR_OVERRIDE = `mrmak_chat_${session.id}`;
+    // scripts/switch.mjs reads it as the chat that hands work over.
+    env.MRMAK_SESSION_ID = session.id;
     if (session.terminal) this.resetTerminal(session);
     const proc = pty.spawn(command.file, command.args, ptyOptions({ cwd: session.cwd, env, cols: session.cols, rows: session.rows }));
     session.process = proc;
@@ -259,19 +266,11 @@ export class Sessions extends EventEmitter {
 
   // An IDE chat's tab runs a helper that opens the IDE with only the agent chat.
   // Only a new chat opens the IDE by itself; a restored tab waits for Enter.
-  async ideCommand(session, { ideBrief, initialPrompt, readDir, open = false } = {}) {
+  async ideCommand(session, { ideBrief, open = false } = {}) {
     const install = ideInstall(session.agent);
-    if (!install) throw new Error(`${session.agent === 'vscode' ? 'VS Code' : session.agent === 'claude-ide' ? 'Claude Code or an IDE' : 'Antigravity IDE'} is not installed on this computer`);
+    if (!install) throw new Error(`${session.agent === 'vscode' ? 'VS Code' : 'Antigravity IDE'} is not installed on this computer`);
     await ensureHelper(install, this.stateDir).catch(error => this.emit('service-error', error));
-    // Claude Code runs in the IDE's terminal with Claude in Chrome; its first
-    // start sends the brief, later starts resume the same conversation.
-    const terminal = session.agent === 'claude-ide' ? {
-      name: session.name, command: install.claude, sessionId: session.nativeId, prompt: initialPrompt || null, readDir: readDir || null,
-      args: [...(this.claudeChrome() ? ['--chrome'] : []), ...(session.bypass ? ['--dangerously-skip-permissions'] : []), ...(session.effort ? ['--effort', session.effort] : [])],
-      stateFile: path.join(this.stateDir, 'ide', `${session.id}.started`),
-    } : null;
-    if (terminal && this.claudeChrome() && !process.env.NODE_TEST_CONTEXT) await ensureChrome().catch(() => {});
-    const workspaceFile = await writeWorkspace({ stateDir: this.stateDir, repo: this.repo, session, brief: ideBrief, terminal });
+    const workspaceFile = await writeWorkspace({ stateDir: this.stateDir, repo: this.repo, session, brief: ideBrief });
     return ideTerminalCommand({ install, workspaceFile, name: session.name, open });
   }
 

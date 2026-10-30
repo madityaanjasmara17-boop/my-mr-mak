@@ -23,29 +23,11 @@ async function chatCommand() {
   return null;
 }
 
-// A terminal agent (Claude Code with Claude in Chrome) fills the window as an
-// editor terminal. The first start creates its conversation with Mr. Mak's
-// brief; later starts resume the same conversation.
-async function terminalAgent(spec) {
-  await run('workbench.action.closeSidebar');
-  await run('workbench.action.closeAuxiliaryBar');
-  const started = spec.stateFile && fs.existsSync(spec.stateFile);
-  const args = [...(spec.args || []), ...(spec.sessionId ? (started ? ['--resume', spec.sessionId] : ['--session-id', spec.sessionId]) : [])];
-  // The prompt comes before --add-dir, which takes every following argument.
-  if (!started && spec.prompt) args.push(spec.prompt);
-  if (spec.readDir) args.push('--add-dir', spec.readDir);
-  const terminal = vscode.window.createTerminal({ name: spec.name || 'Agent', shellPath: spec.command, shellArgs: args, cwd: vscode.workspace.workspaceFolders?.[0]?.uri, location: vscode.TerminalLocation.Editor });
-  terminal.show();
-  if (spec.stateFile && !started) try { fs.writeFileSync(spec.stateFile, new Date().toISOString()); } catch { /* It starts a new conversation next time. */ }
-}
-
 async function chatOnly(manual = false) {
   const config = vscode.workspace.getConfiguration('mrmak');
   if (!config.get('chatOnly') && !manual) return;
   await run('workbench.action.closeAllEditors');
   await run('workbench.action.closePanel');
-  const spec = config.get('terminal');
-  if (spec && spec.command) { await terminalAgent(spec); return; }
   const chat = await chatCommand();
   if (chat && /antigravity/i.test(vscode.env.appName)) {
     // Antigravity IDE keeps its agent in the secondary side bar: hide the file

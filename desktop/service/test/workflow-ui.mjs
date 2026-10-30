@@ -1,6 +1,6 @@
 // Exercise the workflow controls in the real windows: a Workspace card's
-// "Open group" and five-document badge, the API keys panel, and the minimum
-// work time chip in Chats. Terminals are fakes; no user chats, keys or logins.
+// "Open group" and five-document badge, the API keys panel, and the
+// IDE agents in New chat. Terminals are fakes; no user chats, keys or logins.
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -59,19 +59,11 @@ try {
   assert.doesNotMatch(await page.content(), /sk_test_value/);
   await page.screenshot({ path: path.join(repo, 'api-keys.png') });
 
-  // Chats: the minimum work time chip.
+  // New chat offers the IDE agents; choosing one explains the chat-only window and hides CLI-only options.
   const chats = await browser.newPage({ viewport: { width: 1000, height: 640 } });
   chats.on('pageerror', error => errors.push(error.message));
   await chats.goto(service.urls.chats);
   await chats.locator('.chat-tab', { hasText: 'Track builder' }).click();
-  await chats.locator('.guard-chip').click();
-  await chats.locator('.guard-menu select').selectOption('180');
-  await chats.locator('.guard-chip', { hasText: '0m / 3h' }).waitFor();
-  assert.equal(service.sessions.get('w-0').workGuard.minutes, 180);
-  await chats.screenshot({ path: path.join(repo, 'work-guard.png') });
-
-  // New chat offers the IDE agents; choosing one explains the chat-only window and hides CLI-only options.
-  await chats.keyboard.press('Escape');
   await chats.locator('.new-chat-button').click();
   const ide = chats.locator('.agent-choice', { hasText: 'Antigravity IDE' });
   assert.equal(await ide.count(), 1);
@@ -84,7 +76,7 @@ try {
   }
 
   assert.deepEqual(errors, []);
-  console.log(`Workflow UI passed: Workspace link and Open group, five-document badge, API keys, work time chip. Screenshots: ${repo}`);
+  console.log(`Workflow UI passed: Workspace link and Open group, five-document badge, API keys, IDE agents in New chat. Screenshots: ${repo}`);
 } finally {
   await browser?.close(); await service?.close();
 }

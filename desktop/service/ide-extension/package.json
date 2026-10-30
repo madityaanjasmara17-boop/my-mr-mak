@@ -12,7 +12,7 @@
     "Other"
   ],
   "activationEvents": [
-    "onStartupFinished"
+    "*"
   ],
   "main": "./extension.js",
   "contributes": {
@@ -44,14 +44,6 @@
           "type": "number",
           "default": 3000,
           "description": "Milliseconds to wait before the first try to send the brief to the Antigravity agent. It tries again until the agent's conversation starts."
-        },
-        "mrmak.terminal": {
-          "type": [
-            "object",
-            "null"
-          ],
-          "default": null,
-          "description": "A terminal agent Mr. Mak opens instead of a chat panel."
         }
       }
     }

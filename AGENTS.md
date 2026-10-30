@@ -14,18 +14,41 @@ every task. In short:
    `node scripts/new-project-card.mjs --title "<Project>" --group "<Chat group>"`.
 2. **Fixed tools, in a signed-in browser the agent drives** (an Antigravity IDE
    chat, or Claude Code with Claude in Chrome; never a terminal or a headless browser): Google Flow for images and video, Hunyuan 3D
-   (https://3d.hunyuan.tencent.com/creation) for all 3D models in one batch,
+   (https://3d.hunyuan.tencent.com/creation, single image) for all 3D models in one batch,
    ElevenLabs for sound and music. Then Blender for animation,
    `scripts/roblox-upload.mjs` for the Roblox upload, Roblox Studio for the rest.
 3. **Blockers stop the work:** credits or tokens used up, a sign-in, a captcha,
    a missing tool or key. Tell the user in one short line starting with
    `BLOCKED:` and stop. Do not look for alternatives unless the user asks.
-4. **Do not stop early.** Game work runs for hours (Mr. Mak's work guard: 2 h by
-   default, 3 h+ with 3D and animation). Never call it done while the plan has
-   unticked items or code, models or animations are unfinished.
+4. **Do not stop early.** Game work runs for hours. Never call it done while the
+   plan has unticked items or code, models or animations are unfinished.
 5. **Save tokens:** at the start of a chat read only the previous-chat digest and
    the plan that Mr. Mak names. Do not explore or read other files unless the
    user asks or the current plan item needs that exact file.
+6. **Roles and /switch** ([processes/agent-roles.md](processes/agent-roles.md)):
+   Claude plans, writes prompts, reviews, does Blender/animation/Roblox and is
+   the only one that reports the final result. Gemini (Antigravity IDE) does the
+   generation work and, when done or blocked, must hand back with
+   `node scripts/switch.mjs claude "<title>" --from <chat id> --file <report.md>`
+   — never stop or go idle.
+7. **Assets and animation** ([processes/asset-pipeline.md](processes/asset-pipeline.md),
+   [processes/animation-pipeline.md](processes/animation-pipeline.md)):
+   Claude writes the image and video prompts → Gemini makes **one front-view
+   T-pose image** per character and one Flow video per animation **from that
+   image** (checking the reference first) → Claude checks → Gemini uploads that
+   one image to Hunyuan 3D (single image) and saves the model in the card's
+   `3d/` → Claude checks it, rigs it with Mixamo, animates it from the videos,
+   fixes the flaws, saves everything in `assets/<game>/<asset>/` and sends it
+   with the API into the Roblox Studio place that is open. No component
+   breakdown, no four views. Batch: submit every item of a step, wait for all,
+   then move all to the next step. The
+   [blender-mcp-character](.agents/skills/blender-mcp-character/SKILL.md) skill
+   is for a character the user asks to model by hand in Blender.
+8. **Command Code** (`command-code` or `cmdc`; not `cmd`, which is Windows'
+   own cmd.exe) reads this file, the skills in `.agents/skills/`, the
+   commands in `.commandcode/commands/` (`/switch`) and `.mcp.json`. In Mr.
+   Mak it is a terminal chat: it follows this workflow like Codex, does what
+   its `/switch` brief says and hands back to Claude with `/switch claude`.
 
 Read `context/preferences.md` and `context/goals.md` only when a task depends on
 the owner's preferences. Ask for missing personal preferences; do not invent a

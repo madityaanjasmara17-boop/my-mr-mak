@@ -1,47 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, onServiceEvent, reportError, useDesktop, windowAction } from './client'
-import type { ApiKey, CardCheck, ChatSession, ContextUsage, WorkGuard } from './types'
+import type { ApiKey, CardCheck, ChatSession, ContextUsage } from './types'
 import type { WorkspaceEntity } from '../types'
 import { Icon } from './Icons'
 import { groupCounts, groupNames } from './chatOrder'
-import { guardElapsed, workTimes } from './workGuard'
 import './workflow.css'
-
-const shortTime = (minutes: number) => minutes >= 60 ? `${Math.floor(minutes / 60)}h${minutes % 60 ? ` ${minutes % 60}m` : ''}` : `${minutes}m`
-const statusText: Record<WorkGuard['status'], string> = {
-  armed: 'Starts with your first task', active: 'Working', paused: 'Paused', blocked: 'Blocked', done: 'Finished', 'handed-off': 'Continued in a fresh chat', stopped: 'Stopped',
-}
-
-/** The minimum working time of a chat: elapsed against the target, with pause, resume and change. */
-export function WorkGuardChip({ session }: { session: ChatSession }) {
-  const [open, setOpen] = useState(false)
-  const [, tick] = useState(0)
-  const box = useRef<HTMLDivElement>(null)
-  const guard = session.workGuard
-  useEffect(() => { if (guard?.status !== 'active') return; const timer = window.setInterval(() => tick(value => value + 1), 30000); return () => window.clearInterval(timer) }, [guard?.status])
-  useEffect(() => {
-    if (!open) return
-    const close = (event: PointerEvent) => { if (!box.current?.contains(event.target as Node)) setOpen(false) }
-    window.addEventListener('pointerdown', close)
-    return () => window.removeEventListener('pointerdown', close)
-  }, [open])
-  if (!['claude', 'codex'].includes(session.agent)) return null
-  const send = (data: object) => api(`/sessions/${session.id}/guard`, data).catch(reportError)
-  const worked = guard ? Math.floor(guardElapsed(guard) / 60000) : 0
-  const percent = guard ? Math.min(100, Math.round(worked / guard.minutes * 100)) : 0
-  return <div className="guard" ref={box}>
-    <button className={`guard-chip ${guard ? guard.status : 'off'}`} onClick={() => setOpen(value => !value)} title={guard ? `${statusText[guard.status]} · ${worked} of ${guard.minutes} minutes${guard.reason ? `\n${guard.reason}` : ''}` : 'Minimum work time: off'} aria-label="Minimum work time">
-      <Icon name="history" size={13} />{guard ? <><span>{shortTime(worked)} / {shortTime(guard.minutes)}</span><i style={{ width: `${percent}%` }} /></> : <span>Work time</span>}
-    </button>
-    {open && <div className="guard-menu" role="dialog" aria-label="Minimum work time">
-      <strong>Minimum work time</strong>
-      <p>While it runs, an agent that stops early is told to continue with the next item of the execution plan. It stops for a reply starting with BLOCKED: (credits used up, a sign-in, a captcha), for Ctrl+C, or when the time is reached.</p>
-      {guard && <p className={`guard-state ${guard.status}`}>{statusText[guard.status]} · {worked} of {guard.minutes} min{guard.nudges ? ` · ${guard.nudges} reminders` : ''}{guard.reason ? <><br />{guard.reason}</> : null}</p>}
-      <label>Work at least<select value={guard?.minutes || 0} onChange={event => { void send({ minutes: Number(event.target.value) }) }}>{workTimes.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-      {guard && <div className="guard-actions">{guard.status === 'active' ? <button onClick={() => void send({ action: 'pause' })}>Pause</button> : guard.status !== 'armed' && <button className="primary" onClick={() => void send({ action: 'resume' })}>Resume work</button>}<button onClick={() => void send({ minutes: 0 })}>Turn off</button></div>}
-    </div>}
-  </div>
-}
 
 /** How full the chat's context window is. A fresh chat takes over at the configured percentage. */
 export function ContextMeter({ session }: { session: ChatSession }) {

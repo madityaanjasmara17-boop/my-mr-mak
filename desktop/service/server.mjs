@@ -33,10 +33,12 @@ import { LocalReadAloud } from './local-read-aloud.mjs';
 import { Handoffs } from './handoff.mjs';
 import { chatCommands } from './chat-commands.mjs';
 import { ApiKeys } from './api-keys.mjs';
-import { GUARD_MINUTES, WorkGuard } from './work-guard.mjs';
+import { AutoHandoff } from './auto-handoff.mjs';
 import { checkProjectCard, scaffoldProjectCard } from './project-card.mjs';
 import { briefPrompt, previousChat, writeDigest } from './chat-digest.mjs';
 import { ideBrief, ideInstall, isIde, openIde, writeWorkspace } from './ide.mjs';
+import { SWITCH_SYNTAX, SwitchRequests, briefFile } from './switch.mjs';
+import { randomUUID } from 'node:crypto';
 
 const listen = server => new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${server.address().port}`)); });
 
@@ -60,7 +62,10 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   const environment = parseEnv(await readFile(path.join(repo, '.env'), 'utf8').catch(() => ''));
   const settingsPath = path.join(stateDir, 'settings.json');
   const savedSettings = await readJson(settingsPath, null);
-  let settings = { defaultAgent: 'codex', defaultBypass: false, coordinatorModel: environment.MRMAK_COORDINATOR_MODEL?.trim() || null, terminalFontSize: 13, terminalAppearance: 'original', workspaceTheme: 'dark', coordinatorEffort: 'medium', voiceName: 'cedar', voiceStyle: defaultVoiceStyle, handoffAfter: 40, groupTabsByProject: false, systemEvents: 'compact', autoHandoffPercent: 70, claudeContextWindow: 'auto', defaultWorkGuard: 120, briefNewChats: true, claudeChrome: true, ...savedSettings };
+  let settings = { defaultAgent: 'codex', defaultBypass: false, coordinatorModel: environment.MRMAK_COORDINATOR_MODEL?.trim() || null, terminalFontSize: 13, terminalAppearance: 'original', workspaceTheme: 'dark', coordinatorEffort: 'medium', voiceName: 'cedar', voiceStyle: defaultVoiceStyle, handoffAfter: 40, groupTabsByProject: false, systemEvents: 'compact', autoHandoffPercent: 70, claudeContextWindow: 'auto', briefNewChats: true, claudeChrome: true, ...savedSettings };
+  if ('defaultWorkGuard' in settings) { delete settings.defaultWorkGuard; await saveJson(settingsPath, settings); }
+  // Claude Code IDE and Claude app chats were removed; Claude Code is their replacement.
+  if (['claude-ide', 'claude-desktop'].includes(settings.defaultAgent)) { settings.defaultAgent = 'claude'; await saveJson(settingsPath, settings); }
   sessions.claudeChrome = () => settings.claudeChrome !== false;
   if (await dictation.initializeProvider?.(settings, savedSettings !== null)) await saveJson(settingsPath, settings);
   dictation.providerChoice = () => settings.transcribeProvider || null;
@@ -112,32 +117,47 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   };
   const handoffs = new Handoffs({
     repo, sessions, transcripts, card: cardFor, opened: id => focus(id), changed: (id, handoff) => broadcast('handoff', { id, handoff }),
-    continued: (next, _previous, carry) => { if (carry) workGuard.set(next.id, carry.minutes, { active: carry.active }); },
   });
-  const workGuard = new WorkGuard({ repo, sessions, transcripts, handoffs, settings: () => settings, card: cardFor }).start();
+  const autoHandoff = new AutoHandoff({ sessions, transcripts, handoffs, settings: () => settings }).start();
   const apiKeys = new ApiKeys(repo);
   // A new chat starts from a digest of the previous chat in its group or folder,
-  // instead of exploring the repository, and gets the default minimum work time.
+  // instead of exploring the repository.
   const openChat = async options => {
     const agent = String(options.agent || settings.defaultAgent);
-    let initialPrompt, readDir, brief = false, digest = null, previous = null;
-    if (!options.resumeId && settings.briefNewChats !== false && (['claude', 'codex'].includes(agent) || isIde(agent))) {
+    let initialPrompt, readDir, digest = null, previous = null;
+    if (!options.resumeId && settings.briefNewChats !== false && (['claude', 'codex', 'commandcode'].includes(agent) || isIde(agent))) {
       try {
         previous = previousChat(sessions.list(), { group: groupLabel(options.group), cwd: options.cwd || repo });
         if (previous) {
           const card = await cardFor(previous).catch(() => null);
           digest = await writeDigest({ repo, session: sessions.get(previous.id), transcripts, card });
-          if (digest && (!isIde(agent) || agent === 'claude-ide')) { initialPrompt = briefPrompt({ digest, previous, card, repo }); readDir = repo; brief = true; }
+          if (digest && !isIde(agent)) { initialPrompt = briefPrompt({ digest, previous, card, repo }); readDir = repo; }
         }
       } catch { /* A chat without a digest still opens. */ }
     }
     // An IDE chat takes no first message here: the IDE helper sends its brief to the agent when the window opens.
-    const ideText = isIde(agent) && agent !== 'claude-ide' ? await ideBrief({ repo, digest, previous }) : undefined;
+    const ideText = isIde(agent) ? await ideBrief({ repo, digest, previous }) : undefined;
     const session = await sessions.create({ ...options, agent, initialPrompt, readDir, ideBrief: ideText });
-    const minutes = Number.isInteger(options.workMinutes) ? options.workMinutes : settings.defaultWorkGuard;
-    if (minutes > 0 && ['claude', 'codex'].includes(agent)) workGuard.set(session.id, minutes, { brief });
     return sessions.list().find(item => item.id === session.id) || session;
   };
+  // A /switch chat starts from its brief instead of the previous chat's digest.
+  // Claude and Codex get it as a one-line first message pointing to the brief
+  // file, an IDE chat's helper sends it to the agent panel, other CLIs get it
+  // pasted once they have started.
+  const switchChat = async ({ agent, cwd, group, name, brief }) => {
+    const id = randomUUID(), text = brief(id);
+    if (isIde(agent) && !ideInstall(agent)) throw new Error(`${agent === 'vscode' ? 'VS Code' : 'Antigravity IDE'} is not installed on this computer.`);
+    const first = ['claude', 'codex', 'commandcode'].includes(agent) ? await briefFile(repo, name, text) : null;
+    const ideText = isIde(agent) ? `${text}\n\n${await readFile(path.join(repo, 'processes', 'mandatory-workflow.md'), 'utf8').catch(() => '')}` : undefined;
+    const session = await sessions.create({ id, agent, cwd, group, name, initialPrompt: first?.prompt, readDir: first ? repo : undefined, ideBrief: ideText, bypass: settings.defaultBypass === true });
+    if (!first && !isIde(agent)) {
+      const { prompt } = await briefFile(repo, name, text);
+      setTimeout(() => { try { sessions.input(session.id, prompt, { coordinator: true, submit: true }); } catch { /* The user can paste the brief. */ } }, 12000).unref();
+    }
+    focus(session.id);
+    return session;
+  };
+  const switches = await new SwitchRequests({ repo, stateDir, sessions, transcripts, open: switchChat, settings: () => settings }).start();
   const attach = async (id, paths, coordinator = false) => {
     const session = sessions.get(id);
     const verified = await attachments.paths(paths);
@@ -357,14 +377,12 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
           if (data.groupColors && typeof data.groupColors === 'object' && !Array.isArray(data.groupColors)) settings.groupColors = Object.fromEntries(Object.entries(data.groupColors).filter(([name, value]) => name.length <= 60 && typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)).slice(0, 200).map(([name, value]) => [name, value.toLowerCase()]));
           if ([0, 50, 60, 70, 80, 90].includes(data.autoHandoffPercent)) settings.autoHandoffPercent = data.autoHandoffPercent;
           if (['auto', 200000, 1000000].includes(data.claudeContextWindow)) settings.claudeContextWindow = data.claudeContextWindow;
-          if (GUARD_MINUTES.includes(data.defaultWorkGuard)) settings.defaultWorkGuard = data.defaultWorkGuard;
           if (typeof data.briefNewChats === 'boolean') settings.briefNewChats = data.briefNewChats;
           if (typeof data.claudeChrome === 'boolean') settings.claudeChrome = data.claudeChrome;
           if (Array.isArray(data.collapsedGroups)) settings.collapsedGroups = [...new Set(data.collapsedGroups.filter(item => typeof item === 'string' && item.length <= 60))].slice(0, 200);
           await saveSettings(); broadcast('settings', { settings }); return json(response, 200, settings);
         }
         if (method === 'POST' && url.pathname === '/api/sessions') {
-          if (data.workMinutes !== undefined && !GUARD_MINUTES.includes(data.workMinutes)) throw new Error('Choose one of the listed work times.');
           const session = await openChat({ ...data, bypass: data.bypass ?? settings.defaultBypass }); await integrations.publish('session', { event: 'started', session }); focus(session.id); return json(response, 201, session);
         }
         if (method === 'GET' && url.pathname === '/api/keys') return json(response, 200, await apiKeys.list());
@@ -426,24 +444,22 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
             const value = await conversationMedia.present(await transcripts.read(session), session, 'desktop', grant => `/media/${session.id}/${grant}`);
             return json(response, 200, { ...value, prompt: session.process ? await readPrompt(sessions, id) : null });
           }
-          if (method === 'GET' && action === 'commands') { const session = sessions.get(id); return json(response, 200, await chatCommands(session.agent, session.cwd, mcpOptions)); }
+          if (method === 'GET' && action === 'commands') {
+            const session = sessions.get(id), { commands } = await chatCommands(session.agent, session.cwd, mcpOptions);
+            return json(response, 200, { commands: [{ trigger: '/', name: 'switch', description: `Mr. Mak: hand a task to another agent in a new chat — ${SWITCH_SYNTAX}`, source: 'mr-mak' }, ...commands.filter(item => item.name !== 'switch')] });
+          }
+          if (method === 'POST' && action === 'delegate') return json(response, 200, await switches.run({ ...data, from: id }));
           if (method === 'GET' && action === 'stats') {
             const { supported, userMessages = 0, truncated = false, model = null, context = null } = await transcripts.read(sessions.get(id));
             return json(response, 200, { supported, userMessages, truncated, model, context, autoHandoffPercent: settings.autoHandoffPercent ?? 70, handoff: handoffs.state(id) });
           }
           if (method === 'POST' && action === 'handoff') return json(response, 200, handoffs.start(id));
-          if (method === 'POST' && action === 'guard') {
-            if (data.action === 'pause') return json(response, 200, { workGuard: workGuard.pause(id) });
-            if (data.action === 'resume') return json(response, 200, { workGuard: workGuard.resume(id) });
-            if (!GUARD_MINUTES.includes(data.minutes)) throw new Error('Choose one of the listed work times.');
-            return json(response, 200, { workGuard: workGuard.set(id, data.minutes) });
-          }
           if (method === 'POST' && action === 'switch') {
             // A terminal chat continues as an IDE chat in the same folder and group;
             // the terminal tab is closed and stays in History.
-            const session = sessions.get(id), agent = ['vscode', 'claude-ide'].includes(data.agent) ? data.agent : session.agent === 'claude' ? 'claude-ide' : 'antigravity-ide';
-            if (isIde(session.agent) || session.agent === 'shell') throw new Error('Choose an agent chat that runs in a terminal.');
-            if (!ideInstall(agent)) throw new Error(`${agent === 'vscode' ? 'VS Code' : agent === 'claude-ide' ? 'Claude Code or an IDE' : 'Antigravity IDE'} is not installed on this computer.`);
+            const session = sessions.get(id), agent = data.agent === 'vscode' ? 'vscode' : 'antigravity-ide';
+            if (isIde(session.agent) || ['shell', 'claude'].includes(session.agent)) throw new Error(session.agent === 'claude' ? 'Claude Code chats stay in Mr. Mak.' : 'Choose an agent chat that runs in a terminal.');
+            if (!ideInstall(agent)) throw new Error(`${agent === 'vscode' ? 'VS Code' : 'Antigravity IDE'} is not installed on this computer.`);
             const next = await openChat({ agent, cwd: session.cwd, group: session.group || undefined, name: englishTitle(`${session.name.replace(/ · (IDE|continued)$/, '').slice(0, 90)} · IDE`, 'IDE chat') });
             await closeChat(id).catch(() => {});
             focus(next.id);
@@ -469,6 +485,8 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
           if (method === 'POST' && action === 'send') {
             // One prompt: the text and any attached paths are pasted together, then submitted.
             const session = sessions.get(id), text = typeof data.text === 'string' ? data.text : '';
+            // The user's /switch is Mr. Mak's own command: it opens the other agent's chat.
+            if (/^\s*\/switch(\s|$)/i.test(text)) return json(response, 200, { switched: await switches.run({ text, from: id }) });
             const paths = Array.isArray(data.paths) && data.paths.length ? await attachments.paths(data.paths) : [];
             if (!text.trim() && !paths.length) throw new Error('Write a message or attach a file.');
             return json(response, 200, sessions.input(id, `${text}${paths.length ? `${text ? '\n' : ''}${attachmentText(paths, session.agent)}` : ''}`, { coordinator: true, submit: true }));
@@ -580,7 +598,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
       nativeMessage: event => nativeSettings.receive(event),
       async close() {
         if (closing) return; closing = true; mcp.close(); nativeSettings.close(); await files.writes.catch(() => {});
-      watcher?.close(); clearTimeout(restoreTimer); workGuard.close(); coordinator.close(); clearTimeout(settingsTimer); await saveSettings(); await transcriptSave; await quick.saves; await workspace.writes;
+      watcher?.close(); clearTimeout(restoreTimer); autoHandoff.close(); switches.close(); coordinator.close(); clearTimeout(settingsTimer); await saveSettings(); await transcriptSave; await quick.saves; await workspace.writes;
       dictation.close(); await mobile.close();
       for (const ws of wss.clients) ws.terminate();
       wss.close(); await sessions.close();
