@@ -97,7 +97,8 @@ own important notes into a file and runs the script.
    messages (`Video 1 — reference <file>: …`), the Hunyuan model list
    (`Model 1: <image> → <file>`), and which item becomes which file.
 3. Where to save files and how to name them.
-4. Which site, the batch rule, the parallel limit.
+4. Which site and the batch rule (all items in one message, every model at
+   once, no limit).
 5. The checks the result must pass.
 6. How to hand back (Mr. Mak adds this line itself).
 
@@ -121,7 +122,7 @@ with `girl-game-images.md`:
 
 ```markdown
 Card: workspace/2026-10-29_girl-game. Follow processes/asset-pipeline.md step 2.
-Google Flow, one tab, one job in flight, numbered batch messages.
+Google Flow, one tab, all items in one numbered message, no limit.
 1. Image message — send:
    "Generate 2 images, one per item, in this order.
    Image 1: a cheerful girl, about 18, slim, long pink twin-tail hair … FRONT view

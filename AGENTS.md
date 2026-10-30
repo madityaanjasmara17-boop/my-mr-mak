@@ -42,8 +42,9 @@ every task. In short:
    with the API into the Roblox Studio place that is open. No component
    breakdown, no four views. Batch: submit every item of a step, wait for all,
    then move all to the next step. Prompts go as **numbered batch messages**
-   (`Image 1: …`, `Image 2: …`, up to 4 per Flow message, all references
-   attached and named by file; one numbered model list for Hunyuan), never one
+   (`Image 1: …`, `Image 2: …`, … all items in one Flow message, no limit, all
+   references attached and named by file; one numbered model list for
+   Hunyuan, every model submitted at once), never one
    prompt per message. The
    [blender-mcp-character](.agents/skills/blender-mcp-character/SKILL.md) skill
    is for a character the user asks to model by hand in Blender.

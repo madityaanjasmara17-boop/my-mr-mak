@@ -69,8 +69,8 @@ the user's sign-in.
 
 | Need | Where | How |
 | --- | --- | --- |
-| Images (concepts, NPCs, props, maps, UI) and video for animation reference | Google Flow — https://labs.google/fx/tools/flow | Write every prompt first as **numbered batch messages** (`Image 1: …`, `Image 2: …`, up to 4 per message, all reference images attached and named by file); one tab, one job in flight, next message as soon as the previous one finished; download into the card folder (`visuals/`) |
-| 3D models | Hunyuan 3D — https://3d.hunyuan.tencent.com/creation | Image to 3D → **single image** per model, from **one numbered model list** (`Model 1: <image> → <file>`): submit them one after the other without waiting, up to the parallel limit, download into the card's `3d/` |
+| Images (concepts, NPCs, props, maps, UI) and video for animation reference | Google Flow — https://labs.google/fx/tools/flow | Write every prompt first as **numbered batch messages** (`Image 1: …`, `Image 2: …`, … all items in one message, no limit, all reference images attached and named by file); one tab; download into the card folder (`visuals/`) |
+| 3D models | Hunyuan 3D — https://3d.hunyuan.tencent.com/creation | Image to 3D → **single image** per model, from **one numbered model list** (`Model 1: <image> → <file>`): submit every model one after the other without waiting, no limit, download into the card's `3d/` |
 | Sound effects, voices, music | ElevenLabs — https://elevenlabs.io | Generate all sounds in one session; download into `assets/audio/` |
 
 How every asset is made is in [asset-pipeline.md](asset-pipeline.md). Follow
@@ -97,10 +97,10 @@ it step by step:
 
 **Batch rule:** when two or more items need the same step, submit all of them
 (A, then B right away, …), wait until every one is finished and checked, then
-move all of them to the next step together. Hunyuan runs jobs in parallel (2
-verified); Google Flow does not (one tab, one job in flight — two tabs
-triggered "unusual activity"), but one Flow message carries up to 4 numbered
-items and makes one result per item (verified with 2 images, 2026-10-30).
+move all of them to the next step together. Hunyuan: submit every model at
+once, no limit. Google Flow: one tab (two tabs triggered "unusual
+activity"), and one message carries **all** the numbered items, no limit, one
+result per item (verified with 2 images, 2026-10-30).
 Details: [asset-pipeline.md](asset-pipeline.md), batch rule.
 
 Then:

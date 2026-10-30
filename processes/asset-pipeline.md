@@ -19,8 +19,8 @@ or blocked. Only Claude reports the final result.
 
 **Batch rule:** when several assets need the same step, do the step for all of
 them, wait until every one is finished and checked, then move all of them to
-the next step. Google Flow: one tab, one job in flight (two tabs triggered
-"unusual activity"). Hunyuan 3D: 2 jobs at once verified, try up to 4.
+the next step. Google Flow: one tab, all items in one message (two tabs triggered
+"unusual activity"). Hunyuan 3D: submit every model at once, no limit.
 
 **Numbered batch messages (the user's experiment, 2026-10-30):** never send
 one prompt per item. Put several items in **one** message, numbered
@@ -31,8 +31,9 @@ in that order, not 2 per item. When items need references, attach **all** of
 them to that one message and name each by its file name inside its numbered
 item (`Image 1 — reference girl_pink-front-tpose.png: …`). Rules:
 
-- Up to **4 items per message** (2 verified). More items → several messages,
-  one after the other (still one job in flight).
+- **No limit on items per message:** every item of the step goes into one
+  message (`Image 1`, `Image 2`, … `Image n`), never split into smaller
+  groups.
 - Every reference file has a unique name that says what it is
   (`<asset>-front-tpose.png`), never `image (3).png`; the prompt names it
   exactly.
@@ -74,11 +75,11 @@ Claude writes one brief for Gemini with everything copy-ready:
    colours, accessories, style. Example: `zombie dog, large, thin, grey-green
    rotting skin, exposed ribs on the left side, torn red collar, glowing yellow
    eyes, stylized 3D game creature, Roblox-friendly proportions`.
-2. **Image batch messages**: the assets grouped up to 4 per message, each asset
-   one numbered item (batch rule above). Copy-ready, one message per group:
+2. **Image batch message**: every asset in one message, each asset one
+   numbered item (batch rule above), no limit on the number. Copy-ready:
 
    ```
-   Generate 2 images, one per item, in this order.
+   Generate <n> images, one per item, in this order.
    Image 1: <identity block of asset 1>. FRONT view only: the <subject> faces
    the camera directly, camera at chest height, orthographic look. Pose: T-pose
    — standing straight, arms straight out to the sides at shoulder height, palms
@@ -88,6 +89,7 @@ Claude writes one brief for Gemini with everything copy-ready:
    props, no text, exactly one <subject>.
    Image 2: <identity block of asset 2>. FRONT view only: … (the same view,
    pose and background text as Image 1).
+   … and so on up to Image <n>.
    ```
 
    Write the view, pose and background text out in full in every item; Flow
@@ -101,8 +103,9 @@ Claude writes one brief for Gemini with everything copy-ready:
 3. **Clip list** from the GDD, one row per animation: name, length, loop or
    one-shot, the gameplay event frame. Example: `bite · 2 s · one-shot · bite
    closes at 0.9 s`.
-4. **Video batch messages**: the clips grouped up to 4 per message, each clip
-   one numbered item that names its reference file, written as in
+4. **Video batch message**: every clip in one message, no limit on the
+   number, each clip one numbered item that names its reference file, written
+   as in
    [animation-pipeline.md](animation-pipeline.md) step B (front camera that
    follows the character, whole body in frame, only that one action moves).
    Clips of different assets may share a message; each item names its own
@@ -117,10 +120,10 @@ Send it: `node scripts/switch.mjs antigravity "<project> · images and videos" -
 Open Google Flow (https://labs.google/fx/tools/flow) in the signed-in browser.
 Sign-in, captcha or credit screen → `BLOCKED:` line and hand back.
 
-**Images first, every asset, in the brief's batch messages:**
+**Images first, every asset, in the brief's batch message:**
 
-1. Send each image batch message from the brief exactly, one message per
-   group, the next as soon as the previous one has finished. One job in flight.
+1. Send the image batch message from the brief exactly: all items in one
+   message, never split.
 2. Count the results against the numbered items, then check each one: front
    view, T-pose (or the neutral pose), the whole body in frame, matches its
    item's identity block, no extra limbs or fingers, plain background. Failed
@@ -128,7 +131,7 @@ Sign-in, captcha or credit screen → `BLOCKED:` line and hand back.
 3. Save each result under its item's file name,
    `<card>/visuals/<asset>/<asset>-front-tpose.png`.
 
-**Then the videos, every clip, in the brief's batch messages:**
+**Then the videos, every clip, in the brief's batch message:**
 
 1. Attach **all** the reference images the message names (each asset's saved
    `<asset>-front-tpose.png`, with exactly that file name). Flow must animate
@@ -140,15 +143,15 @@ Sign-in, captcha or credit screen → `BLOCKED:` line and hand back.
    in the brief; it is the approved front T-pose result, not an older attempt.
    Wrong or missing file → fix the attachments first. Never submit with an
    unchecked reference.
-3. Send the video batch message from the brief. One job in flight.
+3. Send the video batch message from the brief: all clips in one message.
 4. Count the videos against the items. Reject and resend (only that item) when
    the character changes design or is a different item's character, leaves the
    frame, the camera zooms, cuts or turns, or another person or object appears.
 5. Save as `<card>/visuals/<asset>/<asset>-<clip>.mp4`.
 
-Videos in a numbered batch are not verified yet (images are). On the first
-video message, write in the report how many videos came back; if Flow makes
-only one, send the rest as one item per message and say so in the report.
+Videos in a numbered batch are not verified yet (images are). Write in the
+report how many videos came back for how many items; missing numbers go
+again together in one new message.
 
 Add every file with its prompt to `visuals.html`, then write the report and
 hand back: `/switch claude "<project> · images and videos"`.
@@ -209,8 +212,10 @@ Model 3: visuals/crate/crate-front-tpose.png → 3d/crate.glb · 50k
    back. At 0: the `BLOCKED:` line at once.
 2. Work down the list without waiting between models: Model 1 — upload its
    image (still 单图, one image per model), set its face count, generate;
-   Model 2 right away; and so on up to the parallel limit (2 verified, try 4).
-   Each time one finishes, submit the next number. When the upload box takes
+   Model 2 right away; and so on until **every** model in the list is
+   submitted — no parallel limit. Only when the page itself refuses another
+   job (a queue-full message), submit the next number as soon as one
+   finishes, and write the page's message in the report. When the upload box takes
    several files at once and makes one model per file, use that instead and
    note it in the report.
 3. Record list number → submit order: the asset cards show the 3D result, not
@@ -292,15 +297,15 @@ assets/<game>/roblox-ids.md   every Roblox asset and animation ID
 
 ## Short version for Gemini
 
-1. Flow: images in numbered batch messages (`Image 1: …`, `Image 2: …`, up to
-   4 per message) — one image per asset, **front view, T-pose**; count the
+1. Flow: all images in one numbered batch message (`Image 1: …`, `Image 2: …`,
+   … no limit) — one image per asset, **front view, T-pose**; count the
    results, save each under its item's file name.
-2. Flow: videos in numbered batch messages, all reference images attached and
+2. Flow: all videos in one numbered batch message, all reference images attached and
    named by file in each item — check every reference is the right character
    before you submit — save each video.
 3. Report → `/switch claude`. Wait for the next brief.
 4. Hunyuan 3D creation page, single image: go down the numbered model list
-   without waiting (one image per model, up to the parallel limit), download
+   without waiting (one image per model, every model submitted), download
    each to `<card>/3d/`. Report → `/switch claude`.
 5. Blocked → `BLOCKED:` line → `/switch claude`. Never stop, never end the work
    yourself.

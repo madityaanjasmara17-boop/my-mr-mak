@@ -9,7 +9,7 @@ Default routes (from `processes/mandatory-workflow.md`), always in the user's
 signed-in Chrome, never through a terminal or headless browser, as in
 `processes/asset-pipeline.md`: one front-view T-pose image per character and
 one video per animation from that image in Google Flow, sent as numbered batch
-messages (`Image 1: …`, `Image 2: …`, up to 4 per message, all references
+messages (`Image 1: …`, `Image 2: …`, … all items in one message, no limit, all references
 attached and named by file), every 3D model from its one image in one
 numbered Hunyuan 3D list (https://3d.hunyuan.tencent.com/creation, single
 image), sound and music in ElevenLabs. Then Mixamo rig, animation from

@@ -24,9 +24,9 @@ video prompt. Example: `skill_1 · 2.5 s · one-shot · in place · hit at 1.2 s
 ## B. Reference videos in Google Flow (Gemini)
 
 One video per clip. **Only that one action moves; everything else stays
-still.** Batch rule applies (Flow: one job in flight, one tab), and clips go
+still.** Batch rule applies (Flow: one tab), and clips go
 in numbered batch messages ([asset-pipeline.md](asset-pipeline.md), batch
-rule): up to 4 clips per message, every reference image attached to that
+rule): every clip in one message, no limit, every reference image attached to that
 message, each item naming its own reference file.
 
 Camera rules for every reference video (the user's rule, 2026-10-29):
