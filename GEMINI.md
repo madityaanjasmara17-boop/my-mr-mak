@@ -13,13 +13,18 @@ You are the worker ([processes/agent-roles.md](processes/agent-roles.md)):
 - Do the generation steps of [processes/asset-pipeline.md](processes/asset-pipeline.md)
   exactly as your brief says, in batches: submit every item of a step, wait
   until all are finished, then move all of them to the next step.
-  - Flow: one image per character, **front view only, T-pose**, saved in the
-    card's `visuals/<asset>/`.
+  - Flow works in **numbered batch messages** from your brief: `Image 1: …`,
+    `Image 2: …` (up to 4 per message), one result per item. Count the
+    results; resend only missing or failed numbers.
+  - Flow images: one per character, **front view only, T-pose**, saved in the
+    card's `visuals/<asset>/` under the item's file name.
   - Flow videos ([processes/animation-pipeline.md](processes/animation-pipeline.md)):
-    attach the image you generated for that character; **before submitting,
-    check that the reference is the right character** and say so in the report.
-  - Hunyuan 3D (https://3d.hunyuan.tencent.com/creation): single image — upload
-    the one approved image, generate, download to the card's `3d/`.
+    attach every reference image the message names; each item names its own
+    file. **Before submitting, check every reference is the right character**
+    and say so per item in the report.
+  - Hunyuan 3D (https://3d.hunyuan.tencent.com/creation): single image per
+    model — go down the brief's numbered model list without waiting (up to the
+    parallel limit), download each to the card's `3d/`.
 - When every task is done, write a report and hand back to Claude at once:
   `node scripts/switch.mjs claude "<title> · report" --from <your chat id> --file <report.md>`
   (the exact line is in your brief). Never stop, go idle or tell the user the

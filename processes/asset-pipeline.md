@@ -7,10 +7,10 @@ multi-step 3D Studio.
 
 | Step | Who | Result |
 | --- | --- | --- |
-| 1. Prompts: character image + one video per animation | Claude | brief → `/switch antigravity` |
-| 2. Image (front, T-pose) and videos (from that image) in Google Flow | Gemini | `visuals/<asset>/…` in the card → `/switch claude` |
-| 3. Check image and videos | Claude | good → `/switch antigravity` "3D"; not good → exact fixes |
-| 4. Hunyuan 3D, single image | Gemini | `3d/<asset>.glb` in the card → `/switch claude` |
+| 1. Prompts as numbered batch messages: one image per asset, one video per animation | Claude | brief → `/switch antigravity` |
+| 2. Images (front, T-pose) and videos (from those images) in Google Flow, several per message | Gemini | `visuals/<asset>/…` in the card → `/switch claude` |
+| 3. Check images and videos | Claude | good → `/switch antigravity` "3D"; not good → exact fixes |
+| 4. Hunyuan 3D, single image per model, the whole numbered list in one go | Gemini | `3d/<asset>.glb` in the card → `/switch claude` |
 | 5. Check the model, Mixamo rig + animation, fix, save, send to Roblox Studio | Claude | `assets/<game>/<asset>/…`, asset IDs, model in the open Studio |
 
 Roles and `/switch`: [agent-roles.md](agent-roles.md). Gemini never stops or
@@ -21,6 +21,33 @@ or blocked. Only Claude reports the final result.
 them, wait until every one is finished and checked, then move all of them to
 the next step. Google Flow: one tab, one job in flight (two tabs triggered
 "unusual activity"). Hunyuan 3D: 2 jobs at once verified, try up to 4.
+
+**Numbered batch messages (the user's experiment, 2026-10-30):** never send
+one prompt per item. Put several items in **one** message, numbered
+`Image 1: <prompt>`, `Image 2: <prompt>`, … (`gambar 1:`, `gambar 2:` works
+too). Flow's agent makes one result per numbered item in the same turn: with
+the default 2 × Nano Banana it made exactly 2 images for "gambar 1 / gambar 2",
+in that order, not 2 per item. When items need references, attach **all** of
+them to that one message and name each by its file name inside its numbered
+item (`Image 1 — reference girl_pink-front-tpose.png: …`). Rules:
+
+- Up to **4 items per message** (2 verified). More items → several messages,
+  one after the other (still one job in flight).
+- Every reference file has a unique name that says what it is
+  (`<asset>-front-tpose.png`), never `image (3).png`; the prompt names it
+  exactly.
+- One item = one result. Count the results: fewer than items → send the
+  missing numbers again in a new message (`Image 2: …` only), never the whole
+  batch.
+- The results come back in item order; still match each result to its item by
+  looking at it before saving.
+- "This may violate our policies" for the whole message → find the wording
+  that caused it (for example the slang word "loli"), rewrite only that item
+  in plain neutral words and send the batch again.
+
+Hunyuan 3D gets the same treatment: one numbered list of all models
+(`Model 1: <file> → <name>`), uploaded and submitted one after the other
+without waiting (step 4).
 
 ## Folders
 
@@ -47,17 +74,25 @@ Claude writes one brief for Gemini with everything copy-ready:
    colours, accessories, style. Example: `zombie dog, large, thin, grey-green
    rotting skin, exposed ribs on the left side, torn red collar, glowing yellow
    eyes, stylized 3D game creature, Roblox-friendly proportions`.
-2. **Image prompt** (one per asset):
+2. **Image batch messages**: the assets grouped up to 4 per message, each asset
+   one numbered item (batch rule above). Copy-ready, one message per group:
 
    ```
-   Create 1 image of <identity block>. FRONT view only: the <subject> faces the
-   camera directly, camera at chest height, orthographic look. Pose: T-pose —
-   standing straight, arms straight out to the sides at shoulder height, palms
+   Generate 2 images, one per item, in this order.
+   Image 1: <identity block of asset 1>. FRONT view only: the <subject> faces
+   the camera directly, camera at chest height, orthographic look. Pose: T-pose
+   — standing straight, arms straight out to the sides at shoulder height, palms
    down, fingers together, legs straight and slightly apart, feet flat, looking
    straight ahead, mouth closed. Whole body in frame with a margin, nothing
    cropped. Plain light grey background, even studio light, no floor shadow, no
    props, no text, exactly one <subject>.
+   Image 2: <identity block of asset 2>. FRONT view only: … (the same view,
+   pose and background text as Image 1).
    ```
+
+   Write the view, pose and background text out in full in every item; Flow
+   reads each item on its own. Under the message list which item becomes which
+   file (`Image 1 → zombie_dog/zombie_dog-front-tpose.png`).
 
    Neutral pose instead of the T-pose: four-legged animal — standing on all
    four legs, legs straight and visible, head forward, tail straight back;
@@ -66,10 +101,14 @@ Claude writes one brief for Gemini with everything copy-ready:
 3. **Clip list** from the GDD, one row per animation: name, length, loop or
    one-shot, the gameplay event frame. Example: `bite · 2 s · one-shot · bite
    closes at 0.9 s`.
-4. **Video prompt** per clip, written as in
+4. **Video batch messages**: the clips grouped up to 4 per message, each clip
+   one numbered item that names its reference file, written as in
    [animation-pipeline.md](animation-pipeline.md) step B (front camera that
    follows the character, whole body in frame, only that one action moves).
-5. The file names from the folder table, and the checks of step 2.
+   Clips of different assets may share a message; each item names its own
+   asset's image.
+5. The file names from the folder table (item → file for every message), and
+   the checks of step 2.
 
 Send it: `node scripts/switch.mjs antigravity "<project> · images and videos" --from <your chat id> --file <brief.md>`.
 
@@ -78,28 +117,38 @@ Send it: `node scripts/switch.mjs antigravity "<project> · images and videos" -
 Open Google Flow (https://labs.google/fx/tools/flow) in the signed-in browser.
 Sign-in, captcha or credit screen → `BLOCKED:` line and hand back.
 
-**Image first, for every asset:**
+**Images first, every asset, in the brief's batch messages:**
 
-1. Send the image prompt from the brief exactly. One job in flight.
-2. Pick the best result: front view, T-pose (or the neutral pose), the whole
-   body in frame, matches the identity block, no extra limbs or fingers, plain
-   background. Regenerate when it fails.
-3. Save it as `<card>/visuals/<asset>/<asset>-front-tpose.png`.
+1. Send each image batch message from the brief exactly, one message per
+   group, the next as soon as the previous one has finished. One job in flight.
+2. Count the results against the numbered items, then check each one: front
+   view, T-pose (or the neutral pose), the whole body in frame, matches its
+   item's identity block, no extra limbs or fingers, plain background. Failed
+   or missing items → one new message with only those items, same numbers.
+3. Save each result under its item's file name,
+   `<card>/visuals/<asset>/<asset>-front-tpose.png`.
 
-**Then the videos, for every clip:**
+**Then the videos, every clip, in the brief's batch messages:**
 
-1. Attach the image you just saved for **that** asset as the reference. Flow
-   must animate the generated character, not a new one.
-2. **Before you submit, check the reference** and write the result in your
-   report: the attached file is `<asset>-front-tpose.png` of the asset this
-   clip belongs to (the bite clip of the zombie dog gets the zombie dog image);
-   the image matches the identity block in the brief; it is the approved front
-   T-pose result, not an older attempt. Wrong file → attach the right one
-   first. Never submit a video with an unchecked reference.
-3. Send the video prompt from the brief. One job in flight.
-4. Reject and regenerate when the character changes design, leaves the frame,
-   the camera zooms, cuts or turns, or another person or object appears.
+1. Attach **all** the reference images the message names (each asset's saved
+   `<asset>-front-tpose.png`, with exactly that file name). Flow must animate
+   the generated characters, not new ones.
+2. **Before you submit, check the references** and write the result in your
+   report, per item: the file named in the item is attached; it is
+   `<asset>-front-tpose.png` of the asset that clip belongs to (the bite clip
+   of the zombie dog names the zombie dog image); it matches the identity block
+   in the brief; it is the approved front T-pose result, not an older attempt.
+   Wrong or missing file → fix the attachments first. Never submit with an
+   unchecked reference.
+3. Send the video batch message from the brief. One job in flight.
+4. Count the videos against the items. Reject and resend (only that item) when
+   the character changes design or is a different item's character, leaves the
+   frame, the camera zooms, cuts or turns, or another person or object appears.
 5. Save as `<card>/visuals/<asset>/<asset>-<clip>.mp4`.
+
+Videos in a numbered batch are not verified yet (images are). On the first
+video message, write in the report how many videos came back; if Flow makes
+only one, send the rest as one item per message and say so in the report.
 
 Add every file with its prompt to `visuals.html`, then write the report and
 hand back: `/switch claude "<project> · images and videos"`.
@@ -108,9 +157,10 @@ Report:
 
 ```markdown
 # <project> · images and videos
-| asset | image | clip | video | reference checked | problems |
-| --- | --- | --- | --- | --- | --- |
-| zombie_dog | visuals/zombie_dog/zombie_dog-front-tpose.png | bite | visuals/zombie_dog/zombie_dog-bite.mp4 | yes: zombie_dog-front-tpose.png, matches identity | – |
+| message · item | asset | image | clip | video | reference checked | problems |
+| --- | --- | --- | --- | --- | --- | --- |
+| img 1 · 1 | zombie_dog | visuals/zombie_dog/zombie_dog-front-tpose.png | – | – | – | – |
+| vid 1 · 1 | zombie_dog | – | bite | visuals/zombie_dog/zombie_dog-bite.mp4 | yes: zombie_dog-front-tpose.png, matches identity | – |
 ```
 
 ## 3. Check (Claude)
@@ -125,8 +175,8 @@ Open the files themselves, not only the report.
   action readable. Use the `video-watch` skill for frames when needed.
 
 Not good → `/switch antigravity "<project> · fixes"` with the exact change and
-the prompt to use. Good → `/switch antigravity "<project> · 3D"` with the list
-of approved images for step 4.
+the fix items as one numbered batch message. Good → `/switch antigravity
+"<project> · 3D"` with the numbered model list for step 4.
 
 ## 4. Hunyuan 3D, one image (Gemini)
 
@@ -144,18 +194,34 @@ translated (the user's browser shows Indonesian):
 | 立即生成 | Hasilkan segera | Generate now | submit |
 | 资产 | Aset | Assets | finished models; the newest is top-left |
 
+Claude's 3D brief gives all models as **one numbered list**, like the Flow
+batch messages:
+
+```
+Model 1: visuals/zombie_dog/zombie_dog-front-tpose.png → 3d/zombie_dog.glb · 500k
+Model 2: visuals/girl_pink/girl_pink-front-tpose.png → 3d/girl_pink.glb · 500k
+Model 3: visuals/crate/crate-front-tpose.png → 3d/crate.glb · 50k
+```
+
 1. Read the daily quota (the number next to the avatar) and write it in the
-   report. At 0: `BLOCKED: Hunyuan 3D daily quota used up` and hand back.
-2. Upload **one** image per asset and generate. Submit the next asset right
-   away (batch rule) up to the parallel limit, then wait. Record the submit
-   order: the asset cards show the 3D result, not the input image.
-3. When a model is finished, check it in the viewer: one complete body, arms
+   report. Fewer left than models in the list → do as many as the quota allows
+   in list order, then `BLOCKED: Hunyuan 3D daily quota used up` and hand
+   back. At 0: the `BLOCKED:` line at once.
+2. Work down the list without waiting between models: Model 1 — upload its
+   image (still 单图, one image per model), set its face count, generate;
+   Model 2 right away; and so on up to the parallel limit (2 verified, try 4).
+   Each time one finishes, submit the next number. When the upload box takes
+   several files at once and makes one model per file, use that instead and
+   note it in the report.
+3. Record list number → submit order: the asset cards show the 3D result, not
+   the input image.
+4. When a model is finished, check it in the viewer: one complete body, arms
    and legs separate, colours like the image. A failed or broken model: one
    retry; a second failure → note it and continue with the others.
-4. Download as GLB (FBX too when offered) to `<card>/3d/<asset>.glb`.
-   Downloading is part of the job.
-5. All done → report (asset, file, face count, quota before → after, problems)
-   → `/switch claude "<project> · 3D"`.
+5. Download as GLB (FBX too when offered) to the file its list line names,
+   `<card>/3d/<asset>.glb`. Downloading is part of the job.
+6. All done → report (list number, asset, file, face count, quota before →
+   after, problems) → `/switch claude "<project> · 3D"`.
 
 ## 5. Check, Mixamo, fix, save, Roblox (Claude)
 
@@ -226,11 +292,15 @@ assets/<game>/roblox-ids.md   every Roblox asset and animation ID
 
 ## Short version for Gemini
 
-1. Flow: for each asset one image, **front view, T-pose**, save it.
-2. Flow: for each clip one video **from that image** — check the attached
-   reference is the right character before you submit — save it.
+1. Flow: images in numbered batch messages (`Image 1: …`, `Image 2: …`, up to
+   4 per message) — one image per asset, **front view, T-pose**; count the
+   results, save each under its item's file name.
+2. Flow: videos in numbered batch messages, all reference images attached and
+   named by file in each item — check every reference is the right character
+   before you submit — save each video.
 3. Report → `/switch claude`. Wait for the next brief.
-4. Hunyuan 3D creation page, single image: upload the approved image, generate,
-   download to `<card>/3d/`. Report → `/switch claude`.
+4. Hunyuan 3D creation page, single image: go down the numbered model list
+   without waiting (one image per model, up to the parallel limit), download
+   each to `<card>/3d/`. Report → `/switch claude`.
 5. Blocked → `BLOCKED:` line → `/switch claude`. Never stop, never end the work
    yourself.

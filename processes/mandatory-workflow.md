@@ -69,22 +69,27 @@ the user's sign-in.
 
 | Need | Where | How |
 | --- | --- | --- |
-| Images (concepts, NPCs, props, maps, UI) and video for animation reference | Google Flow — https://labs.google/fx/tools/flow | Write every prompt first; one tab, one job in flight, next prompt as soon as Flow accepts it; download into the card folder (`visuals/`) |
-| 3D models | Hunyuan 3D — https://3d.hunyuan.tencent.com/creation | Image to 3D → **single image**: upload the one approved front T-pose image per model, generate all models together, download into the card's `3d/` |
+| Images (concepts, NPCs, props, maps, UI) and video for animation reference | Google Flow — https://labs.google/fx/tools/flow | Write every prompt first as **numbered batch messages** (`Image 1: …`, `Image 2: …`, up to 4 per message, all reference images attached and named by file); one tab, one job in flight, next message as soon as the previous one finished; download into the card folder (`visuals/`) |
+| 3D models | Hunyuan 3D — https://3d.hunyuan.tencent.com/creation | Image to 3D → **single image** per model, from **one numbered model list** (`Model 1: <image> → <file>`): submit them one after the other without waiting, up to the parallel limit, download into the card's `3d/` |
 | Sound effects, voices, music | ElevenLabs — https://elevenlabs.io | Generate all sounds in one session; download into `assets/audio/` |
 
 How every asset is made is in [asset-pipeline.md](asset-pipeline.md). Follow
 it step by step:
 
-1. Claude writes the prompts — the character image and one video per
-   animation (for example "bite") — and sends them to Gemini with `/switch`.
-2. Gemini makes the character image in Flow: **front view only, T-pose**, saved
-   in the card. Each video is made **from that image**; before submitting,
-   Gemini checks that the attached reference is the right character.
-3. Claude checks image and videos; when they are good, Claude tells Gemini to
-   make the 3D model.
-4. Gemini uploads that **one** image to Hunyuan 3D (single image) and downloads
-   the model into the card's `3d/` folder.
+1. Claude writes the prompts — one image per character and one video per
+   animation (for example "bite") — grouped into numbered batch messages
+   (`Image 1: …`, `Image 2: …`; `Video 1 — reference <file>: …`), never one
+   prompt per message, and sends them to Gemini with `/switch`.
+2. Gemini makes the character images in Flow, several per message: **front
+   view only, T-pose**, saved in the card. Each video is made **from that
+   character's image**; all references are attached to the message and each
+   item names its file; before submitting, Gemini checks every reference is
+   the right character.
+3. Claude checks images and videos; when they are good, Claude sends Gemini
+   the numbered model list.
+4. Gemini uploads each model's **one** image to Hunyuan 3D (single image),
+   going down the list without waiting, and downloads every model into the
+   card's `3d/` folder.
 5. Claude checks the model, rigs it with Mixamo, animates it from the videos
    (Motion2MixamoRig), looks at the result and fixes what is not right, saves
    everything in `assets/<game>/<asset>/`, uploads with the API and inserts it
@@ -94,7 +99,9 @@ it step by step:
 (A, then B right away, …), wait until every one is finished and checked, then
 move all of them to the next step together. Hunyuan runs jobs in parallel (2
 verified); Google Flow does not (one tab, one job in flight — two tabs
-triggered "unusual activity").
+triggered "unusual activity"), but one Flow message carries up to 4 numbered
+items and makes one result per item (verified with 2 images, 2026-10-30).
+Details: [asset-pipeline.md](asset-pipeline.md), batch rule.
 
 Then:
 

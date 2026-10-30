@@ -92,8 +92,10 @@ own important notes into a file and runs the script.
 ### What a good brief contains
 
 1. Goal and the card: project, card folder, which assets / clips.
-2. The exact prompts (copy-ready): the identity block, the front T-pose image
-   prompt, one video prompt per clip.
+2. The exact prompts (copy-ready) as numbered batch messages: the identity
+   blocks, the image messages (`Image 1: …`, `Image 2: …`), the video
+   messages (`Video 1 — reference <file>: …`), the Hunyuan model list
+   (`Model 1: <image> → <file>`), and which item becomes which file.
 3. Where to save files and how to name them.
 4. Which site, the batch rule, the parallel limit.
 5. The checks the result must pass.
@@ -112,19 +114,30 @@ Claude: check ── not good ──▶ /switch antigravity "… · fixes"
 Example (Claude → Gemini):
 
 ```bash
-node scripts/switch.mjs antigravity "girl pink · image and videos" --file inbox/handoffs/girl-pink-image.md
+node scripts/switch.mjs antigravity "girl game · images and videos" --file inbox/handoffs/girl-game-images.md
 ```
 
-with `girl-pink-image.md`:
+with `girl-game-images.md`:
 
 ```markdown
 Card: workspace/2026-10-29_girl-game. Follow processes/asset-pipeline.md step 2.
-Google Flow, one tab, one job in flight.
-1. Image — send: "Create 1 image of a cheerful girl, about 18, slim, long pink twin-tail
-   hair … FRONT view only … Pose: T-pose …" Save the best as
-   workspace/2026-10-29_girl-game/visuals/girl_pink/girl_pink-front-tpose.png.
-2. Video "wave" — attach girl_pink-front-tpose.png, check it is the girl_pink image,
-   then send: "Create a 5 second video from the attached image …" Save as
-   visuals/girl_pink/girl_pink-wave.mp4.
-Add both with their prompts to visuals.html, then switch back to Claude.
+Google Flow, one tab, one job in flight, numbered batch messages.
+1. Image message — send:
+   "Generate 2 images, one per item, in this order.
+   Image 1: a cheerful girl, about 18, slim, long pink twin-tail hair … FRONT view
+   only … Pose: T-pose …
+   Image 2: a tall vampire girl, black and red twin-tails … FRONT view only …
+   Pose: T-pose …"
+   Image 1 → visuals/girl_pink/girl_pink-front-tpose.png
+   Image 2 → visuals/vampire/vampire-front-tpose.png
+2. Video message — attach girl_pink-front-tpose.png and vampire-front-tpose.png,
+   check each is the right character, then send:
+   "Generate 2 videos, one per item, in this order. Each item uses only the
+   attached image it names.
+   Video 1 — reference girl_pink-front-tpose.png: Create a 5 second video … waves …
+   Video 2 — reference vampire-front-tpose.png: Create a 5 second video … bites …"
+   Video 1 → visuals/girl_pink/girl_pink-wave.mp4
+   Video 2 → visuals/vampire/vampire-bite.mp4
+Count the results per message; resend only missing or failed numbers. Add every
+file with its prompt to visuals.html, then switch back to Claude.
 ```

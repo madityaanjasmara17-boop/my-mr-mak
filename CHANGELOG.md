@@ -2,6 +2,7 @@
 
 ## Unreleased (update fork)
 
+- Generation goes in numbered batches instead of one prompt per message: Google Flow gets up to 4 items per message (`Image 1: …`, `Image 2: …`; videos as `Video 1 — reference <file>: …` with every reference image attached and named by file), one result per item, missing or failed numbers resent alone. Hunyuan 3D works down one numbered model list (`Model 1: <image> → <file>`) without waiting between models (`processes/asset-pipeline.md`, batch rule).
 - Assets follow one simple route: a front-view T-pose image and one video per animation from it in Google Flow, Hunyuan 3D from that single image, then Mixamo rig, animation, fixes and the open Roblox Studio (`processes/asset-pipeline.md`). The Charakuru-style breakdown, four views and Hunyuan Studio steps are gone.
 - Command Code is a chat agent (`command-code`; `cmd` would open Windows' cmd.exe), reachable with `/switch command-code`; it reads AGENTS.md, `.agents/skills` and `.commandcode/commands`, which `npm run skills:sync` now fills.
 - Removed the work guard (minimum work time, "[Mr. Mak work guard]" reminders, the Work time chip and settings). Mr. Mak still hands a chat over to a fresh one when its context passes the auto-handoff share, and still alerts you when an agent replies `BLOCKED:` (`desktop/service/auto-handoff.mjs`).

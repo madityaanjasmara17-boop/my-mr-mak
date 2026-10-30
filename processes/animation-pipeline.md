@@ -1,7 +1,8 @@
 # Animation pipeline: Flow video → Mixamo rig → Motion2MixamoRig → fixes
 
-Part of [asset-pipeline.md](asset-pipeline.md). One clip at a time is
-generated as a video from the character's front T-pose image, turned into
+Part of [asset-pipeline.md](asset-pipeline.md). Each clip is
+generated as a video from the character's front T-pose image (several clips
+per numbered Flow message), turned into
 motion on the character's Mixamo rig, checked, and fixed in Blender until it
 is game-ready. The video gives timing and body mechanics; the fixes make it
 clean.
@@ -23,7 +24,10 @@ video prompt. Example: `skill_1 · 2.5 s · one-shot · in place · hit at 1.2 s
 ## B. Reference videos in Google Flow (Gemini)
 
 One video per clip. **Only that one action moves; everything else stays
-still.** Batch rule applies (Flow: one job in flight, one tab).
+still.** Batch rule applies (Flow: one job in flight, one tab), and clips go
+in numbered batch messages ([asset-pipeline.md](asset-pipeline.md), batch
+rule): up to 4 clips per message, every reference image attached to that
+message, each item naming its own reference file.
 
 Camera rules for every reference video (the user's rule, 2026-10-29):
 
@@ -39,16 +43,30 @@ A following camera hides how far the character travels, so the extracted clip
 plays roughly in place; give travelling clips their root motion in the clip
 list (step A) and add it in step E when the game uses root motion.
 
-1. Attach **one** character image: the front T-pose image Gemini generated for
-   this asset (`<card>/visuals/<asset>/<asset>-front-tpose.png`).
-2. **Check the reference before submitting:** it is the image of the asset
-   this clip belongs to, it matches the identity block of the brief, and it is
-   the approved result, not an older attempt. Note the check in the report.
-   Never submit a video with an unchecked or wrong reference.
-3. Message to Flow's agent:
+1. Attach the front T-pose image Gemini generated for every asset the message
+   names (`<card>/visuals/<asset>/<asset>-front-tpose.png`), with exactly
+   those file names.
+2. **Check every reference before submitting:** each item's named file is
+   attached, it is the image of the asset that clip belongs to, it matches the
+   identity block of the brief, and it is the approved result, not an older
+   attempt. Note the check per item in the report. Never submit a video with
+   an unchecked or wrong reference.
+3. Message to Flow's agent, one numbered item per clip (the item text written
+   out in full each time):
 
    ```
-   Create a <5–8> second video from the attached image. The SAME character,
+   Generate 2 videos, one per item, in this order. Each item uses only the
+   attached image it names.
+   Video 1 — reference zombie_dog-front-tpose.png: Create a <5–8> second video
+   of the character in zombie_dog-front-tpose.png. …(item text below)…
+   Video 2 — reference girl_pink-front-tpose.png: Create a <5–8> second video
+   of the character in girl_pink-front-tpose.png. …(item text below)…
+   ```
+
+   Item text:
+
+   ```
+   The SAME character as its reference image,
    identical design and colours. Camera: front view at chest height; the camera
    follows the character's movement so the character always stays in the
    centre of the frame, at the same distance — no zoom, no orbit, no cuts. The
@@ -68,8 +86,10 @@ list (step A) and add it in step E when the game uses root motion.
 4. Reject and regenerate when any part of the body leaves the frame, the
    character drifts away from the centre, the camera zooms, cuts or shows the
    character from the side or back, a second person appears, limbs blur badly,
-   or the design changes. (The first test clip zoomed in on the legs for about
-   a second; the upper body was guessed there.)
+   or the design changes or is another item's character. (The first test clip
+   zoomed in on the legs for about a second; the upper body was guessed
+   there.) Count the videos against the items and resend only the failed or
+   missing numbers.
 5. Save `<card>/visuals/<asset>/<asset>-<clip>.mp4` and add it to `visuals.html`.
 6. All clips done → report → `/switch claude "<project> · images and videos"`.
 

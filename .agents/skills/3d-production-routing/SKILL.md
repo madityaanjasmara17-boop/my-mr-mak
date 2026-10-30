@@ -8,9 +8,11 @@ description: Choose a workflow for 3D concepts, meshes, materials, animation, ga
 Default routes (from `processes/mandatory-workflow.md`), always in the user's
 signed-in Chrome, never through a terminal or headless browser, as in
 `processes/asset-pipeline.md`: one front-view T-pose image per character and
-one video per animation from that image in Google Flow, every 3D model from
-its one image in one Hunyuan 3D batch (https://3d.hunyuan.tencent.com/creation,
-single image), sound and music in ElevenLabs. Then Mixamo rig, animation from
+one video per animation from that image in Google Flow, sent as numbered batch
+messages (`Image 1: …`, `Image 2: …`, up to 4 per message, all references
+attached and named by file), every 3D model from its one image in one
+numbered Hunyuan 3D list (https://3d.hunyuan.tencent.com/creation, single
+image), sound and music in ElevenLabs. Then Mixamo rig, animation from
 the videos and fixes in Blender, upload with `scripts/roblox-upload.mjs` and
 insert into the Roblox Studio place that is open. Use the providers in the table below only when the user asks for
 them. A blocker (no credits, a sign-in, a captcha) means one `BLOCKED:` line to

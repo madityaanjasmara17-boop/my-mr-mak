@@ -41,7 +41,10 @@ every task. In short:
    fixes the flaws, saves everything in `assets/<game>/<asset>/` and sends it
    with the API into the Roblox Studio place that is open. No component
    breakdown, no four views. Batch: submit every item of a step, wait for all,
-   then move all to the next step. The
+   then move all to the next step. Prompts go as **numbered batch messages**
+   (`Image 1: …`, `Image 2: …`, up to 4 per Flow message, all references
+   attached and named by file; one numbered model list for Hunyuan), never one
+   prompt per message. The
    [blender-mcp-character](.agents/skills/blender-mcp-character/SKILL.md) skill
    is for a character the user asks to model by hand in Blender.
 8. **Command Code** (`command-code` or `cmdc`; not `cmd`, which is Windows'
