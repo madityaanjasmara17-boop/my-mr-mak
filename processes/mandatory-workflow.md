@@ -123,6 +123,19 @@ Then:
 Other providers (fal.ai, Higgsfield, procedural stand-ins) only when the user
 asks for them.
 
+**Blender: always the open app.** Every Blender step (modeling, import,
+rigging, animation, fixes, checks) runs in the Blender the user has open,
+through the Blender MCP live tools (`execute_blender_code`,
+`get_screenshot_of_window_as_image`, …). The agent looks at the viewport after
+each change and fixes what it sees; the user can watch and correct. Never use
+the `*_for_cli` tools and never run `blender`/`blender.exe` (`-b`,
+`--background`, `--python`) from a terminal: a headless Blender works blind
+and the user sees nothing. Start each Blender task with
+`execute_blender_code` → `result = {"version": bpy.app.version_string}`; if it
+does not answer, reply `BLOCKED: open Blender and connect the MCP add-on` and
+stop (section 4). Headless is allowed only when the user asks for it, for
+example a batch render or export from a `.blend` already checked in the app.
+
 ## 4. Blockers: tell the user and stop
 
 If any of these happens, stop at once and tell the user in one or two short

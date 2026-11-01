@@ -17,6 +17,10 @@ every task. In short:
    (https://3d.hunyuan.tencent.com/creation, single image) for all 3D models in one batch,
    ElevenLabs for sound and music. Then Blender for animation,
    `scripts/roblox-upload.mjs` for the Roblox upload, Roblox Studio for the rest.
+   **Blender always runs in the app the user has open** (Blender MCP live tools,
+   checking the viewport after each change): never the `*_for_cli` tools and
+   never `blender -b`/`blender.exe` from a terminal unless the user asks. If the
+   MCP does not answer: `BLOCKED: open Blender and connect the MCP add-on`.
 3. **Blockers stop the work:** credits or tokens used up, a sign-in, a captcha,
    a missing tool or key. Tell the user in one short line starting with
    `BLOCKED:` and stop. Do not look for alternatives unless the user asks.
