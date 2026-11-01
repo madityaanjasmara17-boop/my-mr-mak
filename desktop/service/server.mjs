@@ -99,6 +99,16 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   const focus = id => { sessions.get(id); selectedId = id; settings.selectedId = id; scheduleSettings(); show('chats', { sessionId: id }); return { selectedId: id }; };
   const registry = async () => readJson(path.join(repo, 'workspace', 'workspace.json'), { entities: [] });
   const workspace = new Workspace(repo, () => broadcast('workspace-changed', {}));
+  // The group's color and collapsed state go with it; its chats only when asked.
+  const deleteGroup = async (name, chats) => {
+    const result = await sessions.deleteGroup(name, { chats });
+    await workspace.relinkGroup(name, null).catch(() => {});
+    const colors = { ...(settings.groupColors || {}) }; delete colors[name];
+    settings.groupColors = colors;
+    settings.collapsedGroups = (settings.collapsedGroups || []).filter(item => item !== name);
+    await saveSettings(); broadcast('settings', { settings });
+    return result;
+  };
   const history = query => sessions.list().filter(item => !query || `${item.name} ${item.agent} ${item.cwd} ${item.preview || ''}`.normalize('NFC').toLowerCase().includes(query.normalize('NFC').toLowerCase())).sort((a, b) => Number(b.pinned) - Number(a.pinned) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
   const closeChat = async id => {
     await sessions.remove(id);
@@ -298,6 +308,30 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
         if (method === 'GET' && cardCheck) { const entity = (await registry()).entities.find(item => item.id === decodeURIComponent(cardCheck[1])); if (!entity) throw Object.assign(new Error('Workspace card was not found.'), { status: 404 }); return json(response, 200, await checkProjectCard(repo, entity)); }
         const cardMetadata = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)$/);
         if (method === 'PATCH' && cardMetadata) return json(response, 200, await workspace.update(decodeURIComponent(cardMetadata[1]), metadataPatch(data)));
+        if (method === 'GET' && cardMetadata) {
+          const plan = await workspace.deletionPlan(decodeURIComponent(cardMetadata[1]));
+          return json(response, 200, { ...plan, chats: plan.chatGroup ? sessions.list().filter(item => item.group === groupLabel(plan.chatGroup)).length : 0 });
+        }
+        if (method === 'DELETE' && cardMetadata) {
+          // A project goes with everything linked to it: its folders (to the
+          // Recycle Bin), its chat group and, unless kept, that group's chats.
+          const plan = await workspace.deletionPlan(decodeURIComponent(cardMetadata[1]));
+          await workspace.remove(plan.id);
+          const group = plan.chatGroup ? await deleteGroup(groupLabel(plan.chatGroup), data.chats !== false) : null;
+          const recycled = [];
+          for (const folder of plan.folders) {
+            const target = await recyclePath(path.join(repo, folder), repo).catch(() => null);
+            if (target) { native({ type: 'recycle-file', path: target }); recycled.push(folder); }
+          }
+          if (workspaceRoute?.startsWith(`#/${encodeURIComponent(plan.id)}`)) { workspaceRoute = null; settings.workspaceRoute = null; scheduleSettings(); }
+          return json(response, 200, { deleted: plan.id, recycled, chats: group?.removed || 0 });
+        }
+        const cardStep = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)\/steps\/(\d+)$/);
+        if (method === 'DELETE' && cardStep) {
+          const result = await workspace.removeStep(decodeURIComponent(cardStep[1]), Number(cardStep[2]), typeof data.path === 'string' ? data.path : undefined);
+          if (result.file) native({ type: 'recycle-file', path: await recyclePath(result.file, repo) });
+          return json(response, 200, { ...result, file: result.file ? path.relative(repo, result.file) : null });
+        }
         if (method === 'GET' && url.pathname === '/api/projects') {
           const matches = await projects.detect(url.searchParams.get('path') || repo);
           return json(response, 200, { matches, adapters: projects.adapters.map(item => ({ id: item.id, label: item.label })) });
@@ -424,17 +458,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
           }
           return json(response, 200, result);
         }
-        if (method === 'POST' && url.pathname === '/api/groups/delete') {
-          // The group's color and collapsed state go with it; the chats stay.
-          const name = groupLabel(data.name);
-          const result = await sessions.deleteGroup(name, { chats: data.chats === true });
-          await workspace.relinkGroup(name, null).catch(() => {});
-          const colors = { ...(settings.groupColors || {}) }; delete colors[name];
-          settings.groupColors = colors;
-          settings.collapsedGroups = (settings.collapsedGroups || []).filter(item => item !== name);
-          await saveSettings(); broadcast('settings', { settings });
-          return json(response, 200, result);
-        }
+        if (method === 'POST' && url.pathname === '/api/groups/delete') return json(response, 200, await deleteGroup(groupLabel(data.name), data.chats === true));
         const sessionRoute = /^\/api\/sessions\/([\w-]+)(?:\/(\w+))?$/.exec(url.pathname);
         if (sessionRoute) {
           const [, id, action] = sessionRoute;

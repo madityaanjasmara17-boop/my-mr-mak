@@ -2,6 +2,8 @@
 
 ## Unreleased (update fork)
 
+- Delete a project with everything linked to it: card settings → Delete project… lists what goes — the card, its `workspace/<folder>`, same-named `projects/<id>` and `assets/<id>` folders (all to the Recycle Bin; a folder another card shares stays), its chat group and, unless unticked, that group's chats.
+- Delete one card (tab) inside a project with the × on the tab; its file goes to the Recycle Bin unless another tab opens it.
 - Generation goes in numbered batches instead of one prompt per message: Google Flow gets every item of a step in one message, with no limit (`Image 1: …`, `Image 2: …`; videos as `Video 1 — reference <file>: …` with every reference image attached and named by file), one result per item, missing or failed numbers resent alone. Hunyuan 3D works down one numbered model list (`Model 1: <image> → <file>`) and submits every model at once, with no parallel limit (`processes/asset-pipeline.md`, batch rule).
 - Assets follow one simple route: a front-view T-pose image and one video per animation from it in Google Flow, Hunyuan 3D from that single image, then Mixamo rig, animation, fixes and the open Roblox Studio (`processes/asset-pipeline.md`). The Charakuru-style breakdown, four views and Hunyuan Studio steps are gone.
 - Command Code is a chat agent (`command-code`; `cmd` would open Windows' cmd.exe), reachable with `/switch command-code`; it reads AGENTS.md, `.agents/skills` and `.commandcode/commands`, which `npm run skills:sync` now fills.

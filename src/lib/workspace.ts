@@ -14,6 +14,28 @@ export async function updateWorkspaceEntity(id: string, patch: EntityPatch) {
   window.dispatchEvent(new Event('mrmak-workspace-changed'))
 }
 
+/** What deleting a card takes with it: repository folders and the linked chat group. */
+export interface DeletionPlan { id: string; title: string; chatGroup: string | null; chats: number; folders: string[] }
+
+export function workspaceDeletionPlan(id: string) {
+  if (!isDesktop) return Promise.reject(new Error('Open the desktop app to delete Workspace cards.'))
+  return api<DeletionPlan>(`/workspace/entities/${encodeURIComponent(id)}`)
+}
+
+export async function deleteWorkspaceEntity(id: string, options: { chats: boolean }) {
+  if (!isDesktop) throw new Error('Open the desktop app to delete Workspace cards.')
+  const result = await api<{ deleted: string; recycled: string[]; chats: number }>(`/workspace/entities/${encodeURIComponent(id)}`, options, 'DELETE')
+  window.dispatchEvent(new Event('mrmak-workspace-changed'))
+  return result
+}
+
+export async function deleteWorkspaceStep(id: string, index: number, path: string) {
+  if (!isDesktop) throw new Error('Open the desktop app to delete tabs.')
+  const result = await api<{ file: string | null }>(`/workspace/entities/${encodeURIComponent(id)}/steps/${index}`, { path }, 'DELETE')
+  window.dispatchEvent(new Event('mrmak-workspace-changed'))
+  return result
+}
+
 export function archiveCutoff(): string {
   const d = new Date()
   d.setDate(d.getDate() - ARCHIVE_DAYS)

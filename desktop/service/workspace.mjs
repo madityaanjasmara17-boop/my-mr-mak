@@ -8,6 +8,8 @@ const execute = promisify(execFile);
 export const localDay = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 const brief = ({ id, title, description, status, category, created, updated, pinned, steps, chatGroup }) => ({ id, title, description, status, category, created, updated, pinned: !!pinned, chatGroup: chatGroup || null, steps: (steps || []).map(({ name }, index) => ({ name, index })) });
 const invalid = message => Object.assign(new Error(message), { status: 400 });
+// One folder name, never a path or `..`.
+const segment = value => typeof value === 'string' && /^[\w][\w.-]*$/.test(value) && !value.includes('..');
 
 // Removes <script> and <style> blocks in one pass. A lazy regex up to the closing
 // tag rescans the rest of the text for every unclosed opening tag, which lets a
@@ -103,6 +105,49 @@ export class Workspace {
       entity.updated = localDay();
       return brief(entity);
     });
+  }
+  // What deleting a card takes with it: its own folder (never one another card
+  // shares) and the projects/<id> and assets/<id> folders of the same name.
+  async deletionPlan(id) {
+    const { entities } = await this.registry();
+    const entity = entities.find(item => item.id === id);
+    if (!entity) throw Object.assign(new Error('Workspace card was not found.'), { status: 404 });
+    const own = segment(entity.folder) && !entities.some(other => other !== entity && other.folder === entity.folder) ? path.join('workspace', entity.folder) : null;
+    const folders = [];
+    for (const relative of [own, ...(segment(id) ? [path.join('projects', id), path.join('assets', id)] : [])]) {
+      if (relative && (await stat(path.join(this.repo, relative)).catch(() => null))?.isDirectory()) folders.push(relative);
+    }
+    return { ...brief(entity), folders };
+  }
+  remove(id) {
+    return this.edit(registry => {
+      const index = registry.entities.findIndex(item => item.id === id);
+      if (index < 0) throw Object.assign(new Error('Workspace card was not found.'), { status: 404 });
+      return brief(registry.entities.splice(index, 1)[0]);
+    });
+  }
+  // Removes one tab of a card. Its file goes too unless another tab opens it.
+  // `expected` is the tab's path, so a list another agent just changed is not cut at the wrong place.
+  async removeStep(id, index, expected) {
+    let file = null;
+    const result = await this.edit(registry => {
+      const entity = registry.entities.find(item => item.id === id);
+      if (!entity) throw Object.assign(new Error('Workspace card was not found.'), { status: 404 });
+      const step = entity.steps?.[index];
+      if (!step || (expected !== undefined && step.path !== expected)) throw Object.assign(new Error('That tab changed or no longer exists. Reload and try again.'), { status: 409 });
+      entity.steps.splice(index, 1);
+      if (Number.isInteger(entity.defaultStep)) {
+        if (entity.defaultStep === index || !entity.steps.length) delete entity.defaultStep;
+        else if (entity.defaultStep > index) entity.defaultStep--;
+      }
+      const base = value => String(value).split(/[?#]/)[0];
+      file = entity.steps.some(other => base(other.path) === base(step.path)) ? null : base(step.path);
+      entity.updated = localDay();
+      return brief(entity);
+    });
+    const folder = (await this.registry()).entities.find(item => item.id === id)?.folder;
+    const target = file && folder ? await realFile(path.join(this.repo, 'workspace', folder), file).catch(() => null) : null;
+    return { ...result, file: target?.info.isFile() ? target.file : null };
   }
   edit(change) {
     const operation = this.writes.catch(() => {}).then(async () => {

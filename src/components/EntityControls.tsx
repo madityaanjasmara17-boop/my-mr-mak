@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import type { WorkspaceEntity } from '../types'
-import { updateWorkspaceEntity, type EntityPatch } from '../lib/workspace'
+import { deleteWorkspaceEntity, updateWorkspaceEntity, workspaceDeletionPlan, type DeletionPlan, type EntityPatch } from '../lib/workspace'
 import { CATEGORY_ICONS } from '../lib/categories'
 import { isDesktop } from '../desktop/client'
 import './entity-controls.css'
@@ -25,6 +25,44 @@ export function EntityStatusButton({ entity }: { entity: WorkspaceEntity }) {
     >
       <span className={`status-dot ${entity.status}`} aria-hidden="true" />
     </button>
+  )
+}
+
+// Deleting asks first and lists exactly what goes: folders to the Recycle Bin,
+// the linked chat group and, unless unticked, its chats.
+function DeleteEntity({ entity, busy, setBusy, onError, onDeleted }: {
+  entity: WorkspaceEntity
+  busy: boolean
+  setBusy: (value: boolean) => void
+  onError: (message: string) => void
+  onDeleted: () => Promise<void>
+}) {
+  const [plan, setPlan] = useState<DeletionPlan | null>(null)
+  const [chats, setChats] = useState(true)
+  const failed = (reason: unknown) => onError(reason instanceof Error ? reason.message : 'The card could not be deleted. Try again.')
+  async function ask() {
+    setBusy(true); onError('')
+    try { setPlan(await workspaceDeletionPlan(entity.id)) } catch (reason) { failed(reason) } finally { setBusy(false) }
+  }
+  async function remove() {
+    setBusy(true); onError('')
+    try { await deleteWorkspaceEntity(entity.id, { chats }); await onDeleted() } catch (reason) { failed(reason); setBusy(false) }
+  }
+  if (!plan) return <button type="button" className="entity-delete-toggle" disabled={busy} onClick={() => void ask()}>{entity.type === 'group' ? 'Delete project…' : 'Delete card…'}</button>
+  return (
+    <div className="entity-delete-confirm" role="group" aria-label={`Delete ${entity.title}`}>
+      <p>Delete <strong>{entity.title}</strong> and everything linked to it?</p>
+      <ul>
+        <li>The card and its {entity.steps.length} {entity.steps.length === 1 ? 'tab' : 'tabs'}</li>
+        {plan.folders.map(folder => <li key={folder}><code>{folder}</code> → Recycle Bin</li>)}
+        {plan.chatGroup && <li>The chat group <strong>{plan.chatGroup}</strong></li>}
+      </ul>
+      {plan.chatGroup && plan.chats > 0 && <label className="entity-delete-chats"><input type="checkbox" checked={chats} disabled={busy} onChange={event => setChats(event.target.checked)} /> Also delete its {plan.chats === 1 ? 'chat' : `${plan.chats} chats`}</label>}
+      <div className="entity-delete-actions">
+        <button type="button" className="danger" disabled={busy} onClick={() => void remove()}>Delete</button>
+        <button type="button" disabled={busy} onClick={() => setPlan(null)}>Cancel</button>
+      </div>
+    </div>
   )
 }
 
@@ -115,6 +153,12 @@ function EntityMenu({ entity, entities, target, onClose, onChanged }: {
         {entity.pinned ? 'Unpin card' : 'Pin card'}
       </button>
       <p className="entity-menu-hint">Archived cards keep their files and tabs. Find them in search or Show archive.</p>
+      {isDesktop && <DeleteEntity entity={entity} busy={saving} setBusy={setSaving} onError={setError} onDeleted={async () => {
+        if (window.location.hash.startsWith(`#/${encodeURIComponent(entity.id)}`)) history.pushState(null, '', window.location.pathname + window.location.search)
+        await onChanged()
+        window.dispatchEvent(new HashChangeEvent('hashchange'))
+        onClose()
+      }} />}
       {saving && <p className="entity-menu-feedback" role="status">Saving…</p>}
       {error && <p className="entity-menu-error" role="alert">{error}</p>}
     </dialog>, document.body,
