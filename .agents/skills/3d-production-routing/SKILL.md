@@ -32,6 +32,7 @@ Inspect the supplied assets and the target engine before selecting a route.
 | Validate and deliver a PBR material | `materials-to-game` |
 | Analyze motion timing | `motion-reference-workflow` or `video-watch` |
 | Rig, skin, animate and export in Blender | `blender-game-animation` |
+| Any other Blender step: mesh cleanup, UVs, baking, materials, QA, LODs, Mixamo retarget, Roblox export presets | `blender-core` (routes to the `blender-*` skills) |
 | Integrate clips and locomotion transitions in an engine | `game-animation-integration` |
 | Plan and implement event-driven visual effects | `game-vfx-workflow` |
 | Develop a HUD or menu from concept through live game state | `game-ui-workflow` |
