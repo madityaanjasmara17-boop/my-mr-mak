@@ -163,7 +163,7 @@ test('a nearly full context hands the chat over, and BLOCKED alerts the user', a
   await full.auto.decide('g');
   assert.deepEqual(full.handoffStarts, ['g']);
   assert.match(full.notices[0], /75% full/);
-  const blocked = handoffFixture({ reply: 'BLOCKED: Hunyuan 3D shows no credits left.' });
+  const blocked = handoffFixture({ reply: 'BLOCKED: Google Flow shows no credits left.' });
   await blocked.auto.decide('g');
   assert.match(blocked.attended[0], /no credits/);
   assert.deepEqual(blocked.handoffStarts, []);

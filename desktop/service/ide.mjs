@@ -131,7 +131,7 @@ export async function ideBrief({ repo, digest, previous }) {
     '',
     digest ? `First read only the digest of the previous chat "${previous.name}": ${digest}\nReply in my language with at most 6 short lines: what that chat did, where it stopped and the next step. Do not explore or read other files now. Then wait for my task.` : 'Do not explore or read other files now. Reply "Ready" and wait for my task.',
     '',
-    'Use your browser tool for Google Flow, Hunyuan 3D and ElevenLabs. If a site needs a sign-in, a captcha or credits, reply with one line starting with BLOCKED: and stop.',
+    'Use your browser tool for Google Flow and ElevenLabs. If a site needs a sign-in, a captcha or credits, reply with one line starting with BLOCKED: and stop.',
     `When your tasks are done, or you are blocked, hand back to Claude with node "${path.join(repo, 'scripts', 'switch.mjs')}" claude "<title> · report" --file <report.md> (see processes/agent-roles.md). Only Claude ends the work.`,
     '',
     rules,

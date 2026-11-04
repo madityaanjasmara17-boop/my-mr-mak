@@ -13,6 +13,7 @@ metadata:
 ## Route to the specialized skill
 | Task | Skill |
 |---|---|
+| A character, creature or prop from a reference: one part at a time, details compared beside the model | `blender-detail-parts` (always, with `blender-mcp-character`) |
 | Units, collections, naming, linking, asset libraries | `blender-scene-setup` |
 | Hard-surface modeling, bevels, booleans, normals | `blender-hardsurface-modeling` |
 | Sculpting, multires, remesh | `blender-sculpting` |

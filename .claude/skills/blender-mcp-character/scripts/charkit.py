@@ -64,7 +64,7 @@ def add_reference(path, name, ref, side="FRONT", alpha=0.6, coll=None, distance=
     e = bpy.data.objects.new(name, None)
     e.empty_display_type = "IMAGE"
     e.data = img
-    e.empty_display_size = ref.w * ref.s              # image width in metres
+    e.empty_display_size = max(ref.w, ref.h) * ref.s  # the longer image side in metres
     e.empty_image_offset = (-0.5, -0.5)
     e.empty_image_depth = "BACK"                      # always drawn behind geometry
     e.empty_image_side = "FRONT"                      # only from its facing side
@@ -664,7 +664,7 @@ def review_cameras(ref, name="Review"):
             cam = bpy.data.objects.new(cname, bpy.data.cameras.new(cname))
             coll.objects.link(cam)
         cam.data.type = "ORTHO"
-        cam.data.ortho_scale = ref.w * ref.s
+        cam.data.ortho_scale = max(ref.w, ref.h) * ref.s
         cam.data.clip_end = 20
         zc = ref.z(ref.h / 2)
         if side == "front":

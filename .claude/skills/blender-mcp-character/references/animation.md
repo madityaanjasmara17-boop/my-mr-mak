@@ -1,44 +1,38 @@
-# Animation: Mixamo (or video) for the raw motion, you finish it
+# Animation: keyed by hand, no video
 
-Two sources of raw motion, both landing on the Mixamo-named rig:
+You make every clip yourself in Blender, keyframe by keyframe, on the Mixamo-named
+rig. No Flow video, no Motion2MixamoRig, no mocap. Mixamo's stock clips only when
+the user asks for them. The order and the checks are in
+`processes/animation-pipeline.md`; this page is how to do them through the MCP.
 
-- **Mixamo** (mixamo.com, the user's Adobe sign-in): stock clips (idle, walk,
-  run, jump, attacks, dances).
-- **Motion2MixamoRig** (`tools/Motion2MixamoRig`, processes/animation-pipeline.md):
-  a Flow reference video of one action -> motion on the rig.
+## 1. Key poses first
 
-Raw motion is never the deliverable. It slides, clips through the skirt and
-jacket, ignores the hair and the hands, and does not loop cleanly.
+Write each clip's key poses in words, with their frames, before keying anything
+(clip list). Block only those poses, then look at them as stills from the front
+and the side. Every pose must read from its silhouette. A pose you cannot picture
+is an unclear reference: ask Flow for one still image of it, not a video.
 
-## 1. Mixamo step by step
+Walk: contact, down, passing, up, for each foot. Idle: a small weight shift and
+breathing, first and last frame identical. Attack: anticipation → action → hold →
+recovery, strongest pose on the event frame.
 
-Mixamo runs in the signed-in browser the agent drives (Antigravity's browser
-tool, or Claude in Chrome), like Flow and Hunyuan. Uploading the character
-sends the user's model to Adobe: do it only when the brief or the user says
-so. Sign-in, captcha or terms in Mixamo are the user's: `BLOCKED:` and stop.
-A hand-keyed idle proves the rig works, but it is not a substitute for the
-clips the GDD asks for.
+## 2. Keying through the MCP
 
-1. Export the rest pose: `varsity_girl_tpose.fbx` (step 08): mesh + Mixamo
-   bones, T-pose, scale applied, no animation, `add_leaf_bones=False`.
-2. Upload to Mixamo. Because the bones already have Mixamo names, Mixamo
-   recognises the skeleton and skips the auto-rigger. (A mesh without bones:
-   Mixamo's auto-rigger asks for chin, wrists, elbows, knees, groin markers -
-   place them on the front view, symmetry on, "Standard skeleton (65)" or
-   fewer fingers if the hands are mittens.)
-3. Pick clips. For each: set "In Place" for locomotion when the game moves
-   the character, adjust "Character Arm-Space" if arms cut through the body
-   or the puffy sleeves (raise it 5-15), "Overdrive"/speed as the GDD asks.
-4. Download each clip: FBX Binary, **Without Skin**, 30 fps, keyframe
-   reduction none.
-5. In Blender import the FBX (Automatic Bone Orientation off, same scale). The
-   imported armature has an Action; assign that Action to our `Rig`
-   (same bone names, so it plays directly). If the names differ, retarget with
-   Copy Rotation constraints (or a retarget add-on) and bake.
-6. Rename the Action after the clip (`Idle`, `Walk`, `Jump_Start`), set its
-   frame range, mark loops, delete the imported armature.
+```python
+pb = arm.pose.bones["mixamorig:Spine1"]
+pb.rotation_mode = "XYZ"
+pb.rotation_euler = (math.radians(1.2), 0, 0)
+pb.keyframe_insert("rotation_euler", frame=16)
+```
 
-## 2. Finish what Mixamo leaves wrong
+Keep one short pose table per clip in the step script
+(`{frame: {bone: (x, y, z) degrees}}`) and apply it in a loop, so a pose can be
+corrected by changing one number and re-running. Move the hips first, then spine,
+then limbs, then hands, then hair and cloth. The worked example
+`steps/08_idle_and_export.py` keys a 2 s breathing idle with arms down and a
+delayed hair chain.
+
+## 3. Finish every clip
 
 Work per clip in this order and look at every fix in a render or playblast:
 
@@ -49,10 +43,9 @@ Work per clip in this order and look at every fix in a render or playblast:
    floor with the deformed shoe, not the bone.
 3. **Clipping**: arms through the puffy sleeves/jacket, hands through the
    skirt, hair through the shoulders. Fix with small offsets on the shoulder
-   and arm rotations (layer an additive action or NLA strip), never by moving
-   the mesh.
-4. **Hands**: Mixamo hands are stiff; key a relaxed finger curl, fists for
-   attacks.
+   and arm rotations, never by moving the mesh.
+4. **Hands**: key a relaxed finger curl, fists for attacks. A clip with stiff
+   flat hands is not finished.
 5. **Secondary motion**: hair chains, skirt, jacket hem, ahoge follow the
    body with a delay of 2-4 frames and overshoot (key them, or use spring
    bones and bake). Breathing on Spine1/Spine2 for idles.
@@ -61,20 +54,6 @@ Work per clip in this order and look at every fix in a render or playblast:
    seconds and frames.
 7. **Root motion**: keep in-place unless the game wants root motion; then
    move the Hips/root forward and record the distance.
-
-## 3. Keying through the MCP
-
-```python
-pb = arm.pose.bones["mixamorig:Spine1"]
-pb.rotation_mode = "XYZ"
-pb.rotation_euler = (math.radians(1.2), 0, 0)
-pb.keyframe_insert("rotation_euler", frame=16)
-```
-
-Block the key poses first (contact, down, passing, up for a walk), check them
-as stills, then in-betweens, then secondary motion. The worked example
-`steps/08_idle_and_export.py` keys a 2 s breathing idle with arms down and a
-delayed hair chain.
 
 ## 4. Export and check
 

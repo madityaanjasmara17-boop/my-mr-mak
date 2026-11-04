@@ -2,6 +2,8 @@
 
 ## Unreleased (update fork)
 
+- Every 3D model is now built by hand in Blender and every animation keyed by hand: Hunyuan 3D, Flow videos and Motion2MixamoRig left the route and return only when the user asks. Google Flow stays for reference images (`processes/asset-pipeline.md`, `processes/animation-pipeline.md`).
+- New skill `blender-detail-parts`: models are built one part at a time without being told (base body without clothes, hair or eyes, underwear, each garment, shoes, eyes, hair, each accessory), each checked before the next. The reference behind the model is for shape only; details are compared beside the model at the same angle (`detailkit.py`). An unclear image goes to Google Flow instead of being guessed.
 - Delete a project with everything linked to it: card settings → Delete project… lists what goes — the card, its `workspace/<folder>`, same-named `projects/<id>` and `assets/<id>` folders (all to the Recycle Bin; a folder another card shares stays), its chat group and, unless unticked, that group's chats.
 - Delete one card (tab) inside a project with the × on the tab; its file goes to the Recycle Bin unless another tab opens it.
 - Generation goes in numbered batches instead of one prompt per message: Google Flow gets every item of a step in one message, with no limit (`Image 1: …`, `Image 2: …`; videos as `Video 1 — reference <file>: …` with every reference image attached and named by file), one result per item, missing or failed numbers resent alone. Hunyuan 3D works down one numbered model list (`Model 1: <image> → <file>`) and submits every model at once, with no parallel limit (`processes/asset-pipeline.md`, batch rule).

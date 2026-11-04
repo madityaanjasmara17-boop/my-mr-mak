@@ -53,8 +53,8 @@ Bone names `mixamorig:` + `Hips, Spine, Spine1, Spine2, Neck, Head,
 HeadTop_End, LeftShoulder, LeftArm, LeftForeArm, LeftHand,
 LeftHand{Thumb,Index,Middle,Ring,Pinky}{1-4}, LeftUpLeg, LeftLeg, LeftFoot,
 LeftToeBase, LeftToe_End` and the same for Right. Left = the character's left
-(+X). With these names Mixamo clips and Motion2MixamoRig output play without
-retargeting. Spine2 ends at the neck base; Head starts at the jaw hinge
+(+X). Clips are keyed by hand on this rig (animation.md); these names also keep
+it ready for stock clips if the user asks for them. Spine2 ends at the neck base; Head starts at the jaw hinge
 height, not the chin. Extra bones (hair, skirt, breast, accessories) are
 allowed beside them.
 

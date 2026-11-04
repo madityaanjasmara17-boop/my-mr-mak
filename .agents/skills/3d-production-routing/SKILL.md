@@ -7,14 +7,14 @@ description: Choose a workflow for 3D concepts, meshes, materials, animation, ga
 
 Default routes (from `processes/mandatory-workflow.md`), always in the user's
 signed-in Chrome, never through a terminal or headless browser, as in
-`processes/asset-pipeline.md`: one front-view T-pose image per character and
-one video per animation from that image in Google Flow, sent as numbered batch
-messages (`Image 1: …`, `Image 2: …`, … all items in one message, no limit, all references
-attached and named by file), every 3D model from its one image in one
-numbered Hunyuan 3D list (https://3d.hunyuan.tencent.com/creation, single
-image), sound and music in ElevenLabs. Then Mixamo rig, animation from
-the videos and fixes in Blender, upload with `scripts/roblox-upload.mjs` and
-insert into the Roblox Studio place that is open. Use the providers in the table below only when the user asks for
+`processes/asset-pipeline.md`: reference images in Google Flow, front-view T-pose
+first, sent as numbered batch messages (`Image 1: …`, `Image 2: …`, … all items
+in one message, no limit, all references attached and named by file), sound and
+music in ElevenLabs. Every 3D model is built by hand in Blender, one part at a
+time (`blender-detail-parts`). Then the rig and hand-keyed animation in Blender,
+no video (`processes/animation-pipeline.md`), upload with
+`scripts/roblox-upload.mjs` and insert into the Roblox Studio place that is open.
+Use the generation providers in the table below only when the user asks for
 them. A blocker (no credits, a sign-in, a captcha) means one `BLOCKED:` line to
 the user and a stop, not another provider.
 
@@ -24,6 +24,7 @@ Inspect the supplied assets and the target engine before selecting a route.
 
 | Need | Skill |
 | --- | --- |
+| Build a character, creature or prop in Blender, part by part | `blender-detail-parts` with `blender-mcp-character` |
 | Explore silhouettes or edit an accepted image | `image-reference-workflow` |
 | Front sheet, parts and modeling references | `character-sheet-pipeline` |
 | Generate images, meshes, material maps or video through fal.ai | `fal-ai-generation` |
@@ -32,7 +33,7 @@ Inspect the supplied assets and the target engine before selecting a route.
 | Validate and deliver a PBR material | `materials-to-game` |
 | Analyze motion timing | `motion-reference-workflow` or `video-watch` |
 | Rig, skin, animate and export in Blender | `blender-game-animation` |
-| Any other Blender step: mesh cleanup, UVs, baking, materials, QA, LODs, Mixamo retarget, Roblox export presets | `blender-core` (routes to the `blender-*` skills) |
+| Any other Blender step: mesh cleanup, UVs, baking, materials, QA, LODs, Roblox export presets | `blender-core` (routes to the `blender-*` skills) |
 | Integrate clips and locomotion transitions in an engine | `game-animation-integration` |
 | Plan and implement event-driven visual effects | `game-vfx-workflow` |
 | Develop a HUD or menu from concept through live game state | `game-ui-workflow` |

@@ -142,7 +142,7 @@ export function ApiKeysPanel({ onClose }: { onClose: () => void }) {
   }
   return <div className="files-panel workspace-settings api-keys"><header><h2>API keys</h2><button className="desk-icon" onClick={onClose} aria-label="Close API keys"><Icon name="close" size={17} /></button></header>
     <div className="settings-scroll">
-      <p className="api-keys-intro">Saved in this repository's <code>.env</code>, which Git ignores. Agents never see the values: scripts such as <code>scripts/roblox-upload.mjs</code> read them directly. Google Flow, Hunyuan 3D and ElevenLabs run in your signed-in Chrome and need no key.</p>
+      <p className="api-keys-intro">Saved in this repository's <code>.env</code>, which Git ignores. Agents never see the values: scripts such as <code>scripts/roblox-upload.mjs</code> read them directly. Google Flow and ElevenLabs run in your signed-in Chrome and need no key.</p>
       {keys.map(key => <section key={key.name} className="api-key">
         <h3>{key.label}<span className={key.configured ? 'set' : ''}>{key.configured ? key.hint || 'Set' : 'Not set'}</span></h3>
         <p>{key.note}</p>

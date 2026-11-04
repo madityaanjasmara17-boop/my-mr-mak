@@ -13,9 +13,9 @@ every task. In short:
    execution plan from start to finish. Start with
    `node scripts/new-project-card.mjs --title "<Project>" --group "<Chat group>"`.
 2. **Fixed tools, in a signed-in browser the agent drives** (an Antigravity IDE
-   chat, or Claude Code with Claude in Chrome; never a terminal or a headless browser): Google Flow for images and video, Hunyuan 3D
-   (https://3d.hunyuan.tencent.com/creation, single image) for all 3D models in one batch,
-   ElevenLabs for sound and music. Then Blender for animation,
+   chat, or Claude Code with Claude in Chrome; never a terminal or a headless browser): Google Flow for images,
+   ElevenLabs for sound and music. **Blender only** for every 3D model and every
+   animation (no image-to-3D service, no video, no mocap),
    `scripts/roblox-upload.mjs` for the Roblox upload, Roblox Studio for the rest.
    **Blender always runs in the app the user has open** (Blender MCP live tools,
    checking the viewport after each change): never the `*_for_cli` tools and
@@ -37,21 +37,22 @@ every task. In short:
    — never stop or go idle.
 7. **Assets and animation** ([processes/asset-pipeline.md](processes/asset-pipeline.md),
    [processes/animation-pipeline.md](processes/animation-pipeline.md)):
-   Claude writes the image and video prompts → Gemini makes **one front-view
-   T-pose image** per character and one Flow video per animation **from that
-   image** (checking the reference first) → Claude checks → Gemini uploads that
-   one image to Hunyuan 3D (single image) and saves the model in the card's
-   `3d/` → Claude checks it, rigs it with Mixamo, animates it from the videos,
-   fixes the flaws, saves everything in `assets/<game>/<asset>/` and sends it
-   with the API into the Roblox Studio place that is open. No component
-   breakdown, no four views. Batch: submit every item of a step, wait for all,
-   then move all to the next step. Prompts go as **numbered batch messages**
-   (`Image 1: …`, `Image 2: …`, … all items in one Flow message, no limit, all
-   references attached and named by file; one numbered model list for
-   Hunyuan, every model submitted at once), never one
-   prompt per message. The
-   [blender-mcp-character](.agents/skills/blender-mcp-character/SKILL.md) skill
-   is for a character the user asks to model by hand in Blender.
+   Claude writes the image prompts → Gemini makes **one front-view T-pose image**
+   per character in Flow, plus any other view Claude asks for → Claude checks →
+   Claude models it in Blender **one part at a time, without being told**: base
+   body without clothes, hair or eyes → underwear → each garment → shoes → eyes →
+   hair → each accessory
+   ([blender-detail-parts](.agents/skills/blender-detail-parts/SKILL.md), methods in
+   [blender-mcp-character](.agents/skills/blender-mcp-character/SKILL.md)). The
+   reference behind the model gives only the shape, because the model hides it;
+   **details are compared beside the model at the same angle**. An unclear image
+   is never guessed: ask Flow for that view or close-up. Then Claude rigs it in
+   Blender, keys every animation by hand, fixes the flaws, saves everything in
+   `assets/<game>/<asset>/` and sends it with the API into the Roblox Studio place
+   that is open. Flow batch: submit every item of a step, wait for all, then move
+   on. Prompts go as **numbered batch messages** (`Image 1: …`, `Image 2: …`, …
+   all items in one Flow message, no limit, all references attached and named by
+   file), never one prompt per message.
 8. **Command Code** (`command-code` or `cmdc`; not `cmd`, which is Windows'
    own cmd.exe) reads this file, the skills in `.agents/skills/`, the
    commands in `.commandcode/commands/` (`/switch`) and `.mcp.json`. In Mr.

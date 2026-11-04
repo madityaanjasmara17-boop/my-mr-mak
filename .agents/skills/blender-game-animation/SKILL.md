@@ -26,9 +26,11 @@ problem rather than a weight problem.
 ## Motion and revisions
 
 Block support changes, contact, impact and recovery before secondary motion.
-Assess floor contact using deformed sole geometry. Compare the same event in
-the source video and Blender, and inspect angles absent from the reference.
-Single-camera depth reconstruction is inferred motion, not measured mocap.
+Assess floor contact using deformed sole geometry. In Mr. Mak every clip is keyed
+by hand with no video (`processes/animation-pipeline.md`). Only when the user
+supplies a source video: compare the same event in it and Blender, and inspect
+angles absent from the reference. Single-camera depth reconstruction is inferred
+motion, not measured mocap.
 
 Preserve approved actions while creating revisions. When a frame looks broken,
 check nearby frames, interpolation, constraints and playback range before adding

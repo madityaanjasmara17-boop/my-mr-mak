@@ -1,9 +1,9 @@
 # Creative production loop
 
 [The mandatory workflow](mandatory-workflow.md) fixes the providers: Google
-Flow for images and video, Hunyuan 3D for models (all of them in one batch),
-ElevenLabs for audio, all in the user's signed-in Chrome; Blender for
-animation; `scripts/roblox-upload.mjs` and Roblox Studio for the game. Choose
+Flow for images and ElevenLabs for audio, both in the user's signed-in Chrome;
+Blender for every model and animation, by hand; `scripts/roblox-upload.mjs` and
+Roblox Studio for the game. Choose
 another provider only when the user asks. On a blocker, reply `BLOCKED:` with
 the reason and stop.
 

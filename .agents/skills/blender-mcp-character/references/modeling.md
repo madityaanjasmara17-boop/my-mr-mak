@@ -1,4 +1,7 @@
-# Modeling: sketch behind, fit to it, separate parts
+# Modeling: sketch behind for shape, beside for details, one part at a time
+
+Build order, gates and the detail comparison: `blender-detail-parts` comes first.
+The sections below are the methods per part, not the order.
 
 Coordinate contract: metres, Z up, the character faces **-Y** (Blender's Front
 view looks at the face), the character's **left is +X**.
@@ -25,8 +28,8 @@ into the execution log:
 - Measure: head height (how many heads tall), eye line, chin, shoulder line,
   arm line, wrist, finger tips, waist, hips, crotch, knee, sock top, ankle,
   every hem (jacket, skirt, sleeve, cuff), every accessory position and size.
-- No side view? Take depths from anatomy and keep them plausible (chest depth
-  about 0.7 x chest width). Better: ask Gemini for a side view in Flow first.
+- No side view? Ask for one in Flow first. Do not guess depths from anatomy
+  when an image can settle them.
 - Compare front and back sketches. If they disagree (here: socks knee-high
   in front, thigh-high at the back; arms higher at the back), follow the front,
   write the contradiction in the log and in the report.
@@ -49,6 +52,11 @@ Side sketches: numpad 3 / ctrl+numpad 3 (`"RIGHT"` / `"LEFT"`).
 
 The review cameras use the same mapping, so a render overlays the sketch pixel
 for pixel; that is what makes the silhouette check (review-checklist.md) exact.
+
+**This reference gives only the shape:** proportions, outline, landmark heights.
+The model hides it wherever they overlap, so it cannot show hair strands, eyes or
+any accessory. For those, put the reference beside the model with
+`add_reference_beside` (`blender-detail-parts`).
 
 ### 1.3 Collections
 

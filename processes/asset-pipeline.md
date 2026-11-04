@@ -1,26 +1,25 @@
-# Asset pipeline: one front T-pose image → Hunyuan 3D → Mixamo → Roblox
+# Asset pipeline: Flow images → Blender, part by part → hand-keyed animation → Roblox
 
-Simple on purpose. Every character (and every prop) is made from **one** image:
-the front view in a T-pose (a neutral pose for props). That one image goes to
-Hunyuan 3D as a single-image upload. No component breakdown, no four views, no
-multi-step 3D Studio.
+Every 3D model is built **by hand in Blender**, one part at a time, from
+reference images made in Google Flow. No image-to-3D service (Hunyuan 3D is out
+of the route; other generators only when the user asks).
 
 | Step | Who | Result |
 | --- | --- | --- |
-| 1. Prompts as numbered batch messages: one image per asset, one video per animation | Claude | brief → `/switch antigravity` |
-| 2. Images (front, T-pose) and videos (from those images) in Google Flow, several per message | Gemini | `visuals/<asset>/…` in the card → `/switch claude` |
-| 3. Check images and videos | Claude | good → `/switch antigravity` "3D"; not good → exact fixes |
-| 4. Hunyuan 3D, single image per model, the whole numbered list in one go | Gemini | `3d/<asset>.glb` in the card → `/switch claude` |
-| 5. Check the model, Mixamo rig + animation, fix, save, send to Roblox Studio | Claude | `assets/<game>/<asset>/…`, asset IDs, model in the open Studio |
+| 1. Image prompts as numbered batch messages, clip list | Claude | brief → `/switch antigravity` |
+| 2. Images in Google Flow, several per message | Gemini | `visuals/<asset>/…` in the card → `/switch claude` |
+| 3. Check the images, write each asset's part list | Claude | good → step 4; not good → exact fixes |
+| 4. Model in Blender, **one part at a time**, each compared with the reference | Claude | `<asset>.blend`, one review folder per part |
+| 5. Rig, key every animation by hand, fix, save, send to Roblox Studio | Claude | `assets/<game>/<asset>/…`, asset IDs, model in the open Studio |
 
 Roles and `/switch`: [agent-roles.md](agent-roles.md). Gemini never stops or
 reports to the user; it hands back with `/switch claude` when its step is done
 or blocked. Only Claude reports the final result.
 
-**Batch rule:** when several assets need the same step, do the step for all of
-them, wait until every one is finished and checked, then move all of them to
-the next step. Google Flow: one tab, all items in one message (two tabs triggered
-"unusual activity"). Hunyuan 3D: submit every model at once, no limit.
+**Batch rule:** when several assets need the same Flow step, do the step for all
+of them, wait until every one is finished and checked, then move on. Google
+Flow: one tab, all items in one message (two tabs triggered "unusual activity").
+In Blender the opposite holds inside one asset: parts never go in a batch.
 
 **Numbered batch messages (the user's experiment, 2026-10-30):** never send
 one prompt per item. Put several items in **one** message, numbered
@@ -46,10 +45,6 @@ item (`Image 1 — reference girl_pink-front-tpose.png: …`). Rules:
   that caused it (for example the slang word "loli"), rewrite only that item
   in plain neutral words and send the batch again.
 
-Hunyuan 3D gets the same treatment: one numbered list of all models
-(`Model 1: <file> → <name>`), uploaded and submitted one after the other
-without waiting (step 4).
-
 ## Folders
 
 `<card>` is the project's Workspace card, `workspace/<date>_<slug>/`.
@@ -58,11 +53,14 @@ without waiting (step 4).
 | What | Where |
 | --- | --- |
 | Front T-pose image | `<card>/visuals/<asset>/<asset>-front-tpose.png` |
-| Animation reference videos | `<card>/visuals/<asset>/<asset>-<clip>.mp4` |
-| Hunyuan 3D download | `<card>/3d/<asset>.glb` (and `.fbx` when offered) |
+| Extra views and close-ups | `<card>/visuals/<asset>/<asset>-<view or part>.png` (`-side`, `-back`, `-eyes`, `-hair-back`, `-shoe`) |
+| Part list and per-part log | `<card>/assets/blender/<asset>-parts.md` |
+| One re-runnable script per part | `<card>/assets/blender/steps/NN_<part>.py` |
+| Working Blender file | `<card>/assets/blender/<asset>.blend` |
+| Comparison images per part | `<card>/review/<asset>/NN_<part>/` |
 | Everything finished, per asset | `assets/<game>/<asset>/` in the repository root, see step 5 |
 
-Every image and video also goes into the card's `visuals.html` with its prompt.
+Every image also goes into the card's `visuals.html` with its prompt.
 
 ---
 
@@ -99,182 +97,120 @@ Claude writes one brief for Gemini with everything copy-ready:
    Neutral pose instead of the T-pose: four-legged animal — standing on all
    four legs, legs straight and visible, head forward, tail straight back;
    vehicle — parked, wheels straight, doors closed; object — upright, nothing in
-   front of it. Still front view only.
+   front of it.
 3. **Clip list** from the GDD, one row per animation: name, length, loop or
    one-shot, the gameplay event frame. Example: `bite · 2 s · one-shot · bite
-   closes at 0.9 s`.
-4. **Video batch message**: every clip in one message, no limit on the
-   number, each clip one numbered item that names its reference file, written
-   as in
-   [animation-pipeline.md](animation-pipeline.md) step B (front camera that
-   follows the character, whole body in frame, only that one action moves).
-   Clips of different assets may share a message; each item names its own
-   asset's image.
-5. The file names from the folder table (item → file for every message), and
+   closes at 0.9 s`. The clip list stays with Claude; no video is generated
+   ([animation-pipeline.md](animation-pipeline.md)).
+4. The file names from the folder table (item → file for every message), and
    the checks of step 2.
 
-Send it: `node scripts/switch.mjs antigravity "<project> · images and videos" --from <your chat id> --file <brief.md>`.
+Send it: `node scripts/switch.mjs antigravity "<project> · images" --from <your chat id> --file <brief.md>`.
 
-## 2. Image and videos in Google Flow (Gemini)
+## 2. Images in Google Flow (Gemini)
 
 Open Google Flow (https://labs.google/fx/tools/flow) in the signed-in browser.
 Sign-in, captcha or credit screen → `BLOCKED:` line and hand back.
 
-**Images first, every asset, in the brief's batch message:**
-
 1. Send the image batch message from the brief exactly: all items in one
-   message, never split.
-2. Count the results against the numbered items, then check each one: front
-   view, T-pose (or the neutral pose), the whole body in frame, matches its
-   item's identity block, no extra limbs or fingers, plain background. Failed
-   or missing items → one new message with only those items, same numbers.
-3. Save each result under its item's file name,
-   `<card>/visuals/<asset>/<asset>-front-tpose.png`.
-
-**Then the videos, every clip, in the brief's batch message:**
-
-1. Attach **all** the reference images the message names (each asset's saved
-   `<asset>-front-tpose.png`, with exactly that file name). Flow must animate
-   the generated characters, not new ones.
-2. **Before you submit, check the references** and write the result in your
-   report, per item: the file named in the item is attached; it is
-   `<asset>-front-tpose.png` of the asset that clip belongs to (the bite clip
-   of the zombie dog names the zombie dog image); it matches the identity block
-   in the brief; it is the approved front T-pose result, not an older attempt.
-   Wrong or missing file → fix the attachments first. Never submit with an
-   unchecked reference.
-3. Send the video batch message from the brief: all clips in one message.
-4. Count the videos against the items. Reject and resend (only that item) when
-   the character changes design or is a different item's character, leaves the
-   frame, the camera zooms, cuts or turns, or another person or object appears.
-5. Save as `<card>/visuals/<asset>/<asset>-<clip>.mp4`.
-
-Videos in a numbered batch are not verified yet (images are). Write in the
-report how many videos came back for how many items; missing numbers go
-again together in one new message.
+   message, never split. Attach every reference file the message names, with
+   exactly those file names.
+2. **When an item names a reference, check it before submitting** and write the
+   result in your report: the file is attached, it belongs to that asset, it is
+   the approved image, not an older attempt.
+3. Count the results against the numbered items, then check each one against
+   its item: the view it asks for, the pose, the whole subject in frame, matches
+   the identity block, no extra limbs or fingers, plain background. Failed or
+   missing items → one new message with only those items, same numbers.
+4. Save each result under its item's file name.
 
 Add every file with its prompt to `visuals.html`, then write the report and
-hand back: `/switch claude "<project> · images and videos"`.
+hand back: `/switch claude "<project> · images"`.
 
 Report:
 
 ```markdown
-# <project> · images and videos
-| message · item | asset | image | clip | video | reference checked | problems |
-| --- | --- | --- | --- | --- | --- | --- |
-| img 1 · 1 | zombie_dog | visuals/zombie_dog/zombie_dog-front-tpose.png | – | – | – | – |
-| vid 1 · 1 | zombie_dog | – | bite | visuals/zombie_dog/zombie_dog-bite.mp4 | yes: zombie_dog-front-tpose.png, matches identity | – |
+# <project> · images
+| message · item | asset | image | reference checked | problems |
+| --- | --- | --- | --- | --- |
+| img 1 · 1 | zombie_dog | visuals/zombie_dog/zombie_dog-front-tpose.png | – | – |
+| img 2 · 1 | zombie_dog | visuals/zombie_dog/zombie_dog-side.png | yes: zombie_dog-front-tpose.png, matches identity | – |
 ```
 
-## 3. Check (Claude)
+## 3. Check and plan the parts (Claude)
 
 Open the files themselves, not only the report.
 
-- **Image:** front view, T-pose (arms clear of the body, legs apart, fingers
-  together) or the neutral pose, whole body, plain background, matches the GDD
-  and the identity block, nothing extra.
-- **Videos:** the same character as the image (design and colours), front
-  camera that follows it, whole body in every frame, only the one action, the
-  action readable. Use the `video-watch` skill for frames when needed.
+- **Image:** the requested view, T-pose (arms clear of the body, legs apart,
+  fingers together) or the neutral pose, whole body, plain background, matches
+  the GDD and the identity block, nothing extra.
+- **Part list:** write `<asset>-parts.md` with every part of the asset in build
+  order ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)).
+  Next to each part, name the image that shows it clearly. A part no image shows
+  clearly gets a Flow item now: `side`, `back` and close-ups of what the front
+  view cannot show go in one numbered message.
 
-Not good → `/switch antigravity "<project> · fixes"` with the exact change and
-the fix items as one numbered batch message. Good → `/switch antigravity
-"<project> · 3D"` with the numbered model list for step 4.
+Not good, or views missing → `/switch antigravity "<project> · images"` with the
+exact change and the items as one numbered batch message. Good → step 4.
 
-## 4. Hunyuan 3D, one image (Gemini)
+## 4. Model in Blender, part by part (Claude)
 
-Open https://3d.hunyuan.tencent.com/creation (the simple creation page, **not**
-the Studio). The page as of 2026-10-30; the browser may show it in Chinese or
-translated (the user's browser shows Indonesian):
+Follow [blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)
+with [blender-mcp-character](../.agents/skills/blender-mcp-character/SKILL.md)
+for the modeling methods. Claude does this **without being told**, for every
+character, in the open Blender (Blender MCP live tools):
 
-| Chinese | Indonesian (translated) | Meaning | Setting |
-| --- | --- | --- | --- |
-| 图生3D | Gambar dibuat dalam 3D | Image to 3D | this tab |
-| 单图 | Gambar tunggal | Single image | this sub-tab (not 多图 / Beberapa gambar) |
-| 上传图片 | Unggah gambar | Upload image | the approved `<asset>-front-tpose.png` (png/jpg/webp, max 10 MB, min 128×128) |
-| 选择模型 | Pilih model | Model | the newest (`Generasi 3D - V3.1` on 2026-10-30) |
-| 模型面数 | Jumlah pesawat model | Face count (1.5m / 1m / 500k / 50k) | as the brief says; default 500k for characters, 50k for simple props |
-| 立即生成 | Hasilkan segera | Generate now | submit |
-| 资产 | Aset | Assets | finished models; the newest is top-left |
+1. **One part at a time, never everything at once.** Base body (no clothes, no
+   hair, no eyes) → underwear → each garment → shoes → eyes → hair → each
+   accessory. Props, creatures and vehicles get their own list the same way.
+2. **The reference goes behind the model for shape only.** It is hidden wherever
+   the model covers it, so it can never show a detail. **Details are compared
+   beside the model, at the same angle**: the reference on one side, the model
+   on the other, same view, same scale, same crop. The model's front against the
+   reference photo's front, every detail one by one with its own zoomed crop and
+   its own result, then the same for each other view that shows the part.
+3. **Fix the part before starting the next.** Finished part → log it, save the
+   `.blend`, go on. No asking the user between parts; only a blocker stops the
+   work.
+4. **An unclear image is never guessed.** Too blurry, hidden, or missing a view
+   → Flow item for that exact view or close-up, with the approved image attached
+   as reference (`/switch antigravity`), then continue that part with the result.
 
-Claude's 3D brief gives all models as **one numbered list**, like the Flow
-batch messages:
+When the model is finished, prepare it for rigging and Roblox: apply transforms,
+set the origin at the feet, scale to the GDD height (1 stud = 0.28 m), build the
+game copy within the triangle budget (at most 20 000 per MeshPart; aim for
+≤ 10 000 for a hero character, ≤ 3 000 for a prop) with baked textures (≤ 1024²,
+2048² only for a hero). Run `blender-asset-qa` on that copy.
 
-```
-Model 1: visuals/zombie_dog/zombie_dog-front-tpose.png → 3d/zombie_dog.glb · 500k
-Model 2: visuals/girl_pink/girl_pink-front-tpose.png → 3d/girl_pink.glb · 500k
-Model 3: visuals/crate/crate-front-tpose.png → 3d/crate.glb · 50k
-```
+## 5. Rig, animate, save, Roblox (Claude)
 
-1. Read the daily quota (the number next to the avatar) and write it in the
-   report. Fewer left than models in the list → do as many as the quota allows
-   in list order, then `BLOCKED: Hunyuan 3D daily quota used up` and hand
-   back. At 0: the `BLOCKED:` line at once.
-2. Work down the list without waiting between models: Model 1 — upload its
-   image (still 单图, one image per model), set its face count, generate;
-   Model 2 right away; and so on until **every** model in the list is
-   submitted — no parallel limit. Only when the page itself refuses another
-   job (a queue-full message), submit the next number as soon as one
-   finishes, and write the page's message in the report. When the upload box takes
-   several files at once and makes one model per file, use that instead and
-   note it in the report.
-3. Record list number → submit order: the asset cards show the 3D result, not
-   the input image.
-4. When a model is finished, check it in the viewer: one complete body, arms
-   and legs separate, colours like the image. A failed or broken model: one
-   retry; a second failure → note it and continue with the others.
-5. Download as GLB (FBX too when offered) to the file its list line names,
-   `<card>/3d/<asset>.glb`. Downloading is part of the job.
-6. All done → report (list number, asset, file, face count, quota before →
-   after, problems) → `/switch claude "<project> · 3D"`.
+### 5.1 Rig and animation
 
-## 5. Check, Mixamo, fix, save, Roblox (Claude)
+Follow [animation-pipeline.md](animation-pipeline.md):
 
-### 5.1 Check the model
+1. **Rig** in Blender with Mixamo bone names, the T-pose as the rest pose, and
+   test it with extreme poses.
+2. **Key every clip by hand** from the clip list. No video, no mocap.
+3. **Look at the result** from the front and the side at game speed and **fix
+   what is not right**: foot sliding and floor contact, hands through the body,
+   drift in place, loop seams, a weak or late key pose on the event frame.
 
-Import `<card>/3d/<asset>.glb` in Blender (Blender MCP). Render it from the
-front next to `<asset>-front-tpose.png` and from the side. Check: shape and
-colours match the image, nothing missing or fused (fingers, ears, tail), arms
-free of the body, scale sane. Not good → `/switch antigravity` with a
-regenerate request (a corrected image first when the image caused it).
-
-Prepare it for rigging and Roblox: apply transforms, set the origin at the
-feet, scale to the GDD height (1 stud = 0.28 m), reduce to the triangle budget
-(at most 20 000 per MeshPart; aim for ≤ 10 000 for a hero character, ≤ 3 000
-for a prop), keep the texture (≤ 1024², 2048² only for a hero).
-
-### 5.2 Mixamo rig and animation
-
-Follow [animation-pipeline.md](animation-pipeline.md) steps C–E:
-
-1. **Rig** with Mixamo: upload the prepared FBX to mixamo.com (the user's
-   account, in their Chrome) and auto-rig it, or rig in Blender with Mixamo
-   bone names. Keep the T-pose as the rest pose.
-2. **Animate** each clip from Gemini's video with Motion2MixamoRig onto that
-   rig.
-3. **Look at the result** (`compare.mp4`, Blender front and side at game
-   speed) and **fix what is not right**: foot sliding and floor contact,
-   jitter and one-frame spikes, hands through the body, drift in place, loop
-   seams, a weak or late key pose on the event frame. Fix in a copy of the
-   action, keep the raw clip.
-
-### 5.3 Save everything
+### 5.2 Save everything
 
 All finished files of the asset go to `assets/<game>/<asset>/`:
 
 ```
 assets/<game>/<asset>/
-  <asset>-front-tpose.png     the approved image
-  <asset>-<clip>.mp4          the reference video(s)
-  <asset>-hunyuan.glb         the Hunyuan download, unchanged
-  <asset>.blend               Blender source: model, rig, raw and fixed clips
-  <asset>-<clip>-compare.mp4  Motion2MixamoRig preview per clip
-  <asset>.fbx                 the export for Roblox (rig + fixed clips)
+  <asset>-front-tpose.png     the approved image (and the other approved views)
+  <asset>-parts.md            the part list with each part's check
+  <asset>.blend               Blender source: every part, rig, every clip
+  steps/NN_<part>.py          the script of each part
+  <asset>.fbx                 the export for Roblox (rig + clips)
   preview.png                 front render of the finished model
 assets/<game>/roblox-ids.md   every Roblox asset and animation ID
 ```
 
-### 5.4 Send it to the open Roblox Studio
+### 5.3 Send it to the open Roblox Studio
 
 1. **Upload with the API** (Open Cloud key, API keys button in Mr. Mak):
    `node scripts/roblox-upload.mjs --file assets/<game>/<asset>/<asset>.fbx --type Model --name "<Asset>"`.
@@ -286,9 +222,9 @@ assets/<game>/roblox-ids.md   every Roblox asset and animation ID
 3. **Insert into that place's Workspace** (`insert_asset` with the ID, or
    `execute_luau` with `InsertService:LoadAsset`), at the spawn or the position
    from the map blueprint, anchored as the GDD needs. Never into another place.
-4. **Animations:** in the same Studio import each fixed clip on the inserted
-   rig (Animation Editor), publish, write the animation IDs into
-   `roblox-ids.md`, and play them from the character's Animator.
+4. **Animations:** in the same Studio import each clip on the inserted rig
+   (Animation Editor), publish, write the animation IDs into `roblox-ids.md`,
+   and play them from the character's Animator.
 5. **Verify** in that Studio: the model is in `Workspace`
    (`search_game_tree`), it looks right (`screen_capture`), the clips play in
    a playtest (`start_stop_play`). Log it in the execution log.
@@ -298,14 +234,10 @@ assets/<game>/roblox-ids.md   every Roblox asset and animation ID
 ## Short version for Gemini
 
 1. Flow: all images in one numbered batch message (`Image 1: …`, `Image 2: …`,
-   … no limit) — one image per asset, **front view, T-pose**; count the
-   results, save each under its item's file name.
-2. Flow: all videos in one numbered batch message, all reference images attached and
-   named by file in each item — check every reference is the right character
-   before you submit — save each video.
-3. Report → `/switch claude`. Wait for the next brief.
-4. Hunyuan 3D creation page, single image: go down the numbered model list
-   without waiting (one image per model, every model submitted), download
-   each to `<card>/3d/`. Report → `/switch claude`.
-5. Blocked → `BLOCKED:` line → `/switch claude`. Never stop, never end the work
+   … no limit), exactly as the brief words them; attach and check every
+   reference a message names; count the results, save each under its item's
+   file name.
+2. Report → `/switch claude`. Claude may send more image items later, when a
+   part needs a clearer view.
+3. Blocked → `BLOCKED:` line → `/switch claude`. Never stop, never end the work
    yourself.

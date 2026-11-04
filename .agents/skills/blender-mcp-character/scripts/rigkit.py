@@ -2,8 +2,8 @@
 
     exec(open(r"<repo>/.agents/skills/blender-mcp-character/scripts/rigkit.py").read())
 
-Bone names follow Mixamo ("mixamorig:Hips" ...) so Mixamo clips and
-Motion2MixamoRig retarget onto the rig without renaming.
+Bone names follow Mixamo ("mixamorig:Hips" ...). Clips are keyed by hand on this
+rig; the names also let stock clips play on it if the user asks for them.
 """
 import bpy, math
 from mathutils import Vector

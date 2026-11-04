@@ -1,9 +1,13 @@
 # Review checklist: compare with the sketch before anyone sees it
 
 Nothing is shown to the user, and no `/switch claude` report says "done",
-until every check below was run and its result is in the report.
+until every check below was run and its result is in the report. Each part
+already passed its own gate in `blender-detail-parts`; this is the check of the
+finished character.
 
 ## 1. Silhouette score (numbers, not opinions)
+
+This scores the shape only. It says nothing about details; those are §2.
 
 ```python
 bands = {"head": (30, 190), "torso_arms": (190, 440), "skirt": (440, 475), "legs": (475, 690)}
@@ -24,7 +28,8 @@ it down, follow the main view).
 ## 2. Look-dev beside the sketch
 
 - Eevee render from the review camera, cropped beside the same crop of the
-  sketch (`side_by_side`). Compare colours, pattern scale, patches, hems.
+  sketch (`detail_compare`: same view, same scale, same crop). Compare colours,
+  pattern scale, patches, hems, for every view you have a sketch of.
 - Close-ups (`shot`): face (eyes, lashes, blush, mouth, bangs), hands, chest
   details, every hem and collar, shoes from 3/4 and side, back of the
   character, each accessory.

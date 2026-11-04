@@ -17,7 +17,7 @@ function open() {
 process.stdout.write([
   '', pink(`  ${args.name}`), `  This chat runs in ${args.label}, with only the agent chat on screen.`, '',
   '  • The first time, Mr. Mak\'s brief is on the clipboard: paste it into the chat (Ctrl+V) and press Enter.',
-  '  • Google Flow, Hunyuan 3D and ElevenLabs open in the IDE\'s browser. Sign in there once; it stays signed in.',
+  '  • Google Flow and ElevenLabs open in the IDE\'s browser. Sign in there once; it stays signed in.',
   '  • Get the file explorer back with Ctrl+Shift+E, or run "Mr. Mak: Show Only the Agent Chat" to hide it again.', '',
   dim('  Enter: open or bring back the IDE window   ·   Ctrl+C: close this tab\'s helper'), '',
 ].join('\r\n'));

@@ -2,7 +2,7 @@
 setlocal
 set "MRMAK_LAUNCH_ROOT=%~dp0"
 rem Starts Mr. Mak with Claude Code for new chats: Mr. Mak's own Claude Code chat,
-rem which uses your own Chrome (Claude in Chrome) for Flow, Hunyuan and ElevenLabs.
+rem which uses your own Chrome (Claude in Chrome) for Flow and ElevenLabs.
 if not exist "%MRMAK_LAUNCH_ROOT%app-update\mrmak-workspace.exe" (
   echo The update app is missing. Run: npm run build ^&^& node scripts\deploy-update-app.mjs
   pause
