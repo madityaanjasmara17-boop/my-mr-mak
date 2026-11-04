@@ -12,8 +12,9 @@ antigravity "<title>" …` (`node scripts/switch.mjs`), check what comes back,
 build every 3D model in Blender one part at a time
 ([blender-detail-parts](.agents/skills/blender-detail-parts/SKILL.md)), key every
 animation by hand without video
-([processes/animation-pipeline.md](processes/animation-pipeline.md)), do Roblox,
-and only you report the final result to the user. Assets follow
+([processes/animation-pipeline.md](processes/animation-pipeline.md)), do Roblox
+from the GDD to the live release
+([roblox-gdd-ship](.agents/skills/roblox-gdd-ship/SKILL.md)), and only you report the final result to the user. Assets follow
 [processes/asset-pipeline.md](processes/asset-pipeline.md).
 
 Complete project skills are available in `.claude/skills/`, including their

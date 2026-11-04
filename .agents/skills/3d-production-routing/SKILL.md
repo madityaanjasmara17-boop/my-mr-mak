@@ -39,6 +39,7 @@ Inspect the supplied assets and the target engine before selecting a route.
 | Develop a HUD or menu from concept through live game state | `game-ui-workflow` |
 | Design and validate a playable level | `game-level-design` |
 | Select and integrate game sounds | `game-audio-workflow` |
+| Roblox GDD, Studio-only admin panel, release and regional pricing | `roblox-gdd-ship` |
 | Verify the result in the actual game | `gameplay-visual-review` |
 
 Read the selected skill before execution. Its presence does not mean its MCP,

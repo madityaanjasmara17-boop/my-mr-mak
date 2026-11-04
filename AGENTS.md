@@ -53,7 +53,14 @@ every task. In short:
    on. Prompts go as **numbered batch messages** (`Image 1: …`, `Image 2: …`, …
    all items in one Flow message, no limit, all references attached and named by
    file), never one prompt per message.
-8. **Command Code** (`command-code` or `cmdc`; not `cmd`, which is Windows'
+8. **Roblox games** ([roblox-gdd-ship](.agents/skills/roblox-gdd-ship/SKILL.md)),
+   always, without being asked: no lobby, menu or anything else the user did not
+   ask for, and the player is playing the moment they join, with new players going
+   through the tutorial every game must have. An admin panel that
+   works only in Studio and never ships. The agent does the whole release itself:
+   game passes, developer products, regional pricing on every item, publish, icon,
+   thumbnails, public, until every check passes.
+9. **Command Code** (`command-code` or `cmdc`; not `cmd`, which is Windows'
    own cmd.exe) reads this file, the skills in `.agents/skills/`, the
    commands in `.commandcode/commands/` (`/switch`) and `.mcp.json`. In Mr.
    Mak it is a terminal chat: it follows this workflow like Codex, does what

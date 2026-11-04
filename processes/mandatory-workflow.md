@@ -18,11 +18,15 @@ Every project has one Workspace card with these tabs, in this order:
 
 | # | Tab | File | Must contain |
 | --- | --- | --- | --- |
-| 1 | GDD | `gdd.html` | Description: pitch, players, core loop, mechanics, progression, economy, controls, UI, audio direction, monetization, technical notes |
+| 1 | GDD | `gdd.html` | Description: pitch, players, core loop, mechanics, **tutorial for new players**, progression, economy, controls, UI, audio direction, monetization, technical notes |
 | 2 | Visuals & models | `visuals.html` | A generated image of **every** NPC, character, model, prop and key location, with its prompt; 3D previews and file paths when meshes exist |
 | 3 | Execution log | `execution-log.md` | Newest entry first; one entry after **every** finished piece of work: time, what was done, files/assets, how it was checked, next step |
 | 4 | Map blueprint | `map-blueprint.html` | Top-down map: zones, sizes/coordinates (studs for Roblox), spawns, paths, landmarks, NPC and prop placement |
 | 5 | Execution plan | `execution-plan.md` | The whole plan from start to finish as `- [ ]` checklists by phase; tick `- [x]` only after the item works and was checked |
+
+**Every game has a tutorial for new players, in any genre and on any engine, even
+when nobody asks for it.** The player learns the core loop by doing it in the real
+game, one step at a time, and a returning player never sees it again.
 
 Create the card and all five files first:
 
@@ -113,6 +117,13 @@ Then:
 2. **Into the open Roblox Studio** (Roblox Studio MCP): insert every uploaded
    asset into the Workspace of the place that is open now, build the map from
    the blueprint, write the scripts, playtest.
+3. **Roblox games ([roblox-gdd-ship](../.agents/skills/roblox-gdd-ship/SKILL.md)),
+   always, without being asked:** the GDD has no lobby, menu or anything else the
+   user did not ask for, and the player is playing the moment they join, with new
+   players going through the tutorial while already playing. Every game has an admin
+   panel that works only in Studio and never ships. The agent then does
+   the whole release itself: game passes, developer products, regional pricing on
+   every item, publish, icon, thumbnails and going public, until every check passes.
 
 Other providers (Hunyuan 3D, Mixamo clips, Flow video, Motion2MixamoRig, fal.ai,
 Higgsfield, procedural stand-ins) only when the user asks for them.
