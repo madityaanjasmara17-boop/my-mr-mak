@@ -2,8 +2,11 @@
 
 Read [AGENTS.md](AGENTS.md) and follow
 [processes/mandatory-workflow.md](processes/mandatory-workflow.md) for every task:
-all five project documents, Google Flow / ElevenLabs only through
-your browser tool (Antigravity IDE) in its signed-in browser, never a terminal,
+all five project documents, Google Flow / ElevenLabs only live in the user's own
+Chrome with the `mrmak-chrome` tools or `node scripts/chrome.mjs`
+([processes/chrome-live.md](processes/chrome-live.md)), **never your built-in
+browser tool or chrome-devtools: they open a separate automated Chrome that Flow
+flags as "unusual activity"**,
 `BLOCKED:` and stop on a blocker without looking for
 alternatives, and no early stop — game work runs for hours until every
 execution-plan item is ticked and verified.

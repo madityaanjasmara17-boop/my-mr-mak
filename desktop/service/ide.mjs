@@ -131,7 +131,7 @@ export async function ideBrief({ repo, digest, previous }) {
     '',
     digest ? `First read only the digest of the previous chat "${previous.name}": ${digest}\nReply in my language with at most 6 short lines: what that chat did, where it stopped and the next step. Do not explore or read other files now. Then wait for my task.` : 'Do not explore or read other files now. Reply "Ready" and wait for my task.',
     '',
-    'Use your browser tool for Google Flow and ElevenLabs. If a site needs a sign-in, a captcha or credits, reply with one line starting with BLOCKED: and stop.',
+    `For Google Flow and ElevenLabs work live in my own Chrome with the mrmak-chrome tools (chrome_open, chrome_snapshot, chrome_click, ...), or in a terminal with node "${path.join(repo, 'scripts', 'chrome.mjs')}" help. Never use the IDE's built-in browser or chrome-devtools: they open a separate automated Chrome. If a site needs a sign-in, a captcha or credits, reply with one line starting with BLOCKED: and stop.`,
     `When your tasks are done, or you are blocked, hand back to Claude with node "${path.join(repo, 'scripts', 'switch.mjs')}" claude "<title> · report" --file <report.md> (see processes/agent-roles.md). Only Claude ends the work.`,
     '',
     rules,
@@ -151,21 +151,4 @@ export function openIde(install, workspaceFile) {
 // The tab's process: a small script that opens the IDE and reopens it on Enter.
 export function ideTerminalCommand({ install, workspaceFile, name, open }) {
   return { file: process.execPath, args: [path.join(here, 'ide-chat.mjs'), '--label', install.label, '--name', name, '--exe', install.exe, '--workspace', workspaceFile, ...(open ? ['--open'] : [])] };
-}
-
-// Claude in Chrome works only while the user's Chrome runs. Start it, with the
-// user's own profile, when a Claude Code chat starts and Chrome is closed.
-export function chromeExecutable(env = process.env) {
-  if (process.platform !== 'win32') return null;
-  return [path.join(env.ProgramFiles || 'C:\\Program Files', 'Google', 'Chrome', 'Application', 'chrome.exe'), path.join(env['ProgramFiles(x86)'] || 'C:\\Program Files (x86)', 'Google', 'Chrome', 'Application', 'chrome.exe'), path.join(env.LOCALAPPDATA || '', 'Google', 'Chrome', 'Application', 'chrome.exe')].find(file => existsSync(file)) || null;
-}
-export async function ensureChrome(env = process.env) {
-  const chrome = chromeExecutable(env);
-  if (!chrome) return { started: false, reason: 'Chrome is not installed' };
-  const { stdout = '' } = await promisify(execFile)('tasklist', ['/FI', 'IMAGENAME eq chrome.exe', '/NH'], { windowsHide: true }).catch(() => ({}));
-  if (/chrome\.exe/i.test(stdout)) return { started: false, running: true };
-  const child = spawn(chrome, [], { detached: true, stdio: 'ignore', env: guiEnvironment(env) });
-  child.on('error', () => {});
-  child.unref();
-  return { started: true };
 }

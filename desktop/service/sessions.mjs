@@ -14,7 +14,7 @@ import { defaultWorkerEffort, workerEfforts } from './effort.mjs';
 import { ptyOptions } from './platform.mjs';
 import { opencodeVersion, opencodeEnvironment, readOpencodeState, watchOpencode } from './opencode.mjs';
 import { prepareAntigravityLog, readAntigravityConversation, validAntigravityId, watchAntigravity } from './antigravity.mjs';
-import { ensureChrome, ensureHelper, ideInstall, ideTerminalCommand, isIde, writeWorkspace } from './ide.mjs';
+import { ensureHelper, ideInstall, ideTerminalCommand, isIde, writeWorkspace } from './ide.mjs';
 
 const { Terminal } = headless;
 // Native CLIs record getcwd(): symlinks resolved (/tmp -> /private/tmp, cloud
@@ -187,7 +187,6 @@ export class Sessions extends EventEmitter {
     const antigravityLog = session.agent === 'antigravity' ? await prepareAntigravityLog(this.stateDir, session.id) : undefined;
     const noDaemon = session.agent === 'codex' && await codexSupportsNoDaemon(env);
     if (this.closed || !session.open) throw new Error('The chat was closed before its terminal started.');
-    if (session.agent === 'claude' && this.claudeChrome() && !process.env.NODE_TEST_CONTEXT) await ensureChrome().catch(() => {});
     const command = isIde(session.agent) ? await this.ideCommand(session, first) : terminalCommand(session.agent, { bypass: session.bypass, resumeId, nativeId: session.nativeId, effort: session.effort, opencodeMajor, antigravityLog, noDaemon, chrome: session.agent === 'claude' && this.claudeChrome(), ...first });
     if (this.closed || !session.open) throw new Error('The chat was closed before its terminal started.');
     if (session.agent === 'codex') env.CODEX_INTERNAL_ORIGINATOR_OVERRIDE = `mrmak_chat_${session.id}`;

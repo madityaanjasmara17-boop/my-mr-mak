@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Chooses the default agent for New chat before Mr. Mak starts:
-//   node scripts/start-mode.mjs gemini     Antigravity IDE (chat only, its own browser)
+//   node scripts/start-mode.mjs gemini     Antigravity IDE (chat only, your Chrome)
 //   node scripts/start-mode.mjs vscode     VS Code (chat only)
 //   node scripts/start-mode.mjs terminal   Claude Code in Mr. Mak (your Chrome)
 // The old modes ide and app (Claude Code IDE, Claude app) were removed; they

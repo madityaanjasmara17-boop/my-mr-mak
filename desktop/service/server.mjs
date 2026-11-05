@@ -1,5 +1,6 @@
 import http from 'node:http';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { readFile, stat, realpath } from 'node:fs/promises';
 import { watch } from 'node:fs';
 import { WebSocketServer, WebSocket } from 'ws';
@@ -67,6 +68,9 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   // Claude Code IDE and Claude app chats were removed; Claude Code is their replacement.
   if (['claude-ide', 'claude-desktop'].includes(settings.defaultAgent)) { settings.defaultAgent = 'claude'; await saveJson(settingsPath, settings); }
   sessions.claudeChrome = () => settings.claudeChrome !== false;
+  // The AIs get the tools for the user's own Chrome (processes/chrome-live.md).
+  // This only writes settings: Chrome opens when an AI first uses a tool, never here.
+  if (!process.env.NODE_TEST_CONTEXT) import(pathToFileURL(path.join(repo, 'scripts', 'chrome-bridge', 'install.mjs')).href).then(({ install }) => install()).catch(() => {});
   if (await dictation.initializeProvider?.(settings, savedSettings !== null)) await saveJson(settingsPath, settings);
   dictation.providerChoice = () => settings.transcribeProvider || null;
   const chooseDictation = async provider => {

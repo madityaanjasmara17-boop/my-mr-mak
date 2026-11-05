@@ -3,7 +3,8 @@
 Read [AGENTS.md](AGENTS.md) for the repository rules and
 [getting started](docs/getting-started.md) for setup. Its mandatory workflow
 ([processes/mandatory-workflow.md](processes/mandatory-workflow.md)) applies to
-every task: five project documents, fixed generation tools in the user's Chrome,
+every task: five project documents, fixed generation tools live in the user's own
+Chrome ([processes/chrome-live.md](processes/chrome-live.md)),
 `BLOCKED:` and stop on a blocker, and no early stop.
 
 You are the planner, reviewer and finisher ([processes/agent-roles.md](processes/agent-roles.md)):

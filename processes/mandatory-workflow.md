@@ -55,21 +55,17 @@ Update the execution log **every time** something is finished — not at the end
 
 ## 3. Generation tools — fixed routes
 
-Use these services in a **signed-in browser the agent can drive**. Never drive
-them through a terminal, curl, a headless browser or an API wrapper: that loses
-the user's sign-in.
+Every agent, in a terminal or an IDE, uses these services **live in the user's own
+Chrome** with its existing sign-ins, through the `mrmak-chrome` tools or
+`node scripts/chrome.mjs` ([chrome-live.md](chrome-live.md)). Claude Code may also
+use Claude in Chrome (Settings → Claude in Chrome), which is the same Chrome.
 
-- **Claude Code chat** (New chat → Claude Code, or `Start Mr. Mak IDE.cmd`) with
-  Claude in Chrome (Settings → Claude in Chrome): the user's **own Chrome** with
-  its existing sign-ins. Mr. Mak opens Chrome when the chat starts; if the
-  extension still is not connected, reply `BLOCKED:` and stop. This is the
-  default route.
-- **Antigravity IDE chat** (New chat → Antigravity IDE):
-  the agent uses the IDE's browser tool. The user signs in to Google Flow and
-  ElevenLabs once in that browser window; it stays signed in.
-- A terminal chat without browser control (Antigravity CLI, Codex, OpenCode,
-  Kimi, Command Code) cannot generate there: reply `BLOCKED: this chat has no browser — open
-  it as an Antigravity IDE chat` and stop.
+Never use a separate browser (chrome-devtools-mcp, Playwright, Puppeteer, remote
+debugging, a headless browser, an IDE's built-in browser), curl or an API wrapper:
+they lose the user's sign-in, and Google Flow answers an automated Chrome with
+"unusual activity". Mr. Mak and new chats never open Chrome: it opens only when an
+agent uses a browser tool. If the bridge reports it is not connected, reply
+`BLOCKED:` with the setup command it gives, and stop.
 
 | Need | Where | How |
 | --- | --- | --- |

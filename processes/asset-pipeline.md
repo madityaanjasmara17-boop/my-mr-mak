@@ -109,7 +109,8 @@ Send it: `node scripts/switch.mjs antigravity "<project> · images" --from <your
 
 ## 2. Images in Google Flow (Gemini)
 
-Open Google Flow (https://labs.google/fx/tools/flow) in the signed-in browser.
+Open Google Flow (https://labs.google/fx/tools/flow) in the user's own Chrome with
+`chrome_open` ([chrome-live.md](chrome-live.md)).
 Sign-in, captcha or credit screen → `BLOCKED:` line and hand back.
 
 1. Send the image batch message from the brief exactly: all items in one

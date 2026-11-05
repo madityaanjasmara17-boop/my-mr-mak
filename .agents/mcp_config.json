@@ -6,10 +6,6 @@
       "env": {
         "REA_MCP_INPUT_SCHEMA_PROFILE": "compact"
       }
-    },
-    "chrome-devtools": {
-      "command": "cmd.exe",
-      "args": ["/d", "/c", "npx", "-y", "chrome-devtools-mcp@latest"]
     }
   }
 }

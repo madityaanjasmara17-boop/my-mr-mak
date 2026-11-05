@@ -10,9 +10,9 @@ import { writeDigest } from './chat-digest.mjs';
 // `scripts/switch.mjs`, which drops a request file into `<state>/switch/`:
 // that gives them this one action without the service token.
 
-// Names accepted after /switch. `claude` is Mr. Mak's own Claude Code chat (with
-// Claude in Chrome); `antigravity` and `gemini` are the Antigravity IDE chat,
-// which has a browser.
+// Names accepted after /switch. `claude` is Mr. Mak's own Claude Code chat;
+// `antigravity` and `gemini` are the Antigravity IDE chat. Every agent works in
+// the user's own Chrome through the mrmak-chrome tools (processes/chrome-live.md).
 export const SWITCH_AGENTS = {
   claude: 'claude', 'claude-code': 'claude',
   antigravity: 'antigravity-ide', gemini: 'antigravity-ide', 'antigravity-ide': 'antigravity-ide', 'antigravity-cli': 'antigravity',

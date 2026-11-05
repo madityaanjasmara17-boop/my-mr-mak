@@ -12,9 +12,11 @@ every task. In short:
    execution log (updated after every finished item), map blueprint, and the
    execution plan from start to finish. Start with
    `node scripts/new-project-card.mjs --title "<Project>" --group "<Chat group>"`.
-2. **Fixed tools, in a signed-in browser the agent drives** (an Antigravity IDE
-   chat, or Claude Code with Claude in Chrome; never a terminal or a headless browser): Google Flow for images,
-   ElevenLabs for sound and music. **Blender only** for every 3D model and every
+2. **Fixed tools, live in the user's own Chrome** for every agent, in a terminal or
+   an IDE ([processes/chrome-live.md](processes/chrome-live.md): `mrmak-chrome` tools
+   or `node scripts/chrome.mjs`; never chrome-devtools, a headless browser or an
+   IDE's built-in browser, and Chrome opens only when an agent uses it): Google Flow
+   for images, ElevenLabs for sound and music. **Blender only** for every 3D model and every
    animation (no image-to-3D service, no video, no mocap),
    `scripts/roblox-upload.mjs` for the Roblox upload, Roblox Studio for the rest.
    **Blender always runs in the app the user has open** (Blender MCP live tools,

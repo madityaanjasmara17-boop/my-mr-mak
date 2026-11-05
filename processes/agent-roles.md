@@ -23,8 +23,9 @@ They hand work to each other with Mr. Mak's `/switch` command.
 
 **Gemini (Antigravity IDE chat)** — worker.
 
-- Generates in Google Flow and ElevenLabs in its signed-in browser,
-  downloads every result into the card folder, and keeps the tracker updated.
+- Generates in Google Flow and ElevenLabs live in the user's own Chrome
+  ([chrome-live.md](chrome-live.md)), never the IDE's built-in browser, saves
+  every result into the card folder, and keeps the tracker updated.
 - Follows the prompts and steps it was given exactly, in batches.
 - **Never stops, goes idle or tells the user the work is done.** When every
   task is done, it writes a report and switches back to Claude at once.
@@ -54,7 +55,8 @@ the window opens). The brief is also on the clipboard; if the helper reports
 that the agent did not take it, click the chat box, paste (Ctrl+V), Enter. The
 brief file stays in `.mrmak/ide/<chat id>.brief.md.used`.
 
-Agents: `claude` (Mr. Mak's own Claude Code chat, with Claude in Chrome),
+Agents (all of them can work in the user's own Chrome):
+`claude` (Mr. Mak's own Claude Code chat),
 `antigravity` or `gemini` (Antigravity IDE chat),
 `antigravity-cli`, `codex`, `vscode`, `opencode`, `kimi`,
 `command-code` (or `cmdc`; Command Code, a terminal chat).
