@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "klip-studio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["projects/klip-studio/server/index.mjs"],
+      "port": 5177
+    }
+  ]
+}

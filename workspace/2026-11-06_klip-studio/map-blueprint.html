@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Klip Studio · Peta arsitektur</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Klip Studio</div><h1>Peta arsitektur</h1>
+<p class="subtitle">Untuk aplikasi, "map blueprint" adalah peta komponen dan alur data. Semua path relatif ke <code>projects/klip-studio/</code>.</p>
+
+<pre>
+ Browser (web/)                        Claude Code
+ ┌──────────────────────────────┐      ┌────────────────────┐
+ │ app.js   state, SSE, dialog  │      │ mcp/server.mjs     │ stdio JSON-RPC
+ │ player.js preview kanvas     │      │ klip_* tools       │
+ │ timeline.js  inspector.js    │      └─────────┬──────────┘
+ │ panels.js (media…referensi)  │                │ HTTP actor=mcp
+ └──────────┬───────────────────┘                │
+     HTTP actor=user │ ▲ SSE state/job            │
+            ▼        │                            ▼
+ ┌────────────────────────────────────────────────────────────┐
+ │ server/index.mjs  127.0.0.1:5177  REST + SSE + file range  │
+ │ store.mjs  ── SATU antrean edit, batch atomik, locks,      │
+ │               konflik baseRev, undo per aktor, autosave    │
+ │ ops.mjs    import/add_clip/set/move/trim/split/cut_range…  │
+ │ render.mjs project → filter graph FFmpeg (frame, ekspor)   │
+ │ jobs.mjs   lane ai=1, render=2, media=2                    │
+ │ ai/index.mjs  subtitle, terjemah, hening, adegan, beat,    │
+ │               referensi (actor=local-ai, mengunci track)   │
+ │ ai/worker.mjs proses terpisah: Whisper + OPUS-MT/NLLB      │
+ │ ai/analyze.mjs FFmpeg: cut, warna, beat, sidik jari, skor   │
+ └────────────────────────────────────────────────────────────┘
+ shared/core.mjs  default, filter, rumus animasi/keyframe (dipakai server & browser)
+ data/  projects/&lt;id&gt;/project.json · cache/ · models/ · exports/
+</pre>
+
+<h2>Model data</h2>
+<ul>
+<li><code>settings</code> {name, w, h, fps, bg, aspect}</li>
+<li><code>media</code>[id] {path, type, dur, w, h, fps, audio, thumbs, wave, proxy}</li>
+<li><code>tracks</code>[] urutan bawah→atas, tipe video/audio/teks, <code>style</code> untuk subtitle</li>
+<li><code>clips</code>[id] {trackId, kind, start, dur, in, …hanya field non-default}</li>
+<li><code>markers</code>[] {t, label}</li>
+</ul>
+<h2>Koordinat</h2>
+<p>x/y = pusat klip relatif pusat kanvas, satuan lebar/tinggi kanvas (−0,5…0,5 = tepi; y+ ke bawah). Skala 1 = pas kanvas. Ukuran teks = fraksi tinggi kanvas. Karena relatif, ekspor di resolusi apa pun memberi komposisi yang sama.</p>
+</main></body></html>

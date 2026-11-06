@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Klip Studio · Dokumen desain produk</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Klip Studio</div><h1>Dokumen desain produk</h1>
+<p class="subtitle">Ini aplikasi, bukan game; dokumen "GDD" di kartu ini berisi desain produknya. Kode: <code>projects/klip-studio/</code>.</p>
+
+<h2>Ringkasan</h2>
+<p>Editor video berbasis web yang berjalan lokal (gaya CapCut) untuk satu pemilik. Bedanya dari CapCut: Claude bisa mengedit langsung lewat MCP, dan ada AI lokal ringan untuk subtitle, terjemahan dan meniru video referensi. Tidak dipublikasikan.</p>
+
+<h2>Pengguna & alur utama</h2>
+<ol>
+<li>Impor video/foto/audio (unggah, seret, atau path lokal).</li>
+<li>Susun di timeline multi-track, potong, atur kecepatan, warna, efek, teks, transisi, keyframe.</li>
+<li>Opsional: subtitle otomatis (± terjemahan), hapus hening, potong adegan, tiru referensi.</li>
+<li>Ekspor di Asli/4K/2K/1080p/720p/480p/360p dalam MP4, HEVC, WebM, MOV, GIF atau audio.</li>
+<li>Kapan saja: minta Claude mengedit lewat MCP; perubahan muncul langsung di layar.</li>
+</ol>
+
+<h2>Panduan untuk pengguna baru</h2>
+<p>Panel kanan tanpa klip terpilih menampilkan pengaturan proyek dan semua pintasan; panel Asisten menampilkan contoh perintah; tiap panel AI menjelaskan apa yang dikerjakannya dan batasnya.</p>
+
+<h2>Fitur</h2>
+<ul>
+<li><b>Timeline</b>: track video/overlay, audio, teks/subtitle; seret antar track, trim, snap, zoom, marker, thumbnail, waveform, mute/sembunyi/kunci, menu klik kanan.</li>
+<li><b>Edit klip</b>: potong, hapus/rapatkan, duplikat, bekukan frame, terbalik, kecepatan 0,1–16x, loop, pisah audio, crop, flip, posisi, skala, rotasi, opasitas, keyframe, latar blur, klip warna.</li>
+<li><b>Warna & efek</b>: 16 filter, 10 penyesuaian, 14 efek, chroma key, mask, matriks warna referensi.</li>
+<li><b>Animasi</b>: 10 animasi masuk/keluar, 28 transisi, 9 animasi teks (mesin ketik, karaoke…).</li>
+<li><b>Audio</b>: volume + keyframe, fade, 7 pengubah suara, pitch, kurangi noise, normalisasi, beat.</li>
+<li><b>Tampilan</b>: gelap, cerah, ikuti sistem.</li>
+</ul>
+
+<h2>AI</h2>
+<ul>
+<li>Whisper lokal (tiny/base/small, CPU) membaca audio campuran timeline → baris per kalimat dengan waktu per kata.</li>
+<li>Terjemahan OPUS-MT, cadangan NLLB-200; mode "hanya terjemahan" atau "dua bahasa"; deteksi bahasa sumber.</li>
+<li>Referensi: potongan, durasi shot, rasio, fps, fade, beat; pencocokan shot ke footage pengguna dengan sidik jari frame; mode isi kanvas; matriks warna RGB; skor kemiripan (gaya + SSIM piksel).</li>
+<li>Asisten lokal: parser perintah Indonesia/Inggris, tanpa model bahasa, langsung jalan.</li>
+</ul>
+
+<h2>Tanpa bentrok antar-AI</h2>
+<p>Satu antrean edit di server, batch atomik, kunci per track untuk job AI lokal, deteksi konflik berbasis revisi, undo per aktor (user / mcp / local-ai), AI berat di proses terpisah dengan satu job sekaligus.</p>
+
+<h2>Catatan teknis</h2>
+<ul>
+<li>Node.js (tanpa framework), UI vanilla JS, satu modul bersama untuk rumus animasi/keyframe agar preview = ekspor.</li>
+<li>Render kanonik: satu filter graph FFmpeg (ffmpeg-static 6.1); teks lewat libass (ASS); "Akurat" menampilkan frame FFmpeg.</li>
+<li>Proxy 540p otomatis untuk video berat/codec yang tidak didukung browser.</li>
+<li>Server hanya di 127.0.0.1. Model AI tersimpan di <code>data/models</code>.</li>
+</ul>
+</main></body></html>

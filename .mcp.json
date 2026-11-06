@@ -7,6 +7,10 @@
         "REA_MCP_INPUT_SCHEMA_PROFILE": "compact"
       }
     },
+    "klip-studio": {
+      "command": "node",
+      "args": ["projects/klip-studio/mcp/server.mjs"]
+    },
     "chrome-devtools": {
       "command": "cmd.exe",
       "args": ["/d", "/c", "npx", "-y", "chrome-devtools-mcp@latest"]

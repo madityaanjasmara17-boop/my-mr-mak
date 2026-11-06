@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klip Studio</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2300c2b8'/><path d='M11 9l13 7-13 7z' fill='white'/></svg>">
+<link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="logo">▶</span> Klip Studio</div>
+  <input id="projName" class="projname" title="Nama proyek">
+  <button id="btnProjects" class="ghost">Proyek ▾</button>
+  <div class="grow"></div>
+  <div id="presence" class="presence"></div>
+  <button id="btnActivity" class="ghost" title="Riwayat aktivitas (user, Claude/MCP, AI lokal)">⏱ Aktivitas</button>
+  <select id="themeSel" title="Tampilan">
+    <option value="dark">🌙 Gelap</option><option value="light">☀️ Cerah</option><option value="system">🖥 Ikuti sistem</option>
+  </select>
+  <button id="btnExport" class="primary">⬇ Ekspor</button>
+</header>
+
+<main id="workspace">
+  <aside id="left">
+    <nav id="tabs"></nav>
+    <section id="panel"></section>
+  </aside>
+  <section id="center">
+    <div id="stage"><canvas id="preview"></canvas><img id="accurate" hidden alt=""></div>
+    <div id="transport">
+      <span id="tc" class="mono">00:00.00 / 00:00.00</span>
+      <div class="grow"></div>
+      <button id="btnStart" class="icon" title="Ke awal (Home)">⏮</button>
+      <button id="btnPrevF" class="icon" title="Mundur 1 frame (←)">◀︎</button>
+      <button id="btnPlay" class="icon big" title="Putar/jeda (Spasi)">▶</button>
+      <button id="btnNextF" class="icon" title="Maju 1 frame (→)">▶︎</button>
+      <button id="btnEnd" class="icon" title="Ke akhir (End)">⏭</button>
+      <div class="grow"></div>
+      <label class="chk" title="Tampilkan hasil render FFmpeg asli saat jeda (persis sama dengan export)"><input type="checkbox" id="chkAccurate"> Akurat</label>
+      <select id="aspectSel" title="Rasio kanvas"></select>
+      <button id="btnFull" class="icon" title="Layar penuh">⛶</button>
+    </div>
+  </section>
+  <aside id="right"><div id="inspector"></div></aside>
+</main>
+<div id="splitbar" title="Seret untuk mengubah tinggi timeline"></div>
+<section id="tlwrap">
+  <div id="tltools">
+    <button data-act="undo" class="icon" title="Undo (Ctrl+Z)">↶</button>
+    <button data-act="redo" class="icon" title="Redo (Ctrl+Y)">↷</button>
+    <span class="sep"></span>
+    <button data-act="split" class="icon" title="Potong di playhead (S / Ctrl+B)">✂</button>
+    <button data-act="delete" class="icon" title="Hapus (Del)">🗑</button>
+    <button data-act="ripple" class="icon" title="Hapus & rapatkan (Shift+Del)">⇤</button>
+    <button data-act="duplicate" class="icon" title="Duplikat (Ctrl+D)">⧉</button>
+    <button data-act="freeze" class="icon" title="Bekukan frame">❄</button>
+    <button data-act="reverse" class="icon" title="Putar terbalik">⇆</button>
+    <button data-act="detach" class="icon" title="Pisahkan audio">♪↓</button>
+    <button data-act="marker" class="icon" title="Tambah marker (M)">◆</button>
+    <span class="sep"></span>
+    <label class="chk" title="Magnet / snap"><input type="checkbox" id="chkSnap" checked> Snap</label>
+    <div class="grow"></div>
+    <button data-act="addtrack" class="ghost" title="Tambah track">＋ Track</button>
+    <button data-act="fit" class="icon" title="Pas ke layar">⤢</button>
+    <input type="range" id="zoom" min="5" max="400" value="80" title="Zoom timeline (Ctrl+scroll)">
+  </div>
+  <div id="timeline">
+    <div id="heads"><div class="rulerhead"></div><div id="headList"></div></div>
+    <div id="lanesScroll">
+      <div id="lanes">
+        <div id="ruler"></div>
+        <div id="laneList"></div>
+        <div id="playhead"><div class="knob"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="modal" hidden><div class="dialog" id="dialog"></div></div>
+<div id="toast"></div>
+<input type="file" id="filePick" multiple hidden accept="video/*,audio/*,image/*">
+<script type="module" src="/web/app.js"></script>
+</body>
+</html>
