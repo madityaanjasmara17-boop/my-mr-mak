@@ -43,6 +43,21 @@ Good habits:
   `paste`. To attach references, click **Add ingredients** in the prompt box, then
   `chrome_upload` with `clickText: "Upload media"`. Never press an upload button with
   `chrome_click`: that opens Chrome's file window, which no tool can answer.
+- Google Colab: the `colab-mcp` server in `.mcp.json` (Google's
+  [colab-mcp](https://github.com/googlecolab/colab-mcp), started by
+  `scripts/colab-mcp.py`). Its `open_colab_browser_connection` tool opens Colab in
+  the user's Chrome through `scripts/colab-connect.mjs`, never the Windows default
+  browser, and that script approves the connection itself: the user decided on
+  2026-11-07 that the AI accepts this prompt. It only acts on a Colab page holding
+  the server's own token and only clicks **Connect** in the "Connect to a local
+  Colab MCP server" dialog (never the toolbar's "Connect to a new runtime"). It
+  never signs in: a Google sign-in page is `BLOCKED:` for the user. Without the
+  bridge the page still opens in Chrome and the user approves it. Colab uses the
+  Google account signed in to that Chrome profile. Log: `%TEMP%\colab-connect.log`.
+  Once connected the tools are `add_code_cell`, `add_text_cell`, `update_cell`,
+  `move_cell`, `delete_cell`, `get_cells` and `run_code_cell`. They work on the
+  open scratch notebook, which is not saved; saving to Drive is File → Save a copy
+  in Drive through `chrome_click`.
 - New tabs go in the orange **Mr. Mak** tab group. Each chat remembers its own tab.
   Touch the user's other tabs only when the task needs it.
 - Chrome shows a bar "Mr. Mak Chrome Bridge started debugging this browser" while
