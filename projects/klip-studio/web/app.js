@@ -216,7 +216,7 @@ export const timeline = new Timeline();
 
 function buildTabs() {
   const nav = $('#tabs'); nav.innerHTML = '';
-  for (const [k, icon, label] of TABS) nav.append(h('button', { class: S.tab === k ? 'on' : '', onclick: () => { S.tab = k; buildTabs(); renderPanel(); } }, h('span', {}, icon), label));
+  for (const [k, icon, label] of TABS) nav.append(h('button', { class: S.tab === k ? 'on' : '', onclick: () => { S.tab = k; buildTabs(); document.activeElement?.blur(); renderPanel(true); } }, h('span', {}, icon), label));
 }
 
 function topbar() {
@@ -231,7 +231,7 @@ function topbar() {
 onChange((what) => {
   if (!S.p) return;
   topbar();
-  if (what !== 'time') { timeline.render(); renderInspector(); if (what !== 'jobs' || ['ai', 'ref', 'media'].includes(S.tab)) renderPanel(); }
+  if (what !== 'time') { timeline.render(); renderInspector(); if (what !== 'jobs' || ['ai', 'ref', 'media', 'assist'].includes(S.tab)) renderPanel(); }
   else timeline.updatePlayhead();
   if (what !== 'jobs') player.draw();
 });

@@ -21,28 +21,65 @@ export function setConfig(c) { fs.mkdirSync(DATA, { recursive: true }); fs.write
 
 // ---------- worker process ----------
 let worker = null, idleTimer = null, reqSeq = 0;
-const pending = new Map();
-let progressSink = null;
+const pending = new Map(); // id -> {res, rej, onProgress}
 function getWorker() {
   if (worker) return worker;
   worker = fork(path.join(import.meta.dirname, 'worker.mjs'), [], { env: { ...process.env, KLIP_DATA: DATA }, stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
   worker.stderr.on('data', () => {});
   worker.on('message', (m) => {
-    if (m.type === 'progress') progressSink?.(m);
-    else if (m.type === 'done' || m.type === 'error') { const p = pending.get(m.id); pending.delete(m.id); if (p) m.type === 'done' ? p.res(m.result) : p.rej(new Error(m.error)); }
+    const p = pending.get(m.id);
+    if (m.type === 'progress') p?.onProgress?.(m);
+    else if (m.type === 'done' || m.type === 'error') { pending.delete(m.id); if (p) m.type === 'done' ? p.res(m.result) : p.rej(new Error(m.error)); }
   });
   worker.on('exit', () => { worker = null; for (const p of pending.values()) p.rej(new Error('proses AI berhenti')); pending.clear(); });
   return worker;
 }
-function callWorker(task, args, job) {
+export function shutdownWorker() { clearTimeout(idleTimer); worker?.kill(); worker = null; }
+
+// job is optional (the assistant's quick embedding calls have none)
+export function callWorker(task, args, job) {
   clearTimeout(idleTimer);
   const w = getWorker(); const id = ++reqSeq;
-  progressSink = (m) => job.setProgress(m.p ?? job.progress, m.msg);
   const onAbort = () => { w.kill(); };
-  job.signal.addEventListener('abort', onAbort, { once: true });
-  return new Promise((res, rej) => { pending.set(id, { res, rej }); w.send({ id, task, args }); }).finally(() => {
-    job.signal.removeEventListener('abort', onAbort);
-    idleTimer = setTimeout(() => worker?.kill(), 10 * 60 * 1000); // free RAM after 10 idle minutes
+  job?.signal.addEventListener('abort', onAbort, { once: true });
+  return new Promise((res, rej) => {
+    pending.set(id, { res, rej, onProgress: job ? (m) => job.setProgress(m.p ?? job.progress, m.msg) : null });
+    w.send({ id, task, args });
+  }).finally(() => {
+    job?.signal.removeEventListener('abort', onAbort);
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => worker?.kill(), 15 * 60 * 1000); // free RAM after 15 idle minutes
+  });
+}
+
+// ---------- AI background removal ----------
+// Photo → PNG with alpha. Video → VP9 WebM with alpha (masks at reduced fps/size for speed).
+// quality: 'fast' (512px masks, 8 fps) | 'smooth' (768px, 15 fps) | 'best' (1024px, full fps)
+export function removeBgJob({ id, quality = 'fast', actor = 'user' }) {
+  const p = getProject();
+  return startJob({ kind: 'remove_bg', label: 'Hapus latar (AI)', actor, lane: 'ai' }, async (job) => {
+    const c = p.clips[id]; if (!c) throw new Error('pilih klip foto/video dulu');
+    const m = p.media[c.mediaId]; if (!m || m.type === 'audio') throw new Error('hapus latar hanya untuk foto atau video');
+    const dir = path.join(projectDir(p.id), 'media'); fs.mkdirSync(dir, { recursive: true });
+    const base = path.join(dir, path.parse(m.name).name + '_tanpa-latar_' + Date.now().toString(36));
+    lock(['c:' + id], job.id, 'local-ai', 'menghapus latar');
+    try {
+      let out, patch;
+      if (m.type === 'image' || c.kind === 'freeze') {
+        let input = m.path;
+        if (c.kind === 'freeze') { input = base + '_frame.png'; const { run, FFMPEG } = await import('../media.mjs'); await run(FFMPEG, ['-hide_banner', '-y', '-ss', String(c.in || 0), '-i', m.path, '-frames:v', '1', input]); }
+        out = (await callWorker('removeBgImage', { input, output: base + '.png', size: 1024 }, job)).output;
+        patch = { kind: 'image' };
+      } else {
+        const q = { fast: [8, 512], smooth: [15, 768], best: [Math.round(m.fps || 30), 1024] }[quality] || [8, 512];
+        const sp = c.speed || 1, from = c.in || 0, dur = Math.min(m.dur - from, c.dur * sp + 0.05);
+        out = (await callWorker('removeBgVideo', { ffmpeg: (await import('../media.mjs')).FFMPEG, input: m.path, output: base + '.webm', from, dur, w: m.w, h: m.h, fps: q[0], size: q[1], srcFps: Math.round(m.fps || 30) }, job)).output;
+        patch = { in: 0 };
+      }
+      const r = await applyBatch([{ op: 'import', path: out }, { op: 'set', id, mediaId: '$0', ...patch }], actor, { lockOwner: job.id, label: 'hapus latar' });
+      (await import('../exporter.mjs')).prepareMedia(r.results[0].id);
+      return { media: r.results[0].id, file: out };
+    } finally { unlock(job.id); }
   });
 }
 
@@ -118,7 +155,7 @@ export function subtitlesJob(opts = {}) {
     const from = opts.from || 0, to = opts.to ?? projectDuration(p);
     if (to - from < 0.3) throw new Error('timeline kosong');
     // 1. reserve + lock the subtitle track first so nobody writes into it meanwhile
-    const tr = await applyBatch([{ op: 'add_track', type: 'text', name: opts.name || 'Subtitle', subtitle: true, style: opts.style || { size: 0.055, y: 0.36, strokeW: 0.1 } }], 'local-ai', { label: 'track subtitle' });
+    const tr = await applyBatch([{ op: 'add_track', type: 'text', name: opts.name || 'Subtitle', subtitle: true, style: opts.style || { size: 0.055, y: 0.36, strokeW: 0.1 } }], actor, { label: 'track subtitle' });
     const tid = opts.track || tr.results[0].id;
     lock(['t:' + tid], job.id, 'local-ai', 'membuat subtitle');
     try {
@@ -138,7 +175,7 @@ export function subtitlesJob(opts = {}) {
         }
       }
       const items = lines.map((l) => ({ s: l.s, e: l.e, t: l.t, ...(l.w && opts.karaoke !== false ? { w: l.w } : {}) }));
-      const res = await applyBatch([{ op: 'add_subtitles', track: tid, items, replace: !!opts.track }], 'local-ai', { lockOwner: job.id, label: `subtitle (${items.length} baris)` });
+      const res = await applyBatch([{ op: 'add_subtitles', track: tid, items, replace: !!opts.track }], actor, { lockOwner: job.id, label: `subtitle (${items.length} baris)` });
       return { track: tid, lines: items.length, clips: res.results[0].ids.length, words: r.words };
     } finally { unlock(job.id); }
   });
@@ -153,7 +190,7 @@ export function translateTrackJob({ track, to, from: src = 'id', mode = 'replace
     try {
       const t = await callWorker('translate', translateJobArgs(clips.map((c) => c.text || ''), src, to), job);
       const ops = clips.map((c, i) => ({ op: 'set', id: c.id, text: mode === 'both' ? `${c.text}\n${t.texts[i]}` : t.texts[i], words: null }));
-      await applyBatch(ops, 'local-ai', { lockOwner: job.id, label: `terjemah ${clips.length} baris` });
+      await applyBatch(ops, actor, { lockOwner: job.id, label: `terjemah ${clips.length} baris` });
       return { lines: clips.length, engine: t.mode };
     } finally { unlock(job.id); }
   });
@@ -174,7 +211,7 @@ export function silenceCutJob({ id, noise = -35, min = 0.5, pad = 0.12, actor = 
     ranges.sort((x, y) => y[0] - x[0]); // cut from the end so earlier times stay valid
     if (!ranges.length) return { removed: 0 };
     const ops = ranges.map(([a, b]) => ({ op: 'cut_range', from: round3(a), to: round3(b), tracks: [c.trackId] }));
-    await applyBatch(ops, actor === 'mcp' ? 'mcp' : 'local-ai', { label: `hapus ${ranges.length} bagian hening` });
+    await applyBatch(ops, actor, { label: `hapus ${ranges.length} bagian hening` });
     return { removed: ranges.length, seconds: round3(ranges.reduce((s, [a, b]) => s + b - a, 0)) };
   });
 }
@@ -186,7 +223,7 @@ export function sceneSplitJob({ id, threshold = 0.3, actor = 'user' }) {
     const cuts = (await sceneCuts(m.path, threshold)).map((t) => c.start + (t - (c.in || 0)) / (c.speed || 1)).filter((t) => t > c.start + 0.1 && t < c.start + c.dur - 0.1);
     const ops = []; let cur = id;
     for (let i = 0; i < cuts.length; i++) ops.push({ op: 'split', id: i === 0 ? cur : `$${i - 1}`, at: round3(cuts[i]) });
-    if (ops.length) await applyBatch(ops, 'local-ai', { label: `split ${cuts.length} adegan` });
+    if (ops.length) await applyBatch(ops, actor, { label: `split ${cuts.length} adegan` });
     return { cuts: cuts.length };
   });
 }
@@ -197,7 +234,7 @@ export function beatJob({ id, actor = 'user' }) {
     const c = p.clips[id]; if (!c) throw new Error('klip tidak ada'); const m = p.media[c.mediaId];
     const b = await beats(m.path, { from: c.in || 0, dur: c.dur * (c.speed || 1) });
     const ts = b.beats.map((t) => round3(c.start + (t - (c.in || 0)) / (c.speed || 1)));
-    await applyBatch([{ op: 'marker', ts, label: 'beat' }], 'local-ai', { label: `${ts.length} marker beat` });
+    await applyBatch([{ op: 'marker', ts, label: 'beat' }], actor, { label: `${ts.length} marker beat` });
     return { beats: ts.length, bpm: b.bpm };
   });
 }
@@ -304,7 +341,7 @@ export function applyRefJob(opts) {
       for (const o of vi) o.muted = true;
     }
     if (ref.beats?.length) ops.push({ op: 'marker', ts: ref.beats.slice(0, 400), label: 'beat ref' });
-    await applyBatch(ops, actor === 'mcp' ? 'mcp' : 'local-ai', { label: 'gaya referensi diterapkan' });
+    await applyBatch(ops, actor, { label: 'gaya referensi diterapkan' });
     return { shots: ref.shots.length, matched, media: ids.length, size: `${ref.w}x${ref.h}`, note: 'Teks/overlay di referensi tidak terdeteksi otomatis; tambahkan lewat Claude (MCP) setelah melihat contact sheet.' };
   });
 }

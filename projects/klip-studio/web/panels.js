@@ -1,6 +1,6 @@
 // Left panels: media library, text, effects, filters, transitions, AI, assistant, reference.
 import { S, h, $, api, ops, opsSafe, toast, runAI, selClips, watchJob, modal, refresh } from './app.js';
-import { FILTERS, EFFECTS, TRANSITIONS, LANGS, fmtTime, ANIMS } from '/shared/core.mjs';
+import { FILTERS, EFFECTS, TRANSITIONS, LANGS, fmtTime, ANIMS, TEXT_ANIMS } from '/shared/core.mjs';
 
 export const TABS = [['media', '🎞', 'Media'], ['audio', '♪', 'Audio'], ['text', 'T', 'Teks'], ['effects', '✨', 'Efek'], ['filters', '🎨', 'Filter'], ['trans', '⋈', 'Transisi'], ['ai', '💬', 'Subtitle AI'], ['assist', '🤖', 'Asisten'], ['ref', '🎯', 'Referensi']];
 
@@ -49,6 +49,16 @@ const TEXT_PRESETS = [
   ['Label putih', { text: 'Label', size: 0.05, color: '#111111', bg: '#ffffff', bgOpacity: 1, strokeW: 0, bold: true }],
 ];
 
+// Tile with a looping demo clip rendered by the real export engine (loads when visible).
+const demoObs = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { const v = e.target; if (!v.src) { v.src = v.dataset.src; v.play().catch(() => {}); } demoObs.unobserve(v); } }, { rootMargin: '200px' });
+function demoTile(kind, type, label, onclick, extra = {}) {
+  const v = h('video', { muted: true, loop: true, playsInline: true, autoplay: true, preload: 'none', style: { width: '100%', height: '58px', objectFit: 'cover', display: 'block', background: '#000' } });
+  v.dataset.src = `/api/demo?kind=${kind}&type=${encodeURIComponent(type)}`;
+  v.muted = true; demoObs.observe(v);
+  v.addEventListener('canplay', () => v.play().catch(() => {}), { once: true });
+  return h('div', { class: 'tile', title: extra.title || `${label} — contoh asli hasil render. Klik untuk menerapkan.`, onclick, oncontextmenu: extra.oncontextmenu }, v, h('div', { class: 'nm' }, label));
+}
+
 function applyToSel(build, label) {
   const sel = selClips().filter((c) => c.kind !== 'audio' && c.kind !== 'text');
   if (!sel.length) return toast('Pilih klip video/gambar dulu (atau Shift+klik untuk banyak).', true);
@@ -85,26 +95,28 @@ const panels = {
     return [h('h3', {}, 'Teks'), h('div', { class: 'grid' }, TEXT_PRESETS.map(([n, o]) => h('div', { class: 'tile', draggable: true, ondragstart: (e) => e.dataTransfer.setData('klip/text', JSON.stringify(o)), onclick: () => opsSafe([{ op: 'add_text', ...o, start: S.playhead, dur: 3 }]) },
       h('div', { class: 'th', style: { background: '#222', color: o.color || '#fff', fontFamily: o.font || 'Arial', fontWeight: 700, fontSize: '14px' } }, n.split(' ')[0]), h('div', { class: 'nm' }, n)))),
     h('p', { class: 'muted small' }, 'Klik untuk menambah di playhead atau seret ke track. Edit isi, font, warna dan animasi di panel kanan.'),
+    h('h4', {}, 'Animasi teks (klik = terapkan ke teks terpilih)'),
+    h('div', { class: 'grid' }, TEXT_ANIMS.map((a) => demoTile('textanim', a, a, () => { const l = selClips().filter((c) => c.kind === 'text'); if (!l.length) return toast('Pilih klip teks dulu', true); opsSafe(l.map((c) => ({ op: 'set', id: c.id, textAnimIn: { type: a, dur: a === 'typewriter' ? 1.2 : 0.5 } }))); }))),
     h('h4', {}, 'Impor subtitle (.srt)'), h('input', { type: 'file', accept: '.srt,.vtt', onchange: async (e) => { const f = e.target.files[0]; if (!f) return; const items = parseSrt(await f.text()); if (items.length) opsSafe([{ op: 'add_subtitles', items, track: 'new', name: f.name }]); } }),
     h('h4', {}, 'Ekspor subtitle'), h('button', { onclick: exportSrt }, '⬇ .srt dari track subtitle')];
   },
   effects() {
-    return [h('h3', {}, 'Efek'), h('p', { class: 'muted small' }, 'Pilih klip lalu klik efek. Atur intensitas di panel kanan → Efek.'),
-      h('div', { class: 'grid' }, Object.entries(EFFECTS).map(([k, l]) => h('div', { class: 'tile', onclick: () => applyToSel((c) => ({ effects: [...(c.effects || []).filter((e) => e.type !== k), { type: k, intensity: 0.5 }] }), 'efek ' + k) }, h('div', { class: 'th' }, '✨'), h('div', { class: 'nm' }, l)))),
-      h('h4', {}, 'Animasi klip'), h('div', { class: 'chips' }, ANIMS.map((a) => h('span', { class: 'chip', onclick: () => applyToSel(() => ({ animIn: { type: a, dur: 0.5 } }), 'animasi') }, '⇢ ' + a)))];
+    return [h('h3', {}, 'Efek'), h('p', { class: 'muted small' }, 'Setiap kotak memutar contoh hasil aslinya. Pilih klip lalu klik efek; atur intensitas di panel kanan → Efek.'),
+      h('div', { class: 'grid' }, Object.entries(EFFECTS).map(([k, l]) => demoTile('effect', k, l, () => applyToSel((c) => ({ effects: [...(c.effects || []).filter((e) => e.type !== k), { type: k, intensity: 0.5 }] }), 'efek ' + k)))),
+      h('h4', {}, 'Animasi masuk'), h('div', { class: 'grid' }, ANIMS.map((a) => demoTile('anim', a, a, () => applyToSel(() => ({ animIn: { type: a, dur: 0.5 } }), 'animasi masuk')))),
+      h('h4', {}, 'Animasi keluar'), h('div', { class: 'grid' }, ANIMS.map((a) => demoTile('animout', a, a, () => applyToSel(() => ({ animOut: { type: a, dur: 0.5 } }), 'animasi keluar'))))];
   },
   filters() {
     return [h('h3', {}, 'Filter'), h('p', { class: 'muted small' }, 'Diterapkan ke klip terpilih. Tanpa pilihan: klik kanan tile = semua klip.'),
-      h('div', { class: 'grid' }, Object.entries(FILTERS).map(([k, f]) => h('div', { class: 'tile', onclick: () => applyToSel(() => ({ filter: { name: k, intensity: 1 } }), 'filter'),
-        oncontextmenu: (e) => { e.preventDefault(); opsSafe(Object.values(S.p.clips).filter((c) => ['video', 'image', 'freeze'].includes(c.kind)).map((c) => ({ op: 'set', id: c.id, filter: { name: k, intensity: 1 } }))); } },
-      h('div', { class: 'th', style: { background: `linear-gradient(135deg,#e8a04a,#3a6fb0)`, filter: cssOf(f) } }), h('div', { class: 'nm' }, f.label)))),
+      h('div', { class: 'grid' }, Object.entries(FILTERS).map(([k, f]) => demoTile('filter', k, f.label, () => applyToSel(() => ({ filter: { name: k, intensity: 1 } }), 'filter'),
+        { oncontextmenu: (e) => { e.preventDefault(); opsSafe(Object.values(S.p.clips).filter((c) => ['video', 'image', 'freeze'].includes(c.kind)).map((c) => ({ op: 'set', id: c.id, filter: { name: k, intensity: 1 } }))); } }))),
       h('button', { onclick: () => applyToSel(() => ({ filter: null }), 'hapus filter') }, 'Hapus filter')];
   },
   trans() {
     const sel = selClips()[0];
-    return [h('h3', {}, 'Transisi'), h('p', { class: 'muted small' }, 'Transisi berlaku pada sambungan antar klip yang bersentuhan di track yang sama. Pilih klip kanan dari sambungan, atau terapkan ke semua.'),
-      h('div', { class: 'grid' }, TRANSITIONS.map((t) => h('div', { class: 'tile', onclick: () => { if (sel) opsSafe([{ op: 'set', id: sel.id, transition: { type: t, dur: 0.5 } }]); else toast('Pilih klip (sisi kanan sambungan)', true); },
-        oncontextmenu: (e) => { e.preventDefault(); allTrans(t); } }, h('div', { class: 'th' }, '⋈'), h('div', { class: 'nm' }, t)))),
+    return [h('h3', {}, 'Transisi'), h('p', { class: 'muted small' }, 'Setiap kotak memutar contoh asli: gambar A berganti ke gambar B. Transisi berlaku di sambungan dua klip yang bersentuhan di track yang sama. Pilih klip kanan dari sambungan lalu klik, atau klik kanan = semua sambungan.'),
+      h('div', { class: 'grid' }, TRANSITIONS.map((t) => demoTile('transition', t, t, () => { if (sel) opsSafe([{ op: 'set', id: sel.id, transition: { type: t, dur: 0.5 } }]); else toast('Pilih klip (sisi kanan sambungan), atau klik kanan untuk semua sambungan', true); },
+        { oncontextmenu: (e) => { e.preventDefault(); allTrans(t); } }))),
       h('div', { class: 'row' }, h('button', { onclick: () => allTrans('fade') }, 'Fade di semua sambungan'), h('button', { onclick: () => allTrans(null) }, 'Hapus semua')),
       h('p', { class: 'muted small' }, 'Klik kanan tile = terapkan ke semua sambungan track utama.')];
   },
@@ -126,17 +138,30 @@ const panels = {
   },
   assist() {
     const inp = h('textarea', { rows: 2, placeholder: 'mis. "buat subtitle bahasa indonesia terjemahkan ke inggris", "hapus bagian hening", "rasio 9:16", "export 1080p 60fps"' });
-    const send = async () => {
-      const text = inp.value.trim(); if (!text) return; inp.value = '';
-      S.chat.push({ me: true, text }); renderPanel(true);
-      try { const r = await api('POST', '/api/assistant', { text, selection: [...S.sel], playhead: S.playhead }); S.chat.push({ text: r.reply }); }
-      catch (e) { S.chat.push({ text: 'Gagal: ' + e.message }); }
-      renderPanel(true);
+    const send = async (preset) => {
+      const text = (typeof preset === 'string' ? preset : inp.value).trim(); if (!text) return; inp.value = '';
+      S.chat.push({ me: true, text }); const pend = { thinking: ['Membaca permintaan…'], pending: true }; S.chat.push(pend); renderPanel(true);
+      try { const r = await api('POST', '/api/assistant', { text, selection: [...S.sel], playhead: S.playhead }); Object.assign(pend, { text: r.reply, thinking: r.thinking, jobs: r.jobs, suggest: r.suggest, pending: false, fresh: true }); }
+      catch (e) { Object.assign(pend, { text: 'Gagal: ' + e.message, pending: false }); }
+      renderPanel(true); pend.fresh = false;
+      setTimeout(() => $('#panel .chat')?.lastElementChild?.scrollIntoView({ block: 'end' }), 50);
     };
     inp.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
-    return [h('h3', {}, 'Asisten edit (lokal)'), h('p', { class: 'muted small' }, 'Asisten ringan: perintah langsung dijalankan tanpa menunggu model bahasa. Untuk permintaan bebas & meniru gaya detail, minta Claude (MCP).'),
-      h('div', { class: 'chat' }, (S.chat.length ? S.chat : [{ text: 'Contoh perintah:\n• ' + S.help.join('\n• ') }]).slice(-30).map((m) => h('div', { class: 'm' + (m.me ? ' me' : '') }, m.text))),
-      inp, h('div', { class: 'row' }, h('div', { class: 'grow' }), h('button', { class: 'primary', onclick: send }, 'Kirim'))];
+    const msg = (m) => {
+      if (m.me) return h('div', { class: 'm me' }, m.text);
+      const box = h('div', { class: 'm ai' });
+      if (m.thinking?.length) box.append(h('details', { class: 'think', open: m.pending || m.fresh || undefined },
+        h('summary', {}, m.pending ? '🧠 Berpikir…' : `🧠 Proses berpikir (${m.thinking.length} langkah)`),
+        h('ol', {}, m.thinking.map((t, i) => h('li', { style: m.fresh ? { animationDelay: i * 0.12 + 's' } : {} }, t)))));
+      if (m.text) box.append(h('div', { class: 'ans', style: m.fresh ? { animationDelay: (m.thinking?.length || 0) * 0.12 + 's' } : {} }, m.text));
+      for (const id of m.jobs || []) { const j = S.jobs[id]; if (j) watchJobInline(j, box); }
+      if (m.suggest?.length) box.append(h('div', { class: 'chips', style: { marginTop: '6px' } }, m.suggest.map((x) => h('span', { class: 'chip', title: x.text, onclick: () => send(x.text) }, x.label))));
+      return box;
+    };
+    const intro = { text: 'Halo! Tulis permintaan dengan bahasa biasa, satu atau beberapa langkah sekaligus (pakai "lalu"). Aku tunjukkan cara aku memahaminya, dan kalau ragu aku tanya balik.\nContoh:\n• ' + S.help.slice(0, 10).join('\n• ') };
+    return [h('h3', {}, 'Asisten edit (lokal)'), h('p', { class: 'muted small' }, 'Memahami kalimat bebas dengan model makna multibahasa kecil di CPU (± 50 ms), menampilkan proses berpikirnya, lalu menjalankan edit lewat antrean yang sama. Untuk permintaan yang sangat bebas/kreatif, minta Claude lewat MCP.'),
+      h('div', { class: 'chat' }, (S.chat.length ? S.chat : [intro]).slice(-30).map(msg)),
+      inp, h('div', { class: 'row' }, h('button', { class: 'ghost small', onclick: () => { S.chat = []; renderPanel(true); } }, 'Bersihkan'), h('div', { class: 'grow' }), h('button', { class: 'primary', onclick: send }, 'Kirim'))];
   },
   ref() {
     const path = h('input', { type: 'text', placeholder: 'path video referensi, mis. D:\\ref\\contoh.mp4', style: { flex: 1 } });

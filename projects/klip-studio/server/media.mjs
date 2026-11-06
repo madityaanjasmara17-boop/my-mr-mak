@@ -67,6 +67,7 @@ export async function probeMedia(file) {
     if (type === 'video') m.fps = d ? Math.round((n / d) * 100) / 100 : 30;
     m.vcodec = v.codec_name;
     if (/\.gif$/i.test(file)) m.gif = true;
+    if (String(v.tags?.alpha_mode ?? v.tags?.ALPHA_MODE ?? '') === '1') m.alpha = true; // VP9/VP8 with transparency
   }
   if (a) { m.audio = true; m.acodec = a.codec_name; }
   return m;
@@ -74,7 +75,7 @@ export async function probeMedia(file) {
 
 const BROWSER_OK = new Set(['h264', 'vp8', 'vp9', 'av1']);
 export function needsProxy(m) {
-  return m.type === 'video' && !m.gif && (m.w * m.h > 1280 * 720 * 1.1 || !BROWSER_OK.has(m.vcodec));
+  return m.type === 'video' && !m.gif && !m.alpha && (m.w * m.h > 1280 * 720 * 1.1 || !BROWSER_OK.has(m.vcodec));
 }
 
 export async function makeThumbs(m) {

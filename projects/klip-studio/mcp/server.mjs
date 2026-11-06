@@ -55,6 +55,7 @@ teks: text font size(fraksi tinggi kanvas) color bold italic underline strokeCol
 track: muted hidden locked volume style(default teks untuk semua klip di track, mis. subtitle) main`,
   ai: `klip_ai task:
 subtitles {lang:'auto'|'id'|'en'…, translate?:'en'|'id'|…, mode:'replace'|'both', model?:'tiny'|'base'|'small', from?, to?, karaoke?}
+remove_bg {id, quality:'fast'|'smooth'|'best'} (foto→PNG transparan, video→WebM transparan; klip diganti otomatis)
 translate {track, to, from, mode}   silence {id, noise?:-35, min?:0.5}   scenes {id, threshold?:0.3}   beats {id}
 analyze_ref {path, transcribe?} → shots[{s,e,d,y,sat,u,v,lo,hi}], cuts, black(fade), bpm, beats, sheet (lihat dg klip_view)
 apply_ref {ref, media?:[ids], useRefAudio?, colour?, replace?}   compare_ref {ref} → score_style, score_pixels_ssim, cuts/color/duration, missingCuts, extraCuts, sheet
@@ -67,7 +68,7 @@ const TOOLS = [
   { name: 'klip_edit', description: 'Terapkan op edit (atomik). Lihat klip_help topic ops/fields.', inputSchema: { type: 'object', properties: { ops: { type: 'array', items: { type: 'object' } }, baseRev: { type: 'number' }, force: { type: 'boolean' } }, required: ['ops'] } },
   { name: 'klip_frame', description: 'Render frame akurat (sama dengan export) di waktu t; times untuk beberapa frame.', inputSchema: { type: 'object', properties: { t: { type: 'number' }, times: { type: 'array', items: { type: 'number' } }, w: { type: 'number', description: 'lebar px, default 480' } } } },
   { name: 'klip_export', description: 'Export video. res: original|2160|1440|1080|720|480|360; format: mp4|hevc|webm|mov|gif|mp3|wav|m4a; quality: low|medium|high|max.', inputSchema: { type: 'object', properties: { res: {}, fps: { type: 'number' }, format: { type: 'string' }, quality: { type: 'string' }, bitrate: { type: 'number' }, encoder: { type: 'string' }, out: { type: 'string' }, from: { type: 'number' }, to: { type: 'number' }, wait: { type: 'boolean' } } } },
-  { name: 'klip_ai', description: 'Jalankan AI lokal: subtitles, translate, silence, scenes, beats, analyze_ref, apply_ref, compare_ref. Lihat klip_help topic ai.', inputSchema: { type: 'object', properties: { task: { type: 'string' }, args: { type: 'object' }, wait: { type: 'boolean', description: 'default true' } }, required: ['task'] } },
+  { name: 'klip_ai', description: 'Jalankan AI lokal: subtitles, translate, remove_bg, silence, scenes, beats, analyze_ref, apply_ref, compare_ref. Lihat klip_help topic ai.', inputSchema: { type: 'object', properties: { task: { type: 'string' }, args: { type: 'object' }, wait: { type: 'boolean', description: 'default true' } }, required: ['task'] } },
   { name: 'klip_view', description: 'Lihat gambar lokal (contact sheet referensi/perbandingan).', inputSchema: { type: 'object', properties: { path: { type: 'string' } }, required: ['path'] } },
   { name: 'klip_jobs', description: 'Daftar job / tunggu (wait detik) / batalkan job.', inputSchema: { type: 'object', properties: { id: { type: 'string' }, wait: { type: 'number' }, cancel: { type: 'boolean' } } } },
   { name: 'klip_project', description: 'Proyek: list | new {name} | open {id}.', inputSchema: { type: 'object', properties: { action: { type: 'string' }, name: { type: 'string' }, id: { type: 'string' } }, required: ['action'] } },

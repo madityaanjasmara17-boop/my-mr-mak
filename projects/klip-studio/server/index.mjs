@@ -9,7 +9,8 @@ import { derived, CACHE } from './media.mjs';
 import { exportJob, prepareMedia } from './exporter.mjs';
 import { summary } from './summary.mjs';
 import * as ai from './ai/index.mjs';
-import { runCommand, HELP } from './ai/assistant.mjs';
+import { runCommand, HELP, warmup } from './ai/assistant.mjs';
+import { demoFile } from './demo.mjs';
 
 const PORT = Number(process.env.KLIP_PORT || 5177);
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -62,7 +63,7 @@ async function applyOps(ops, actor, opts) {
 
 const AI_TASKS = {
   subtitles: ai.subtitlesJob, translate: ai.translateTrackJob, silence: ai.silenceCutJob, scenes: ai.sceneSplitJob,
-  beats: ai.beatJob, analyze_ref: ai.analyzeRefJob, apply_ref: ai.applyRefJob, compare_ref: ai.compareRefJob,
+  beats: ai.beatJob, remove_bg: ai.removeBgJob, analyze_ref: ai.analyzeRefJob, apply_ref: ai.applyRefJob, compare_ref: ai.compareRefJob,
 };
 
 const routes = {
@@ -109,6 +110,7 @@ const server = http.createServer(async (req, res) => {
       const img = await renderFrame(store.getProject(), Number(q.t || 0), { width: Number(q.w || 640), format: q.f === 'png' ? 'png' : 'jpg' });
       res.writeHead(200, { 'content-type': q.f === 'png' ? 'image/png' : 'image/jpeg', 'cache-control': 'no-store' }); return res.end(img);
     }
+    if (key === 'GET /api/demo') { res.setHeader('cache-control', 'max-age=86400'); return sendFile(req, res, await demoFile(q.kind, q.type)); }
     if (key === 'POST /api/upload') { // raw body, ?name=file.mp4
       const dir = path.join(store.projectDir(store.getProject().id), 'media'); fs.mkdirSync(dir, { recursive: true });
       const name = path.basename(q.name || 'file').replace(/[<>:"|?*]/g, '_');
@@ -143,6 +145,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`Klip Studio → http://127.0.0.1:${PORT}`);
+  setTimeout(warmup, 1500); // load the assistant's small meaning model in the background
 });
 setInterval(() => broadcast('ping', { t: Date.now() }), 25000);
 process.on('SIGINT', () => { store.saveNow(); process.exit(0); });

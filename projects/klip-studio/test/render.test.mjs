@@ -1,14 +1,15 @@
 // Run: npm test   (uses its own data folder, renders with the bundled FFmpeg)
-import test from 'node:test';
+import test, { after } from 'node:test';
 import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
 process.env.KLIP_DATA = path.join(import.meta.dirname, '..', 'data-test');
-fs.rmSync(process.env.KLIP_DATA, { recursive: true, force: true });
+fs.rmSync(path.join(process.env.KLIP_DATA, 'projects'), { recursive: true, force: true }); // keep downloaded models
 const store = await import('../server/store.mjs');
 const { renderFrame, exportVideo } = await import('../server/render.mjs');
 const { summary } = await import('../server/summary.mjs');
-const { guessLang } = await import('../server/ai/index.mjs');
+const { guessLang, shutdownWorker } = await import('../server/ai/index.mjs');
+after(() => shutdownWorker());
 const M = (f) => path.join(import.meta.dirname, 'media', f);
 const OUT = path.join(import.meta.dirname, 'out'); fs.mkdirSync(OUT, { recursive: true });
 
@@ -47,6 +48,26 @@ test('edit, render frames, export, per-actor undo, locks, conflicts', async () =
   const before = JSON.stringify(p.clips);
   await assert.rejects(store.applyBatch([{ op: 'set', id: cid, opacity: 0.3 }, { op: 'delete', id: 'nope' }], 'mcp'));
   assert.equal(JSON.stringify(p.clips), before);
+});
+
+test('assistant understands free text and never deletes on "hapus background"', async () => {
+  const { runCommand } = await import('../server/ai/assistant.mjs');
+  const p = store.getProject();
+  const r = await store.applyBatch([{ op: 'add_clip', media: Object.values(p.media).find((m) => m.type === 'image').id, start: 30, dur: 2 }], 'user');
+  const id = r.results[0].id;
+  const t = await runCommand('buatkan teks halo', { selection: [], playhead: 31 });
+  assert.ok(Object.values(p.clips).some((c) => c.text === 'halo'), t.reply);
+  assert.ok(t.thinking.length >= 3);
+  const before = Object.keys(p.clips).length;
+  const b = await runCommand('hapus background pada foto yg saya klik', { selection: [id], playhead: 31 });
+  assert.ok(p.clips[id], 'clip must not be deleted');
+  assert.equal(Object.keys(p.clips).length, before);
+  assert.ok(b.job, 'starts a background-removal job');
+  const { cancelJob } = await import('../server/jobs.mjs'); cancelJob(b.job);
+  const two = await runCommand('kasih filter vintage lalu kecepatan 2x', { selection: [], playhead: 0 });
+  assert.match(two.thinking.join(' '), /2 langkah/);
+  const unsure = await runCommand('xyz qwe', { selection: [], playhead: 0 });
+  assert.ok(unsure.suggest?.length, 'asks back with suggestions');
 });
 
 test('language guess', () => {

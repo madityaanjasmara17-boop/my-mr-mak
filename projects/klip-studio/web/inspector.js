@@ -80,6 +80,12 @@ const sections = {
       c.kind !== 'text' ? [select('Isi kanvas', 'fit', [['contain', 'Pas (contain)'], ['cover', 'Penuh (cover)'], ['fill', 'Regang (fill)']]),
         h('div', { class: 'row' }, check('Balik horizontal', 'flipH'), check('Balik vertikal', 'flipV')),
         h('h4', {}, 'Crop'), slider('Kiri', 'crop.l', 0, 0.9, 0.005), slider('Kanan', 'crop.r', 0, 0.9, 0.005), slider('Atas', 'crop.t', 0, 0.9, 0.005), slider('Bawah', 'crop.b', 0, 0.9, 0.005),
+        c.kind !== 'color' ? [h('h4', {}, 'Hapus latar (AI)'), (() => {
+          const q = h('select', {}, [['fast', 'Cepat'], ['smooth', 'Halus'], ['best', 'Terbaik (lambat)']].map(([k, l]) => h('option', { value: k }, l)));
+          const isVid = S.p.media[c.mediaId]?.type === 'video' && c.kind === 'video';
+          return h('div', {}, h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => runAI('remove_bg', { id: c.id, quality: q.value }) }, '✂ Hapus latar'), isVid ? q : null),
+            h('p', { class: 'muted small' }, isVid ? 'Video: masker dibuat per frame lalu disimpan sebagai WebM transparan (mode Cepat ±1–2 dtk per frame masker, 8 masker/dtk).' : 'Foto: objek dipisahkan dari latar (±5 dtk), hasilnya PNG transparan. Klip diganti otomatis; undo untuk kembali.'));
+        })()] : null,
         h('h4', {}, 'Latar kanvas'), slider('Latar blur', 'bgBlur', 0, 1, 0.01),
         c.kind === 'color' ? color('Warna', 'color') : null] : null,
       h('h4', {}, 'Waktu'), slider('Mulai', 'start', 0, 3600, 0.01), slider('Durasi', 'dur', 0.05, Math.max(30, c.dur * 2), 0.01),

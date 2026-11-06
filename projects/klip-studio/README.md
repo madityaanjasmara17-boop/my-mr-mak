@@ -12,7 +12,7 @@ npm install        # sekali saja (FFmpeg ikut terpasang)
 npm start          # buka http://127.0.0.1:5177
 ```
 
-Atau klik ganda `Start Klip Studio.cmd`. Data proyek, cache, model AI dan hasil ekspor ada di
+Atau klik ikon **Klip Studio** di Desktop (atau `Start Klip Studio.cmd`). Data proyek, cache, model AI dan hasil ekspor ada di
 `data/` (tidak masuk git).
 
 ## Fitur
@@ -35,6 +35,7 @@ Atau klik ganda `Start Klip Studio.cmd`. Data proyek, cache, model AI dan hasil 
 - **Kanvas**: rasio Asli/16:9/9:16/1:1/4:3/3:4/4:5/21:9/2.35:1, FPS 24–60, warna latar.
 - **Ekspor**: Asli, 4K, 2K, 1080p, 720p, 480p, 360p · MP4 H.264, HEVC, WebM VP9, MOV ProRes,
   GIF, MP3/WAV/M4A · kualitas, bitrate, encoder CPU / Intel QSV / NVENC / AMF.
+- **Contoh bergerak**: setiap transisi, animasi, efek, filter dan animasi teks di panel memutar contoh asli yang dirender mesin ekspor.
 - **Tampilan** gelap, cerah, atau ikuti sistem. Undo/redo, pintasan keyboard, autosave.
 
 Preview di browser dibuat cepat; centang **Akurat** untuk melihat frame persis seperti hasil
@@ -48,7 +49,8 @@ ekspor (dirender FFmpeg).
 | Terjemahan otomatis / dua bahasa | OPUS-MT per pasangan bahasa, cadangan NLLB-200 (28 bahasa di UI) |
 | Hapus hening, potong per adegan, beat | Analisis FFmpeg |
 | Tiru referensi | Potongan adegan, durasi shot, rasio, fps, fade, beat; tiap shot dicocokkan ke momen yang sama di footage-mu (sidik jari frame) lalu warna disamakan dengan matriks RGB; skor kemiripan |
-| Asisten | Perintah singkat bahasa Indonesia/Inggris langsung dijalankan (tanpa model bahasa) |
+| Hapus latar | RMBG-1.4: foto → PNG transparan (±5 dtk), video → WebM transparan (masker per frame; Cepat/Halus/Terbaik) |
+| Asisten | Kalimat bebas Indonesia/Inggris dipahami dengan model makna multibahasa kecil (multilingual-e5-small, ±50 ms), menampilkan proses berpikirnya, bisa beberapa langkah ("… lalu …"), dan bertanya balik bila ragu |
 
 Uji nyata: audio 16 dtk → subtitle + terjemahan dalam ~13 dtk di CPU (model sudah terunduh).
 Referensi buatan dari footage yang sama → potongan 100%, skor gaya 97,9%, SSIM piksel ~92%.

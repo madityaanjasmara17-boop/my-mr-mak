@@ -151,3 +151,9 @@ body > #splitbar { cursor: ns-resize; background: var(--bg2); border-top: 1px so
 .menu { position: fixed; background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); padding: 4px; z-index: 70; min-width: 180px; }
 .menu button { display: block; width: 100%; text-align: left; background: transparent; border: 0; padding: 6px 10px; }
 .menu button:hover { background: var(--bg3); }
+.chat .m.ai { background: var(--bg3); }
+.think { margin-bottom: 6px; font-size: 11.5px; color: var(--fg2); }
+.think summary { cursor: pointer; user-select: none; color: var(--acc); }
+.think ol { margin: 4px 0 0; padding-left: 18px; }
+.think li, .chat .ans { animation: fadein .35s both; }
+@keyframes fadein { from { opacity: 0; transform: translateY(3px); } }

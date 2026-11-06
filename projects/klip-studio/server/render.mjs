@@ -292,7 +292,7 @@ export function buildGraph(p, opts) {
       const k = addInput(['-loop', '1', '-framerate', String(FPS), '-t', f6(len + 0.1), '-i', m.path]);
       src = `${k}:v`; chain.push(`fps=${FPS}`, `trim=duration=${f6(len)}`, 'setpts=PTS-STARTPTS');
     } else if (c.kind === 'freeze') {
-      const k = addInput(['-ss', f6(Math.max(0, Math.min(c.in, m.dur - 0.05))), '-i', m.path]);
+      const k = addInput([...(m.alpha ? ['-c:v', 'libvpx-vp9'] : []), '-ss', f6(Math.max(0, Math.min(c.in, m.dur - 0.05))), '-i', m.path]);
       src = `${k}:v`; chain.push('trim=end_frame=1', 'setpts=PTS-STARTPTS', `tpad=stop_mode=clone:stop_duration=${f6(len + 0.1)}`, `fps=${FPS}`, `trim=duration=${f6(len)}`, 'setpts=PTS-STARTPTS');
     } else {
       let s0, s1;
@@ -300,7 +300,7 @@ export function buildGraph(p, opts) {
       const pre = c.reverse ? Math.max(0, s1 - m.dur) / sp : Math.max(0, -s0) / sp;
       const ss = Math.max(0, s0), tt = Math.max(0.05, Math.min(m.dur, s1) - ss);
       const loop = c.loop || m.gif;
-      const k = addInput([...(loop ? ['-stream_loop', '-1'] : []), '-ss', f6(loop ? 0 : ss), '-t', f6(loop ? len * sp + 0.1 : tt + 0.05), '-i', m.path]);
+      const k = addInput([...(m.alpha ? ['-c:v', 'libvpx-vp9'] : []), ...(loop ? ['-stream_loop', '-1'] : []), '-ss', f6(loop ? 0 : ss), '-t', f6(loop ? len * sp + 0.1 : tt + 0.05), '-i', m.path]);
       src = `${k}:v`;
       chain.push('setpts=PTS-STARTPTS');
       if (c.reverse) chain.push('reverse');
