@@ -66,6 +66,14 @@ test('assistant understands free text and never deletes on "hapus background"', 
   const { cancelJob } = await import('../server/jobs.mjs'); cancelJob(b.job);
   const two = await runCommand('kasih filter vintage lalu kecepatan 2x', { selection: [], playhead: 0 });
   assert.match(two.thinking.join(' '), /2 langkah/);
+  await runCommand('panjangkan foto ini ke satumenit', { selection: [id], playhead: 31 });
+  assert.equal(p.clips[id].dur, 60);
+  // media added at a busy time stacks on an overlay track; deleting it removes the empty track
+  const v = Object.values(p.media).find((m) => m.type === 'video').id;
+  const st = await store.applyBatch([{ op: 'add_clip', media: v, start: 0.5 }], 'user');
+  const tr = st.results[0].track; assert.notEqual(tr, p.tracks.find((t) => t.main).id);
+  await store.applyBatch([{ op: 'delete', id: st.results[0].id }], 'user');
+  assert.ok(!p.tracks.some((t) => t.id === tr), 'empty overlay track removed');
   const unsure = await runCommand('xyz qwe', { selection: [], playhead: 0 });
   assert.ok(unsure.suggest?.length, 'asks back with suggestions');
 });

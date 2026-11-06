@@ -28,7 +28,9 @@ function addTrack(ctx, type, name, index, extra = {}) {
   if (index == null) {
     // visual tracks above existing visual tracks, audio at the end
     if (type === 'audio') p.tracks.push(t);
-    else { const lastVis = p.tracks.map((x) => x.type !== 'audio').lastIndexOf(true); p.tracks.splice(lastVis + 1, 0, t); }
+    else if (type === 'video') { // overlays go above the other video tracks but stay under text
+      const lastVid = p.tracks.map((x) => x.type === 'video').lastIndexOf(true); p.tracks.splice(lastVid + 1, 0, t);
+    } else { const lastVis = p.tracks.map((x) => x.type !== 'audio').lastIndexOf(true); p.tracks.splice(lastVis + 1, 0, t); }
   } else p.tracks.splice(index, 0, t);
   return t;
 }
@@ -123,6 +125,17 @@ function splitClip(ctx, id, at) {
   return b.id;
 }
 
+// Remove a track that has just become empty (like CapCut). The main video track
+// and the last audio track stay; a track locked by a running job is left alone.
+function pruneIfEmpty(ctx, tid) {
+  const p = ctx.p, t = p.tracks.find((x) => x.id === tid);
+  if (!t || t.main || clipsOn(p, tid).length) return;
+  if (t.type === 'audio' && p.tracks.filter((x) => x.type === 'audio').length === 1) return;
+  try { ctx.checkTrack(tid); } catch { return; }
+  ctx.touch('tracks'); p.tracks = p.tracks.filter((x) => x.id !== tid);
+}
+const isMain = (ctx, tid) => !!ctx.p.tracks.find((x) => x.id === tid)?.main;
+
 function rippleClose(ctx, tid, from, amount) {
   for (const o of clipsOn(ctx.p, tid)) if (o.start >= from - EPS) ctx.clip(o.id).start = round3(Math.max(0, o.start - amount));
 }
@@ -206,9 +219,10 @@ export const OPS = {
       if (m && m.type !== 'image' && c.kind !== 'freeze' && !c.loop && c.in + c.dur * (c.speed || 1) > m.dur + 0.05)
         c.dur = round3((m.dur - c.in) / (c.speed || 1));
       if ((c.start !== before.start || c.dur !== before.dur) && overlaps(ctx.p, c.trackId, c.start, c.dur, c.id)) {
-        if (a.ripple) rippleClose(ctx, c.trackId, before.start + before.dur, before.dur - c.dur);
+        if (a.ripple || (isMain(ctx, c.trackId) && c.start === before.start)) rippleClose(ctx, c.trackId, before.start + before.dur, before.dur - c.dur); // main track is magnetic
         else c.trackId = placeTrack(ctx, kindTrackType(c.kind), c.start, c.dur, null, c.id);
       }
+      if (c.trackId !== before.trackId) pruneIfEmpty(ctx, before.trackId);
     }
     return { ids };
   },
@@ -219,8 +233,10 @@ export const OPS = {
     const target = a.track || c.trackId;
     const t = ctx.p.tracks.find((x) => x.id === target); if (!t) throw new Error('track tidak ada');
     if (t.type !== kindTrackType(c.kind)) throw new Error('tipe track tidak cocok');
+    const from = c.trackId;
     c.start = round3(start);
     c.trackId = overlaps(ctx.p, target, c.start, c.dur, c.id) ? placeTrack(ctx, t.type, c.start, c.dur, null, c.id) : target;
+    if (c.trackId !== from) pruneIfEmpty(ctx, from);
     return { id: c.id, track: c.trackId };
   },
 
@@ -237,7 +253,8 @@ export const OPS = {
     } else {
       let nd = to - c.start;
       if (m && m.type !== 'image' && c.kind !== 'freeze' && !c.loop) nd = Math.min(nd, (m.dur - (c.in || 0)) / sp);
-      c.dur = round3(Math.max(0.05, nd));
+      const old = c.dur; c.dur = round3(Math.max(0.05, nd));
+      if (isMain(ctx, c.trackId) && overlaps(ctx.p, c.trackId, c.start, c.dur, c.id)) rippleClose(ctx, c.trackId, c.start + old, old - c.dur);
     }
     if (overlaps(ctx.p, c.trackId, c.start, c.dur, c.id)) throw new Error('trim menabrak klip lain');
     return { id: c.id };
@@ -255,12 +272,16 @@ export const OPS = {
     const ids = a.ids || [a.id];
     for (const id of ids) {
       if (ctx.p.media[id]) { // delete media + its clips
-        for (const c of Object.values(ctx.p.clips)) if (c.mediaId === id) ctx.delClip(c.id);
-        ctx.touch('m:' + id); delete ctx.p.media[id]; continue;
+        const tids = new Set();
+        for (const c of Object.values(ctx.p.clips)) if (c.mediaId === id) { tids.add(c.trackId); ctx.delClip(c.id); }
+        ctx.touch('m:' + id); delete ctx.p.media[id];
+        for (const t of tids) pruneIfEmpty(ctx, t);
+        continue;
       }
       const c = ctx.clip(id); ctx.delClip(id);
       if (a.ripple) rippleClose(ctx, c.trackId, c.start + c.dur, c.dur);
     }
+    for (const t of [...ctx.p.tracks]) pruneIfEmpty(ctx, t.id); // also tidies tracks left empty earlier
     return { ids };
   },
 

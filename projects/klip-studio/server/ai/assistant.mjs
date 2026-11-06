@@ -49,18 +49,60 @@ function position(s) {
   return o;
 }
 
+// numbers written as words ("satu menit", "setengah menit", "dua puluh detik", glued "satumenit")
+const NUMW = { nol: 0, satu: 1, se: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9, sepuluh: 10, sebelas: 11, seratus: 100, setengah: 0.5, seperempat: 0.25, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, half: 0.5 };
+function wordsToNum(w) {
+  w = w.trim();
+  if (/^\d/.test(w)) return Number(w.replace(',', '.'));
+  let m = /^(\w+?)\s*puluh(?:\s*(\w+))?$/.exec(w); if (m && NUMW[m[1]] != null) return NUMW[m[1]] * 10 + (NUMW[m[2]] || 0);
+  m = /^(\w+?)\s*belas$/.exec(w); if (m && NUMW[m[1]] != null) return 10 + NUMW[m[1]];
+  return NUMW[w] ?? null;
+}
+const NUMRE = '(\\d+(?:[.,]\\d+)?|(?:[a-z]+\\s*puluh(?:\\s*[a-z]+)?)|(?:[a-z]+\\s*belas)|setengah|seperempat|sepuluh|sebelas|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|half|one|two|three|four|five|six|seven|eight|nine|ten|se)';
+/** "1 menit", "satu menit", "satumenit", "30 detik", "1:30", "1 menit 20 detik", "90s" → seconds */
+function parseSeconds(s) {
+  const mm = /\b(\d+):(\d{2})\b/.exec(s); if (mm) return +mm[1] * 60 + +mm[2];
+  let total = 0, found = false;
+  for (const [unit, k] of [['jam|hour', 3600], ['menit|min(?:ute)?s?|mnt', 60], ['detik|dtk|second|sec|s\\b', 1]]) {
+    const m = new RegExp(NUMRE + '\\s*(?:' + unit + ')').exec(s);
+    if (m) { const n = wordsToNum(m[1]); if (n != null) { total += n * k; found = true; } }
+  }
+  return found ? round3(total) : null;
+}
+
 // ---------- targets ----------
+// Words in the request narrow the target: "foto" → image, "video", "teks", "audio/musik", "utama" → main track.
+function nounKinds(s) {
+  if (/\b(foto|gambar|image|picture|stiker|png|jpg)\b/.test(s)) return ['image', 'freeze'];
+  if (/\b(teks|tulisan|text|subtitle|caption|judul)\b/.test(s)) return ['text'];
+  if (/\b(musik|lagu|music|audio)\b/.test(s)) return ['audio'];
+  if (/\b(video|klip video|footage)\b/.test(s)) return ['video'];
+  return null;
+}
+const KIND_LABEL = { video: 'video', image: 'foto', freeze: 'frame beku', audio: 'audio', text: 'teks', color: 'warna' };
+export function describeClip(c) {
+  const p = getProject(); const m = p.media[c.mediaId]; const t = p.tracks.find((x) => x.id === c.trackId);
+  const name = c.kind === 'text' ? `“${String(c.text || '').slice(0, 30)}”` : m ? `“${m.name}”` : 'klip warna';
+  return `${name} (${KIND_LABEL[c.kind] || c.kind}, track ${t?.name || '?'}, ${round3(c.start)}–${round3(c.start + c.dur)} dtk)`;
+}
 function targets(ctx, kinds, { all = false } = {}) {
-  const p = getProject();
-  const sel = ctx.selection.map((id) => p.clips[id]).filter((c) => c && (!kinds || kinds.includes(c.kind)));
-  if (sel.length) return { clips: sel, how: `klip terpilih (${sel.length})` };
-  if (all) { const l = Object.values(p.clips).filter((c) => !kinds || kinds.includes(c.kind)); return { clips: l, how: `semua klip yang cocok (${l.length})` }; }
-  const at = Object.values(p.clips).filter((c) => (!kinds || kinds.includes(c.kind)) && ctx.playhead >= c.start && ctx.playhead < c.start + c.dur)
+  const p = getProject(); const s = ctx.s || '';
+  const nk = nounKinds(s);
+  if (nk) { const both = kinds ? kinds.filter((k) => nk.includes(k)) : nk; if (both.length) kinds = both; }
+  const mainOnly = /\butama\b|\bmain\b/.test(s);
+  const ok = (c) => (!kinds || kinds.includes(c.kind)) && (!mainOnly || p.tracks.find((t) => t.id === c.trackId)?.main);
+  const said = nk ? ` (kata “${/foto|gambar|image|picture|stiker|png|jpg|teks|tulisan|text|subtitle|caption|judul|musik|lagu|music|audio|video|footage/.exec(s)[0]}”${mainOnly ? ' + “utama”' : ''})` : mainOnly ? ' (kata “utama”)' : '';
+  const fmt = (l, how) => ({ clips: l, how: l.length ? `${how}${said}: ${l.slice(0, 2).map(describeClip).join('; ')}${l.length > 2 ? ` +${l.length - 2} lagi` : ''}` : `${how}${said}: tidak ada` });
+  const sel = ctx.selection.map((id) => p.clips[id]).filter((c) => c && ok(c));
+  if (sel.length) return fmt(sel, 'klip yang kamu klik');
+  if (all) return fmt(Object.values(p.clips).filter(ok), 'semua klip yang cocok');
+  const at = Object.values(p.clips).filter((c) => ok(c) && ctx.playhead >= c.start && ctx.playhead < c.start + c.dur)
     .sort((a, b) => p.tracks.findIndex((t) => t.id === b.trackId) - p.tracks.findIndex((t) => t.id === a.trackId));
-  if (at.length) return { clips: [at[0]], how: `klip di bawah playhead (${round3(ctx.playhead)} dtk)` };
-  const any = Object.values(p.clips).filter((c) => !kinds || kinds.includes(c.kind));
-  if (any.length === 1) return { clips: any, how: 'satu-satunya klip yang cocok' };
-  return { clips: [], how: 'tidak ada klip yang cocok' };
+  if (at.length) return fmt([at[0]], `klip di bawah playhead ${round3(ctx.playhead)} dtk`);
+  const any = Object.values(p.clips).filter(ok);
+  if (any.length === 1) return fmt(any, 'satu-satunya klip yang cocok');
+  if (any.length && (nk || mainOnly)) return fmt([any[0]], 'klip pertama yang cocok');
+  return { clips: [], how: `tidak ada klip yang cocok${said}` };
 }
 const VIS = ['video', 'image', 'freeze', 'color'];
 const mainTrack = () => { const p = getProject(); return p.tracks.find((t) => t.main) || p.tracks.find((t) => t.type === 'video'); };
@@ -143,6 +185,34 @@ const INTENTS = [
       const ripple = /rapat|ripple|tutup celah/.test(s);
       await applyBatch([{ op: 'delete', ids: clips.map((c) => c.id), ripple }], ctx.actor, { label: 'asisten: hapus klip' });
       return { reply: `${clips.length} klip dihapus${ripple ? ' dan celahnya dirapatkan' : ''}. Bisa di-undo.` };
+    } },
+  { id: 'duration', label: 'Ubah durasi', ex: ['panjangkan foto ini jadi 1 menit', 'perpanjang klip ke 10 detik', 'pendekkan video jadi 5 detik', 'durasi foto 30 detik', 'buat tampil selama satu menit', 'lamakan gambarnya', 'make it longer'],
+    kw: /panjang|pendek|durasi|duration|lama(kan|nya)?\b|longer|shorter|tampil(kan)? selama|\b(jadi|ke|menjadi)\s*\S*\s*(menit|detik|dtk|jam)/, neg: /fade|transisi|animasi|beku|freeze/, sample: 'panjangkan foto ini jadi 1 menit',
+    async run(s, ctx, T) {
+      const { clips, how } = targets(ctx, null); T(`Target: ${how}.`);
+      if (!clips.length) return { reply: 'Klik dulu klip yang mau diubah durasinya.' };
+      const c = clips[0]; let d = parseSeconds(s);
+      if (d == null) { const k = num(s); d = /panjang|lama|longer/.test(s) ? round3(c.dur * (k && k < 10 ? k : 2)) : /pendek|shorter/.test(s) ? round3(c.dur / (k && k < 10 ? k : 2)) : null; }
+      if (!d || d <= 0) return { reply: `Mau berapa lama? mis. "jadi 1 menit" atau "30 detik". Sekarang ${round3(c.dur)} dtk.` };
+      const srcTxt = /\b\d+:\d{2}\b/.exec(s)?.[0] || new RegExp(NUMRE + '\\s*(?:jam|menit|detik|dtk|min\\w*|second\\w*|s\\b)').exec(s)?.[0];
+      T(`Durasi baru: ${d} dtk (sebelumnya ${round3(c.dur)} dtk)${srcTxt ? ` — dibaca dari “${srcTxt}”` : ''}.`);
+      const m = getProject().media[c.mediaId];
+      const patch = { dur: d };
+      if (m && m.type === 'video' && c.kind === 'video' && (c.in || 0) + d * (c.speed || 1) > m.dur) { patch.loop = true; T(`Video sumber hanya ${round3(m.dur)} dtk, jadi diputar berulang (loop) agar bisa ${d} dtk.`); }
+      const main = getProject().tracks.find((t) => t.id === c.trackId)?.main;
+      if (main) T('Track utama bersifat magnet: klip sesudahnya ikut bergeser.');
+      await applyBatch([{ op: 'set', id: c.id, ...patch, ripple: !!main }], ctx.actor, { label: 'asisten: durasi' });
+      return { reply: `Durasi ${KIND_LABEL[c.kind]} jadi ${d >= 60 ? `${Math.floor(d / 60)} menit${d % 60 ? ' ' + round3(d % 60) + ' dtk' : ''}` : d + ' dtk'}.` };
+    } },
+  { id: 'move_clip', label: 'Pindah klip', ex: ['pindahkan klip ke detik 5', 'taruh foto di awal', 'mulai teks di detik 2', 'geser klip ke 00:10', 'move clip to 3 seconds'],
+    kw: /(pindah\w*|taruh|letakkan|move|mulai\w*)\b.{0,25}(detik|dtk|\d+:\d{2}|awal|akhir|second)/, sample: 'pindahkan klip ke detik 5',
+    async run(s, ctx, T) {
+      const { clips, how } = targets(ctx, null); T(`Target: ${how}.`);
+      if (!clips.length) return { reply: 'Klik dulu klip yang mau dipindah.' };
+      const at = /\bakhir|end\b/.test(s) ? projectDuration(getProject()) : (parseSeconds(s.replace(/^.*?(?:ke|di|to|at)\s+/, '')) ?? timeAt(s, ctx));
+      T(`Posisi baru: mulai ${round3(at)} dtk.`);
+      await applyBatch(clips.map((c, i) => ({ op: 'move', id: c.id, start: round3(at + i * 0) })), ctx.actor, { label: 'asisten: pindah' });
+      return { reply: `Dipindah ke ${round3(at)} dtk.` };
     } },
   { id: 'split', label: 'Potong klip', ex: ['potong di detik 5', 'split clip here', 'belah video di sini', 'potong jadi dua'], kw: /\b(potong|split|belah|cut)\b/, neg: /hening|silence|adegan|scene|crop|latar|background/, sample: 'potong di playhead',
     async run(s, ctx, T) { const at = round3(timeAt(s, ctx)); T(`Waktu potong: ${at} dtk${ctx.selection.length ? ', hanya klip terpilih' : ', semua klip di titik itu'}.`); const r = await applyBatch([{ op: 'split', at, ...(ctx.selection.length ? { ids: ctx.selection } : {}) }], ctx.actor, { label: 'asisten: potong' }); return { reply: r.results[0].ids?.length ? `Dipotong di ${at} dtk.` : `Tidak ada klip yang melewati ${at} dtk.` }; } },
@@ -328,11 +398,11 @@ export async function runCommand(text, { selection = [], playhead = 0, actor = '
   const steps = raw.split(STEP_SPLIT).map((x) => x.trim()).filter(Boolean);
   T(`Membaca permintaan: “${raw}”${steps.length > 1 ? ` → ${steps.length} langkah` : ''}.`);
   const ctx = { selection: selection.filter((id) => getProject().clips[id]), playhead, actor };
-  if (ctx.selection.length) T(`Konteks: ${ctx.selection.length} klip terpilih, playhead ${round3(playhead)} dtk.`);
+  if (ctx.selection.length) T(`Konteks: kamu mengklik ${describeClip(getProject().clips[ctx.selection[0]])}${ctx.selection.length > 1 ? ` dan ${ctx.selection.length - 1} klip lain` : ''}; playhead ${round3(playhead)} dtk.`);
   else T(`Konteks: tidak ada klip terpilih, playhead ${round3(playhead)} dtk.`);
   const replies = [], jobs = []; let suggest = null;
   for (const [i, stepRaw] of steps.entries()) {
-    const s = stepRaw.toLowerCase();
+    const s = stepRaw.toLowerCase(); ctx.s = s;
     const { scored, embedded } = await rank(s);
     const [a, b] = scored;
     const conf = a.kw ? 'kata kunci + makna' : 'kemiripan makna';
