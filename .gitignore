@@ -52,3 +52,6 @@ Thumbs.db
 tools/Motion2MixamoRig/
 tools/.pip-cache/
 tools/.tmp/
+
+# blender-flow-vids-director: disposable blocking renders and chain frames
+/mr_mak/temp_disposable/

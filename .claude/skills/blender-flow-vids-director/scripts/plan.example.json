@@ -1,0 +1,66 @@
+{
+  "scene": "example_scene",
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "room": {
+    "name": "warung_kopi",
+    "label": "a small Indonesian roadside coffee stall (warung kopi) at night",
+    "shape": "box",
+    "size": [6, 5, 3],
+    "ceiling": false,
+    "wall_color": "#8c939b",
+    "floor_color": "#5c4f45",
+    "env_master": null,
+    "props": [
+      { "name": "counter", "shape": "box", "size": [2.4, 0.7, 1.0], "location": [0, 1.6], "rotation_z": 0 },
+      { "name": "bench", "shape": "box", "size": [1.8, 0.4, 0.45], "location": [-1.2, -0.4], "rotation_z": 0 },
+      { "name": "kettle", "shape": "cylinder", "size": [0.25, 0.25, 0.3], "location": [0.6, 1.6, 1.0], "important": true }
+    ]
+  },
+  "look": {
+    "style": "cinematic, photorealistic, 35 mm film look",
+    "architecture": "corrugated zinc roof, wooden plank walls painted pale green, open front facing the street",
+    "wall_material": "weathered pale-green painted wooden planks",
+    "floor_material": "cracked grey cement",
+    "key_props": "long wooden counter against the back wall with glass jars of snacks, low wooden bench front left, dented aluminium kettle on the counter right",
+    "key_light": "one warm tungsten bulb hanging above the counter, hard shadows falling toward the camera",
+    "fill_light": "faint cool blue street light from the open front, camera left",
+    "time_of_day": "night",
+    "color_grade": "warm amber highlights, teal shadows, gentle contrast",
+    "lens_mm": 35,
+    "aspect": "16:9"
+  },
+  "environment_lock": "",
+  "characters": [
+    { "id": "pak_mak", "label": "Pak Mak", "role": "main", "height": 1.68,
+      "description": "Indonesian man in his fifties, thin, short grey hair, thin moustache, faded brown batik shirt, black trousers, rubber sandals",
+      "sheet": null,
+      "keys": [
+        { "frame": 1, "location": [1.6, 0.4], "facing": 180 },
+        { "frame": 60, "location": [1.6, 2.15], "facing": 180 },
+        { "frame": 72, "location": [1.5, 2.15], "facing": 270 },
+        { "frame": 97, "location": [0.4, 2.15], "facing": 270 },
+        { "frame": 110, "location": [0.4, 2.15], "facing": 360 },
+        { "frame": 289, "location": [0.4, 2.15], "facing": 360 }
+      ] },
+    { "id": "rina", "label": "Rina", "role": "second", "height": 1.58,
+      "description": "Indonesian woman in her twenties, shoulder-length black hair, mustard-yellow hoodie, blue jeans, white sneakers",
+      "sheet": null,
+      "keys": [
+        { "frame": 1, "location": [-1.2, -0.4], "facing": 0 },
+        { "frame": 193, "location": [-0.6, 0.6], "facing": 200 }
+      ] }
+  ],
+  "camera": {
+    "lens": 35,
+    "path": [[3.2, -3.6, 1.5], [1.2, -3.2, 1.45], [-1.0, -2.6, 1.4]],
+    "target_path": [[1.2, 0.6, 1.3], [0.2, 1.0, 1.25], [-0.6, 0.4, 1.1]],
+    "rail_keys": null,
+    "target_keys": null
+  },
+  "segments": [
+    { "seconds": 6, "camera": "slow dolly left along the open front of the stall", "action": "Pak Mak walks behind the counter while Rina sits on the bench looking at her phone" },
+    { "seconds": 6, "camera": "the dolly continues left and slows", "action": "Pak Mak lifts the kettle and pours coffee into a glass" },
+    { "seconds": 6, "camera": "the dolly settles on a two-shot", "action": "Rina stands up and walks to the counter; Pak Mak turns to face her" }
+  ]
+}
