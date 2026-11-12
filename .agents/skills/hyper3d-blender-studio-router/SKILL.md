@@ -108,8 +108,8 @@ step below, in this order, for every Hyper3D model.
 2. **Generate at the highest quality, without being told.**
    `rodin_create_uploads` with the four images (front first), then
    `rodin_generate` with all four as `reference_upload_ids`, `mesh_mode:
-   "Quad"` for a game mesh, the asset's identity block as `prompt`, and
-   `texture_delight: true` when the reference has shiny surfaces.
+   "Quad"` for a game mesh, the asset's identity block as `prompt`, and the
+   texture settings below.
    - `tier`: **Extreme High** (`Gen-2.5-Extreme-High` or however the tool names
      it). If the tool's tier list has no Extreme High, take its highest tier
      (today the list is `Gen-2.5-Extreme-Low` < `Gen-2.5-Medium` <
@@ -121,11 +121,33 @@ step below, in this order, for every Hyper3D model.
    - Never a lower tier or face count to save credits. Lower only when the user
      says so ("pakai medium", "turunin", "yang murah"), for that request only.
      The game budget is reached later in Blender.
-   - `rodin_wait`, `rodin_get_result`, save the download unchanged as
-     `<card>/3d/<asset>.glb`, and keep its generation id.
+   - **Texture (colouring) settings, always** (the user's screenshot of
+     Hyper3D's *Options* panel, 2026-11-13):
+
+     | Option | Setting |
+     | --- | --- |
+     | PBR Temperature | **7** |
+     | Texture resolution | **8K** |
+     | Face Restore | **on** |
+     | De-Light | **on** (`texture_delight: true` for every model, not only shiny ones) |
+     | T/A pose button | **on**, our four views are T-pose |
+
+     The hyper3d MCP's `rodin_generate` has only `texture_delight`; PBR
+     Temperature, 8K, Face Restore and the T/A pose button exist only on the
+     website. So while the MCP lacks them, step 2 runs on **https://hyper3d.ai**
+     in the user's own AdFree Browser (`adfree-live`): Image-to-3D, the four
+     views uploaded (front first), Extreme High if the page offers it, Quad at
+     the maximum faces, every option of the table set and checked on a
+     snapshot before Generate. Sign-in, captcha or no credits → `BLOCKED:` and
+     stop. When the MCP gains these options, set them there instead and drop
+     the website step.
+   - Save the download unchanged as `<card>/3d/<asset>.glb` and keep its
+     generation id (MCP: `rodin_wait`, `rodin_get_result`; website: the task id
+     in its page address or in Mine).
 3. **Split into parts with the agent** (`rodin_generate_bang`, the Hyper3D
    split agent) on that generation id, with `resolution: "High"` and a part
-   prompt in `instruction`. The prompt is **written for this character** and
+   prompt in `instruction` (a website generation whose id the tool refuses is
+   split on the website with the same prompt, the result saved the same way). The prompt is **written for this character** and
    **kept short** (the user's rule, 2026-11-13: a long prompt is prone to the
    bug where a part goes missing):
    - only the big pieces the character really has, one or two plain words

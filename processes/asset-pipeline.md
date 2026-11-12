@@ -245,11 +245,15 @@ Through the hyper3d MCP, details in
    then back, left, right).
 2. Go down the list without waiting: `rodin_generate` per model with all four
    as `reference_upload_ids`, the mesh mode and face count of its list line
-   (`mesh_mode`, `quality_override`), the identity block as `prompt`, and
-   `texture_delight: true` when the image has shiny surfaces. Record list
-   number → generation id. `tier` is **Extreme High** (the tool's highest when
-   it has none, logged) and `quality_override` the maximum for the mesh mode,
-   unless the user asks for lower.
+   (`mesh_mode`, `quality_override`), the identity block as `prompt`. Record
+   list number → generation id. `tier` is **Extreme High** (the tool's highest
+   when it has none, logged) and `quality_override` the maximum for the mesh
+   mode, unless the user asks for lower.
+   **Texture settings, always:** PBR Temperature 7, 8K, Face Restore on,
+   De-Light on, T/A pose button on. The MCP has only De-Light
+   (`texture_delight: true`), so while it lacks the others this generate runs
+   on https://hyper3d.ai in AdFree Browser with every option set and checked
+   before Generate ([router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3).
 3. `rodin_wait` for each, then `rodin_get_result` and save the GLB to the file
    its list line names, `<card>/3d/<asset>.glb`.
 4. **Parts:** `rodin_generate_bang` on each generation id, `resolution:

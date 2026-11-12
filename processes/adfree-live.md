@@ -45,6 +45,11 @@ Good habits:
   next message: `adfree_type` with `paste`. To attach references, click **Add ingredients** in the prompt box, then
   `adfree_upload` with `clickText: "Upload media"`. Never press an upload button with
   `adfree_click`: that opens the file window, which no tool can answer.
+- Hyper3D (https://hyper3d.ai): the Hyper3D generate step whenever the texture
+  options the hyper3d MCP lacks are needed — PBR Temperature 7, 8K, Face
+  Restore on, De-Light on, T/A pose button on, the four views uploaded with
+  `adfree_upload` (front first). Set each option, check them on a snapshot,
+  then Generate ([hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3).
 - Hunyuan 3D (only when the user names it; detailed models are made in Hyper3D by default, [asset-pipeline.md](asset-pipeline.md) step 4A-H):
   https://3d.hunyuan.tencent.com/creation, Image to 3D → single image. Give each
   model's image with `adfree_upload` on the upload area, never `adfree_click` on it,
