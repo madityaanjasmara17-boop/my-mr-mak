@@ -33,7 +33,7 @@ the `placeId`.
 
 - **Prices:** choose them yourself from what the item gives
   (`roblox-game/references/monetization-systems.md`). Say why in the GDD's Store.
-- **Art through Flow** (`/switch antigravity`, numbered batch messages of at most 24 items each): icon
+- **Art through Flow** (made by you in AdFree Browser, numbered batch messages of at most 24 items each): icon
   512×512, at least 3 thumbnails 1920×1080 showing real gameplay moments, one
   512×512 icon per pass and product. Keep the subject inside the centre circle of an
   icon. No fake prices, Robux symbols or real brands, no promises the game does not

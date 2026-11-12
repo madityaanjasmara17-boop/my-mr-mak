@@ -1,6 +1,6 @@
 ---
 name: blender-detail-parts
-description: Mandatory for every model built in Blender from a reference (simple props, vehicles, buildings, and anything AI 3D cannot make well), and for checking every AI 3D model beside its reference, even when the user does not mention it. Builds the model one part at a time (base body without clothes, hair or eyes, then underwear, each garment, shoes, eyes, hair, each accessory), checks each part before the next, compares details such as hair style, eyes and accessories beside the model at the same angle instead of with the reference behind it, and asks Google Flow when an image is unclear.
+description: Mandatory for every model built in Blender from a reference (simple props, vehicles, curved building pieces, buildings for a target that is not Roblox, and anything AI 3D cannot make well), and for checking every AI 3D model beside its reference, even when the user does not mention it. Builds the model one part at a time (base body without clothes, hair or eyes, then underwear, each garment, shoes, eyes, hair, each accessory), checks each part before the next, compares details such as hair style, eyes and accessories beside the model at the same angle instead of with the reference behind it, and asks Google Flow when an image is unclear.
 ---
 
 # Blender: one part at a time, details compared side by side
@@ -140,9 +140,9 @@ Image 2 — reference hero-front-tpose.png: close-up of this character's right e
 from directly in front, plain light grey background, even light.
 ```
 
-Send it with `node scripts/switch.mjs antigravity "<project> · close-ups" --from
-<your chat id> --file <brief.md>` ([asset pipeline](../../../processes/asset-pipeline.md)
-step 2), wait for the report, and save the results as
+Send it yourself in Google Flow in the user's AdFree Browser
+([asset pipeline](../../../processes/asset-pipeline.md) step 2; another agent
+only when the user tells you to switch it), and save the results as
 `visuals/<asset>/<asset>-<view or part>.png`. Check each one against the approved
 image first: if it changed the design, the approved image wins and the item goes
 again. Then continue the same part.

@@ -33,13 +33,19 @@ image attached). A still only, never a video.
 
 ## B. The rig (Claude)
 
-Build it in Blender with [blender-mcp-character rigging](../.agents/skills/blender-mcp-character/references/rigging.md)
-(`rigkit.py`), the same for a model built in Blender and for a cleaned AI 3D
-model ([asset-pipeline.md](asset-pipeline.md) step 5). An AI 3D model is usually
-one mesh: skin it with automatic weights, then fix the weights where clothes,
-hair or a cape must move on their own.
+**Hyper3D models** come rigged from Hyper3D: split into parts and given every
+bone (body, jaw and mouth, eyes and lids, hair, skirt, tail …) by its agent from
+a bone prompt written for that character
+([asset-pipeline.md](asset-pipeline.md) step 4A). Keep that rig; check it in
+Blender with the pose test below, fix weights and add a missing bone there.
 
-- Mixamo bone names (`mixamorig:Hips`, `Spine`, `Spine1`, `Spine2`, `Neck`,
+**Blender models** are rigged in Blender with
+[blender-mcp-character rigging](../.agents/skills/blender-mcp-character/references/rigging.md)
+(`rigkit.py`), and so is an AI 3D model the Hyper3D rig failed on (logged): skin
+with automatic weights, then fix the weights where clothes, hair or a cape must
+move on their own.
+
+- Blender rigs: Mixamo bone names (`mixamorig:Hips`, `Spine`, `Spine1`, `Spine2`, `Neck`,
   `Head`, `LeftShoulder`, `LeftArm`, `LeftForeArm`, `LeftHand`, fingers,
   `LeftUpLeg`, `LeftLeg`, `LeftFoot`, `LeftToeBase`, and the same for Right).
   The T-pose is the rest pose.

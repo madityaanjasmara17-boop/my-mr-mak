@@ -1,45 +1,58 @@
-# Asset pipeline: Flow images → AI 3D or Blender → hand-keyed animation → Roblox
+# Asset pipeline: Flow images → Hyper3D, Blender or Studio → hand-keyed animation → Roblox
 
 Every 3D model starts from reference images made in Google Flow. Then each asset
-takes one of two routes, chosen per asset by how detailed it is:
+takes one of three routes, chosen per asset
+([hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md)):
 
-## Which route (the user's rule, 2026-11-06)
+## Which route (the user's rule, 2026-11-06, updated 2026-11-12)
 
 | The asset | Route | Examples |
 | --- | --- | --- |
-| **Detailed**: organic shapes and fine surface detail — a face, hair, clothing folds, fur, scales, muscles, many small sculpted pieces | **AI 3D**: Hunyuan 3D in the user's AdFree Browser, one front image per model (step 4A) | characters, NPCs, monsters, animals, creatures, statues, ornate sculpted props |
-| **Simple, or hard for AI 3D**: plain shapes, exact straight or round geometry, real measurements, an inside or openings, separate moving parts, modular pieces | **Blender**, built by hand one part at a time (step 4B) | bottle, *gentong* (clay jar), barrel, crate, table, chair, car and other vehicles, house and other buildings, doors, fences, walls, map pieces |
+| **Detailed**: organic shapes and fine surface detail — a face, hair, clothing folds, fur, scales, muscles, many small sculpted pieces | **AI 3D**: Hyper3D (Rodin) through the hyper3d MCP, run by Claude: four views per model (front, back, left, right), Extreme High, split into parts and rigged down to every bone by its agent (step 4A) | characters, NPCs, monsters, animals, creatures, statues, ornate sculpted props |
+| **The Roblox world**: the place the player walks in, on or through | **Roblox Studio**, built by Claude in the open place, piece by piece (step 4C) | map, terrain, roads, rivers, house and other buildings, rooms and interiors, walls, floors, stairs, fences, doors and windows that open, obbies |
+| **Simple, or hard for AI 3D**: plain shapes, exact straight or round geometry, real measurements, separate moving parts | **Blender**, built by hand one part at a time (step 4B) | bottle, *gentong* (clay jar), barrel, crate, table, chair, weapons, car and other vehicles, curved or carved building pieces Parts cannot shape (dome, carved gate) |
 
 - Decide this **without being told**, for every asset, and write it in the asset
-  list of the execution plan: `asset · route (AI 3D / Blender) · reason in a few
-  words`.
-- Mixed cases go by what decides the result: a car or a house is Blender even
-  with some decoration on it, because AI 3D melts its straight panels, wheels,
-  windows and doors together; a character is AI 3D even when it holds a simple
-  prop, and the prop, when it must come off the hand, is its own Blender asset.
+  list of the execution plan: `asset · route (Hyper3D / Blender / Studio) ·
+  reason in a few words`.
+- Every animation is Blender, keyed by hand
+  ([animation-pipeline.md](animation-pipeline.md)); simple world motion that is
+  gameplay logic (a door opening, a moving platform) is a Studio script.
+- Mixed cases go by what decides the result: a house is Studio even with
+  decoration on it, and an ornament Parts cannot shape is its own Blender piece
+  placed in Studio; a car is Blender, because AI 3D melts its straight panels,
+  wheels, windows and doors together; a character is AI 3D even when it holds a
+  simple prop, and the prop, when it must come off the hand, is its own Blender
+  asset.
+- For a target that is not Roblox (Unity, Unreal, a video scene), maps and
+  buildings go to Blender instead (`blender-environment-kits`,
+  `blender-detail-parts`).
 - An AI 3D model that is still broken after one regenerate (step 5) goes to
   Blender instead, part by part; write the reason in the execution log.
-- Other generators (fal.ai, Higgsfield, Tripo, …) only when the user asks.
+- Hunyuan 3D (step 4A-H, Claude in AdFree Browser) only when the user names it;
+  other generators (fal.ai, Higgsfield, Tripo, …) only when the user asks.
 
 | Step | Who | Result |
 | --- | --- | --- |
-| 1. Asset list with the route of each asset, image prompts as numbered batch messages, clip list | Claude | brief → `/switch antigravity` |
-| 2. Images in Google Flow, several per message | Gemini | `visuals/<asset>/…` in the card → `/switch claude` |
-| 3. Check the images; AI 3D assets → numbered model list; Blender assets → part list | Claude | good → step 4A and 4B; not good → exact fixes |
-| 4A. **AI 3D**: Hunyuan 3D, one front image per model, the whole numbered list in one go | Gemini | `3d/<asset>.glb` in the card → `/switch claude` |
-| 4B. **Blender**: model **one part at a time**, each compared with the reference | Claude, while Gemini does 4A | `<asset>.blend`, one review folder per part |
+| 1. Asset list with the route of each asset, image prompts as numbered batch messages, clip list | Claude | the prompt list in the card |
+| 2. Images in Google Flow, several per message, live in AdFree Browser | Claude | `visuals/<asset>/…` in the card |
+| 3. Check the images; AI 3D assets → numbered model list; Blender assets → part list; Studio assets → piece list | Claude | good → steps 4A, 4B and 4C; not good → exact fixes |
+| 4A. **AI 3D**: Hyper3D (hyper3d MCP), four views per model, Extreme High, every model of the list started without waiting; then split into parts and rigged down to every bone by its agent, with prompts written for each character | Claude | `3d/<asset>.glb`, `3d/<asset>-parts.glb`, `3d/<asset>-rigged.fbx` in the card |
+| 4B. **Blender**: model **one part at a time**, each compared with the reference | Claude, while the Hyper3D jobs run | `<asset>.blend`, one review folder per part |
+| 4C. **Roblox Studio**: the map and every building, piece by piece, in the open place | Claude | Models in the place, `save_place` after each stage |
 | 5. Check every model beside its reference, fix it in Blender, build the game copy | Claude | game-ready `<asset>.blend` |
-| 6. Rig, key every animation by hand, fix, save, send to Roblox Studio | Claude | `assets/<game>/<asset>/…`, asset IDs, model in the open Studio |
+| 6. Rig (Hyper3D models: the Hyper3D rig, checked), key every animation by hand, fix, save, send to Roblox Studio | Claude | `assets/<game>/<asset>/…`, asset IDs, model in the open Studio |
 
-Roles and `/switch`: [agent-roles.md](agent-roles.md). Gemini never stops or
-reports to the user; it hands back with `/switch claude` when its step is done
-or blocked. Only Claude reports the final result.
+Roles: [agent-roles.md](agent-roles.md). Claude does every step itself and
+reports the final result. A step goes to another agent only when the user
+tells Claude to switch it; that agent then does the step as written here,
+reports, and does not switch back by itself.
 
 **Batch rule:** when several assets need the same Flow step, do the step for all
 of them, wait until every one is finished and checked, then move on. Google
 Flow: one tab (two tabs triggered "unusual activity"), up to 24 items in one
-message. Hunyuan 3D: every model of the numbered list submitted one after the
-other without waiting, no limit (step 4A). In Blender the opposite holds inside
+message. Hyper3D: every model of the numbered list started one after the other
+without waiting, then waited for together (step 4A). In Blender the opposite holds inside
 one asset: parts never go in a batch.
 
 **Numbered batch messages (the user's experiment, 2026-10-30):** never send
@@ -80,7 +93,8 @@ item (`Image 1 — reference girl_pink-front-tpose.png: …`). Rules:
 | --- | --- |
 | Front T-pose image | `<card>/visuals/<asset>/<asset>-front-tpose.png` |
 | Extra views and close-ups | `<card>/visuals/<asset>/<asset>-<view or part>.png` (`-side`, `-back`, `-eyes`, `-hair-back`, `-shoe`) |
-| AI 3D download (AI 3D route) | `<card>/3d/<asset>.glb` (and `.fbx` when offered), kept unchanged |
+| Four views (AI 3D route) | `<card>/visuals/<asset>/<asset>-front-tpose.png`, `-back.png`, `-left.png`, `-right.png` |
+| AI 3D download (AI 3D route) | `<card>/3d/<asset>.glb`, the split `<asset>-parts.glb` and the rigged `<asset>-rigged.fbx`, each kept unchanged |
 | Check and fix list (AI 3D route) | `<card>/assets/blender/<asset>-check.md` |
 | Part list and per-part log (Blender route) | `<card>/assets/blender/<asset>-parts.md` |
 | One re-runnable script per part or fix | `<card>/assets/blender/steps/NN_<part or fix>.py` |
@@ -97,7 +111,8 @@ Every image also goes into the card's `visuals.html` with its prompt.
 Claude first writes the **asset list** in the execution plan, one line per
 asset with its route and the reason (`zombie_dog · AI 3D · fur, face, ribs`;
 `gentong · Blender · simple round jar`), as in "Which route" above. Then one
-brief for Gemini with everything copy-ready:
+prompt list (`<card>/prompts.md`) with everything copy-ready, which Claude then
+sends itself in step 2:
 
 1. **Identity block** per asset, written once and reused in every prompt:
    who/what, age or size, body shape, hair, face, outfit or parts with
@@ -126,6 +141,14 @@ brief for Gemini with everything copy-ready:
    reads each item on its own. Under the message list which item becomes which
    file (`Image 1 → zombie_dog/zombie_dog-front-tpose.png`).
 
+   **AI 3D assets need four views** (Hyper3D takes all four, step 4A): once the
+   front is approved, one more batch message with the other three views of
+   every AI 3D asset, the approved front attached and named in each item:
+   `Image 1 — reference zombie_dog-front-tpose.png: the same <subject>, same
+   pose, scale, framing and background, BACK view only …`, then `LEFT side
+   view only …`, `RIGHT side view only …` (files `-back.png`, `-left.png`,
+   `-right.png`).
+
    Neutral pose instead of the T-pose: four-legged animal — standing on all
    four legs, legs straight and visible, head forward, tail straight back;
    vehicle — parked, wheels straight, doors closed; object — upright, nothing in
@@ -137,21 +160,22 @@ brief for Gemini with everything copy-ready:
 4. The file names from the folder table (item → file for every message), and
    the checks of step 2.
 
-Send it: `node scripts/switch.mjs antigravity "<project> · images" --from <your chat id> --file <brief.md>`.
+Only when the user tells Claude to switch this step to another agent does the
+list become that agent's brief ([agent-roles.md](agent-roles.md)).
 
-## 2. Images in Google Flow (Gemini)
+## 2. Images in Google Flow (Claude)
 
 Open Google Flow (https://labs.google/fx/tools/flow) in the user's own AdFree Browser with
 `adfree_open` ([adfree-live.md](adfree-live.md)).
-Sign-in, captcha or credit screen → `BLOCKED:` line and hand back.
+Sign-in, captcha or credit screen → `BLOCKED:` line and stop.
 
-1. Send the image batch messages from the brief exactly: at most 24 items in one
-   message, and never split further. If the brief puts more than 24 in one
+1. Send the image batch messages from the prompt list exactly: at most 24 items in one
+   message, and never split further. If the list puts more than 24 in one
    message, fill each message with 24 and send the rest in the next, numbers
    running on. Attach every reference file the message names, with exactly those
    file names.
 2. **When an item names a reference, check it before submitting** and write the
-   result in your report: the file is attached, it belongs to that asset, it is
+   result in the image report: the file is attached, it belongs to that asset, it is
    the approved image, not an older attempt.
 3. Count the results against the numbered items, then check each one against
    its item: the view it asks for, the pose, the whole subject in frame, matches
@@ -159,10 +183,10 @@ Sign-in, captcha or credit screen → `BLOCKED:` line and hand back.
    missing items → one new message with only those items, same numbers.
 4. Save each result under its item's file name.
 
-Add every file with its prompt to `visuals.html`, then write the report and
-hand back: `/switch claude "<project> · images"`.
+Add every file with its prompt to `visuals.html`, then write the image report
+in the execution log and go on to step 3.
 
-Report:
+Image report:
 
 ```markdown
 # <project> · images
@@ -182,13 +206,22 @@ Open the files themselves, not only the report.
   image is what the model is made from, so it must show everything: nothing
   hidden behind an arm, hair or a held object.
 - **AI 3D assets → one numbered model list** for step 4A, every AI 3D asset in
-  it, with its face count (500k for characters and creatures, 50k for a smaller
-  detailed prop, or what the GDD needs):
+  it, with its Hyper3D mesh mode and face count (Quad 50k for characters and
+  creatures, Quad 20k for a smaller detailed prop, or what the GDD needs; the
+  game copy is reduced in step 5):
 
   ```
-  Model 1: visuals/zombie_dog/zombie_dog-front-tpose.png → 3d/zombie_dog.glb · 500k
-  Model 2: visuals/girl_pink/girl_pink-front-tpose.png → 3d/girl_pink.glb · 500k
+  Model 1: visuals/zombie_dog/zombie_dog-{front-tpose,back,left,right}.png → 3d/zombie_dog.glb · Quad 50k
+  Model 2: visuals/girl_pink/girl_pink-{front-tpose,back,left,right}.png → 3d/girl_pink.glb · Quad 50k
   ```
+
+  Under each model line write its **part prompt** and **bone prompt** for
+  step 4A, worked out from that model's four views (examples in the
+  [router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3, never
+  copied as a template).
+- **Studio assets → piece list:** the map blockout and each building's pieces
+  in build order (floor → walls with openings → roof → stairs → doors → windows
+  → trim), with real stud sizes from the GDD.
 
 - **Blender assets → part list:** write `<asset>-parts.md` with every part of
   the asset in build order
@@ -197,17 +230,52 @@ Open the files themselves, not only the report.
   clearly gets a Flow item now: `side`, `back` and close-ups of what the front
   view cannot show go in one numbered message (at most 24 items per message).
 
-Not good, or views missing → `/switch antigravity "<project> · images"` with the
+Not good, or views missing → regenerate them yourself in Flow (step 2) with the
 exact change and the items as numbered batch messages, at most 24 items each.
-Good → `/switch antigravity "<project> · AI 3D"` with the model list (step 4A),
-and start the Blender assets yourself at once (step 4B).
+Good → start every model of the list in Hyper3D yourself (step 4A), then work
+on the Blender assets (step 4B) and the Studio world (step 4C) while the jobs
+run.
 
-## 4A. AI 3D in Hunyuan 3D (Gemini)
+## 4A. AI 3D in Hyper3D (Claude)
+
+Through the hyper3d MCP, details in
+[hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3:
+
+1. Upload each model's four views with `rodin_create_uploads` (front first,
+   then back, left, right).
+2. Go down the list without waiting: `rodin_generate` per model with all four
+   as `reference_upload_ids`, the mesh mode and face count of its list line
+   (`mesh_mode`, `quality_override`), the identity block as `prompt`, and
+   `texture_delight: true` when the image has shiny surfaces. Record list
+   number → generation id. `tier` is **Extreme High** (the tool's highest when
+   it has none, logged) and `quality_override` the maximum for the mesh mode,
+   unless the user asks for lower.
+3. `rodin_wait` for each, then `rodin_get_result` and save the GLB to the file
+   its list line names, `<card>/3d/<asset>.glb`.
+4. **Parts:** `rodin_generate_bang` on each generation id, `resolution:
+   "High"`, `instruction` = that model's part prompt (hair, head, left hand,
+   right hand, body, left leg, right leg, skirt, left shoe, right shoe … —
+   whatever this character really has, every paired piece split into left and
+   right). Save
+   `<card>/3d/<asset>-parts.glb`.
+5. **Bones:** `rodin_generate_rigging` on each split model, `bone_template:
+   "custom"`, `skeleton_description` = that model's bone prompt (whole body,
+   jaw and mouth, eyes and eyelids, brows, hair chains, skirt, tail, cape …),
+   `geometry_file_format: "fbx"`, no animation presets. Save
+   `<card>/3d/<asset>-rigged.fbx`.
+   Steps 4 and 5 run down the list without waiting, like step 2; the exact
+   parameters are in the
+   [router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3.
+6. A timed-out call is not retried automatically: ask the user to look in
+   Hyper3D Mine. No credits → `BLOCKED: Hyper3D credits used up (<n> of <m>
+   done)` and stop.
+
+## 4A-H. AI 3D in Hunyuan 3D (Claude, only when the user names it)
 
 Open https://3d.hunyuan.tencent.com/creation (the simple creation page, **not**
 the Studio) in the user's own AdFree Browser with `adfree_open`
 ([adfree-live.md](adfree-live.md)). Sign-in, captcha or credit screen →
-`BLOCKED:` line and hand back. The page as of 2026-10-30; the browser may show it
+`BLOCKED:` line and stop. The page as of 2026-10-30; the browser may show it
 in Chinese or translated (the user's browser shows Indonesian):
 
 | Chinese | Indonesian (translated) | Meaning | Setting |
@@ -222,7 +290,7 @@ in Chinese or translated (the user's browser shows Indonesian):
 
 1. Read the daily quota (the number next to the avatar) and write it in the
    report. Fewer left than models in the list → do as many as the quota allows
-   in list order, then `BLOCKED: Hunyuan 3D daily quota used up` and hand back.
+   in list order, then `BLOCKED: Hunyuan 3D daily quota used up` and stop.
    At 0: the `BLOCKED:` line at once.
 2. Work down the list without waiting between models: Model 1 — upload its
    image (单图, one image per model), set its face count, generate; Model 2
@@ -238,7 +306,7 @@ in Chinese or translated (the user's browser shows Indonesian):
 5. Download as GLB (FBX too when offered) to the file its list line names,
    `<card>/3d/<asset>.glb`. Downloading is part of the job.
 6. All done → report (list number, asset, file, face count, quota before →
-   after, problems) → `/switch claude "<project> · AI 3D"`.
+   after, problems) in the execution log, then step 5.
 
 ## 4B. Model in Blender, part by part (Claude)
 
@@ -251,11 +319,11 @@ Blender asset, in the open Blender (Blender MCP live tools):
 
 1. **One part at a time, never everything at once.** Base body (no clothes, no
    hair, no eyes) → underwear → each garment → shoes → eyes → hair → each
-   accessory (a character that went to Blender after AI 3D failed). Props,
-   vehicles and buildings get their own list the same way: a car is body →
-   wheels → windows → lights → interior → details; a house is floor → walls →
-   roof → doors → windows → trim; a *gentong* is body → rim → handles →
-   pattern.
+   accessory (a character that went to Blender after AI 3D failed). Props and
+   vehicles get their own list the same way: a car is body → wheels → windows →
+   lights → interior → details; a *gentong* is body → rim → handles → pattern;
+   a house for a target that is not Roblox is floor → walls → roof → doors →
+   windows → trim.
 2. **The reference goes behind the model for shape only.** It is hidden wherever
    the model covers it, so it can never show a detail. **Details are compared
    beside the model, at the same angle**: the reference on one side, the model
@@ -267,12 +335,37 @@ Blender asset, in the open Blender (Blender MCP live tools):
    work.
 4. **An unclear image is never guessed.** Too blurry, hidden, or missing a view
    → Flow item for that exact view or close-up, with the approved image attached
-   as reference (`/switch antigravity`), then continue that part with the result.
+   as reference, made yourself in Flow (step 2), then continue that part with
+   the result.
+
+## 4C. The Roblox world in Studio, piece by piece (Claude)
+
+Only the assets whose route is Studio, in the Roblox Studio place that is open
+(`list_roblox_studios`, `get_studio_state`; none open → `BLOCKED: open the
+game's place in Roblox Studio`). Follow
+[hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3
+and `game-level-design`:
+
+1. **Blockout first:** the whole map in plain anchored Parts at real stud scale
+   from the GDD, walked with `character_navigation` or a playtest before any
+   detail.
+2. **One piece at a time** from the piece list (`execute_luau`, `multi_edit`):
+   each building is its own named Model, floor → walls with openings → roof →
+   stairs → doors → windows → trim; terrain with the Terrain API. Look at each
+   piece with `screen_capture` and fix it before the next.
+3. Studio's generators (`generate_material`, `generate_texture`,
+   `generate_procedural_model`, `generate_scene`, `generate_mesh`) may give a
+   starting point or scenery filler; each result is checked and fixed like a
+   hand-built piece.
+4. A piece Parts cannot shape (a dome, a carved gate) is a Blender asset
+   (step 4B), uploaded and placed here.
+5. `save_place` after each finished stage; doors, lifts and moving platforms
+   are scripts, not animations.
 
 ## 5. Check every model, fix, game copy (Claude)
 
-**AI 3D models** (from step 4A): import `<card>/3d/<asset>.glb` into the open
-Blender, the download itself kept unchanged. Check it like a Blender part
+**AI 3D models** (from step 4A): import `<card>/3d/<asset>-rigged.fbx` into
+the open Blender, the downloads themselves kept unchanged. Check it like a Blender part
 ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md) §1):
 the shape with the reference behind the model, **every detail beside the model
 at the same angle** (`add_reference_beside` + `detail_compare`), front against
@@ -284,8 +377,8 @@ eyes, hair, each garment, hands and fingers, shoes, each accessory, colours.
   melted small details, wrong colours in the texture. A small detail AI 3D lost
   (an earring, a buckle, a horn) is rebuilt in Blender as its own part.
 - **Regenerate instead** when the problem is too big to fix (a wrong body shape,
-  a missing limb, a face that does not match): `/switch antigravity` with that
-  one model, and a corrected Flow image first when the image caused it. Still
+  a missing limb, a face that does not match): run that one model in Hyper3D
+  again (step 4A), with a corrected Flow image first when the image caused it. Still
   broken after that → build the asset in Blender (step 4B) and log why.
 
 **Blender models** (from step 4B) were checked part by part already; look at the
@@ -305,8 +398,11 @@ with `blender-workflow-recipes` recipe 5, `blender-retopology-uv` and
 
 Follow [animation-pipeline.md](animation-pipeline.md):
 
-1. **Rig** in Blender with Mixamo bone names, the T-pose as the rest pose, and
-   test it with extreme poses.
+1. **Rig.** Hyper3D models keep the Hyper3D rig from step 4A: check in
+   Blender that every bone of the bone prompt exists, test it with extreme
+   poses (mouth open, eyes and lids, hair and skirt chains), fix weights, add a
+   missing bone there. Blender models are rigged in Blender with Mixamo bone
+   names, the T-pose as the rest pose, and the same test.
 2. **Key every clip by hand** from the clip list. No video, no mocap.
 3. **Look at the result** from the front and the side at game speed and **fix
    what is not right**: foot sliding and floor contact, hands through the body,
@@ -319,7 +415,9 @@ All finished files of the asset go to `assets/<game>/<asset>/`:
 ```
 assets/<game>/<asset>/
   <asset>-front-tpose.png     the approved image (and the other approved views)
-  <asset>-hunyuan.glb         AI 3D route: the Hunyuan download, unchanged
+  <asset>-hyper3d.glb         AI 3D route: the Hyper3D download, unchanged (-hunyuan.glb from Hunyuan)
+  <asset>-hyper3d-parts.glb   AI 3D route: the split into parts, unchanged
+  <asset>-hyper3d-rigged.fbx  AI 3D route: the rig with every bone, unchanged
   <asset>-check.md            AI 3D route: the check and every fix
   <asset>-parts.md            Blender route: the part list with each part's check
   <asset>.blend               Blender source: the model, rig, every clip
@@ -350,17 +448,42 @@ assets/<game>/roblox-ids.md   every Roblox asset and animation ID
 
 ---
 
-## Short version for Gemini
+## Asset tracker and checks
+
+- **Before a session of asset work:** `npm run doctor` checks every MCP server
+  (and that Blender and Roblox Studio answer), AdFree Browser, the Roblox,
+  ElevenLabs, Colab and Drive keys and accounts, and the local tools. Anything
+  marked ✗ is a blocker (`BLOCKED:` line, mandatory workflow section 4).
+- **After every finished stage of an asset** (reference, model, check, rig,
+  animation, export, Roblox ID), record it beside the execution log entry:
+  `npm run assets -- set <card> <asset> <stage>=done` (statuses `todo`,
+  `doing`, `done`, `skip`, `blocked` with `--note "<reason>"`; `--route`,
+  `--kind`, `--id <roblox id>`). `npm run assets` scans every card (route lines
+  in the plan, `visuals/<asset>/`, `3d/`, `review/`, `assets/<game>/`,
+  `roblox-ids.md`), adds what it finds to `workspace/<card>/assets.json`
+  without lowering anything set by hand, and rebuilds the Asset Tracker card
+  (`workspace/2026-11-13_asset-tracker/index.html`).
+- **Cleanup:** `npm run tidy` lists Blender `.blend1` backups, empty files,
+  fake images (a saved web page as `.png`), duplicate files and screenshots in
+  the root; `--apply` sends them to the Recycle Bin (screenshots move to
+  `mr_mak/temp_disposable/root-screenshots/`). Run `--apply` only when the
+  user asks for it. Files tracked by git and `.env` files are never touched.
+
+---
+
+## Short version for an agent the user switched a step to
 
 1. Flow: numbered batch messages (`Image 1: …`, `Image 2: …`, … at most 24 items
    per message, the rest in the next message with the numbers running on),
    exactly as the brief words them; attach and check every
    reference a message names; count the results, save each under its item's
    file name.
-2. Report → `/switch claude`. Claude may send more image items later, when a
-   part needs a clearer view.
-3. AI 3D: Hunyuan 3D creation page, single image, in the user's AdFree Browser: go down
-   the numbered model list without waiting (one image per model, every model
-   submitted), download each to `<card>/3d/`. Report → `/switch claude`.
-4. Blocked → `BLOCKED:` line → `/switch claude`. Never stop, never end the work
-   yourself.
+2. Write the report to the file the brief names and tell the user where it is.
+   Do not switch back to Claude unless the user tells you to.
+3. AI 3D is made by Claude in Hyper3D. Only when your brief gives a Hunyuan
+   model list (the user named Hunyuan): Hunyuan 3D creation page, single image,
+   in the user's AdFree Browser: go down the numbered model list without waiting
+   (one image per model, every model submitted), download each to
+   `<card>/3d/`, then report the same way.
+4. Blocked → `BLOCKED:` line, in the chat and the report, then stop. Never
+   tell the user the whole project is done.

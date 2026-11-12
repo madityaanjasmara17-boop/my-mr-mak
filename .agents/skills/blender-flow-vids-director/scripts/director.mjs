@@ -181,7 +181,7 @@ async function flowBrief() {
   n = 0;
   const saves = items.map((it) => `- Image ${++n} → \`${it.save}\``).join('\n');
   const out = path.join(d.prod, 'flow_brief.md');
-  await writeFile(out, `# Flow brief — ${scene}\n\nOne Google Flow tab in the user's own AdFree Browser (processes/adfree-live.md). Send each message with its references attached, wait for every result, check each against its item, and save it under the exact name below. Then hand back with \`/switch claude\`.\n\n${body}\n\n## Save as\n\n${saves}\n`);
+  await writeFile(out, `# Flow brief — ${scene}\n\nOne Google Flow tab in the user's own AdFree Browser (processes/adfree-live.md). Send each message with its references attached, wait for every result, check each against its item, and save it under the exact name below.\n\n${body}\n\n## Save as\n\n${saves}\n`);
   console.log(`${items.length} Flow item(s) → ${rel(out)}`);
 }
 

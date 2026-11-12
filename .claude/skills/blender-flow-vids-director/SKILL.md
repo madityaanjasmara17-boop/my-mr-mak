@@ -88,8 +88,9 @@ whether one of them is the same room or character before making a new one.
   - **B. Character sheet**: one image, three panels side by side — close-up front,
     full body front, full body back — on neutral grey `#808080`.
 
-  Send it to Gemini with `/switch antigravity "<title>" --file <flow_brief.md>`
-  (Flow in the user's own AdFree Browser, [adfree-live](../adfree-live/SKILL.md)). Check
+  Send it yourself in Flow in the user's own AdFree Browser
+  ([adfree-live](../adfree-live/SKILL.md)); another agent only when the user
+  tells you to switch it. Check
   every result against its item before Stage 3; the room must match the
   layout reference, the three panels the same person.
 
@@ -126,8 +127,30 @@ writes `vids_prompts.md`, one block per segment:
   next segment joins seamlessly.
 
 Generation runs one segment at a time in Google Vids in the user's AdFree Browser
-(by Gemini through `/switch`, like Flow). If Vids takes no video input, the
-blocking video stays the motion reference for the prompt text and the check.
+(by Claude itself, like Flow). **Give Vids the Blender blocking itself, not only
+text**: in the AI video clip panel pick the **Edit** tab, give
+`blocking_chunk_<slug>_segNN.mp4` to its `input[type=file][accept^="video"]` with
+`adfree_upload` (the first time Vids shows an upload-rights notice: the user
+decides), and write an edit prompt that says to keep the camera, framing,
+timing and positions exactly, maps every block (BLACK = main character, YELLOW =
+key prop, white curved wall = railing, …) to the real thing, and repeats the
+character and environment lock. Animate (image → video) ignores the camera
+path, which made the camera drift away from Blender. Change the clip with
+`button[aria-label="Hapus video"]` (visible on hover) before the next segment.
+Send two takes per segment and keep the better one.
+
+**Check every take before the next segment** (the user's rule): a contact sheet
+of the take over its blocking chunk, plus the first and last frame large. Reject
+a take for: a camera move that differs from the blocking, a border/vignette, a
+prop that jumps (cup in hand ↔ table), a hand that undoes the previous
+segment's action, a railing or wall that vanishes, an invented effect (glowing
+halo ring), a changed costume. Write the continuity of every prop at each
+segment end into the next prompt.
+
+**Watermark**: Vids puts a translucent ✦ in the bottom-right corner. Remove it
+from every accepted segment by reversing the alpha blend (no blur):
+`node scripts/remove_vids_watermark.mjs learn --out <mask.json> <all takes>.mp4`
+once, then `clean --mask <mask.json> --in <seg>.mp4 --out <seg>_clean.mp4`.
 A rejected take is saved as `temp_disposable/<slug>/reroll_<slug>_segNN_<n>.mp4`
 and the segment is generated again with the same block. Check each accepted
 segment against the lock and the end-frame hook before chaining.

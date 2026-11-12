@@ -22,13 +22,17 @@ test('claude is Mr. Mak\'s Claude Code chat; gemini is the Antigravity IDE chat'
   assert.throws(() => switchAgent('gpt'), /Unknown agent/);
 });
 
-test('a worker brief tells it to hand back to Claude; a Claude brief makes Claude the finisher', () => {
+test('a worker brief hands back to Claude only on the user\'s word; a Claude brief makes Claude the finisher', () => {
   const chatId = '11111111-2222-4333-8444-555566667777';
   const worker = switchBrief({ repo: '/repo', title: 'girl', task: 'four views', agent: 'antigravity-ide', from: { name: 'Plan', agent: 'claude' }, chatId });
+  assert.match(worker, /Only when the user tells you to hand it back/);
   assert.match(worker, /scripts[\\/]switch\.mjs" claude "girl · report" --from 11111111-2222-4333-8444-555566667777 --file/);
   assert.match(worker, /BLOCKED:/);
+  assert.doesNotMatch(worker, /hand back at once/);
   const claude = switchBrief({ repo: '/repo', title: 'girl · report', task: 'all done', agent: 'claude', from: null, chatId, digest: '/repo/inbox/handoffs/d.md' });
   assert.match(claude, /Only you report the final result/);
+  assert.match(claude, /only when the user tells you to/);
+  assert.doesNotMatch(claude, /switch\.mjs/);
   assert.match(claude, /d\.md/);
 });
 

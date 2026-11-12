@@ -1,6 +1,93 @@
 {
   "entities": [
     {
+      "id": "asset-tracker",
+      "title": "Asset Tracker",
+      "description": "Where every asset of every project stands: reference in Flow, model in Hyper3D, Blender or Studio, check, rig, animation, export and Roblox ID. Rebuilt with npm run assets.",
+      "type": "group",
+      "category": "dev",
+      "created": "2026-11-13",
+      "updated": "2026-11-13",
+      "folder": "2026-11-13_asset-tracker",
+      "steps": [
+        {
+          "name": "Assets",
+          "path": "index.html"
+        }
+      ],
+      "status": "active",
+      "pinned": false,
+      "defaultStep": 0
+    },
+    {
+      "id": "anime-malam-di-menara",
+      "title": "Anime Malam di Menara",
+      "description": "Anime 1 menit 16:9: karakter berambut gelap bermahkota bintang emas, malam tenang di balkon menara",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-12",
+      "updated": "2026-11-12",
+      "folder": "2026-11-12_anime-malam-di-menara",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Anime Malam di Menara"
+    },
+    {
+      "id": "layangan-putus",
+      "title": "Layangan Putus",
+      "description": "Roblox kite-fighting and kite-chasing game over Indonesian kampung rooftops",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-12",
+      "updated": "2026-11-12",
+      "folder": "2026-11-12_layangan-putus",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Layangan Putus"
+    },
+    {
       "id": "mak-buddy",
       "title": "Mak Buddy",
       "description": "Desktop character that chats through the chosen AI CLI, speaks with a local voice and plays Google Vids animations.",

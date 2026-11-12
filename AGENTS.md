@@ -21,11 +21,14 @@ every task. In short:
    [elevenlabs-api](.agents/skills/elevenlabs-api/SKILL.md), rotating the user's API keys),
    **MiniMax Audio website for every character voice** (live in AdFree Browser, never an API:
    [game-audio-workflow](.agents/skills/game-audio-workflow/SKILL.md)),
-   **Hunyuan 3D for detailed 3D models**
-   (characters, creatures, sculpted props), **Blender** for simple 3D models and those
-   AI 3D cannot make well (bottle, *gentong*, cars, houses) and for every animation
-   (keyed by hand: no video, no mocap),
-   `scripts/roblox-upload.mjs` for the Roblox upload, Roblox Studio for the rest.
+   **Hyper3D (Rodin, hyper3d MCP) for detailed 3D models**
+   (characters, creatures, statues, sculpted props), **Blender** for simple 3D
+   models and those AI 3D cannot make well (bottle, *gentong*, weapons, cars) and
+   for every animation (keyed by hand: no video, no mocap),
+   `scripts/roblox-upload.mjs` for the Roblox upload, **Roblox Studio** for the
+   Roblox world (maps, terrain, buildings, houses, rooms, roads, obbies) and the
+   rest. Which tool makes what:
+   [hyper3d-blender-studio-router](.agents/skills/hyper3d-blender-studio-router/SKILL.md).
    **Blender always runs in the app the user has open** (Blender MCP live tools,
    checking the viewport after each change): never the `*_for_cli` tools and
    never `blender -b`/`blender.exe` from a terminal unless the user asks. If the
@@ -38,21 +41,27 @@ every task. In short:
 5. **Save tokens:** at the start of a chat read only the previous-chat digest and
    the plan that Mr. Mak names. Do not explore or read other files unless the
    user asks or the current plan item needs that exact file.
-6. **Roles and /switch** ([processes/agent-roles.md](processes/agent-roles.md)):
-   Claude plans, writes prompts, reviews, does Blender/animation/Roblox and is
-   the only one that reports the final result. Gemini (Antigravity IDE) does the
-   generation work and, when done or blocked, must hand back with
-   `node scripts/switch.mjs claude "<title>" --from <chat id> --file <report.md>`
-   — never stop or go idle.
+6. **Roles, and switching only on command** ([processes/agent-roles.md](processes/agent-roles.md)):
+   Claude plans, writes prompts, makes the Flow images itself in AdFree
+   Browser, reviews, does Blender/animation/Roblox and is the only one that
+   reports the final result. **No agent hands work to another agent by
+   itself**: only when the user tells it to switch
+   (`node scripts/switch.mjs <agent> "<title>" --from <chat id> --file <brief.md>`,
+   once, for that task). An agent that got a task by the user's switch writes
+   its report, tells the user where it is, and does not switch back by itself.
 7. **Assets and animation** ([processes/asset-pipeline.md](processes/asset-pipeline.md),
    [processes/animation-pipeline.md](processes/animation-pipeline.md)):
-   Claude writes the image prompts → Gemini makes **one front-view T-pose image**
-   per character in Flow, plus any other view Claude asks for → Claude checks and
+   Claude writes the image prompts and makes **one front-view T-pose image**
+   per character in Flow itself, plus any other view it needs → Claude checks and
    picks the route per asset, **without being told**: **detailed** (characters,
-   creatures, animals, statues, sculpted props) → **AI 3D**, Gemini makes it in
-   Hunyuan 3D from the front image and Claude checks and fixes it in Blender;
+   creatures, animals, statues, sculpted props) → **AI 3D**, Claude makes it in
+   Hyper3D (Rodin, hyper3d MCP) from four views (front, back, left, right) at
+   Extreme High, has Hyper3D's agent split it into parts and rig it down to
+   every bone (prompts written for that character, never a fixed template), and
+   checks and fixes it in Blender; **the Roblox world** (maps, terrain, buildings, houses, rooms, roads,
+   obbies) → Claude builds it in the open Roblox Studio, piece by piece;
    **simple or hard for AI 3D** (bottle, *gentong*, barrel, crate, furniture,
-   cars, houses, buildings, map pieces) → Claude models it in Blender **one part
+   weapons, cars, curved building pieces) → Claude models it in Blender **one part
    at a time**: a character's base body without clothes, hair or eyes →
    underwear → each garment → shoes → eyes → hair → each accessory, a car's body
    → wheels → windows → …
@@ -61,7 +70,7 @@ every task. In short:
    reference behind the model gives only the shape, because the model hides it;
    **details are compared beside the model at the same angle**. An unclear image
    is never guessed: ask Flow for that view or close-up. Then Claude rigs it in
-   Blender, keys every animation by hand, fixes the flaws, saves everything in
+   Blender (a Hyper3D model keeps and checks its Hyper3D rig), keys every animation by hand, fixes the flaws, saves everything in
    `assets/<game>/<asset>/` and sends it with the API into the Roblox Studio place
    that is open. Flow batch: submit every item of a step, wait for all, then move
    on. Prompts go as **numbered batch messages** (`Image 1: …`, `Image 2: …`, …
@@ -76,9 +85,9 @@ every task. In short:
    thumbnails, public, until every check passes.
 9. **Command Code** (`command-code` or `cmdc`; not `cmd`, which is Windows'
    own cmd.exe) reads this file, the skills in `.agents/skills/`, the
-   commands in `.commandcode/commands/` (`/switch`) and `.mcp.json`. In Mr.
-   Mak it is a terminal chat: it follows this workflow like Codex, does what
-   its `/switch` brief says and hands back to Claude with `/switch claude`.
+   commands in `.commandcode/commands/` and `.mcp.json`. In Mr. Mak it is a
+   terminal chat: it follows this workflow like Codex, does what its brief says
+   and switches only when the user tells it to.
 10. **"Set up / make an AI"** ("pasangkan AI", "buatkan AI", any model, chatbot,
     generator, TTS, speech to text, upscaler, …)
     ([colab-ai-setup](.agents/skills/colab-ai-setup/SKILL.md)), always: it runs
@@ -125,6 +134,12 @@ biography.
   `.claude/skills/` are complete distribution copies. After editing a shared skill,
   run `npm run skills:sync`; template checks detect differences between copies.
 - Put project knowledge in this repository, not in global agent memory.
+- Every interface you build, restyle or review (pages, app screens, dashboards,
+  desktop panels, game menus in HTML) goes through
+  [ui-taste](.agents/skills/ui-taste/SKILL.md): a written direction first, the
+  slop audit, and render-and-critique rounds at desktop and phone width. Never
+  ship a first draft or a default AI look; the user's taste is in
+  `knowledge/ui-taste.md`.
 - Use `.agents/skills/workspace-authoring/SKILL.md` for cards and reports. Keep
   related revisions in one card, preserve editable sources, and verify previews.
 - Register deliverables in `workspace/workspace.json`. Update `updated` when

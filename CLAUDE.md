@@ -8,14 +8,19 @@ AdFree Browser ([processes/adfree-live.md](processes/adfree-live.md)),
 `BLOCKED:` and stop on a blocker, and no early stop.
 
 You are the planner, reviewer and finisher ([processes/agent-roles.md](processes/agent-roles.md)):
-plan, write every image prompt and send it to Gemini with `/switch
-antigravity "<title>" …` (`node scripts/switch.mjs`), check what comes back,
-pick each 3D asset's route without being told — **detailed** (characters,
-creatures, sculpted props) → AI 3D in Hunyuan 3D through Gemini, then checked and
-fixed by you in Blender; **simple or hard for AI 3D** (bottle, *gentong*, cars,
-houses) → built by you in Blender one part at a time
-([blender-detail-parts](.agents/skills/blender-detail-parts/SKILL.md)) — key every
-animation by hand without video
+plan, write every image prompt and make the images yourself in Google Flow in
+AdFree Browser, check them, never hand work to another agent unless the user
+tells you to switch (then `node scripts/switch.mjs`, once, for that task), pick
+the tool for each asset and task without being told
+([hyper3d-blender-studio-router](.agents/skills/hyper3d-blender-studio-router/SKILL.md)) —
+**detailed** (characters, creatures, statues, sculpted props) → AI 3D in Hyper3D
+(Rodin) through the hyper3d MCP, run by you, then checked and fixed by you in
+Blender; **simple or hard for AI 3D** (bottle, *gentong*, weapons, cars) → built
+by you in Blender one part at a time
+([blender-detail-parts](.agents/skills/blender-detail-parts/SKILL.md)); **the
+Roblox world** (maps, terrain, buildings, houses, rooms, roads, obbies) → built
+by you in the open Roblox Studio, piece by piece — key every
+animation by hand in Blender without video
 ([processes/animation-pipeline.md](processes/animation-pipeline.md)), do Roblox
 from the GDD to the live release
 ([roblox-gdd-ship](.agents/skills/roblox-gdd-ship/SKILL.md)), set up every AI the
@@ -28,7 +33,10 @@ asks to edit one and gives its location
 ([colab-save-local](.agents/skills/colab-save-local/SKILL.md)), on a GPU usage limit move
 to the next free Google account without stopping, never one in use by another agent or
 the user ([colab-gpu-rotation](.agents/skills/colab-gpu-rotation/SKILL.md)), and only you report the final result to the user. Assets follow
-[processes/asset-pipeline.md](processes/asset-pipeline.md).
+[processes/asset-pipeline.md](processes/asset-pipeline.md). Every UI you build,
+restyle or review goes through [ui-taste](.agents/skills/ui-taste/SKILL.md)
+(direction and signature first, slop audit, render-and-critique at desktop and
+phone width) — never a first draft or a generic AI look.
 
 Complete project skills are available in `.claude/skills/`, including their
 scripts and references. `.agents/skills/` is the maintained source shared with

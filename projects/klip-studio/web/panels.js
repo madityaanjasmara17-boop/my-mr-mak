@@ -27,7 +27,7 @@ function mediaTile(m) {
     ondragstart: (e) => e.dataTransfer.setData('klip/media', m.id),
     oncontextmenu: (e) => { e.preventDefault(); if (confirm(`Hapus ${m.name} dari proyek (beserta klipnya)?`)) opsSafe([{ op: 'delete', id: m.id }]); } },
   th, m.dur ? h('span', { class: 'badge' }, fmtTime(m.dur, false)) : null, used ? h('span', { class: 'badge', style: { left: '3px', right: 'auto' } }, '✓') : null,
-  h('button', { class: 'add', title: 'Tambahkan di posisi playhead (bertumpuk di track atas bila sudah ada klip)', onclick: (e) => { e.stopPropagation(); opsSafe([{ op: 'add_clip', media: m.id, start: +S.playhead.toFixed(3) }]); // at the playhead; stacks on an overlay track if the main track is busy } }, '+'),
+  h('button', { class: 'add', title: 'Tambahkan di posisi playhead (bertumpuk di track atas bila sudah ada klip)', onclick: (e) => { e.stopPropagation(); opsSafe([{ op: 'add_clip', media: m.id, start: +S.playhead.toFixed(3) }]); /* at the playhead; stacks on an overlay track if the main track is busy */ } }, '+'),
   h('div', { class: 'nm' }, m.name));
 }
 

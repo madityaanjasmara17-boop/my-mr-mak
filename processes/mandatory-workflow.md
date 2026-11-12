@@ -6,11 +6,11 @@ the workflow: "make a GDD for a war game" still means all five documents below,
 complete, with real images.
 
 **Roles ([agent-roles.md](agent-roles.md)).** Claude plans, writes the
-prompts, checks results, does Blender, animation and Roblox, and is the only
-agent that reports the final result and ends the work. Gemini (Antigravity
-IDE) does the long browser generation work; when its tasks are done, or it is
-blocked, it **must** hand back to Claude — never stop or go idle. Hand work over with
-`/switch <agent> "<title>" <task>` (`node scripts/switch.mjs …`).
+prompts, makes the Flow images itself in AdFree Browser, checks results, does
+Blender, animation and Roblox, and is the only agent that reports the final
+result and ends the work. **No agent switches work to another agent by itself**
+— only when the user tells it to (`node scripts/switch.mjs …`, once, for that
+task).
 
 ## 1. The five documents — always all five
 
@@ -74,8 +74,10 @@ control cannot be reached, reply `BLOCKED:` with what it says, and stop.
 | Need | Where | How |
 | --- | --- | --- |
 | Images (concepts, NPCs, props, maps, UI, modeling references) | Google Flow — https://labs.google/fx/tools/flow | Write every prompt first as **numbered batch messages** (`Image 1: …`, `Image 2: …`, … at most 24 items in one message, the rest in the next message, all reference images attached and named by file); one tab; download into the card folder (`visuals/`) |
-| 3D models, **detailed** (characters, creatures, animals, statues, sculpted props) | **AI 3D**: Hunyuan 3D — https://3d.hunyuan.tencent.com/creation | Image to 3D → **single image** per model, from **one numbered model list** (`Model 1: <image> → <file>`): every model submitted one after the other without waiting, download into the card's `3d/`; then checked and fixed in Blender |
-| 3D models, **simple or hard for AI 3D** (bottle, *gentong*, barrel, crate, furniture, cars, houses, buildings, map pieces) | **Blender**, built by hand in the open app | One part at a time ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)) |
+| 3D models, **detailed** (characters, creatures, animals, statues, sculpted props) | **AI 3D**: Hyper3D (Rodin) through the hyper3d MCP, run by Claude (Hunyuan 3D only when the user names it) | Four views per model (front, back, left, right) at Extreme High, from **one numbered model list** (`Model 1: <images> → <file>`): every model started one after the other without waiting, then split into parts and rigged down to every bone by Hyper3D's agent with part and bone prompts written for that character, saved into the card's `3d/`; then checked and fixed in Blender ([asset-pipeline.md](asset-pipeline.md) step 4A) |
+| **The Roblox world** (maps, terrain, roads, buildings, houses, rooms, obbies) | **Roblox Studio**, built by Claude in the open place | Blockout first, then piece by piece ([asset-pipeline.md](asset-pipeline.md) step 4C) |
+| 3D models, **simple or hard for AI 3D** (bottle, *gentong*, barrel, crate, furniture, weapons, cars, curved building pieces) | **Blender**, built by hand in the open app | One part at a time ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)) |
+| Which of the three makes an asset or task | [hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) | Decided without being told, one `asset · tool · reason` line per item in the plan |
 | Animation | **Blender only**, keyed by hand | [animation-pipeline.md](animation-pipeline.md). No video, no mocap |
 | Songs, music, sound effects, ambience, UI sounds | ElevenLabs **API only** — `npm run voices` ([elevenlabs-api](../.agents/skills/elevenlabs-api/SKILL.md)), never the website | sfx and music by prompt, into `assets/<game>/audio/`; API keys rotate by themselves, used-up keys come back on the 1st |
 | Character voices (dialogue, NPC lines, barks, mascot lines) | **MiniMax Audio website** — https://www.minimax.io/audio, live in AdFree Browser, **never an API** | Emotion, sound tags and pauses per line, one take per character cut into lines ([game-audio-workflow](../.agents/skills/game-audio-workflow/SKILL.md), Mak Buddy: [mak-buddy-voice](../.agents/skills/mak-buddy-voice/SKILL.md)) |
@@ -84,20 +86,23 @@ How every asset is made is in [asset-pipeline.md](asset-pipeline.md). Follow
 it step by step:
 
 1. Claude writes the image prompts, grouped into numbered batch messages
-   (`Image 1: …`, `Image 2: …`), never one prompt per message, and sends them
-   to Gemini with `/switch`.
-2. Gemini makes the images in Flow, several per message: **front view, T-pose**
+   (`Image 1: …`, `Image 2: …`), never one prompt per message.
+2. Claude makes the images itself in Flow, in AdFree Browser, several per message: **front view, T-pose**
    first, then whatever other views or close-ups the brief asks for, saved in
    the card.
 3. Claude checks the images and, **without being told**, picks each asset's
    route ([asset-pipeline.md](asset-pipeline.md), "Which route"): **detailed →
-   AI 3D**, **simple or hard for AI 3D → Blender**. It writes the numbered model
-   list for the AI 3D assets and the part list for the Blender assets.
-4. **AI 3D:** Gemini makes every AI 3D model in Hunyuan 3D from its front image.
-   **Blender:** at the same time Claude models every Blender asset **one part at
+   AI 3D in Hyper3D**, **the Roblox world → Studio**, **simple or hard for AI
+   3D → Blender**. It writes the numbered model list for the AI 3D assets, the
+   part list for the Blender assets and the piece list for the Studio world.
+4. **AI 3D:** Claude starts every AI 3D model in Hyper3D from its four views
+   at Extreme High, then has Hyper3D's agent split it into parts and rig it
+   down to every bone, each prompt written for that character.
+   **Blender:** while those jobs run Claude models every Blender asset **one part at
    a time**: a character base body without clothes, hair or eyes → underwear →
    each garment → shoes → eyes → hair → each accessory; a car body → wheels →
-   windows → …; a house floor → walls → roof → doors → windows → ….
+   windows → …. **Studio:** Claude builds the map and every building in the
+   open place, blockout first, then floor → walls → roof → doors → windows → ….
    Shape is checked with the reference behind the model; **details are
    compared beside the model at the same angle**, because a reference behind
    the model is hidden by it. An unclear image is never guessed: Claude asks
@@ -105,7 +110,8 @@ it step by step:
 5. Claude imports every AI 3D model into Blender, compares each detail beside
    the reference at the same angle and fixes it there (a model still broken
    after one regenerate goes to Blender, part by part).
-6. Claude rigs the model in Blender, keys every animation by hand, looks at the
+6. Claude rigs the model in Blender (a Hyper3D model keeps its Hyper3D rig,
+   checked and fixed in Blender), keys every animation by hand, looks at the
    result and fixes what is not right, saves everything in
    `assets/<game>/<asset>/`, uploads with the API and inserts it into the Roblox
    Studio place that is open.
@@ -115,8 +121,8 @@ them, wait until every one is finished and checked, then move all of them to the
 next step together. Google Flow: one tab (two tabs triggered "unusual activity"),
 and one message carries **up to 24** numbered items, the rest in the next message,
 one result per item (verified with 2 images, 2026-10-30). Details:
-[asset-pipeline.md](asset-pipeline.md), batch rule. Hunyuan 3D: every model of
-the list submitted at once, no limit. Parts of one model in Blender never go in
+[asset-pipeline.md](asset-pipeline.md), batch rule. Hyper3D: every model of
+the list started at once, then waited for together. Parts of one model in Blender never go in
 a batch: one part, checked, then the next.
 
 Then:
@@ -167,9 +173,9 @@ another model, placeholder art, a terminal workaround) unless the user asks:
 
 Reply with one line that starts with `BLOCKED:` and the reason, for example
 `BLOCKED: Google Flow shows "no credits left" — top up or tell me to wait.`
-Mr. Mak alerts the user on that line. A worker chat
-(Gemini) writes the `BLOCKED:` line and then still switches back to Claude
-with the blocker in its report, so Claude knows where the work stands.
+Mr. Mak alerts the user on that line. A chat that got a task by the user's
+switch writes the `BLOCKED:` line in its own chat and its report, and does not
+switch back by itself.
 
 ## 5. Working time — do not stop early
 
@@ -177,7 +183,8 @@ Game projects take hours.
 
 - Never say "done" while an execution plan item is unticked, code is untested,
   a model is missing or an animation is not in the engine. Only Claude says it,
-  after checking; every other agent hands back with `/switch claude`.
+  after checking; another agent that got a task by the user's switch writes
+  its report and tells the user where it is, without switching back.
 - When every item is ticked, verify: playtest, compare with the GDD, fix bugs,
   improve quality, and log it.
 - Keep going without asking for confirmation between plan items. Ask only for

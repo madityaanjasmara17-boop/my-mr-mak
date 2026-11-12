@@ -16,9 +16,9 @@ check that caught one. The step scripts of that build are the worked example:
 **Read [blender-detail-parts](../blender-detail-parts/SKILL.md) first.** It sets
 the part order and how details are compared, and it wins where the two differ.
 This skill is for the models Mr. Mak builds in Blender: simple assets and those
-AI 3D cannot make well (bottle, *gentong*, cars, houses), and a detailed asset
+AI 3D cannot make well (bottle, *gentong*, weapons, cars, curved building pieces; a Roblox map or building is built in Studio), and a detailed asset
 whose AI 3D model failed. Detailed characters and creatures come from AI 3D
-(Hunyuan 3D) first and are only checked and fixed here
+(Hyper3D) first and are only checked and fixed here
 (`processes/asset-pipeline.md`, "Which route" and step 5). Rules 2 and below
 apply to every model built in Blender.
 
@@ -71,8 +71,9 @@ apply to every model built in Blender.
     sign-in, a decision). Never claim "matches the sketch" without the
     numbers and renders.
 12. **Blockers stop the work** (Blender not running, MCP not connected, a
-    missing add-on, Flow needs a sign-in): one `BLOCKED:` line, then hand
-    back with `/switch claude` as the mandatory workflow says.
+    missing add-on, Flow needs a sign-in): one `BLOCKED:` line and stop, as
+    the mandatory workflow says. No switching to another agent unless the user
+    tells you to.
 
 ## Working through the MCP
 

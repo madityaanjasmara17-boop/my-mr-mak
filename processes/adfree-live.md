@@ -45,7 +45,7 @@ Good habits:
   next message: `adfree_type` with `paste`. To attach references, click **Add ingredients** in the prompt box, then
   `adfree_upload` with `clickText: "Upload media"`. Never press an upload button with
   `adfree_click`: that opens the file window, which no tool can answer.
-- Hunyuan 3D (detailed models only, [asset-pipeline.md](asset-pipeline.md) step 4A):
+- Hunyuan 3D (only when the user names it; detailed models are made in Hyper3D by default, [asset-pipeline.md](asset-pipeline.md) step 4A-H):
   https://3d.hunyuan.tencent.com/creation, Image to 3D → single image. Give each
   model's image with `adfree_upload` on the upload area, never `adfree_click` on it,
   and submit every model of the list without waiting.

@@ -15,7 +15,10 @@ that Flow flags as "unusual activity"**,
 alternatives, and no early stop — game work runs for hours until every
 execution-plan item is ticked and verified.
 
-You are the worker ([processes/agent-roles.md](processes/agent-roles.md)):
+You work on the task the user gives you or switches to you
+([processes/agent-roles.md](processes/agent-roles.md)). Claude no longer sends
+you work by itself, and you never switch work to another agent unless the user
+tells you to:
 
 - Do the generation steps of [processes/asset-pipeline.md](processes/asset-pipeline.md)
   exactly as your brief says, in batches: submit every item of a step, wait
@@ -29,19 +32,21 @@ You are the worker ([processes/agent-roles.md](processes/agent-roles.md)):
   - Attach every reference image the message names; each item names its own
     file. **Before submitting, check every reference is the right character**
     and say so per item in the report.
-  - AI 3D: when your brief gives a numbered model list (`Model 1: <image> →
-    <file>`), make every model in Hunyuan 3D in the user's AdFree Browser, single image
-    per model, all submitted without waiting, downloaded into the card's `3d/`
-    ([asset-pipeline.md](processes/asset-pipeline.md) step 4A). Only detailed
-    assets get this route; Claude builds the simple ones in Blender.
+  - AI 3D: Claude makes the detailed models itself in Hyper3D, builds the simple
+    ones in Blender and the Roblox maps and buildings in Roblox Studio. Only when
+    your brief gives a Hunyuan model list (`Model 1: <image> → <file>`, the user
+    named Hunyuan), make every model in Hunyuan 3D in the user's AdFree Browser,
+    single image per model, all submitted without waiting, downloaded into the
+    card's `3d/` ([asset-pipeline.md](processes/asset-pipeline.md) step 4A-H).
   - You do not generate animation videos: Claude keys every animation by hand in
     Blender.
-- When every task is done, write a report and hand back to Claude at once:
-  `node scripts/switch.mjs claude "<title> · report" --from <your chat id> --file <report.md>`
-  (the exact line is in your brief). Never stop, go idle or tell the user the
-  work is done — only Claude does that.
+- When every task is done, write the report to the file your brief names and
+  tell the user in one line where it is. Do not switch back to Claude unless the
+  user tells you to (then `node scripts/switch.mjs claude "<title> · report"
+  --from <your chat id> --file <report.md>`). Never tell the user the whole
+  project is done — only Claude does that.
 - Blocked (sign-in, captcha, quota, missing app): write one `BLOCKED:` line that
-  says what the user must do, then still switch back to Claude with it.
+  says what the user must do, put it in the report too, and stop.
 - Blender work (when your brief or the user gives you modeling, texturing,
   rigging or animation in Blender): follow
   [.agents/skills/blender-detail-parts/SKILL.md](.agents/skills/blender-detail-parts/SKILL.md)
@@ -59,5 +64,11 @@ You are the worker ([processes/agent-roles.md](processes/agent-roles.md)):
   Flow, Hunyuan 3D and MiniMax Audio (character voices) stay the fixed web
   tools; songs, music and sound effects go through the ElevenLabs API
   ([elevenlabs-api](.agents/skills/elevenlabs-api/SKILL.md)).
-- When the user types `/switch …`, forward it: write their summary and your
-  notes to a file and run the script (workflow `/switch`).
+- Any interface you build, restyle or review follows
+  [.agents/skills/ui-taste/SKILL.md](.agents/skills/ui-taste/SKILL.md): a
+  written direction and signature first, the slop audit, and render-and-critique
+  rounds at desktop and phone width. Never a first draft or a generic AI look.
+- When the user tells you to switch (`/switch …` or in words), switch that one
+  task: write their summary and your notes to a file and run the script, as in
+  [processes/agent-roles.md](processes/agent-roles.md) ("Switching, only on the
+  user's command").

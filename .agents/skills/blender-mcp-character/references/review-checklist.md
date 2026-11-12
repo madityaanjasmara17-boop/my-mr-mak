@@ -1,6 +1,6 @@
 # Review checklist: compare with the sketch before anyone sees it
 
-Nothing is shown to the user, and no `/switch claude` report says "done",
+Nothing is shown to the user, and no report says "done",
 until every check below was run and its result is in the report. Each part
 already passed its own gate in `blender-detail-parts`; this is the check of the
 finished character.
@@ -54,7 +54,7 @@ face too orange, hair too purple, ears poking out.
 - Triangle count per object and total (`stats()`), materials, texture sizes,
   max influences. Against the target budget.
 
-## 5. Report format (execution log + `/switch claude` report)
+## 5. Report format (execution log + report)
 
 ```markdown
 ## <time> - <character>: <phase> done

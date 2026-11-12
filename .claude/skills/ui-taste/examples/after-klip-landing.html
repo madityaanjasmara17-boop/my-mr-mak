@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klip Studio - edit video dengan kalimat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0e12; --surface: #15171d; --raised: #1c1f27;
+    --line: rgb(255 255 255 / .08); --line-strong: rgb(255 255 255 / .14);
+    --text: #e7e8ec; --muted: #8f94a3; --faint: #5d6170;
+    --accent: #ff6a2b; --accent-ink: #1a0a03; --accent-soft: rgb(255 106 43 / .12);
+    --clip-a: #3a4256; --clip-b: #2c4a46; --clip-c: #4a3a2c;
+    --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+    --r-s: 6px; --r-m: 8px; --r-l: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--accent); color: var(--accent-ink); }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-s); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: var(--mono); font-feature-settings: "tnum"; }
+
+  nav { display: flex; align-items: center; gap: 32px; height: 64px; border-bottom: 1px solid var(--line); }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+  .btn { white-space: nowrap; }
+  .logo i { width: 18px; height: 18px; border-radius: 4px; background: var(--accent); box-shadow: inset -6px 0 0 rgb(0 0 0 / .25); }
+  nav .links { display: flex; gap: 24px; color: var(--muted); font-size: 14px; }
+  nav .links a:hover { color: var(--text); }
+  nav .right { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 16px; border-radius: var(--r-m);
+         font: 500 14px/1 var(--sans); border: 1px solid var(--line-strong); color: var(--text); background: transparent;
+         cursor: pointer; transition: background .15s, transform .1s; }
+  .btn:hover { background: var(--raised); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; }
+  .btn.primary:hover { background: #ff7d45; }
+  kbd { font: 500 11px/1 var(--mono); padding: 4px 6px; border-radius: 4px; border: 1px solid var(--line-strong); color: var(--muted); }
+  .btn.primary kbd { border-color: rgb(0 0 0 / .2); color: var(--accent-ink); }
+
+  .hero { display: grid; grid-template-columns: 6fr 7fr; gap: 48px; align-items: center; padding: 56px 0 64px; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font: 500 12px/1 var(--mono); color: var(--muted);
+             letter-spacing: .06em; text-transform: uppercase; }
+  .eyebrow b { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  h1 { margin: 20px 0 20px; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { color: var(--muted); font-size: 18px; max-width: 44ch; text-wrap: pretty; }
+  .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .note { margin-top: 16px; font-size: 13px; color: var(--faint); }
+
+  /* signature: the editor itself */
+  .editor { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+  .bar .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--raised); }
+  .bar .title { margin-left: 8px; color: var(--text); }
+  .bar .tc { margin-left: auto; }
+  .chat { padding: 20px; display: grid; gap: 12px; border-bottom: 1px solid var(--line); }
+  .msg { max-width: 82%; padding: 10px 14px; border-radius: var(--r-m); font-size: 14px; line-height: 1.45; }
+  .msg.you { justify-self: end; background: var(--raised); }
+  .msg.ai { background: var(--accent-soft); border: 1px solid rgb(255 106 43 / .25); }
+  .msg.ai .mono { color: var(--accent); font-size: 12px; display: block; margin-bottom: 4px; }
+  .timeline { padding: 12px 14px 18px; }
+  .ruler { display: grid; grid-template-columns: repeat(8, 1fr); font-size: 11px; color: var(--faint); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .track { position: relative; display: flex; gap: 3px; margin-top: 10px; height: 44px; }
+  .clip { border-radius: 4px; padding: 6px 8px; font-size: 11px; color: var(--text); overflow: hidden; white-space: nowrap; display: flex; flex-direction: column; justify-content: space-between; }
+  .clip span { color: var(--muted); }
+  .clip.a { background: var(--clip-a); flex: 2.2; }
+  .clip.b { background: var(--clip-b); flex: 1.2; box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .clip.c { background: var(--clip-c); flex: 3; }
+  .clip.d { background: var(--clip-a); flex: 1.6; }
+  .track.audio { height: 22px; }
+  .wave { flex: 1; border-radius: 4px; background: repeating-linear-gradient(90deg, #2a3140 0 2px, transparent 2px 4px); opacity: .9; }
+  .playhead { position: absolute; top: -14px; bottom: -48px; left: 38%; width: 1.5px; background: var(--accent); }
+  .playhead::before { content: ""; position: absolute; top: 0; left: -4px; width: 9px; height: 9px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+
+  /* how it works: a numbered list, not three cards */
+  .how { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 32px; line-height: 1.1; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; }
+  .how p.sub { color: var(--muted); margin-top: 12px; max-width: 40ch; }
+  ol { list-style: none; padding: 0; }
+  ol li { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  ol li:first-child { padding-top: 0; }
+  ol .n { font: 500 13px var(--mono); color: var(--accent); }
+  ol h3 { font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  ol p { color: var(--muted); font-size: 15px; margin-top: 4px; max-width: 52ch; }
+  ol code { white-space: nowrap; font: 400 13px var(--mono); color: var(--text); background: var(--raised); padding: 2px 6px; border-radius: 4px; }
+
+  .specs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--r-l); margin-bottom: 96px; }
+  .specs > div { padding: 24px; border-right: 1px solid var(--line); }
+  .specs > div:last-child { border-right: 0; }
+  .specs .big { font: 500 36px/1 var(--mono); letter-spacing: -.03em; }
+  .specs .big small { font-size: 16px; color: var(--muted); margin-left: 2px; }
+  .specs p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--faint); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    nav .links, nav .right .btn:not(.primary), .desk { display: none; }
+    nav .right .btn { height: 36px; padding: 0 14px; }
+    .hero, .how { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; }
+    .specs { grid-template-columns: 1fr 1fr; }
+    .specs > div:nth-child(2) { border-right: 0; }
+    .specs > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    ol li { grid-template-columns: 40px 1fr; }
+    ol li kbd { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><i aria-hidden="true"></i>Klip Studio</a>
+    <div class="links"><a href="#cara">Cara kerja</a><a href="#spek">Spesifikasi</a><a href="#">Changelog</a></div>
+    <div class="right"><a class="btn" href="#">Dokumentasi</a><a class="btn primary" href="#">Unduh<span class="desk">&nbsp;untuk Windows</span></a></div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow"><b></b>Editor video lokal · v0.5</span>
+      <h1>Bilang mau dipotong di mana. <em>Klip Studio</em> yang motong.</h1>
+      <p class="lede">Editor timeline di komputer Anda sendiri, dengan asisten yang paham "klip kedua", "tiga detik" dan "yang ada suaranya". Tanpa upload, tanpa watermark.</p>
+      <div class="cta">
+        <a class="btn primary" href="#">Unduh gratis <kbd>.exe</kbd></a>
+        <a class="btn" href="#cara">Lihat cara kerjanya</a>
+      </div>
+      <p class="note">Windows 10/11 · 210 MB · file Anda tidak pernah keluar dari komputer</p>
+    </div>
+
+    <div class="editor" role="img" aria-label="Tampilan Klip Studio: asisten memotong klip kedua menjadi tiga detik di timeline">
+      <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">trailer-horror.klip</span><span class="tc mono">00:00:07:12</span></div>
+      <div class="chat">
+        <div class="msg you">Potong klip kedua jadi 3 detik, mulai pas pintunya kebuka</div>
+        <div class="msg ai"><span class="mono">klip_edit · trim clip 2 → 3.0 s @ 00:05:04</span>Sudah. Klip 2 sekarang 3 detik, mulai di frame pintu terbuka. Musiknya saya geser ikut.</div>
+      </div>
+      <div class="timeline">
+        <div class="ruler mono"><span>0:00</span><span>0:02</span><span>0:04</span><span>0:06</span><span>0:08</span><span>0:10</span><span>0:12</span><span>0:14</span></div>
+        <div class="track">
+          <div class="clip a">lorong.mp4<span class="mono">4.2s</span></div>
+          <div class="clip b">pintu.mp4<span class="mono">3.0s</span></div>
+          <div class="clip c">pocong-muncul.mp4<span class="mono">5.8s</span></div>
+          <div class="clip d">judul<span class="mono">3.0s</span></div>
+          <div class="playhead" aria-hidden="true"></div>
+        </div>
+        <div class="track audio"><div class="wave"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="cara">
+    <div>
+      <h2>Tiga langkah, semuanya di timeline yang sama.</h2>
+      <p class="sub">Asisten mengubah proyek yang sedang Anda buka. Setiap perubahan bisa di-undo seperti edit manual.</p>
+    </div>
+    <ol>
+      <li><span class="n">01</span><div><h3>Seret klip ke timeline</h3><p>MP4, MOV, GIF dan gambar. Durasi, audio dan thumbnail langsung terbaca.</p></div><kbd>Ctrl I</kbd></li>
+      <li><span class="n">02</span><div><h3>Ketik apa yang mau diubah</h3><p>"Hapus jeda di klip 3", "pelanin musik di bagian akhir", "tambah judul <code>BAB 1</code> 2 detik".</p></div><kbd>Ctrl K</kbd></li>
+      <li><span class="n">03</span><div><h3>Ekspor</h3><p>MP4 1080p atau 4K, langsung dari komputer Anda. Tidak ada antrean server.</p></div><kbd>Ctrl E</kbd></li>
+    </ol>
+  </section>
+
+  <section class="specs mono" id="spek" aria-label="Spesifikasi">
+    <div><div class="big">0<small>MB</small></div><p>diunggah ke server</p></div>
+    <div><div class="big">4K<small>60</small></div><p>ekspor maksimal</p></div>
+    <div><div class="big">∞</div><p>undo per proyek</p></div>
+    <div><div class="big"><small>Rp</small>0</div><p>biaya langganan</p></div>
+  </section>
+
+  <footer><span>Klip Studio · bagian dari Mr. Mak Workspace</span><span class="mono">build 0.5.2 · Windows x64</span></footer>
+</div>
+</body>
+</html>

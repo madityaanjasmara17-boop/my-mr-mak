@@ -1,0 +1,44 @@
+{
+  "film": "example_film",
+  "title": "Balcony at Night",
+  "fps": 24,
+  "resolution": [1920, 1080],
+  "logline": "Seren wants to say goodbye to Kai before the last train, but cannot find the words.",
+  "theme": "what is left unsaid",
+  "style_refs": ["Miyazaki: ma, quiet pauses", "Yamada: hands and feet carry the feeling", "Shinkai: night light and sky"],
+  "look": {
+    "style": "2D Japanese anime, cel shading, clean line art, hand-painted background",
+    "architecture": "a narrow concrete balcony on the top floor of an old apartment tower, metal railing",
+    "key_light": "cool blue moonlight from camera left",
+    "fill_light": "warm orange glow from the room behind",
+    "time_of_day": "night",
+    "color_grade": "deep blue shadows, warm orange highlights",
+    "aspect": "16:9"
+  },
+  "environment_lock": "",
+  "characters": [
+    { "id": "seren", "label": "Seren", "role": "main", "height": 1.6, "description": "teenage girl, long silver hair, dark blue school uniform", "sheet": null, "voice": { "site": "minimax", "language": "Japanese" } },
+    { "id": "kai", "label": "Kai", "role": "second", "height": 1.72, "description": "teenage boy, short black hair, white shirt", "sheet": null, "voice": { "site": "minimax", "language": "Japanese" } }
+  ],
+  "rooms": {
+    "balcony": { "name": "tower_balcony", "label": "a top-floor apartment balcony at night", "shape": "box", "size": [6, 3, 3], "ceiling": false,
+      "props": [ { "name": "railing", "shape": "box", "size": [6, 0.1, 1.1], "location": [0, 1.4] } ] }
+  },
+  "scenes": [
+    {
+      "id": "S01", "title": "The goodbye", "room": "balcony",
+      "purpose": "Seren tries to say goodbye and fails; Kai understands anyway",
+      "emotion": "hesitation -> quiet understanding",
+      "axis": ["seren", "kai"], "side": "left",
+      "staging": { "seren": { "location": [-0.6, 0.8], "facing": 90 }, "kai": { "location": [0.6, 0.8], "facing": 270 } },
+      "cuts": [
+        { "id": "C001", "seconds": "4+0", "beat": "jo", "size": "ELS", "angle": "low", "subject": "room", "move": "tilt_down", "devices": ["pillow_shot"], "purpose": "place and mood: night sky over the tower", "action": "The night sky and the lit tower; a train passes far below", "sfx": "distant train, wind" },
+        { "id": "C002", "seconds": "5+0", "beat": "jo", "size": "FS", "view": "two", "subject": ["seren", "kai"], "move": "fix", "devices": ["ma"], "purpose": "who is here and how far apart they stand", "action": "Both stand at the railing, not looking at each other" },
+        { "id": "C003", "seconds": "3+12", "beat": "ha", "size": "MCU", "view": "ots", "subject": "seren", "purpose": "she gathers courage", "action": "Seren turns to Kai and opens her mouth", "dialogue": [ { "who": "seren", "ja": "あのね、カイ…", "en": "Hey, Kai...", "delivery": "soft, hesitant" } ] },
+        { "id": "C004", "seconds": "2+12", "beat": "ha", "size": "CU", "view": "single", "subject": "kai", "move": "fix", "purpose": "the listener: he already knows", "action": "Kai looks at her and waits", "acting": "a tiny smile, eyes lowered" },
+        { "id": "C005", "seconds": "3+0", "beat": "ha", "size": "CU", "view": "free", "subject": "seren", "angle": "high", "yaw": 160, "devices": ["insert"], "purpose": "words fail; her hands speak", "action": "Seren's hands grip the railing tighter" },
+        { "id": "C006", "seconds": "6+0", "beat": "kyu", "size": "MS", "view": "two", "subject": ["seren", "kai"], "move": "tb", "devices": ["light_rays"], "purpose": "understanding without words", "action": "Kai rests his hand next to hers on the railing; she looks up at him", "dialogue": [ { "who": "kai", "ja": "わかってる。", "en": "I know.", "delivery": "warm, quiet" } ], "music": "piano theme enters" }
+      ]
+    }
+  ]
+}
