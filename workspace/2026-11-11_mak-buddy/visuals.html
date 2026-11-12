@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Mak Buddy · Visuals</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Mak Buddy</div><h1>Visuals</h1>
+<p class="subtitle">The first character (Vampire), her derived pictures, the Google Vids start frame for her animations, and the app as it looks now. No 3D models: this project is 2D animation from Google Vids.</p>
+
+<h2>Vampire · reference</h2>
+<figure><img src="visuals/vampire-reference.webp" alt="Vampire girl, front T-pose, black and red twin tails" style="max-width:360px"/><figcaption>Given by the user (front T-pose). Stored as <code>projects/mak-buddy/characters/vampire/ref/original.webp</code>.</figcaption></figure>
+
+<h2>Vampire · cutout</h2>
+<figure><img src="visuals/vampire-cutout.png" alt="Vampire with the background removed" style="max-width:360px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption>Background removed in the app (border flood through gaps wider than 5 px, so the white lace stays). Her still picture until clips exist.</figcaption></figure>
+
+<h2>Google Vids start frame</h2>
+<figure><img src="visuals/vampire-greenscreen-16x9.png" alt="Vampire on a pure green screen" style="max-width:520px"/><figcaption><code>characters/vampire/src/vampire-greenscreen-16x9.png</code> (also 9:16). Prompt template and beats: skills <code>mak-buddy-gif</code> and <code>mak-buddy-cute-motion</code>.</figcaption></figure>
+
+<h2>Neutral start frame</h2>
+<figure><img src="visuals/vampire-neutral-16x9.png" alt="Vampire standing relaxed on green" style="max-width:520px"/><figcaption>Frame 2.0 s of <code>idle-a</code>: the start image of every other clip, so all clips begin and end in this pose.</figcaption></figure>
+
+<h2>Animations (Google Vids → GIF, no background)</h2>
+<p>Made in Google Vids → AI video clip → Animate (Omni, 720p, 16:9). Prompts per clip: <code>projects/mak-buddy/characters/vampire/src/vids-prompts.md</code> (shared identity and green-screen block + the beats from <code>mak-buddy-cute-motion</code>).</p>
+<div class="grid">
+<figure><img src="visuals/anim/idle-a.gif" alt="Idle santai" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Idle santai</strong> · <code>idle-a</code> · idle · loops</figcaption></figure>
+<figure><img src="visuals/anim/idle-b.gif" alt="Idle lirik" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Idle lirik</strong> · <code>idle-b</code> · idle · loops</figcaption></figure>
+<figure><img src="visuals/anim/stretch.gif" alt="Peregangan" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Peregangan</strong> · <code>stretch</code> · fidget · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/hair-twirl.gif" alt="Mainin rambut" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Mainin rambut</strong> · <code>hair-twirl</code> · fidget · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/peek.gif" alt="Ngintip" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Ngintip</strong> · <code>peek</code> · fidget · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/bat-wink.gif" alt="Kelelawar kedip" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Kelelawar kedip</strong> · <code>bat-wink</code> · fidget · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/dance.gif" alt="Joget" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Joget</strong> · <code>dance</code> · dance · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/walk.gif" alt="Jalan" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Jalan</strong> · <code>walk</code> · walk · loops</figcaption></figure>
+<figure><img src="visuals/anim/talk.gif" alt="Ngomong" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Ngomong</strong> · <code>talk</code> · talk · loops</figcaption></figure>
+<figure><img src="visuals/anim/think.gif" alt="Mikir" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Mikir</strong> · <code>think</code> · think · loops</figcaption></figure>
+<figure><img src="visuals/anim/greet.gif" alt="Lambai" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Lambai</strong> · <code>greet</code> · greet · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/pat.gif" alt="Dielus" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Dielus</strong> · <code>pat</code> · pat · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/happy.gif" alt="Senang" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Senang</strong> · <code>happy</code> · emote (senang, manja) · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/sulk.gif" alt="Ngambek" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Ngambek</strong> · <code>sulk</code> · emote (ngambek) · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/sad.gif" alt="Sedih" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Sedih</strong> · <code>sad</code> · emote (sedih, ngantuk) · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/angry.gif" alt="Marah" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Marah</strong> · <code>angry</code> · emote (marah) · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/shy.gif" alt="Malu" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Malu</strong> · <code>shy</code> · emote (malu, manja) · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/surprised.gif" alt="Kaget" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Kaget</strong> · <code>surprised</code> · emote (kaget) · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/drag.gif" alt="Diangkat" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Diangkat</strong> · <code>drag</code> · drag · loops</figcaption></figure>
+<figure><img src="visuals/anim/fall.gif" alt="Jatuh" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Jatuh</strong> · <code>fall</code> · fall · loops</figcaption></figure>
+<figure><img src="visuals/anim/land.gif" alt="Mendarat" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Mendarat</strong> · <code>land</code> · land · once, then idle</figcaption></figure>
+<figure><img src="visuals/anim/sleep.gif" alt="Tidur" style="height:200px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0 0/16px 16px"/><figcaption><strong>Tidur</strong> · <code>sleep</code> · sleep · loops</figcaption></figure>
+</div>
+
+<h2>The app</h2>
+<div class="grid">
+<figure><img src="visuals/app-bubble.png" alt="She greets with a speech bubble"/><figcaption>Greeting with her speech bubble.</figcaption></figure>
+<figure><img src="visuals/app-chat.png" alt="Chat box above her head"/><figcaption>Tap: chat box above her head.</figcaption></figure>
+<figure><img src="visuals/panel-characters.png" alt="Character list"/><figcaption>Long press: character list.</figcaption></figure>
+<figure><img src="visuals/app-dance.png" alt="She dances on the desktop"/><figcaption>Dancing on the desktop, no background.</figcaption></figure>
+<figure><img src="visuals/panel-ai.png" alt="AI tab with the model list"/><figcaption>AI tab: CLI and model chosen from a list.</figcaption></figure>
+</div>
+</main></body></html>

@@ -1,0 +1,16 @@
+{
+  "model": "eleven_v4",
+  "outputFormat": "mp3_44100_128",
+  "outDir": "D:\\Data Dari C\\1.projek\\claude projek\\mr-mak-workspace - update\\projects\\mak-buddy\\characters\\vampire\\voice",
+  "characters": {
+    "lines-ja": {
+      "voiceId": "uYwU1hsbnP5viqq9qhob",
+      "stability": 0.25,
+      "similarityBoost": 0.8,
+      "languageCode": "ja",
+      "lines": {
+        "greet-1": "[pouting] ふん、やっと来たのね。べ、別に待ってたわけじゃないんだからね！"
+      }
+    }
+  }
+}

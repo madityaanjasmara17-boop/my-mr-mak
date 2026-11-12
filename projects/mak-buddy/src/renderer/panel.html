@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Mak Buddy settings</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main class="sheet">
+    <header class="top">
+      <img id="top-face" alt="">
+      <div class="top-text"><strong id="top-name">Mak Buddy</strong><span id="top-sub"></span></div>
+      <button class="icon" id="close" title="Tutup" aria-label="Tutup">✕</button>
+    </header>
+    <nav class="tabs" role="tablist">
+      <button data-tab="characters">Karakter</button>
+      <button data-tab="animations">Animasi</button>
+      <button data-tab="voice">Suara</button>
+      <button data-tab="ai">AI</button>
+      <button data-tab="more">Lainnya</button>
+    </nav>
+
+    <section class="page" id="tab-characters">
+      <div class="grid" id="char-grid"></div>
+      <details class="card" id="add-char">
+        <summary>+ Tambah karakter</summary>
+        <label>Nama <input id="new-name" maxlength="60" placeholder="Misal: Luna"></label>
+        <label>Sifat dan cara bicara <textarea id="new-persona" rows="3" maxlength="2000" placeholder="Pemalu, suka kucing, bicara pelan…"></textarea></label>
+        <label class="file">Gambar karakter (background polos, sebaiknya T-pose depan)
+          <input type="file" id="new-image" accept="image/png,image/jpeg,image/webp"></label>
+        <div class="preview-row"><canvas id="new-preview" width="160" height="200"></canvas><p class="hint" id="new-hint">Background dibuang otomatis.</p></div>
+        <button class="primary" id="new-save" disabled>Simpan karakter</button>
+      </details>
+    </section>
+
+    <section class="page" id="tab-animations">
+      <p class="hint">Setiap animasi diputar sekali lalu dia kembali ke idle. Idle, jalan dan bicara berulang.</p>
+      <div class="list" id="anim-list"></div>
+      <div class="card">
+        <h3>Animasi baru</h3>
+        <label>Nama <input id="anim-name" maxlength="60" placeholder="Misal: lambai tangan"></label>
+        <label>Jenis <select id="anim-type"></select></label>
+        <label>Ceritakan gerakannya <textarea id="anim-desc" rows="2" maxlength="600" placeholder="Melambai sambil loncat kecil, tersenyum"></textarea></label>
+        <div class="row">
+          <button class="primary" id="anim-ai">Minta AI membuatkan</button>
+          <button id="anim-import">Pilih file GIF…</button>
+        </div>
+        <p class="hint" id="anim-status"></p>
+      </div>
+    </section>
+
+    <section class="page" id="tab-voice">
+      <label class="switch"><input type="checkbox" id="voice-on"> Suara reaksi aktif</label>
+      <p class="hint">Saat ngobrol dia hanya menampilkan teks dan animasi, tanpa suara. Suara hanya untuk reaksi tetap (disapa, dielus, diangkat, …), direkam sekali dengan ElevenLabs.</p>
+      <div class="two">
+        <label>Bahasa reaksi <select id="voice-lang"></select></label>
+        <label>Volume <input type="range" id="voice-volume" min="0" max="1.2" step="0.05"></label>
+      </div>
+      <div class="card">
+        <h3>Suara per bahasa</h3>
+        <div class="list compact" id="voice-langs"></div>
+        <div class="row"><button class="primary" id="voice-render">Rekam ulang semua bahasa</button></div>
+        <p class="hint" id="voice-status"></p>
+      </div>
+      <details class="card">
+        <summary>Pilihan suara remaja (Voice Library)</summary>
+        <p class="hint">Diurutkan dari nada paling tinggi (paling muda) dan paling ekspresif. Tekan ▶ untuk mendengar contohnya. Memakai suara library lewat API butuh paket berbayar ElevenLabs.</p>
+        <div class="list compact" id="voice-candidates"></div>
+      </details>
+      <h3>Kalimat template</h3>
+      <p class="hint">Ubah kalimatnya di character.json (lines) atau minta AI. Tekan ▶ untuk mendengar.</p>
+      <div class="list" id="line-list"></div>
+      <h3>Mood</h3>
+      <p class="hint">AI memilih satu mood untuk tiap jawaban: menentukan animasi emosinya dan cara kalimat template dibacakan.</p>
+      <div class="list" id="mood-list"></div>
+      <button id="mood-add">+ Mood baru</button>
+    </section>
+    <section class="page" id="tab-ai">
+      <label>AI CLI yang menjawab <select id="agent"></select></label>
+      <label>Model
+        <span class="model-row"><select id="agent-model"><option value="">Memuat daftar model…</option></select><button class="small" id="model-refresh" title="Muat ulang daftar dari CLI">↻</button></span>
+      </label>
+      <label id="custom-row">Perintah sendiri ({prompt} = pesan) <input id="custom-cmd" maxlength="300" placeholder="mycli -p {prompt}"></label>
+      <label>Bahasa jawaban <input id="language" maxlength="30"></label>
+      <label>Tugas (misal buat animasi) dibuka di <select id="task-runner">
+        <option value="auto">Mr. Mak bila jalan, kalau tidak terminal</option>
+        <option value="mrmak">Chat baru di Mr. Mak</option>
+        <option value="terminal">Jendela terminal</option>
+      </select></label>
+      <label>Sifat dan cara bicara karakter ini <textarea id="persona" rows="5" maxlength="2000"></textarea></label>
+      <div class="row"><button class="primary" id="ai-test">Tes ngobrol</button></div>
+      <p class="hint" id="ai-status"></p>
+    </section>
+
+    <section class="page" id="tab-more">
+      <label>Ukuran <input type="range" id="size" min="140" max="560" step="10"></label>
+      <label>Seberapa aktif saat sendirian <select id="activity">
+        <option value="calm">Tenang</option><option value="normal">Normal</option><option value="lively">Lincah</option>
+      </select></label>
+      <label class="switch"><input type="checkbox" id="wander"> Jalan-jalan di layar</label>
+      <label class="switch"><input type="checkbox" id="gravity"> Jatuh ke bawah saat dilepas</label>
+      <label class="switch"><input type="checkbox" id="bubble"> Tampilkan teks ucapan</label>
+      <h3>Interaksi</h3>
+      <label>Ketuk sekali <select id="tap"><option value="chat">Buka chat</option><option value="pat">Elus</option><option value="none">Tidak ada</option></select></label>
+      <label>Ketuk dua kali <select id="double-tap"><option value="pat">Elus</option><option value="chat">Buka chat</option><option value="none">Tidak ada</option></select></label>
+      <label>Ngomong sendiri <select id="chatter"><option value="off">Tidak</option><option value="rare">Jarang (20–40 menit)</option><option value="often">Sering (6–12 menit)</option></select></label>
+      <label class="switch"><input type="checkbox" id="greet"> Menyapa saat dibuka</label>
+      <label class="switch"><input type="checkbox" id="lift-react"> Bereaksi saat diangkat</label>
+      <label class="switch"><input type="checkbox" id="picker"> Tampilkan daftar karakter saat dibuka</label>
+      <label class="switch"><input type="checkbox" id="autostart"> Buka saat Windows menyala</label>
+      <p class="hint">Tekan lama karakter = pengaturan ini. Tekan lama lalu geser = angkat dia. Ketuk = chat.</p>
+      <button class="danger" id="quit">Tutup Mak Buddy</button>
+    </section>
+  </main>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

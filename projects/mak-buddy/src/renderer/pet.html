@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>Mak Buddy</title>
+  <link rel="stylesheet" href="pet.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="overlay">
+    <div id="bubble" hidden><span id="bubble-text"></span></div>
+    <form id="chat" hidden><input id="chat-input" maxlength="500" autocomplete="off" spellcheck="false" placeholder="Ngobrol…"></form>
+    <div id="notice" hidden></div>
+  </div>
+  <script type="module" src="pet.js"></script>
+</body>
+</html>

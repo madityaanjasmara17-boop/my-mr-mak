@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Mak Buddy · Screen blueprint</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Mak Buddy</div><h1>Screen blueprint</h1>
+<p class="subtitle">Her "map" is the desktop: where she stands, walks, falls and where her windows open. Measured on the 1920×1080 screen (work area 1920×1032 above the taskbar), size 300.</p>
+
+<svg viewBox="0 0 960 560" role="img" aria-label="Desktop layout" style="width:100%;max-width:960px;border:1px solid #ccc;border-radius:8px;background:#f6f7f9">
+  <rect x="0" y="0" width="960" height="516" fill="#eef1f5"/>
+  <rect x="0" y="516" width="960" height="44" fill="#2c3440"/><text x="12" y="543" font-size="14" fill="#fff">Taskbar (not walkable, 48 px)</text>
+  <line x1="0" y1="516" x2="960" y2="516" stroke="#e0214a" stroke-width="3"/><text x="12" y="508" font-size="13" fill="#e0214a">Ground line y = 1032: she lands here (gravity on)</text>
+  <rect x="20" y="20" width="920" height="470" fill="none" stroke="#9aa5b4" stroke-dasharray="6 6"/><text x="30" y="40" font-size="13" fill="#56606e">Any window: she stays above it, clicks pass through her empty area</text>
+  <rect x="690" y="261" width="195" height="255" fill="#e0214a22" stroke="#e0214a"/><text x="697" y="279" font-size="12" fill="#a0102e">Her window 390×510</text>
+  <rect x="690" y="261" width="195" height="75" fill="#ffffff99" stroke="#e0214a" stroke-dasharray="3 3"/><text x="697" y="300" font-size="11" fill="#a0102e">Bubble / chat (150 px)</text>
+  <rect x="740" y="336" width="95" height="180" fill="#20141888"/><text x="748" y="430" font-size="11" fill="#fff">She (300 px)</text>
+  <rect x="465" y="206" width="220" height="310" fill="#17111422" stroke="#171114"/><text x="472" y="224" font-size="12" fill="#171114">Settings panel 440×620, beside her</text>
+  <line x1="40" y1="500" x2="900" y2="500" stroke="#2b7a4b" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/><text x="330" y="494" font-size="12" fill="#2b7a4b">Walk range: x from −39 to 1569 (her body always fully on screen)</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b7a4b"/></marker></defs>
+  <circle cx="900" cy="120" r="10" fill="#e0214a"/><text x="740" y="124" font-size="12" fill="#a0102e">Lift point: wherever she is held</text>
+</svg>
+
+<h2>Zones</h2>
+<table><thead><tr><th>Zone</th><th>Coordinates (px)</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Spawn</td><td>right side, x = 1920 − 390 − 140, on the ground</td><td>first start; later the saved position</td></tr>
+<tr><td>Ground</td><td>window bottom at y = 1032</td><td>gravity on: every drop falls here and plays <em>land</em></td></tr>
+<tr><td>Walk range</td><td>window x from −0.1 × 390 to 1920 − 0.9 × 390</td><td>walks 140–520 px per trip, only with a <em>walk</em> clip</td></tr>
+<tr><td>Bubble / chat</td><td>top 150 px of her window, centred over her head</td><td>clickable; the rest of the window lets clicks through</td></tr>
+<tr><td>Settings panel</td><td>left of her, or right when there is no room</td><td>closes with ✕ or Esc</td></tr>
+<tr><td>Other monitors</td><td>work area of the monitor under her centre</td><td>she can be carried to any screen</td></tr>
+</tbody></table>
+</main></body></html>

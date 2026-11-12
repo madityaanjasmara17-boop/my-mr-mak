@@ -1,0 +1,25 @@
+{
+  "about": "MiniMax Audio (web, speech-2.8-hd, voice 'elaina') script for the vampire's template lines. Per line: emotion (MiniMax: happy, sad, angry, fearful, disgusted, surprised, neutral, fluent), sound tags in (), pauses <#s#>. One generation per language with <#2#> between lines; the audio is cut at those gaps.",
+  "voice": "elaina",
+  "model": "speech-2.8-hd",
+  "lines": [
+    { "key": "greet-1", "emotion": "angry", "id": "(snorts) Hmph, akhirnya kamu datang juga. <#0.4#> B-bukan berarti aku nungguin, ya!", "en": "(snorts) Hmph, you finally showed up. <#0.4#> N-not that I was waiting for you or anything!", "ja": "(snorts) ふん、やっと来たのね。<#0.4#> べ、別に待ってたわけじゃないんだからね！" },
+    { "key": "greet-2", "emotion": "sad", "id": "(sighs) Kamu telat. <#0.3#> Aku bosan sendirian dari tadi, tahu.", "en": "(sighs) You're late. <#0.3#> I've been bored all by myself, you know.", "ja": "(sighs) 遅いわよ。<#0.3#> ずっと一人で退屈してたんだから。" },
+    { "key": "greet-3", "emotion": "happy", "id": "(chuckle) Fufu, hari ini kita ngerjain apa? <#0.3#> Aku temani deh.", "en": "(chuckle) Heh, so what are we making today? <#0.3#> Fine, I'll keep you company.", "ja": "(chuckle) ふふっ、今日は何を作るの？<#0.3#> しょうがないから付き合ってあげる。" },
+    { "key": "pat-1", "emotion": "happy", "id": "(laughs) Ehehe... <#0.4#> e-eh, siapa yang suruh berhenti?", "en": "(laughs) Ehehe... <#0.4#> h-hey, who said you could stop?", "ja": "(laughs) えへへ…<#0.4#> ちょ、誰がやめていいって言ったのよ？" },
+    { "key": "pat-2", "emotion": "surprised", "id": "(gasps) J-jangan elus kepala sembarangan! <#0.5#> ...Tapi boleh sebentar.", "en": "(gasps) D-don't just pat my head like that! <#0.5#> ...Okay, maybe a little.", "ja": "(gasps) か、勝手に頭なでないでよ！<#0.5#> …ちょっとだけなら、いいけど。" },
+    { "key": "pat-3", "emotion": "neutral", "id": "(snorts) Hmph. <#0.3#> Boleh, tapi cuma karena aku lagi baik.", "en": "(snorts) Hmph. <#0.3#> Fine, but only because I'm in a good mood.", "ja": "(snorts) ふん。<#0.3#> いいわよ、今日は機嫌がいいからだけなんだからね。" },
+    { "key": "lift-1", "emotion": "surprised", "id": "(gasps) Eh, eh! <#0.2#> Turunin aku sekarang juga!", "en": "(gasps) Hey, hey! <#0.2#> Put me down right now!", "ja": "(gasps) ちょ、ちょっと！<#0.2#> 今すぐ降ろしなさいよ！" },
+    { "key": "lift-2", "emotion": "angry", "id": "(snorts) Aku bukan boneka, tahu!", "en": "(snorts) I'm not a doll, you know!", "ja": "(snorts) わたしはお人形じゃないんだからね！" },
+    { "key": "lift-3", "emotion": "fearful", "id": "(gasps) Waa! <#0.2#> Tinggi banget!", "en": "(gasps) Waah! <#0.2#> That's so high!", "ja": "(gasps) わあっ！<#0.2#> 高い高い！" },
+    { "key": "drop-1", "emotion": "angry", "id": "(groans) Pelan-pelan dong! <#0.3#> Dasar.", "en": "(groans) Be gentle, will you! <#0.3#> Geez.", "ja": "(groans) もっと優しくしてよね！<#0.3#> まったく。" },
+    { "key": "drop-2", "emotion": "angry", "id": "(snorts) Hmph, kasar. <#0.4#> Aku ngambek.", "en": "(snorts) Hmph, so rough. <#0.4#> I'm sulking now.", "ja": "(snorts) ふん、乱暴なんだから。<#0.4#> もう知らない。" },
+    { "key": "drop-3", "emotion": "neutral", "id": "(groans) Aduh... <#0.4#> untung aku vampir.", "en": "(groans) Ow... <#0.4#> good thing I'm a vampire.", "ja": "(groans) いたた…<#0.4#> わたしが吸血鬼でよかったわね。" },
+    { "key": "wake-1", "emotion": "neutral", "id": "(inhale) Hoaahm... <#0.5#> siapa yang bangunin aku? <#0.3#> Oh, kamu.", "en": "(inhale) Yawn... <#0.5#> who woke me up? <#0.3#> Oh, it's you.", "ja": "(inhale) ふわぁ…<#0.5#> 誰よ起こしたの？<#0.3#> …あ、あんたか。" },
+    { "key": "wake-2", "emotion": "sad", "id": "(emm) Mmh... <#0.4#> lima menit lagi dong.", "en": "(emm) Mmh... <#0.4#> five more minutes.", "ja": "(emm) んん…<#0.4#> あと五分だけ…" },
+    { "key": "task-1", "emotion": "happy", "id": "(chuckle) Fufu, serahkan padaku. <#0.3#> Tunggu sebentar ya.", "en": "(chuckle) Heh, leave it to me. <#0.3#> Just wait a bit.", "ja": "(chuckle) ふふん、わたしに任せなさい。<#0.3#> ちょっと待っててね。" },
+    { "key": "done-1", "emotion": "happy", "id": "Selesai! <#0.3#> (laughs) Hebat kan aku?", "en": "Done! <#0.3#> (laughs) Pretty amazing, right?", "ja": "できたわよ！<#0.3#> (laughs) わたしってすごいでしょ？" },
+    { "key": "done-2", "emotion": "happy", "id": "(chuckle) Fufu, sudah jadi. <#0.3#> Puji aku dong.", "en": "(chuckle) Heh, it's finished. <#0.3#> Go on, praise me.", "ja": "(chuckle) ふふっ、できたわ。<#0.3#> ほら、褒めてもいいのよ？" },
+    { "key": "error-1", "emotion": "sad", "id": "(sighs) Hmm... <#0.4#> kepalaku lagi kosong. <#0.2#> Coba tanya lagi ya.", "en": "(sighs) Hmm... <#0.4#> my head's empty right now. <#0.2#> Ask me again, okay?", "ja": "(sighs) うーん…<#0.4#> 頭が真っ白。<#0.2#> もう一回聞いてくれる？" }
+  ]
+}

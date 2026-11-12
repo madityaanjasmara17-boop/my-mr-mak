@@ -1,0 +1,165 @@
+{
+  "note": "Voice Library voices, young female, ranked by pitch (younger) and pitch range (more expressive). Free ElevenLabs plans cannot use them through the API.",
+  "candidates": [
+    {
+      "lang": "ja",
+      "name": "Irohauta - Bratty Anime female",
+      "voiceId": "uYwU1hsbnP5viqq9qhob",
+      "publicOwnerId": "95d38d0e1cd721340c3bac34357bb5ec9a9d38ef75028ff3c4ecb458d417c98a",
+      "pitchHz": 356,
+      "rangeSemitones": 8.7,
+      "preview": "voice/candidates/ja-irohauta.mp3",
+      "recommended": true
+    },
+    {
+      "lang": "ja",
+      "name": "Unya - Sweet & Expressive Japanese",
+      "voiceId": "OPMFuXBnkGNrWUx7xtZY",
+      "publicOwnerId": "996504e24cf081e47f1fd8506b92e8c9801f442b9374b2de25ae6f4b4c6f2b83",
+      "pitchHz": 340,
+      "rangeSemitones": 13.9,
+      "preview": "voice/candidates/ja-unya.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "ja",
+      "name": "Kano - Cute & Anime",
+      "voiceId": "OSwaPSNdfituxkWcjlkR",
+      "publicOwnerId": "e60b06ae3e8a6c84624dfc26bc0eb39ea705d1dd938536bb7552727facf2904e",
+      "pitchHz": 320,
+      "rangeSemitones": 12.7,
+      "preview": "voice/candidates/ja-kano.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "ja",
+      "name": "Chinyaku - Cute Japanese Actor",
+      "voiceId": "eymz1ANTJnON6eFsgi2l",
+      "publicOwnerId": "e560652658a6f481e5ecfd74972ef15c3c450a15fcf1161842c672465fb99e0d",
+      "pitchHz": 327,
+      "rangeSemitones": 14.9,
+      "preview": "voice/candidates/ja-chinyaku.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "ja",
+      "name": "KawaIIchan - Cute & Friendly",
+      "voiceId": "orJJwOpc1v9dJbhXKsPq",
+      "publicOwnerId": "23438cc5f65f3a6db7610a9cae518552873c53d61b402c2bc15e0e32f10979d9",
+      "pitchHz": 327,
+      "rangeSemitones": 11.8,
+      "preview": "voice/candidates/ja-kawaiichan.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "ja",
+      "name": "itsuki - Anime energetic voice",
+      "voiceId": "oAlEJuW30knHWhA6cF0e",
+      "publicOwnerId": "6221c9cafa493ba4de812402a3345574d1b6171315e1ba7c4ff08f4fda16b258",
+      "pitchHz": 271,
+      "rangeSemitones": 9.2,
+      "preview": "voice/candidates/ja-itsuki.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "en",
+      "name": "Aerisita - Bubbly, Feminine and Outgoing",
+      "voiceId": "vGQNBgLaiM3EdZtxIiuY",
+      "publicOwnerId": "948c73cac3f86eb1c498e46ddaa022cf5e8db7f241909b509c34ace490635d76",
+      "pitchHz": 314,
+      "rangeSemitones": 14.6,
+      "preview": "voice/candidates/en-aerisita.mp3",
+      "recommended": true
+    },
+    {
+      "lang": "en",
+      "name": "Cherry Twinkle - Bubbly and Sweet",
+      "voiceId": "XJ2fW4ybq7HouelYYGcL",
+      "publicOwnerId": "9678631cb37e3563db1009a63ef157907498ecd3622f3449de0cac253c6faaaf",
+      "pitchHz": 421,
+      "rangeSemitones": 10.1,
+      "preview": "voice/candidates/en-cherry-twinkle.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "en",
+      "name": "Lulu Lolipop - High-Pitched and Bubbly",
+      "voiceId": "ocZQ262SsZb9RIxcQBOj",
+      "publicOwnerId": "9678631cb37e3563db1009a63ef157907498ecd3622f3449de0cac253c6faaaf",
+      "pitchHz": 400,
+      "rangeSemitones": 10.4,
+      "preview": "voice/candidates/en-lulu-lolipop.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "en",
+      "name": "Candy - Young and Sweet",
+      "voiceId": "Nggzl2QAXh3OijoXD116",
+      "publicOwnerId": "ae849c785506c5b89d2a80b9521dd6cd34eaafc69ce6ad4ea9d65f490a3d1f41",
+      "pitchHz": 400,
+      "rangeSemitones": 10.2,
+      "preview": "voice/candidates/en-candy.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "en",
+      "name": "Auri Cute - Sweet, friendly female",
+      "voiceId": "1jR8l3dNgd4OQs6kxgaF",
+      "publicOwnerId": "84f6eae4f228a44c4431e0294928bf3176263a1f14566eaac8b8f12c33ff5ce2",
+      "pitchHz": 444,
+      "rangeSemitones": 16.5,
+      "preview": "voice/candidates/en-auri-cute.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "en",
+      "name": "Penelope - Teen, Joyous and Expressive",
+      "voiceId": "tJx7PsKA0xKckfV0qHhK",
+      "publicOwnerId": "651d2b5def2bd62501549d546e7edef32c70eb79d98fb50d7dbebe4bfcba5920",
+      "pitchHz": 205,
+      "rangeSemitones": 8.6,
+      "preview": "voice/candidates/en-penelope.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "id",
+      "name": "Aisyah - Energetic Anime Character",
+      "voiceId": "AHZrC3koSCQHU4zbOI0Z",
+      "publicOwnerId": "7398804d9eaf2f463899a907587c33a390591775784f87857b6d0e1e4e3e66f6",
+      "pitchHz": 432,
+      "rangeSemitones": 9.3,
+      "preview": "voice/candidates/id-aisyah.mp3",
+      "recommended": true
+    },
+    {
+      "lang": "id",
+      "name": "Kak Ceria - Cute Kids Storyteller",
+      "voiceId": "d15jrIAARvF899pDoC6T",
+      "publicOwnerId": "a0f5b941a4eb06e7b8e76f9da7dff48dca632a5d63dee3723b0864e5b2d11f5f",
+      "pitchHz": 356,
+      "rangeSemitones": 14.9,
+      "preview": "voice/candidates/id-kak-ceria.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "id",
+      "name": "Zulfa - Upbeat",
+      "voiceId": "qXOoUJU1h7AiwSe4ltRA",
+      "publicOwnerId": "efd8fa74eaaae343fec5a6b51f02dbd0e311e4b3879b616e17e70a68699ab524",
+      "pitchHz": 213,
+      "rangeSemitones": 8.3,
+      "preview": "voice/candidates/id-zulfa.mp3",
+      "recommended": false
+    },
+    {
+      "lang": "id",
+      "name": "Velora - Warm, Youthful & Conversational",
+      "voiceId": "TrU3igk19A4aIUi2GAA2",
+      "publicOwnerId": "eb2b766335576810e43527fdba4b86813b069281543fdde5470f32aa737c822e",
+      "pitchHz": 225,
+      "rangeSemitones": 7.3,
+      "preview": "voice/candidates/id-velora.mp3",
+      "recommended": false
+    }
+  ]
+}

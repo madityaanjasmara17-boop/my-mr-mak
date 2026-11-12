@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Mak Buddy · Design document</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Mak Buddy</div><h1>Design document</h1>
+<p class="subtitle">A desktop companion: an anime character who walks on top of every window, talks back through the AI CLI the user picks, and speaks with a local voice. App source: <code>projects/mak-buddy</code>.</p>
+
+<h2>Pitch</h2>
+<p>While the user builds something, a small character keeps them company on the screen. She idles, fidgets, dances and wanders when left alone, reacts when she is patted or picked up, and when tapped she opens a chat box. Her answers come from Antigravity, Claude Code, OpenCode, Command Code, Codex or any command the user sets, but they sound like a person: short, in character, with a mood that changes her voice and her animation.</p>
+
+<h2>Players</h2>
+<p>The workspace owner, working for hours in Mr. Mak, Blender, Roblox Studio or an IDE, who wants a cute companion that can also answer quick questions and announce finished AI tasks.</p>
+
+<h2>Core loop</h2>
+<ol>
+<li>She lives on the desktop: idle loop, then every 7–16 s (setting <em>Tenang / Normal / Lincah</em>) a fidget, a dance, a short walk or nothing, always back to idle.</li>
+<li>The user taps her → chat box above her head → message → the chosen AI CLI answers with one JSON line <code>{say, mood, anim, go}</code>.</li>
+<li>She speaks the line with her voice for that mood, the talk clip pauses between words, then the chosen animation plays once and she returns to idle.</li>
+<li>New animations are asked for in Settings → Animasi; the AI makes them in Google Vids (skill <code>mak-buddy-gif</code>) and they appear by themselves.</li>
+</ol>
+
+<h2>Mechanics</h2>
+<ul>
+<li><strong>Animations are GIFs from Google Vids, never code.</strong> Types: idle, fidget, dance, walk, talk, think, drag, fall, land, emote (per mood), greet, pat, sleep. Loop types repeat; every other clip plays once and returns to idle. Until a type has a clip she shows her still picture.</li>
+<li><strong>Touch:</strong> tap = chat (configurable), double tap = pat, long press = settings, long press and drag = lift her; on release she falls to the taskbar and lands. Clicks pass through everywhere except her visible pixels and her bubble.</li>
+<li><strong>Brain:</strong> the AI CLI runs once per message in print mode in an empty folder with the reply contract (<code>brain/reply-contract.md</code>), persona, moods, her one-shot animations and the last 8 turns. Antigravity runs with a private home whose MCP list is empty, so a closed Roblox Studio cannot hold a reply. Model: a list read from the CLI (<code>agy models</code>, <code>opencode models</code>, <code>command-code --list-models</code>), fast default.</li>
+<li><strong>Voice:</strong> chat replies are text and animation only, never spoken. Only fixed reactions (greet, pat, lift, drop, wake, task, done, error) have a voice: lines written in Indonesian, English and Japanese, recorded once on MiniMax Audio (website, the user's voice "elaina", speech-2.8-hd) with an emotion, sound tags and pauses per line, cut per line by <code>tools/split-voice.mjs</code>, played from files. The reaction language is chosen in Settings → Suara. No voice model runs on the computer (skill <code>mak-buddy-voice</code>).</li>
+<li><strong>Tasks:</strong> "Minta AI membuatkan" writes a brief and opens it as a new Mr. Mak chat (<code>scripts/switch.mjs</code>) or a terminal window with the chosen CLI.</li>
+<li><strong>Control from any AI:</strong> <code>node projects/mak-buddy/bin/buddy.mjs say "…" --mood senang --anim wave</code> (skill <code>mak-buddy-talk</code>) through a token-protected API on 127.0.0.1.</li>
+</ul>
+
+<h2>First use (the "tutorial")</h2>
+<p>On first start she greets the user out loud and the character list opens next to her. The Lainnya tab and the speech bubble explain the three gestures (tap, long press, long press and drag). A returning user sees only her greeting; the list at start can be switched off.</p>
+
+<h2>Progression</h2>
+<p>Characters grow by adding animations, moods, cloned voices and persona lines. Conversation memory: last 30 turns per character in <code>data/history/</code>.</p>
+
+<h2>Economy and monetization</h2>
+<p>None. Everything local and free except the AI CLI the user already uses and Google Vids generations.</p>
+
+<h2>Controls and UI</h2>
+<p>Clean screen: only the character and, when needed, her bubble or chat box. Settings panel (440×620, dark, opens beside her) with tabs Karakter, Animasi, Suara, AI, Lainnya. Tray icon: characters, settings, hide/show, quit.</p>
+
+<h2>Audio direction</h2>
+<p>Her voice only: light, local, expressive through moods. No music or sound effects.</p>
+
+<h2>Technical notes</h2>
+<ul>
+<li>Electron 45, one 390×510 transparent always-on-top window, GPU process off, about 290 MB without the voice and +330 MB for 5 minutes after she speaks.</li>
+<li>Clips decoded frame by frame with <code>ImageDecoder</code>, drawn on a canvas only when a frame changes; at most 8 clips open.</li>
+<li><code>tools/make-gif.mjs</code>: ffmpeg frames → green-screen key (also between hair strands) → crop → GIF (or WebP) + contact sheet + size and ground measurements → <code>character.json</code>.</li>
+<li>Data: <code>characters/&lt;id&gt;/</code> (manifest, ref, anim, src), <code>data/</code> (settings, models, voices, history; not in Git).</li>
+</ul>
+</main></body></html>
