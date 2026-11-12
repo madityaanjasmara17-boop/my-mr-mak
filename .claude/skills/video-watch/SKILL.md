@@ -17,6 +17,7 @@ claim to have watched every frame from a contact sheet.
 
 Keep visual observations separate from audio or transcript claims. URL downloads
 in this helper prefer video-only streams; do not assume they contain audio.
-For transcription, use the original audio through
-a separately configured tool. Create an English summary with evidence and links
+For transcription, run a Whisper model on the original audio in Google Colab
+([colab-ai-setup](../colab-ai-setup/SKILL.md)), never a local install. Frame
+extraction is not AI and stays on this computer. Create an English summary with evidence and links
 in the existing task card. Use `workspace-authoring` for its presentation.

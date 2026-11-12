@@ -6,17 +6,25 @@ description: Choose a workflow for 3D concepts, meshes, materials, animation, ga
 # Route 3D production
 
 Default routes (from `processes/mandatory-workflow.md`), always in the user's
-signed-in Chrome, never through a terminal or headless browser, as in
+signed-in AdFree Browser, never through a terminal or headless browser, as in
 `processes/asset-pipeline.md`: reference images in Google Flow, front-view T-pose
-first, sent as numbered batch messages (`Image 1: …`, `Image 2: …`, … all items
-in one message, no limit, all references attached and named by file), sound and
-music in ElevenLabs. Every 3D model is built by hand in Blender, one part at a
-time (`blender-detail-parts`). Then the rig and hand-keyed animation in Blender,
+first, sent as numbered batch messages (`Image 1: …`, `Image 2: …`, … at most 24
+items in one message, the rest in the next, all references attached and named by file), songs, music and
+sound effects through the ElevenLabs API, character voices on the MiniMax Audio website. Each 3D model takes one of two routes, picked per asset
+without being told (`processes/asset-pipeline.md`, "Which route"): **detailed**
+(characters, creatures, animals, statues, sculpted props) → **AI 3D** in Hunyuan 3D
+from the front image, then checked beside the reference and fixed in Blender;
+**simple or hard for AI 3D** (bottle, *gentong*, barrel, crate, furniture, cars,
+houses, buildings, map pieces) → built by hand in Blender, one part at a time
+(`blender-detail-parts`). Then the rig and hand-keyed animation in Blender,
 no video (`processes/animation-pipeline.md`), upload with
 `scripts/roblox-upload.mjs` and insert into the Roblox Studio place that is open.
 Use the generation providers in the table below only when the user asks for
 them. A blocker (no credits, a sign-in, a captcha) means one `BLOCKED:` line to
-the user and a stop, not another provider.
+the user and a stop, not another provider. Any step that runs an AI model
+ourselves (open 3D weights such as TRELLIS or Hunyuan3D, SAM2, depth, pose,
+upscaling, background removal, Whisper, open TTS) runs in Google Colab with
+`colab-ai-setup`, never installed on this computer.
 
 Start with the intended deliverable: image reference, editable geometry,
 textured mesh, material maps, rigged character or engine-ready animation.
@@ -24,7 +32,9 @@ Inspect the supplied assets and the target engine before selecting a route.
 
 | Need | Skill |
 | --- | --- |
-| Build a character, creature or prop in Blender, part by part | `blender-detail-parts` with `blender-mcp-character` |
+| Detailed model (character, creature, sculpted prop): AI 3D in Hunyuan 3D, then check and fix | `processes/asset-pipeline.md` steps 4A and 5, with `blender-detail-parts` §1 for the comparison |
+| Simple or hard-for-AI-3D model (bottle, *gentong*, car, house), in Blender part by part | `blender-detail-parts` with `blender-mcp-character` |
+| Run any open-source AI model ourselves (3D, image, audio, speech, vision, LLM) | `colab-ai-setup` (Google Colab), saved with `colab-save-local` |
 | Explore silhouettes or edit an accepted image | `image-reference-workflow` |
 | Front sheet, parts and modeling references | `character-sheet-pipeline` |
 | Generate images, meshes, material maps or video through fal.ai | `fal-ai-generation` |

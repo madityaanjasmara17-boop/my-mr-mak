@@ -120,10 +120,13 @@ Full flags: `grimoire/scripts.md`. Never let a script *score* visuals — that i
     MUST read the contract its step names, completely, before creating the manifest or
     running pre-spec assessment.
 1c. **Optional fidelity evidence adapters** — only when they improve an observed weak point; the
-    stdlib core remains authoritative. Thin/complex masks → local SAM2; character face/pose →
+    stdlib core remains authoritative. Thin/complex masks → SAM2; character face/pose →
     MediaPipe; weak front/back cues → Depth Anything V2
     (`forge/stage1_intake/run_vision_adapter.py <segment|landmarks|depth> ...`; every adapter emits
-    provenance; monocular depth is relative only). **MCP-only scene mutations never count as
+    provenance; monocular depth is relative only). These models, and a self-run TRELLIS, run in
+    Google Colab (`../colab-ai-setup/SKILL.md`): upload the reference, run the same adapter
+    command there with `integrations/vision` installed, and download the evidence files and their
+    provenance into `evidence/`. The local `uv sync` environment only when the user asks. **MCP-only scene mutations never count as
     implementation** — write the proven change back to the spec or TypeScript, rebuild, recapture.
     Full adapter + MCP routing and authority boundaries:
     `docs/integrations/reference_fidelity_tooling.md`.

@@ -131,7 +131,7 @@ export async function ideBrief({ repo, digest, previous }) {
     '',
     digest ? `First read only the digest of the previous chat "${previous.name}": ${digest}\nReply in my language with at most 6 short lines: what that chat did, where it stopped and the next step. Do not explore or read other files now. Then wait for my task.` : 'Do not explore or read other files now. Reply "Ready" and wait for my task.',
     '',
-    `For Google Flow and ElevenLabs work live in my own Chrome with the mrmak-chrome tools (chrome_open, chrome_snapshot, chrome_click, ...), or in a terminal with node "${path.join(repo, 'scripts', 'chrome.mjs')}" help. Never use the IDE's built-in browser or chrome-devtools: they open a separate automated Chrome. If a site needs a sign-in, a captcha or credits, reply with one line starting with BLOCKED: and stop.`,
+    `For Google Flow, Hunyuan 3D and MiniMax Audio (character voices) work live in my own AdFree Browser with the mrmak-adfree tools (adfree_open, adfree_snapshot, adfree_click, ...), or in a terminal with node "${path.join(repo, 'scripts', 'adfree.mjs')}" help. Never use the IDE's built-in browser, Chrome or chrome-devtools: they open a separate browser without my sign-ins. If a site needs a sign-in, a captcha or credits, reply with one line starting with BLOCKED: and stop.`,
     `When your tasks are done, or you are blocked, hand back to Claude with node "${path.join(repo, 'scripts', 'switch.mjs')}" claude "<title> · report" --file <report.md> (see processes/agent-roles.md). Only Claude ends the work.`,
     '',
     rules,

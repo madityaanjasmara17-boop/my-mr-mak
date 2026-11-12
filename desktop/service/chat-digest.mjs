@@ -4,14 +4,17 @@ import { randomUUID } from 'node:crypto';
 
 const LIMIT = 60000;
 const clip = (text, max) => { const value = String(text || '').replace(/\r/g, '').trim(); return value.length > max ? `${value.slice(0, max)} …[cut]` : value; };
-const sameFolder = (a, b) => process.platform === 'win32' ? path.resolve(a).toLowerCase() === path.resolve(b).toLowerCase() : path.resolve(a) === path.resolve(b);
 
-// The chat a new chat continues from: the latest one in its group, otherwise the
-// latest one in the same folder. Only chats with a readable conversation count.
-export function previousChat(sessions, { group, cwd, exclude } = {}) {
-  const candidates = sessions.filter(item => item.id !== exclude && ['claude', 'codex'].includes(item.agent) && item.nativeId && item.hasConversation);
-  const latest = items => items.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))[0] || null;
-  return (group && latest(candidates.filter(item => item.group === group))) || (cwd && latest(candidates.filter(item => sameFolder(item.cwd, cwd)))) || null;
+// The chat a new chat continues from: only the latest chat in its own group.
+// A chat without a group, or the first chat of a new group, reads no chat at
+// all, never a chat from another group or the same folder. Only chats with a
+// readable conversation count.
+export function previousChat(sessions, { group, exclude } = {}) {
+  const label = String(group ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+  if (!label) return null;
+  const sameGroup = item => String(item.group ?? '').trim().replace(/\s+/g, ' ').toLowerCase() === label;
+  const candidates = sessions.filter(item => item.id !== exclude && sameGroup(item) && ['claude', 'codex'].includes(item.agent) && item.nativeId && item.hasConversation);
+  return candidates.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))[0] || null;
 }
 
 // Writes the previous chat's conversation, newest messages kept, to

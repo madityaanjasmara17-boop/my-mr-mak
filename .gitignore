@@ -53,5 +53,8 @@ tools/Motion2MixamoRig/
 tools/.pip-cache/
 tools/.tmp/
 
+# Colab hook journal (raw colab-mcp calls, may hold code and errors)
+tools/colab/.journal/
+
 # blender-flow-vids-director: disposable blocking renders and chain frames
 /mr_mak/temp_disposable/

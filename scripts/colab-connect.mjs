@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Opens the Colab MCP connection page in the user's own Chrome and approves the
+// Opens the Colab MCP connection page in the user's own AdFree Browser and approves the
 // connection there, so the user does not have to click it. Started by
 // scripts/colab-mcp.py with the page address; logs go to %TEMP%\colab-connect.log.
 //
@@ -9,9 +9,10 @@
 // the "Connect to a local Colab MCP server" dialog. It never signs in: on a Google
 // sign-in page it logs BLOCKED and stops, and the user signs in.
 //
-// Without the Mr. Mak Chrome Bridge (node scripts/chrome.mjs setup) the page still
-// opens in Chrome, and the user approves it by hand.
-import { Bridge, startChrome } from './chrome-bridge/client.mjs';
+// When AdFree Browser's AI control cannot be reached (node scripts/adfree.mjs
+// status), the page still opens in AdFree Browser and the user approves it by hand.
+import { Bridge, startAdfree } from './adfree-bridge/client.mjs';
+import { authuserOf, busyAccounts, chooseForConnection, loadState } from './colab-accounts.mjs';
 
 const url = process.argv[2] || '';
 const log = (...words) => console.log(new Date().toISOString(), ...words);
@@ -60,9 +61,52 @@ const finder = click => `(() => {
   return hit ? textOf(hit) : (location.hostname === 'accounts.google.com' ? 'SIGN-IN' : null);
 })()`;
 
+// Colab opens with the AdFree profile's default Google account (authuser=0)
+// unless the address names another. The account, in this order: COLAB_AUTHUSER
+// when set; the first free account of the rotation (scripts/colab-accounts.mjs,
+// skill colab-gpu-rotation), which skips accounts that hit the GPU limit in the
+// last 24 hours and accounts in use right now (another agent's colab-mcp tab, or
+// a notebook with a running runtime: the user's own work), so a running session
+// is never disturbed; otherwise the authuser of a Colab tab that is already open
+// in their AdFree Browser (e.g. colab.research.google.com/?authuser=3).
+// Returns undefined when the rotation is not set up, false when no account is free.
+const accountFromRotation = async bridge => {
+  try {
+    if (!loadState().accounts.length) return undefined;
+    const busy = await busyAccounts(loadState(), { bridge }).catch(error => { log('in-use check failed:', error.message); return new Map(); });
+    for (const [id, why] of busy) log('in use, skipped: authuser', id, '-', why);
+    const { chosen, line } = await chooseForConnection({ timeoutMs: 3000, busy });
+    if (!chosen) { log(line); return false; }
+    log('rotation account authuser', authuserOf(chosen));
+    return authuserOf(chosen);
+  } catch (error) {
+    log('rotation not read:', error.message);
+    return undefined;
+  }
+};
+const withAccount = (address, authuser) => {
+  if (authuser === undefined || authuser === null || authuser === '' || /[?&]authuser=/.test(address.split('#')[0])) return address;
+  const [base, hash = ''] = address.split('#');
+  return `${base}${base.includes('?') ? '&' : '?'}authuser=${encodeURIComponent(authuser)}${hash ? '#' + hash : ''}`;
+};
+const accountFromTabs = async bridge => {
+  const tabs = await bridge.call('tabs', {}).catch(() => null);
+  const list = Array.isArray(tabs) ? tabs : tabs?.tabs || tabs?.result || [];
+  const colab = list.filter(t => /^https:\/\/colab\.(research\.)?google\.com\//.test(t.url || '') && /[?&]authuser=\d+/.test(t.url));
+  const pick = colab.find(t => t.active) || colab[0];
+  return pick ? pick.url.match(/[?&]authuser=(\d+)/)[1] : null;
+};
+
 const bridge = new Bridge({ client: 'colab-mcp' });
 try {
-  await bridge.call('open', { url, newTab: true });
+  const fromRotation = process.env.COLAB_AUTHUSER ?? await accountFromRotation(bridge);
+  // No free account: open nothing, so no running session is touched. The agent
+  // reads the reason with node scripts/colab-accounts.mjs list.
+  if (fromRotation === false) process.exit(0);
+  const authuser = fromRotation ?? await accountFromTabs(bridge);
+  const target = withAccount(url, authuser);
+  if (target !== url) log('using Google account authuser=' + authuser);
+  await bridge.call('open', { url: target, newTab: true });
   const end = Date.now() + WAIT_MS;
   let done = false;
   while (!done && Date.now() < end) {
@@ -71,7 +115,7 @@ try {
     const label = typeof text === 'string' ? text : text?.result ?? text?.value ?? null;
     if (!label) continue;
     if (label === 'SIGN-IN') {
-      log('BLOCKED: Google sign-in is needed in Chrome; the user signs in, the AI never does');
+      log('BLOCKED: Google sign-in is needed in AdFree Browser; the user signs in, the AI never does');
       break;
     }
     // Clicked on that exact element: a click by text could hit another "Connect".
@@ -82,8 +126,5 @@ try {
   if (!done) log('no approve button appeared within', WAIT_MS / 1000, 's; the user can approve it in the tab');
 } catch (error) {
   log(error.message);
-  startChrome([url]);
-  log('opened in plain Chrome; the user approves the connection by hand');
-} finally {
-  bridge.close();
+  try { startAdfree([url]); log('opened in AdFree Browser; the user approves the connection by hand'); } catch (failure) { log(failure.message); }
 }

@@ -1,0 +1,34 @@
+{
+  "model": "eleven_v4",
+  "outputFormat": "mp3_44100_128",
+  "outDir": "assets/example-game/audio/voices",
+  "characters": {
+    "narrator": {
+      "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+      "stability": 0.7,
+      "similarityBoost": 0.5,
+      "lines": {
+        "intro": "Long ago, the village slept beneath a sky of falling stars.",
+        "tutorial_move": "Use the arrow keys to walk... and press space to jump."
+      }
+    },
+    "guard": {
+      "voiceId": "SOYHLrjzK2X1ezoPC6cr",
+      "stability": 0.3,
+      "similarityBoost": 0.8,
+      "lines": {
+        "alert": "[shouting] Who goes there?",
+        "defeated": "[groans] I... yield."
+      }
+    },
+    "healer": {
+      "voiceId": "EXAVITQu4vr4xnSDxMaL",
+      "stability": 0.4,
+      "similarityBoost": 0.75,
+      "lines": {
+        "greet": "[warmly] Oh, you're hurt. Come, sit by the fire.",
+        "heal": "[softly] There. Good as new."
+      }
+    }
+  }
+}

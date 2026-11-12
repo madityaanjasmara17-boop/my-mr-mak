@@ -1,6 +1,6 @@
 ---
 name: blender-detail-parts
-description: Mandatory for every character, creature or prop built in Blender from a reference, even when the user does not mention it. Builds the model one part at a time (base body without clothes, hair or eyes, then underwear, each garment, shoes, eyes, hair, each accessory), checks each part before the next, compares details such as hair style, eyes and accessories beside the model at the same angle instead of with the reference behind it, and asks Google Flow when an image is unclear.
+description: Mandatory for every model built in Blender from a reference (simple props, vehicles, buildings, and anything AI 3D cannot make well), and for checking every AI 3D model beside its reference, even when the user does not mention it. Builds the model one part at a time (base body without clothes, hair or eyes, then underwear, each garment, shoes, eyes, hair, each accessory), checks each part before the next, compares details such as hair style, eyes and accessories beside the model at the same angle instead of with the reference behind it, and asks Google Flow when an image is unclear.
 ---
 
 # Blender: one part at a time, details compared side by side
@@ -128,7 +128,8 @@ Never guess a detail. Ask Flow when:
 - the view does not exist (no side, no back, no underside of a shoe);
 - two references disagree and neither settles it.
 
-Ask for exactly what is missing, for several parts in one numbered message:
+Ask for exactly what is missing, for several parts in one numbered message (at most
+24 items per message):
 
 ```
 Generate 2 images, one per item, in this order. Each item uses only the attached
@@ -159,7 +160,7 @@ never ask Flow for an undressed character.
 - Passing a part from one wide picture, or without a row for every detail.
 - Starting a new part while the current one has a known difference.
 - Guessing what an unclear image shows.
-- Image-to-3D services and pasting the reference on the model as a texture.
+- An image-to-3D service for an asset whose route is Blender (`processes/asset-pipeline.md`, "Which route"), and pasting the reference on the model as a texture. Detailed assets go to AI 3D first; their check uses §1 of this skill.
 
 ## 6. After the last part
 

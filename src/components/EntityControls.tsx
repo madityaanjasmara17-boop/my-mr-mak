@@ -57,7 +57,7 @@ function DeleteEntity({ entity, busy, setBusy, onError, onDeleted }: {
         {plan.folders.map(folder => <li key={folder}><code>{folder}</code> → Recycle Bin</li>)}
         {plan.chatGroup && <li>The chat group <strong>{plan.chatGroup}</strong></li>}
       </ul>
-      {plan.chatGroup && plan.chats > 0 && <label className="entity-delete-chats"><input type="checkbox" checked={chats} disabled={busy} onChange={event => setChats(event.target.checked)} /> Also delete its {plan.chats === 1 ? 'chat' : `${plan.chats} chats`}</label>}
+      {plan.chats > 0 && <label className="entity-delete-chats"><input type="checkbox" checked={chats} disabled={busy} onChange={event => setChats(event.target.checked)} /> Also delete its {plan.chats === 1 ? 'chat' : `${plan.chats} chats`}</label>}
       <div className="entity-delete-actions">
         <button type="button" className="danger" disabled={busy} onClick={() => void remove()}>Delete</button>
         <button type="button" disabled={busy} onClick={() => setPlan(null)}>Cancel</button>

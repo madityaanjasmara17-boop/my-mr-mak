@@ -12,7 +12,7 @@ import { writeDigest } from './chat-digest.mjs';
 
 // Names accepted after /switch. `claude` is Mr. Mak's own Claude Code chat;
 // `antigravity` and `gemini` are the Antigravity IDE chat. Every agent works in
-// the user's own Chrome through the mrmak-chrome tools (processes/chrome-live.md).
+// the user's own AdFree Browser through the mrmak-adfree tools (processes/adfree-live.md).
 export const SWITCH_AGENTS = {
   claude: 'claude', 'claude-code': 'claude',
   antigravity: 'antigravity-ide', gemini: 'antigravity-ide', 'antigravity-ide': 'antigravity-ide', 'antigravity-cli': 'antigravity',

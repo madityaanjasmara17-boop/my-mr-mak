@@ -18,6 +18,9 @@ Choose the provider/model from the user's selection or current discovery. Use
 the [fal](../fal-ai-generation/SKILL.md) or
 [Higgsfield](../higgsfield-workflow/SKILL.md) module for execution and recovery.
 The number of candidates comes from the task; do not impose a costly fixed batch.
+An open-source model run by ourselves instead of a hosted service runs in Google
+Colab ([colab-ai-setup](../colab-ai-setup/SKILL.md)), never installed on this computer. That covers open video models and, when
+the user asks for it, pose or mocap extraction from footage.
 
 Review support changes, strike readability, foot contact, impossible joints,
 interpenetration, unwanted camera motion and loop seams. Keep candidate names

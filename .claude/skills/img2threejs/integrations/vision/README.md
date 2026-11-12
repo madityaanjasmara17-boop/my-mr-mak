@@ -3,6 +3,11 @@
 This environment adds SAM2 masks, Depth Anything V2 relative-depth priors, and MediaPipe
 face/pose landmarks without adding dependencies to the stdlib-only `forge` core.
 
+In this workspace these adapters run in Google Colab
+([colab-ai-setup](../../../colab-ai-setup/SKILL.md)), not on this computer: run the
+commands below in a Colab notebook, then download the evidence files with their
+provenance. Install them locally only when the user asks.
+
 Install and prefetch:
 
 ```bash

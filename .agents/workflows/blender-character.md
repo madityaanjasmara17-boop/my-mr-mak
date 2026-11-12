@@ -16,4 +16,6 @@ Read `.agents/skills/blender-detail-parts/SKILL.md` and `.agents/skills/blender-
 10. Bake textures, export FBX/GLB, re-import, write the report with the numbers (review-checklist.md §5).
 11. Hand back: `/switch claude "<title> · Blender report"` with the report file. Never tell the user it is done yourself.
 
-Forbidden: image-to-3D services, placeholder primitives, one blob mesh, building several parts at once, pasting the sketch as texture, skipping the comparison, showing unchecked work.
+This workflow is for assets whose route is Blender (`processes/asset-pipeline.md`, "Which route": simple ones and those AI 3D cannot make well, such as bottle, gentong, cars, houses). Detailed assets come from Hunyuan 3D instead.
+
+Forbidden: image-to-3D services for a Blender-route asset, placeholder primitives, one blob mesh, building several parts at once, pasting the sketch as texture, skipping the comparison, showing unchecked work.

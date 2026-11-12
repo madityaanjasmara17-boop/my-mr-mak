@@ -46,6 +46,9 @@ Update the execution log **every time** something is finished — not at the end
 - At the start of a chat, read nothing except what Mr. Mak's first message
   names: the digest of the previous chat (`inbox/handoffs/*-digest-*.md`) and
   the execution plan. Then summarize the previous chat in at most six lines.
+  Mr. Mak names a digest only for a chat inside a group, and only of that
+  group's latest chat. A chat without a group, or the first chat of a new
+  group, gets no digest: read no earlier chat and wait for the task.
 - Do not explore, list or read other repository files unless the user asks
   (for example by attaching a file) or the current plan item needs that exact
   file. Never read the whole repository "to get context".
@@ -56,23 +59,26 @@ Update the execution log **every time** something is finished — not at the end
 ## 3. Generation tools — fixed routes
 
 Every agent, in a terminal or an IDE, uses these services **live in the user's own
-Chrome** with its existing sign-ins, through the `mrmak-chrome` tools or
-`node scripts/chrome.mjs` ([chrome-live.md](chrome-live.md)). Claude Code may also
-use Claude in Chrome (Settings → Claude in Chrome), which is the same Chrome.
+AdFree Browser** with its existing sign-ins, through the `mrmak-adfree` tools or
+`node scripts/adfree.mjs` ([adfree-live.md](adfree-live.md)). Claude Code gets the
+same tools from the repository's `.mcp.json`; Chrome and Claude in Chrome are no
+longer used.
 
-Never use a separate browser (chrome-devtools-mcp, Playwright, Puppeteer, remote
+Never use a separate browser (Chrome, chrome-devtools-mcp, Playwright, Puppeteer, remote
 debugging, a headless browser, an IDE's built-in browser), curl or an API wrapper:
 they lose the user's sign-in, and Google Flow answers an automated Chrome with
-"unusual activity". Mr. Mak and new chats never open Chrome: it opens only when an
-agent uses a browser tool. If the bridge reports it is not connected, reply
-`BLOCKED:` with the setup command it gives, and stop.
+"unusual activity". Mr. Mak and new chats never open AdFree Browser: it opens only
+when an agent uses a browser tool. If the bridge reports AdFree Browser or its AI
+control cannot be reached, reply `BLOCKED:` with what it says, and stop.
 
 | Need | Where | How |
 | --- | --- | --- |
-| Images (concepts, NPCs, props, maps, UI, modeling references) | Google Flow — https://labs.google/fx/tools/flow | Write every prompt first as **numbered batch messages** (`Image 1: …`, `Image 2: …`, … all items in one message, no limit, all reference images attached and named by file); one tab; download into the card folder (`visuals/`) |
-| 3D models | **Blender only**, built by hand in the open app | One part at a time ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)). No image-to-3D service |
+| Images (concepts, NPCs, props, maps, UI, modeling references) | Google Flow — https://labs.google/fx/tools/flow | Write every prompt first as **numbered batch messages** (`Image 1: …`, `Image 2: …`, … at most 24 items in one message, the rest in the next message, all reference images attached and named by file); one tab; download into the card folder (`visuals/`) |
+| 3D models, **detailed** (characters, creatures, animals, statues, sculpted props) | **AI 3D**: Hunyuan 3D — https://3d.hunyuan.tencent.com/creation | Image to 3D → **single image** per model, from **one numbered model list** (`Model 1: <image> → <file>`): every model submitted one after the other without waiting, download into the card's `3d/`; then checked and fixed in Blender |
+| 3D models, **simple or hard for AI 3D** (bottle, *gentong*, barrel, crate, furniture, cars, houses, buildings, map pieces) | **Blender**, built by hand in the open app | One part at a time ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)) |
 | Animation | **Blender only**, keyed by hand | [animation-pipeline.md](animation-pipeline.md). No video, no mocap |
-| Sound effects, voices, music | ElevenLabs — https://elevenlabs.io | Generate all sounds in one session; download into `assets/audio/` |
+| Songs, music, sound effects, ambience, UI sounds | ElevenLabs **API only** — `npm run voices` ([elevenlabs-api](../.agents/skills/elevenlabs-api/SKILL.md)), never the website | sfx and music by prompt, into `assets/<game>/audio/`; API keys rotate by themselves, used-up keys come back on the 1st |
+| Character voices (dialogue, NPC lines, barks, mascot lines) | **MiniMax Audio website** — https://www.minimax.io/audio, live in AdFree Browser, **never an API** | Emotion, sound tags and pauses per line, one take per character cut into lines ([game-audio-workflow](../.agents/skills/game-audio-workflow/SKILL.md), Mak Buddy: [mak-buddy-voice](../.agents/skills/mak-buddy-voice/SKILL.md)) |
 
 How every asset is made is in [asset-pipeline.md](asset-pipeline.md). Follow
 it step by step:
@@ -83,14 +89,23 @@ it step by step:
 2. Gemini makes the images in Flow, several per message: **front view, T-pose**
    first, then whatever other views or close-ups the brief asks for, saved in
    the card.
-3. Claude checks the images and writes each asset's part list.
-4. Claude models every asset in Blender **one part at a time, without being
-   told**: base body without clothes, hair or eyes → underwear → each garment →
-   shoes → eyes → hair → each accessory. Shape is checked with the reference
-   behind the model; **details are compared beside the model at the same
-   angle**, because a reference behind the model is hidden by it. An unclear
-   image is never guessed: Claude asks Flow for that view or close-up.
-5. Claude rigs the model in Blender, keys every animation by hand, looks at the
+3. Claude checks the images and, **without being told**, picks each asset's
+   route ([asset-pipeline.md](asset-pipeline.md), "Which route"): **detailed →
+   AI 3D**, **simple or hard for AI 3D → Blender**. It writes the numbered model
+   list for the AI 3D assets and the part list for the Blender assets.
+4. **AI 3D:** Gemini makes every AI 3D model in Hunyuan 3D from its front image.
+   **Blender:** at the same time Claude models every Blender asset **one part at
+   a time**: a character base body without clothes, hair or eyes → underwear →
+   each garment → shoes → eyes → hair → each accessory; a car body → wheels →
+   windows → …; a house floor → walls → roof → doors → windows → ….
+   Shape is checked with the reference behind the model; **details are
+   compared beside the model at the same angle**, because a reference behind
+   the model is hidden by it. An unclear image is never guessed: Claude asks
+   Flow for that view or close-up.
+5. Claude imports every AI 3D model into Blender, compares each detail beside
+   the reference at the same angle and fixes it there (a model still broken
+   after one regenerate goes to Blender, part by part).
+6. Claude rigs the model in Blender, keys every animation by hand, looks at the
    result and fixes what is not right, saves everything in
    `assets/<game>/<asset>/`, uploads with the API and inserts it into the Roblox
    Studio place that is open.
@@ -98,10 +113,11 @@ it step by step:
 **Batch rule:** when two or more items need the same Flow step, submit all of
 them, wait until every one is finished and checked, then move all of them to the
 next step together. Google Flow: one tab (two tabs triggered "unusual activity"),
-and one message carries **all** the numbered items, no limit, one result per item
-(verified with 2 images, 2026-10-30). Details:
-[asset-pipeline.md](asset-pipeline.md), batch rule. Parts of one model in Blender
-never go in a batch: one part, checked, then the next.
+and one message carries **up to 24** numbered items, the rest in the next message,
+one result per item (verified with 2 images, 2026-10-30). Details:
+[asset-pipeline.md](asset-pipeline.md), batch rule. Hunyuan 3D: every model of
+the list submitted at once, no limit. Parts of one model in Blender never go in
+a batch: one part, checked, then the next.
 
 Then:
 
@@ -121,8 +137,9 @@ Then:
    the whole release itself: game passes, developer products, regional pricing on
    every item, publish, icon, thumbnails and going public, until every check passes.
 
-Other providers (Hunyuan 3D, Mixamo clips, Flow video, Motion2MixamoRig, fal.ai,
-Higgsfield, procedural stand-ins) only when the user asks for them.
+Other providers (other AI 3D generators, Mixamo clips, Flow video,
+Motion2MixamoRig, fal.ai, Higgsfield, procedural stand-ins) only when the user
+asks for them.
 
 **Blender: always the open app.** Every Blender step (modeling, import,
 rigging, animation, fixes, checks) runs in the Blender the user has open,
@@ -145,7 +162,7 @@ another model, placeholder art, a terminal workaround) unless the user asks:
 
 - generation credits, tokens or quota are used up;
 - a site needs a sign-in, a captcha, a verification or a payment;
-- the Chrome extension, Blender, Roblox Studio or an API key is not available;
+- AdFree Browser (or its AI control), Blender, Roblox Studio or an API key is not available;
 - a permission is missing.
 
 Reply with one line that starts with `BLOCKED:` and the reason, for example

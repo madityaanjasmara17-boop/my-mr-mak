@@ -1,12 +1,13 @@
 import { EventEmitter } from 'node:events';
 import { randomUUID } from 'node:crypto';
-import { mkdir, realpath, stat, unlink } from 'node:fs/promises';
+import { mkdir, readdir, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import pty from 'node-pty';
 import headless from '@xterm/headless';
 import { TerminalSnapshotAddon } from './terminal-snapshot.mjs';
 import { terminalCommand, childEnvironment, nativeConversationId, codexSupportsNoDaemon } from './agents.mjs';
 import { expandHome, readJson, saveJson } from './util.mjs';
+import { forgetChats, loadSessionList, recoverChats } from './session-recovery.mjs';
 import { claudeTranscript, codexTranscript, tailNativeFile } from './native-events.mjs';
 import { findCodexChat, newerCodexRollout } from './codex-history.mjs';
 import { englishTitle, groupLabel, restoredTitle } from './titles.mjs';
@@ -50,14 +51,17 @@ export class Sessions extends EventEmitter {
     this.saveChain = Promise.resolve();
     this.dirty = false;
     this.closed = false;
-    // Whether Claude Code chats start with Claude in Chrome; the service reads it from settings.
-    this.claudeChrome = () => false;
   }
 
   async init() {
     await mkdir(this.stateDir, { recursive: true });
-    const saved = await readJson(path.join(this.stateDir, 'sessions.json'), []);
-    for (const [index, entry] of saved.entries()) {
+    // A damaged sessions.json falls back to its backup; chats whose entry was
+    // still lost come back from their saved screens.
+    const { list, source } = await loadSessionList(this.stateDir);
+    const saved = list.filter(entry => entry && typeof entry.id === 'string');
+    const recovered = await recoverChats({ stateDir: this.stateDir, repo: this.repo, known: new Set(saved.map(entry => entry.id)), previous: await this.olderLists() });
+    this.recovery = { source, recovered: recovered.length };
+    for (const [index, entry] of [...saved, ...recovered].entries()) {
       // Claude Code IDE and Claude app chats were removed: they continue as Claude
       // Code chats. An IDE chat's conversation id resumes when its transcript exists.
       const removed = ['claude-ide', 'claude-desktop'].includes(entry.agent);
@@ -66,9 +70,17 @@ export class Sessions extends EventEmitter {
       this.items.set(item.id, item);
       if (item.open) await this.hydrate(item);
     }
+    if (recovered.length || source === 'backup') this.dirty = true;
     this.timer = setInterval(() => { if (this.dirty) this.persist().catch(error => this.emit('service-error', error)); }, 3000);
     this.timer.unref();
     return this;
+  }
+
+  // Older copies of the History (such as sessions.backup-before-ide.json) only
+  // name, group and place chats that are recovered from their screens.
+  async olderLists() {
+    const names = (await readdir(this.stateDir).catch(() => [])).filter(name => /^sessions\.backup[\w.-]*\.json$/.test(name));
+    return (await Promise.all(names.map(name => readJson(path.join(this.stateDir, name), [])))).flatMap(list => Array.isArray(list) ? list : []);
   }
 
   make(metadata) {
@@ -187,7 +199,7 @@ export class Sessions extends EventEmitter {
     const antigravityLog = session.agent === 'antigravity' ? await prepareAntigravityLog(this.stateDir, session.id) : undefined;
     const noDaemon = session.agent === 'codex' && await codexSupportsNoDaemon(env);
     if (this.closed || !session.open) throw new Error('The chat was closed before its terminal started.');
-    const command = isIde(session.agent) ? await this.ideCommand(session, first) : terminalCommand(session.agent, { bypass: session.bypass, resumeId, nativeId: session.nativeId, effort: session.effort, opencodeMajor, antigravityLog, noDaemon, chrome: session.agent === 'claude' && this.claudeChrome(), ...first });
+    const command = isIde(session.agent) ? await this.ideCommand(session, first) : terminalCommand(session.agent, { bypass: session.bypass, resumeId, nativeId: session.nativeId, effort: session.effort, opencodeMajor, antigravityLog, noDaemon, ...first });
     if (this.closed || !session.open) throw new Error('The chat was closed before its terminal started.');
     if (session.agent === 'codex') env.CODEX_INTERNAL_ORIGINATOR_OVERRIDE = `mrmak_chat_${session.id}`;
     // scripts/switch.mjs reads it as the chat that hands work over.
@@ -550,7 +562,8 @@ export class Sessions extends EventEmitter {
     this.items.delete(id);
     session.deviceReplies?.dispose();
     session.terminal?.dispose();
-    await unlink(path.join(this.stateDir, `screen-${id}.json`)).catch(() => {});
+    // Its saved screen, native-id records, IDE briefs and /switch link go too.
+    await forgetChats(this.stateDir, [id]);
     await this.persist();
     this.emit('removed', { id });
     return { deleted: id };
@@ -643,7 +656,7 @@ export class Sessions extends EventEmitter {
   async persist() {
     this.saveChain = this.saveChain.catch(() => {}).then(async () => {
       this.dirty = false;
-      await saveJson(path.join(this.stateDir, 'sessions.json'), this.list());
+      await saveJson(path.join(this.stateDir, 'sessions.json'), this.list(), { backup: true });
       let screenError;
       for (const session of this.items.values()) {
         if (!session.terminal) continue;

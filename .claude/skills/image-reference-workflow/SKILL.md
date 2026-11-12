@@ -12,6 +12,9 @@ provider, model, output count, aspect ratio and intended use.
 
 For fal.ai execution, use the bundled [fal skill](../fal-ai-generation/SKILL.md).
 Another provider can be used when requested; inspect its live model schema.
+An open-source model run by ourselves instead of a hosted service runs in Google
+Colab ([colab-ai-setup](../colab-ai-setup/SKILL.md)), never installed on this computer. That covers open image models,
+upscalers, background removal and segmentation.
 
 For concepts, vary silhouette, construction, proportions or palette deliberately.
 Label candidates with stable names and keep each prompt. For an edit, identify

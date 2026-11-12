@@ -9,6 +9,9 @@ Turn the user's brief and supplied references into downloaded, reviewed assets.
 Use the connected fal.ai MCP when available. The included Python helper handles
 local uploads and queue recovery when MCP cannot access the local filesystem.
 This skill and its relative resources can be copied into another project.
+fal.ai is a paid hosted service. When the user wants an open-source model run
+themselves instead, use Google Colab ([colab-ai-setup](../colab-ai-setup/SKILL.md)),
+not a local install.
 
 ## Choose the operation
 

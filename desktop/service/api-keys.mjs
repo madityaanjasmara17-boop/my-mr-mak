@@ -11,10 +11,11 @@ export const API_KEYS = [
   { name: 'ROBLOX_CREATOR_ID', label: 'Roblox creator ID', note: 'Your user ID (or group ID) that owns uploaded assets.', plain: true },
   { name: 'ROBLOX_CREATOR_TYPE', label: 'Roblox creator type', note: 'user or group. Blank means user.', plain: true },
   { name: 'ROBLOX_UNIVERSE_ID', label: 'Roblox universe ID', note: 'Optional: the experience scripts publish to.', plain: true },
-  { name: 'ELEVENLABS_API_KEY', label: 'ElevenLabs', note: 'Optional. Sound and music are made on elevenlabs.io in Chrome; the key is for scripted downloads.' },
+  { name: 'ELEVENLABS_API_KEY', label: 'ElevenLabs', note: 'Songs, music and sound effects are made through the ElevenLabs API (npm run voices). Character voices are made on the MiniMax Audio website and need no key.' },
   { name: 'OPENAI_API_KEY', label: 'OpenAI', note: 'Mr. Mak voice and OpenAI speech-to-text.' },
   { name: 'OPENROUTER_API_KEY', label: 'OpenRouter', note: 'Optional speech-to-text provider.' },
   { name: 'FAL_KEY', label: 'fal.ai', note: 'Only used when you ask for fal.ai generation.' },
+  { name: 'GOOGLE_API_KEY', label: 'Google API key', note: 'Google Cloud key (AIza…) for Google APIs that accept a key, such as Gemini. Saving Colab history to Google Drive uses your signed-in account, not this key.' },
 ];
 
 const known = new Map(API_KEYS.map(item => [item.name, item]));

@@ -19,7 +19,7 @@ import { QuickActions } from './quick-actions.mjs';
 import { defaultVoiceStyle, voiceSession } from './voice-profile.mjs';
 import { NativeSettings } from './native-settings.mjs';
 import { McpInventory } from './mcp.mjs';
-import { body, equalSecret, json, publicError, readJson, realFile, saveJson, secret } from './util.mjs';
+import { body, equalSecret, json, publicError, readJson, realFile, saveJson, secret, within } from './util.mjs';
 import { ProjectAdapterRegistry } from './project-adapters/registry.mjs';
 import { KnowledgeManager, MarkdownKnowledgeProvider } from './knowledge/providers.mjs';
 import { IntegrationManager } from './integrations/manager.mjs';
@@ -62,15 +62,16 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   const readAloud = mobileOptions?.readAloud || new LocalReadAloud(repo);
   const environment = parseEnv(await readFile(path.join(repo, '.env'), 'utf8').catch(() => ''));
   const settingsPath = path.join(stateDir, 'settings.json');
-  const savedSettings = await readJson(settingsPath, null);
-  let settings = { defaultAgent: 'codex', defaultBypass: false, coordinatorModel: environment.MRMAK_COORDINATOR_MODEL?.trim() || null, terminalFontSize: 13, terminalAppearance: 'original', workspaceTheme: 'dark', coordinatorEffort: 'medium', voiceName: 'cedar', voiceStyle: defaultVoiceStyle, handoffAfter: 40, groupTabsByProject: false, systemEvents: 'compact', autoHandoffPercent: 70, claudeContextWindow: 'auto', briefNewChats: true, claudeChrome: true, ...savedSettings };
+  const savedSettings = await readJson(settingsPath, null) ?? await readJson(`${settingsPath}.bak`, null);
+  let settings = { defaultAgent: 'codex', defaultBypass: false, coordinatorModel: environment.MRMAK_COORDINATOR_MODEL?.trim() || null, terminalFontSize: 13, terminalAppearance: 'original', workspaceTheme: 'dark', coordinatorEffort: 'medium', voiceName: 'cedar', voiceStyle: defaultVoiceStyle, handoffAfter: 40, groupTabsByProject: false, systemEvents: 'compact', autoHandoffPercent: 70, claudeContextWindow: 'auto', briefNewChats: true, ...savedSettings };
   if ('defaultWorkGuard' in settings) { delete settings.defaultWorkGuard; await saveJson(settingsPath, settings); }
   // Claude Code IDE and Claude app chats were removed; Claude Code is their replacement.
   if (['claude-ide', 'claude-desktop'].includes(settings.defaultAgent)) { settings.defaultAgent = 'claude'; await saveJson(settingsPath, settings); }
-  sessions.claudeChrome = () => settings.claudeChrome !== false;
-  // The AIs get the tools for the user's own Chrome (processes/chrome-live.md).
-  // This only writes settings: Chrome opens when an AI first uses a tool, never here.
-  if (!process.env.NODE_TEST_CONTEXT) import(pathToFileURL(path.join(repo, 'scripts', 'chrome-bridge', 'install.mjs')).href).then(({ install }) => install()).catch(() => {});
+  // Claude in Chrome was replaced by AdFree Browser (processes/adfree-live.md).
+  if ('claudeChrome' in settings) { delete settings.claudeChrome; await saveJson(settingsPath, settings); }
+  // The AIs get the tools for the user's own AdFree Browser (processes/adfree-live.md).
+  // This only writes settings: the browser opens when an AI first uses a tool, never here.
+  if (!process.env.NODE_TEST_CONTEXT) import(pathToFileURL(path.join(repo, 'scripts', 'adfree-bridge', 'install.mjs')).href).then(({ install }) => install()).catch(() => {});
   if (await dictation.initializeProvider?.(settings, savedSettings !== null)) await saveJson(settingsPath, settings);
   dictation.providerChoice = () => settings.transcribeProvider || null;
   const chooseDictation = async provider => {
@@ -86,7 +87,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   let workspaceRoute = settings.workspaceRoute || null;
   let settingsTimer;
   let settingsSave = Promise.resolve();
-  const saveSettings = () => { settingsSave = settingsSave.catch(() => {}).then(() => saveJson(settingsPath, settings)); return settingsSave; };
+  const saveSettings = () => { settingsSave = settingsSave.catch(() => {}).then(() => saveJson(settingsPath, settings, { backup: true })); return settingsSave; };
   const scheduleSettings = () => { clearTimeout(settingsTimer); settingsTimer = setTimeout(() => saveSettings().catch(() => {}), 500); };
   const transcriptPath = path.join(stateDir, 'voice-transcripts.json');
   let voiceHistory = await readJson(transcriptPath, []);
@@ -107,11 +108,24 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   const deleteGroup = async (name, chats) => {
     const result = await sessions.deleteGroup(name, { chats });
     await workspace.relinkGroup(name, null).catch(() => {});
-    const colors = { ...(settings.groupColors || {}) }; delete colors[name];
-    settings.groupColors = colors;
-    settings.collapsedGroups = (settings.collapsedGroups || []).filter(item => item !== name);
+    const same = item => String(item).toLowerCase() === String(name).toLowerCase();
+    settings.groupColors = Object.fromEntries(Object.entries(settings.groupColors || {}).filter(([key]) => !same(key)));
+    settings.collapsedGroups = (settings.collapsedGroups || []).filter(item => !same(item));
     await saveSettings(); broadcast('settings', { settings });
     return result;
+  };
+  // Everything a project takes with it: the chats of its group (the name
+  // compares without case, like the card link) and any chat working inside one
+  // of the project's folders, whatever its group. A folder a chat of another
+  // group works in belongs to that project and stays.
+  const projectChats = async id => {
+    const card = (await registry()).entities.find(item => item.id === id);
+    const group = card?.chatGroup ? String(card.chatGroup).trim().replace(/\s+/g, ' ').toLowerCase() : null;
+    const all = sessions.list();
+    const members = group ? all.filter(item => item.group?.toLowerCase() === group) : [];
+    const plan = await workspace.deletionPlan(id, { chatFolders: members.map(item => item.cwd), otherChatFolders: all.filter(item => item.group && !members.includes(item)).map(item => item.cwd) });
+    const inside = all.filter(item => !members.includes(item) && typeof item.cwd === 'string' && plan.folders.some(folder => within(path.join(repo, folder), path.resolve(item.cwd))));
+    return { plan, members, inside };
   };
   const history = query => sessions.list().filter(item => !query || `${item.name} ${item.agent} ${item.cwd} ${item.preview || ''}`.normalize('NFC').toLowerCase().includes(query.normalize('NFC').toLowerCase())).sort((a, b) => Number(b.pinned) - Number(a.pinned) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
   const closeChat = async id => {
@@ -134,14 +148,15 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
   });
   const autoHandoff = new AutoHandoff({ sessions, transcripts, handoffs, settings: () => settings }).start();
   const apiKeys = new ApiKeys(repo);
-  // A new chat starts from a digest of the previous chat in its group or folder,
-  // instead of exploring the repository.
+  // A new chat in a group starts from a digest of that group's latest chat,
+  // instead of exploring the repository. A chat without a group, or the first
+  // chat of a group, starts without reading any chat.
   const openChat = async options => {
     const agent = String(options.agent || settings.defaultAgent);
     let initialPrompt, readDir, digest = null, previous = null;
     if (!options.resumeId && settings.briefNewChats !== false && (['claude', 'codex', 'commandcode'].includes(agent) || isIde(agent))) {
       try {
-        previous = previousChat(sessions.list(), { group: groupLabel(options.group), cwd: options.cwd || repo });
+        previous = previousChat(sessions.list(), { group: groupLabel(options.group) });
         if (previous) {
           const card = await cardFor(previous).catch(() => null);
           digest = await writeDigest({ repo, session: sessions.get(previous.id), transcripts, card });
@@ -313,22 +328,29 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
         const cardMetadata = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)$/);
         if (method === 'PATCH' && cardMetadata) return json(response, 200, await workspace.update(decodeURIComponent(cardMetadata[1]), metadataPatch(data)));
         if (method === 'GET' && cardMetadata) {
-          const plan = await workspace.deletionPlan(decodeURIComponent(cardMetadata[1]));
-          return json(response, 200, { ...plan, chats: plan.chatGroup ? sessions.list().filter(item => item.group === groupLabel(plan.chatGroup)).length : 0 });
+          const { plan, members, inside } = await projectChats(decodeURIComponent(cardMetadata[1]));
+          return json(response, 200, { ...plan, chats: members.length + inside.length });
         }
         if (method === 'DELETE' && cardMetadata) {
           // A project goes with everything linked to it: its folders (to the
           // Recycle Bin), its chat group and, unless kept, that group's chats.
-          const plan = await workspace.deletionPlan(decodeURIComponent(cardMetadata[1]));
+          const { plan, members, inside } = await projectChats(decodeURIComponent(cardMetadata[1]));
           await workspace.remove(plan.id);
-          const group = plan.chatGroup ? await deleteGroup(groupLabel(plan.chatGroup), data.chats !== false) : null;
+          let removedChats = 0;
+          if (data.chats !== false) {
+            for (const item of [...members, ...inside]) { await sessions.purge(item.id).then(() => removedChats++, () => {}); }
+          }
+          // Kept chats leave the group; its color and collapsed state go either way.
+          for (const label of new Set([...members.map(item => item.group), plan.chatGroup && groupLabel(plan.chatGroup)].filter(Boolean))) await deleteGroup(label, false);
           const recycled = [];
           for (const folder of plan.folders) {
             const target = await recyclePath(path.join(repo, folder), repo).catch(() => null);
             if (target) { native({ type: 'recycle-file', path: target }); recycled.push(folder); }
           }
-          if (workspaceRoute?.startsWith(`#/${encodeURIComponent(plan.id)}`)) { workspaceRoute = null; settings.workspaceRoute = null; scheduleSettings(); }
-          return json(response, 200, { deleted: plan.id, recycled, chats: group?.removed || 0 });
+          if (workspaceRoute?.startsWith(`#/${encodeURIComponent(plan.id)}`)) { workspaceRoute = null; settings.workspaceRoute = null; }
+          settings.pinnedProjects = (settings.pinnedProjects || []).filter(folder => !plan.folders.some(item => within(path.join(repo, item), path.resolve(folder))));
+          scheduleSettings();
+          return json(response, 200, { deleted: plan.id, recycled, chats: removedChats });
         }
         const cardStep = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)\/steps\/(\d+)$/);
         if (method === 'DELETE' && cardStep) {
@@ -416,7 +438,6 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
           if ([0, 50, 60, 70, 80, 90].includes(data.autoHandoffPercent)) settings.autoHandoffPercent = data.autoHandoffPercent;
           if (['auto', 200000, 1000000].includes(data.claudeContextWindow)) settings.claudeContextWindow = data.claudeContextWindow;
           if (typeof data.briefNewChats === 'boolean') settings.briefNewChats = data.briefNewChats;
-          if (typeof data.claudeChrome === 'boolean') settings.claudeChrome = data.claudeChrome;
           if (Array.isArray(data.collapsedGroups)) settings.collapsedGroups = [...new Set(data.collapsedGroups.filter(item => typeof item === 'string' && item.length <= 60))].slice(0, 200);
           await saveSettings(); broadcast('settings', { settings }); return json(response, 200, settings);
         }

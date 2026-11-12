@@ -2,23 +2,51 @@
   "mcpServers": {
     "rea": {
       "command": "cmd.exe",
-      "args": ["/d", "/c", "rea", "mcp"],
+      "args": [
+        "/d",
+        "/c",
+        "rea",
+        "mcp"
+      ],
       "env": {
         "REA_MCP_INPUT_SCHEMA_PROFILE": "compact"
       }
     },
     "klip-studio": {
       "command": "node",
-      "args": ["projects/klip-studio/mcp/server.mjs"]
+      "args": [
+        "projects/klip-studio/mcp/server.mjs"
+      ]
     },
-    "chrome-devtools": {
-      "command": "cmd.exe",
-      "args": ["/d", "/c", "npx", "-y", "chrome-devtools-mcp@latest"]
+    "gdrive": {
+      "command": "node",
+      "args": [
+        "scripts/gdrive.mjs",
+        "mcp"
+      ]
+    },
+    "mrmak-adfree": {
+      "command": "node",
+      "args": [
+        "scripts/adfree-bridge/mcp.mjs"
+      ]
     },
     "colab-mcp": {
       "command": "uv",
-      "args": ["run", "--no-project", "--quiet", "--with", "git+https://github.com/googlecolab/colab-mcp", "python", "scripts/colab-mcp.py"],
-      "timeout": 30000
+      "args": [
+        "run",
+        "--no-project",
+        "--quiet",
+        "--with",
+        "git+https://github.com/googlecolab/colab-mcp@b9ab3899e0f1fa493390b1fd6d54aa2e464ecdf1",
+        "python",
+        "scripts/colab-mcp.py"
+      ],
+      "timeout": 90000
+    },
+    "kaggle": {
+      "type": "http",
+      "url": "https://www.kaggle.com/mcp"
     }
   }
 }

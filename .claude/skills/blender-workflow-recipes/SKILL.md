@@ -11,7 +11,7 @@ metadata:
 
 `S` = the skills folder. In Mr. Mak every `.py` runs live in the open Blender via MCP import + `run()` (see `blender-core`); headless `run_in_blender.py` only when the user asks. **Gate** = stop and fix before continuing. Save after every stage (`--save`).
 
-Mr. Mak's asset pipeline (`processes/asset-pipeline.md`, `processes/animation-pipeline.md`) comes first: every model is built by hand in Blender one part at a time (`blender-detail-parts`), rigged in Blender with Mixamo bone names, and animated by hand without video. Use these recipes for the QA, optimization, baking and Roblox export steps of that pipeline; use the `generate_3d` source mesh, retarget and Rigify steps only when the user asks for them.
+Mr. Mak's asset pipeline (`processes/asset-pipeline.md`, `processes/animation-pipeline.md`) comes first: detailed models (characters, creatures, sculpted props) come from AI 3D in Hunyuan 3D and are cleaned with recipe 5 below, simple ones and those AI 3D cannot make well (bottle, *gentong*, cars, houses) are built by hand in Blender one part at a time (`blender-detail-parts`); every model is rigged in Blender with Mixamo bone names, and animated by hand without video. Use these recipes for the QA, optimization, baking and Roblox export steps of that pipeline; use the `generate_3d` source mesh, retarget and Rigify steps only when the user asks for them.
 
 ## 1. Game prop, mid-poly (fast, no bake)
 1. Blockout at real scale (`blender-hardsurface-modeling`). Gate: `ob.dimensions` vs reference.

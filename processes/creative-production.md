@@ -1,7 +1,11 @@
 # Creative production loop
 
 [The mandatory workflow](mandatory-workflow.md) fixes the providers: Google
-Flow for images and ElevenLabs for audio, both in the user's signed-in Chrome;
+Flow for images in the user's signed-in AdFree Browser, ElevenLabs for songs,
+music and sound effects through its API only (`npm run voices`,
+[elevenlabs-api](../.agents/skills/elevenlabs-api/SKILL.md)), and the MiniMax Audio
+website in AdFree Browser for every character voice
+([game-audio-workflow](../.agents/skills/game-audio-workflow/SKILL.md));
 Blender for every model and animation, by hand; `scripts/roblox-upload.mjs` and
 Roblox Studio for the game. Choose
 another provider only when the user asks. On a blocker, reply `BLOCKED:` with

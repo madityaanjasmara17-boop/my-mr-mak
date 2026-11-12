@@ -107,14 +107,33 @@ export class Workspace {
     });
   }
   // What deleting a card takes with it: its own folder (never one another card
-  // shares) and the projects/<id> and assets/<id> folders of the same name.
-  async deletionPlan(id) {
+  // shares) and the projects/<name> and assets/<name> folders named after its
+  // id or its folder (without the date). The game a project's chats built often
+  // has another name, so the projects/ and assets/ folders its group's chats
+  // worked in go too (`chatFolders`), unless another card is named after one or
+  // a chat outside the group works there (`otherChatFolders`).
+  async deletionPlan(id, { chatFolders = [], otherChatFolders = [] } = {}) {
     const { entities } = await this.registry();
     const entity = entities.find(item => item.id === id);
     if (!entity) throw Object.assign(new Error('Workspace card was not found.'), { status: 404 });
     const own = segment(entity.folder) && !entities.some(other => other !== entity && other.folder === entity.folder) ? path.join('workspace', entity.folder) : null;
+    const plain = folder => String(folder || '').replace(/^\d{4}-\d{2}-\d{2}[_-]/, '');
+    const claimed = new Set(entities.filter(other => other !== entity).flatMap(other => [other.id, plain(other.folder)]).filter(Boolean).map(name => name.toLowerCase()));
+    // The projects/<name> or assets/<name> folder a chat's working folder lies in.
+    const projectOf = cwd => {
+      if (typeof cwd !== 'string' || !path.isAbsolute(cwd)) return null;
+      const [top, name] = path.relative(this.repo, path.resolve(cwd)).split(/[\\/]/);
+      return ['projects', 'assets'].includes(top) && segment(name) ? name : null;
+    };
+    const busy = new Set(otherChatFolders.map(projectOf).filter(Boolean).map(name => name.toLowerCase()));
+    const names = [...new Set([id, plain(entity.folder), ...chatFolders.map(projectOf)].filter(segment))];
+    const candidates = [own];
+    for (const name of names) {
+      if (name !== id && (claimed.has(name.toLowerCase()) || busy.has(name.toLowerCase()))) continue;
+      candidates.push(path.join('projects', name), path.join('assets', name));
+    }
     const folders = [];
-    for (const relative of [own, ...(segment(id) ? [path.join('projects', id), path.join('assets', id)] : [])]) {
+    for (const relative of new Set(candidates)) {
       if (relative && (await stat(path.join(this.repo, relative)).catch(() => null))?.isDirectory()) folders.push(relative);
     }
     return { ...brief(entity), folders };

@@ -181,7 +181,7 @@ async function flowBrief() {
   n = 0;
   const saves = items.map((it) => `- Image ${++n} → \`${it.save}\``).join('\n');
   const out = path.join(d.prod, 'flow_brief.md');
-  await writeFile(out, `# Flow brief — ${scene}\n\nOne Google Flow tab in the user's own Chrome (processes/chrome-live.md). Send each message with its references attached, wait for every result, check each against its item, and save it under the exact name below. Then hand back with \`/switch claude\`.\n\n${body}\n\n## Save as\n\n${saves}\n`);
+  await writeFile(out, `# Flow brief — ${scene}\n\nOne Google Flow tab in the user's own AdFree Browser (processes/adfree-live.md). Send each message with its references attached, wait for every result, check each against its item, and save it under the exact name below. Then hand back with \`/switch claude\`.\n\n${body}\n\n## Save as\n\n${saves}\n`);
   console.log(`${items.length} Flow item(s) → ${rel(out)}`);
 }
 
@@ -265,7 +265,7 @@ Final frame at ${seg.seconds} s: ${cameraWords(seg.last.camera)}. ${who(seg.last
   const notes = (tl.warnings ?? []).map((w) => `> warning: ${w}`).join('\n');
   await writeFile(out, `# Google Vids prompts — ${scene}
 
-${tl.segments.length} segments, ${tl.fps} fps. Generate them in order in Google Vids (the user's own Chrome).
+${tl.segments.length} segments, ${tl.fps} fps. Generate them in order in Google Vids (the user's own AdFree Browser).
 After each accepted segment: save it as \`${rel(path.join(d.prod, 'segments'))}/${scene}_segNN.mp4\`, make its chain frame with \`scripts/chain_frame.py\`, then generate the next segment from that frame. A rejected take is saved as \`${rel(d.temp)}/reroll_${scene}_segNN_<n>.mp4\`.
 The Master Environment Lock below is identical in every segment: paste it verbatim.
 ${notes ? `\n${notes}\n` : ''}

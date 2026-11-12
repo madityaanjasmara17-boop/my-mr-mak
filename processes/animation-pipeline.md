@@ -34,7 +34,10 @@ image attached). A still only, never a video.
 ## B. The rig (Claude)
 
 Build it in Blender with [blender-mcp-character rigging](../.agents/skills/blender-mcp-character/references/rigging.md)
-(`rigkit.py`):
+(`rigkit.py`), the same for a model built in Blender and for a cleaned AI 3D
+model ([asset-pipeline.md](asset-pipeline.md) step 5). An AI 3D model is usually
+one mesh: skin it with automatic weights, then fix the weights where clothes,
+hair or a cape must move on their own.
 
 - Mixamo bone names (`mixamorig:Hips`, `Spine`, `Spine1`, `Spine2`, `Neck`,
   `Head`, `LeftShoulder`, `LeftArm`, `LeftForeArm`, `LeftHand`, fingers,

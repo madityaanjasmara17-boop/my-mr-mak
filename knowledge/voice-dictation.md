@@ -1,5 +1,11 @@
 # Local dictation
 
+For agents: when you set up dictation for the user, the speech model runs in
+Google Colab and only a small client runs on the computer
+([voice-dictation-setup](../.agents/skills/voice-dictation-setup/SKILL.md),
+[colab-ai-setup](../.agents/skills/colab-ai-setup/SKILL.md)). The local installs
+below are for when the user asks for local, and for Mr. Mak's built-in dictation.
+
 Dictation puts recognized text into the focused terminal or text field.
 Mr. Mak's voice assistant instead carries on a conversation and can call tools.
 You can use either, both or neither.

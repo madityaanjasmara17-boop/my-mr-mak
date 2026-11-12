@@ -113,9 +113,11 @@ test('a new chat reads a bounded digest of the previous chat in its group', asyn
     { id: 'newer', agent: 'codex', name: 'Other', nativeId: 'n2', hasConversation: true, group: null, cwd: repo, updatedAt: '2026-10-27' },
     { id: 'shell', agent: 'shell', name: 'Shell', group: 'Race', cwd: repo, updatedAt: '2026-10-28' },
   ];
-  assert.equal(previousChat(list, { group: 'Race', cwd: repo }).id, 'old');
-  assert.equal(previousChat(list, { group: null, cwd: repo }).id, 'newer');
-  assert.equal(previousChat(list, { group: 'Nobody', cwd: '/elsewhere' }), null);
+  assert.equal(previousChat(list, { group: 'Race' }).id, 'old', 'the latest readable chat of its own group');
+  assert.equal(previousChat(list, { group: ' race ' }).id, 'old', 'group names match like the tab groups do');
+  assert.equal(previousChat(list, { group: null }), null, 'a chat without a group reads no chat, not the latest in its folder');
+  assert.equal(previousChat(list, { group: 'Nobody' }), null, 'the first chat of a new group reads no chat');
+  assert.equal(previousChat([...list, { id: 'race2', agent: 'claude', name: 'Race · cars', nativeId: 'n3', hasConversation: true, group: 'Race', cwd: repo, updatedAt: '2026-10-29' }], { group: 'Race' }).id, 'race2');
   const messages = [{ role: 'user', text: 'Build the track' }, { role: 'assistant', text: 'x'.repeat(5000) }, { role: 'system', text: 'Compacted' }];
   const file = await writeDigest({ repo, session: list[0], transcripts: { read: async () => ({ supported: true, messages }) }, card: { folder: 'workspace/race', plan: { path: 'workspace/race/execution-plan.md' }, log: 'workspace/race/execution-log.md' } });
   const digest = await readFile(file, 'utf8');
@@ -128,15 +130,15 @@ test('a new chat reads a bounded digest of the previous chat in its group', asyn
   assert.match(prompt, /do not explore or read other files/);
 });
 
-test('Claude in Chrome is a flag before the variadic --add-dir', async () => {
-  const bin = await temp('mrmak-chrome-');
+test('Claude Code chats start without Claude in Chrome; --add-dir stays last', async () => {
+  const bin = await temp('mrmak-claude-');
   await writeFile(path.join(bin, process.platform === 'win32' ? 'claude.exe' : 'claude'), '', { mode: 0o755 });
   const previous = process.env.PATH;
   process.env.PATH = bin;
   try {
-    const args = terminalCommand('claude', { nativeId: '019a0000-1111-4222-8333-444455556666', chrome: true, readDir: bin }).args;
-    assert.deepEqual(args.slice(-3), ['--chrome', '--add-dir', bin]);
-    assert.ok(!terminalCommand('claude', { nativeId: '019a0000-1111-4222-8333-444455556666' }).args.includes('--chrome'));
+    const args = terminalCommand('claude', { nativeId: '019a0000-1111-4222-8333-444455556666', readDir: bin }).args;
+    assert.deepEqual(args.slice(-2), ['--add-dir', bin]);
+    assert.ok(!args.includes('--chrome'));
   } finally { process.env.PATH = previous; }
 });
 

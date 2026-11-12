@@ -13,9 +13,12 @@ They hand work to each other with Mr. Mak's `/switch` command.
 - Writes every image prompt and sends them to Gemini with `/switch`.
 - Checks Gemini's results (opens the files, not only the report) and decides
   whether they are good enough; sends exact fixes back when they are not.
-- Does what Gemini cannot or should not: every 3D model in Blender, part by part
-  ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)),
-  rigging, hand-keyed animation ([animation-pipeline.md](animation-pipeline.md)),
+- Picks each 3D asset's route ([asset-pipeline.md](asset-pipeline.md), "Which
+  route"): detailed → AI 3D (Gemini makes it in Hunyuan 3D), simple or hard for
+  AI 3D → Blender.
+- Does what Gemini cannot or should not: every simple 3D model in Blender, part
+  by part ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)),
+  the check and fixes of every AI 3D model in Blender, rigging, hand-keyed animation ([animation-pipeline.md](animation-pipeline.md)),
   scripts, Roblox Studio, testing, the final quality pass.
 - Sends Gemini more image items whenever a part's reference is unclear, and talks
   to the user about real design decisions.
@@ -23,8 +26,13 @@ They hand work to each other with Mr. Mak's `/switch` command.
 
 **Gemini (Antigravity IDE chat)** — worker.
 
-- Generates in Google Flow and ElevenLabs live in the user's own Chrome
-  ([chrome-live.md](chrome-live.md)), never the IDE's built-in browser, saves
+- Generates in Google Flow and Hunyuan 3D (the detailed models of the numbered
+  model list) live in the user's own AdFree Browser
+  ([adfree-live.md](adfree-live.md)), never the IDE's built-in browser, and
+  songs, music and sound effects only through the ElevenLabs API (`npm run voices`,
+  [elevenlabs-api](../.agents/skills/elevenlabs-api/SKILL.md)), character voices on
+  the MiniMax Audio website in AdFree Browser
+  ([game-audio-workflow](../.agents/skills/game-audio-workflow/SKILL.md)), saves
   every result into the card folder, and keeps the tracker updated.
 - Follows the prompts and steps it was given exactly, in batches.
 - **Never stops, goes idle or tells the user the work is done.** When every
@@ -55,7 +63,7 @@ the window opens). The brief is also on the clipboard; if the helper reports
 that the agent did not take it, click the chat box, paste (Ctrl+V), Enter. The
 brief file stays in `.mrmak/ide/<chat id>.brief.md.used`.
 
-Agents (all of them can work in the user's own Chrome):
+Agents (all of them can work in the user's own AdFree Browser):
 `claude` (Mr. Mak's own Claude Code chat),
 `antigravity` or `gemini` (Antigravity IDE chat),
 `antigravity-cli`, `codex`, `vscode`, `opencode`, `kimi`,
@@ -99,7 +107,8 @@ own important notes into a file and runs the script.
    blocks, the image messages (`Image 1: …`, `Image 2: …`), and which item
    becomes which file.
 3. Where to save files and how to name them.
-4. Which site and the batch rule (all items in one message, no limit).
+4. Which site and the batch rule (at most 24 items in one message, the rest in
+   the next message).
 5. The checks the result must pass.
 6. How to hand back (Mr. Mak adds this line itself).
 
@@ -110,9 +119,11 @@ Claude: plan + prompts ──/switch antigravity──▶ Gemini: generate all, 
    ▲                                                 │
    └────────────/switch claude (report)──────────────┘
 Claude: check ── not good ──▶ /switch antigravity "… · fixes"
-            └── good ──▶ Blender, part by part ──▶ unclear image? ──/switch antigravity
-                              │
-                              └──▶ rig / hand-keyed animation / Roblox ──▶ final report to the user
+            └── good ─┬─ detailed ──/switch antigravity "… · AI 3D"──▶ Gemini: Hunyuan 3D, download
+                      │                  ──/switch claude──▶ Claude: check + fix in Blender ──┐
+                      └─ simple ──▶ Claude: Blender, part by part ──▶ unclear image? ──/switch antigravity
+                                         │                                             │
+                                         └──▶ rig / hand-keyed animation / Roblox ◀────┘ ──▶ final report to the user
 ```
 
 Example (Claude → Gemini):
@@ -125,7 +136,7 @@ with `girl-game-images.md`:
 
 ```markdown
 Card: workspace/2026-10-29_girl-game. Follow processes/asset-pipeline.md step 2.
-Google Flow, one tab, all items in one numbered message, no limit.
+Google Flow, one tab, numbered messages of at most 24 items each.
 Image message — send:
    "Generate 2 images, one per item, in this order.
    Image 1: a cheerful woman, about 25, slim, long pink twin-tail hair … FRONT view

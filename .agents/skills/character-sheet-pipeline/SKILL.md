@@ -40,6 +40,9 @@ Nano Banana Pro front/part edits and GPT Image supplementary sheets are useful
 routes from the source workflow, not restrictions on a user's explicit choice.
 Verify current endpoint IDs and schemas via the selected provider. The included
 [fal module](../fal-ai-generation/SKILL.md) handles fal execution and job recovery.
+An open-source model run by ourselves instead of a hosted service runs in Google
+Colab ([colab-ai-setup](../colab-ai-setup/SKILL.md)), never installed on this computer. That covers part extraction, background
+removal and a self-hosted vision check.
 
 Example: a robot with three feet and one telescope. Extract the body, telescope
 and foot set from the approved front reference. Acceptance means matching shape,

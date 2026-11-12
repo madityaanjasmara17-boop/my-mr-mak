@@ -33,7 +33,7 @@ the `placeId`.
 
 - **Prices:** choose them yourself from what the item gives
   (`roblox-game/references/monetization-systems.md`). Say why in the GDD's Store.
-- **Art through Flow** (`/switch antigravity`, one numbered batch message): icon
+- **Art through Flow** (`/switch antigravity`, numbered batch messages of at most 24 items each): icon
   512×512, at least 3 thumbnails 1920×1080 showing real gameplay moments, one
   512×512 icon per pass and product. Keep the subject inside the centre circle of an
   icon. No fake prices, Robux symbols or real brands, no promises the game does not
@@ -126,7 +126,7 @@ Creator Hub → the place → Version History**:
 node scripts/roblox-release.mjs experience assets/<game>/release.json
 ```
 
-In Creator Hub (the signed-in browser, Claude in Chrome), Creations → the game:
+In Creator Hub (the signed-in AdFree Browser, adfree-live tools), Creations → the game:
 
 1. **Icon and thumbnails:** upload the art. There is no verified Open Cloud route, so
    this is the browser's job. Remove the default thumbnail.

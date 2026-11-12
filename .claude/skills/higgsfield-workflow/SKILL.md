@@ -8,6 +8,9 @@ description: Use the official Higgsfield CLI or its Blender integration to disco
 Install the official CLI and vendor skills from their maintained sources. Use
 the recipient's own account. The CLI and a Blender-native integration have
 different execution contexts; preserve the working route selected by the task.
+Higgsfield is a hosted service. When the user wants an open-source model run
+themselves instead, use Google Colab ([colab-ai-setup](../colab-ai-setup/SKILL.md)),
+not a local install.
 
 Read-only discovery:
 

@@ -89,7 +89,7 @@ whether one of them is the same room or character before making a new one.
     full body front, full body back — on neutral grey `#808080`.
 
   Send it to Gemini with `/switch antigravity "<title>" --file <flow_brief.md>`
-  (Flow in the user's own Chrome, [chrome-live](../chrome-live/SKILL.md)). Check
+  (Flow in the user's own AdFree Browser, [adfree-live](../adfree-live/SKILL.md)). Check
   every result against its item before Stage 3; the room must match the
   layout reference, the three panels the same person.
 
@@ -125,7 +125,7 @@ writes `vids_prompts.md`, one block per segment:
 - **[End-Frame Hook]** camera and subjects in the last frame, held still, so the
   next segment joins seamlessly.
 
-Generation runs one segment at a time in Google Vids in the user's Chrome
+Generation runs one segment at a time in Google Vids in the user's AdFree Browser
 (by Gemini through `/switch`, like Flow). If Vids takes no video input, the
 blocking video stays the motion reference for the prompt text and the check.
 A rejected take is saved as `temp_disposable/<slug>/reroll_<slug>_segNN_<n>.mp4`

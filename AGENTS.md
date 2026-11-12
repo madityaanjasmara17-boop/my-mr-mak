@@ -12,12 +12,19 @@ every task. In short:
    execution log (updated after every finished item), map blueprint, and the
    execution plan from start to finish. Start with
    `node scripts/new-project-card.mjs --title "<Project>" --group "<Chat group>"`.
-2. **Fixed tools, live in the user's own Chrome** for every agent, in a terminal or
-   an IDE ([processes/chrome-live.md](processes/chrome-live.md): `mrmak-chrome` tools
-   or `node scripts/chrome.mjs`; never chrome-devtools, a headless browser or an
-   IDE's built-in browser, and Chrome opens only when an agent uses it): Google Flow
-   for images, ElevenLabs for sound and music. **Blender only** for every 3D model and every
-   animation (no image-to-3D service, no video, no mocap),
+2. **Fixed tools, live in the user's own AdFree Browser** for every agent, in a terminal or
+   an IDE ([processes/adfree-live.md](processes/adfree-live.md): `mrmak-adfree` tools
+   or `node scripts/adfree.mjs`; never Chrome, Claude in Chrome, chrome-devtools, a
+   headless browser or an IDE's built-in browser, and AdFree Browser opens only when an
+   agent uses it): Google Flow
+   for images, ElevenLabs for songs, music and sound effects **through its API only** (`npm run voices`,
+   [elevenlabs-api](.agents/skills/elevenlabs-api/SKILL.md), rotating the user's API keys),
+   **MiniMax Audio website for every character voice** (live in AdFree Browser, never an API:
+   [game-audio-workflow](.agents/skills/game-audio-workflow/SKILL.md)),
+   **Hunyuan 3D for detailed 3D models**
+   (characters, creatures, sculpted props), **Blender** for simple 3D models and those
+   AI 3D cannot make well (bottle, *gentong*, cars, houses) and for every animation
+   (keyed by hand: no video, no mocap),
    `scripts/roblox-upload.mjs` for the Roblox upload, Roblox Studio for the rest.
    **Blender always runs in the app the user has open** (Blender MCP live tools,
    checking the viewport after each change): never the `*_for_cli` tools and
@@ -40,10 +47,15 @@ every task. In short:
 7. **Assets and animation** ([processes/asset-pipeline.md](processes/asset-pipeline.md),
    [processes/animation-pipeline.md](processes/animation-pipeline.md)):
    Claude writes the image prompts → Gemini makes **one front-view T-pose image**
-   per character in Flow, plus any other view Claude asks for → Claude checks →
-   Claude models it in Blender **one part at a time, without being told**: base
-   body without clothes, hair or eyes → underwear → each garment → shoes → eyes →
-   hair → each accessory
+   per character in Flow, plus any other view Claude asks for → Claude checks and
+   picks the route per asset, **without being told**: **detailed** (characters,
+   creatures, animals, statues, sculpted props) → **AI 3D**, Gemini makes it in
+   Hunyuan 3D from the front image and Claude checks and fixes it in Blender;
+   **simple or hard for AI 3D** (bottle, *gentong*, barrel, crate, furniture,
+   cars, houses, buildings, map pieces) → Claude models it in Blender **one part
+   at a time**: a character's base body without clothes, hair or eyes →
+   underwear → each garment → shoes → eyes → hair → each accessory, a car's body
+   → wheels → windows → …
    ([blender-detail-parts](.agents/skills/blender-detail-parts/SKILL.md), methods in
    [blender-mcp-character](.agents/skills/blender-mcp-character/SKILL.md)). The
    reference behind the model gives only the shape, because the model hides it;
@@ -53,8 +65,8 @@ every task. In short:
    `assets/<game>/<asset>/` and sends it with the API into the Roblox Studio place
    that is open. Flow batch: submit every item of a step, wait for all, then move
    on. Prompts go as **numbered batch messages** (`Image 1: …`, `Image 2: …`, …
-   all items in one Flow message, no limit, all references attached and named by
-   file), never one prompt per message.
+   at most 24 items in one Flow message, the rest in the next message, all
+   references attached and named by file), never one prompt per message.
 8. **Roblox games** ([roblox-gdd-ship](.agents/skills/roblox-gdd-ship/SKILL.md)),
    always, without being asked: no lobby, menu or anything else the user did not
    ask for, and the player is playing the moment they join, with new players going
@@ -67,6 +79,37 @@ every task. In short:
    commands in `.commandcode/commands/` (`/switch`) and `.mcp.json`. In Mr.
    Mak it is a terminal chat: it follows this workflow like Codex, does what
    its `/switch` brief says and hands back to Claude with `/switch claude`.
+10. **"Set up / make an AI"** ("pasangkan AI", "buatkan AI", any model, chatbot,
+    generator, TTS, speech to text, upscaler, …)
+    ([colab-ai-setup](.agents/skills/colab-ai-setup/SKILL.md)), always: it runs
+    in Google Colab through `colab-mcp`, and it is never written from zero. Find
+    an existing open-source project or model with a usable license, build it in
+    a Colab notebook with only glue code, run every cell, test it on a real
+    input in Colab (and once more with Restart and run all) and only then hand
+    over the notebook. Every generated result is recorded in a history inside
+    the Colab runtime ([result-history](.agents/skills/colab-ai-setup/references/result-history.md));
+    nothing is sent to Google Drive or downloaded by itself, and the user
+    chooses which results to download. Its code is kept saved as a .ipynb in the AI Colab folder
+    `tools/colab/<name>/` ([colab-save-local](.agents/skills/colab-save-local/SKILL.md))
+    without being asked: after every change, when the runtime or GPU drops out,
+    and before stopping, finished or not; never the weights or other downloads.
+    A new AI always gets a new file, never overwriting an older one; an existing
+    file is edited only when the user asks and gives its location.
+    A GPU usage limit on one Google account is not a stop: the work moves to the
+    next free signed-in account, skipping accounts in use by another agent or the
+    user, and the limited one is logged and usable again after 24 hours of real
+    time ([colab-gpu-rotation](.agents/skills/colab-gpu-rotation/SKILL.md),
+    `scripts/colab-accounts.mjs`).
+    **The same holds inside every skill:** any step that runs an AI model
+    ourselves (Whisper transcription or dictation, SAM2, depth, pose or mocap
+    extraction, background removal, upscaling, open TTS or voice clone, open
+    image, video or 3D weights, local LLMs) runs in Colab the same way, never on
+    this computer (no local pip, venv, `uv sync`, CUDA build, Ollama or
+    Pinokio) unless the user asks for local. The fixed web tools (Google Flow, MiniMax Audio,
+    Hunyuan 3D), the ElevenLabs API and a paid service the user picked (fal.ai,
+    Higgsfield) are not running it ourselves and stay as they are
+    ([colab-ai-setup](.agents/skills/colab-ai-setup/SKILL.md), "Running AI inside
+    other skills").
 
 Read `context/preferences.md` and `context/goals.md` only when a task depends on
 the owner's preferences. Ask for missing personal preferences; do not invent a

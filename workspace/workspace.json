@@ -1,6 +1,312 @@
 {
   "entities": [
     {
+      "id": "mak-buddy",
+      "title": "Mak Buddy",
+      "description": "Desktop character that chats through the chosen AI CLI, speaks with a local voice and plays Google Vids animations.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-11",
+      "updated": "2026-11-11",
+      "folder": "2026-11-11_mak-buddy",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Mak Buddy"
+    },
+    {
+      "id": "adfree-browser",
+      "title": "AdFree Browser",
+      "description": "Desktop browser that blocks ads (YouTube included) without being detected, with unlimited account profiles and photo/video backgrounds.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-11",
+      "updated": "2026-11-11",
+      "folder": "2026-11-11_adfree-browser",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "AdFree Browser"
+    },
+    {
+      "id": "midnight-mart-tycoon-defense",
+      "title": "Midnight Mart: Tycoon Defense",
+      "description": "24-hour minimart tycoon where you build aisles for income and defend the store from waves of shoplifters, raccoons and zombie customers.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-10",
+      "updated": "2026-11-11",
+      "folder": "2026-11-10_midnight-mart-tycoon-defense",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "midnight mart"
+    },
+    {
+      "id": "nusa-food",
+      "title": "Nusa Food",
+      "description": "Aplikasi informasi kuliner khas Nusantara (Flutter & Dart): eksplorasi makanan daerah, autentikasi lokal, beranda, detail interaktif, pencarian, dan sistem favorit bintang lima.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-10",
+      "updated": "2026-11-10",
+      "folder": "2026-11-10_nusa-food",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "projek pab"
+    },
+    {
+      "id": "klip-studio",
+      "title": "Klip Studio",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-06",
+      "updated": "2026-11-06",
+      "folder": "2026-11-06_klip-studio",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Klip Studio"
+    },
+    {
+      "id": "rumah-mbah-karsih",
+      "title": "Rumah Mbah Karsih",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-05",
+      "updated": "2026-11-05",
+      "folder": "2026-11-05_rumah-mbah-karsih",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Rumah Mbah Karsih"
+    },
+    {
+      "id": "kabur-dari-tom",
+      "title": "Kabur dari Tom",
+      "description": "Granny-style Roblox stealth horror: play as Jerry in an old house, crack the safe, carry the cheese out, escape Tom.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-04",
+      "updated": "2026-11-04",
+      "folder": "2026-11-04_kabur-dari-tom",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Kabur dari Tom"
+    },
+    {
+      "id": "witch-figure-parts",
+      "title": "Witch Figure Parts",
+      "description": "Separated reference sheets (front, right, back) of a witch character from one figure photo",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-01",
+      "updated": "2026-11-01",
+      "folder": "2026-11-01_witch-figure-parts",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Witch Figure Parts"
+    },
+    {
+      "id": "gothic-vampire-lolita-3d",
+      "title": "Gothic Vampire Lolita 3D",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-01",
+      "updated": "2026-11-01",
+      "folder": "2026-11-01_gothic-vampire-lolita-3d",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Gothic Vampire Lolita 3D"
+    },
+    {
       "id": "my-dream-game",
       "title": "My Dream Game",
       "description": "Mr. Mak 64: a small Sky Islands adventure, with character studies, world layouts and a development board.",
@@ -126,6 +432,64 @@
       "status": "active",
       "pinned": false,
       "sample": true
+    },
+    {
+      "id": "nasgor-km13",
+      "title": "Nasi Goreng KM 13: Anomaly Night Shift",
+      "description": "Roblox anomaly-horror game: a roadside fried-rice cart where the player serves customers or shuts the stall when an anomaly appears. GDD, blocky ghost model sheets, story notes, seven endings and cutscene scripts, plus the full Luau implementation in projects/nasgor-km13 (seven nights, all anomalies, endings, cutscenes, English option) and a lobby with four party tents.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-10-21",
+      "updated": "2026-10-23",
+      "folder": "2026-10-21_nasgor-km13",
+      "steps": [
+        {
+          "name": "GDD Utama",
+          "path": "gdd.md"
+        },
+        {
+          "name": "Hantu & Anomali",
+          "path": "hantu.md"
+        },
+        {
+          "name": "Model Hantu",
+          "path": "model-hantu.md"
+        },
+        {
+          "name": "Cerita & Catatan",
+          "path": "cerita.md"
+        },
+        {
+          "name": "7 Ending & Cutscene",
+          "path": "ending-cutscene.md"
+        },
+        {
+          "name": "Teknis & Animasi",
+          "path": "teknis.md"
+        }
+      ],
+      "status": "active",
+      "pinned": false,
+      "defaultStep": 0
+    },
+    {
+      "id": "rumah-sitaan",
+      "title": "Rumah Sitaan: Midnight Quota",
+      "description": "Roblox co-op extraction horror GDD: a 1–4 player crew loots foreclosed haunted houses for an auction house, banks items in the pick-up truck and escapes before House Wrath peaks. Four-layer core loop, loot classes, wrath phases, six rule-based ghosts, five houses, quota economy, difficulty tiers, three endings and an MVP plan. Built in Roblox Studio (place 10242026_2) from the Luau sources in projects/rumah-sitaan: all six houses, seven Penunggu, the campaign with all three endings, Malam Nol, the lobby, Mandor tiers 1–10, endless mode and English localization.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-10-24",
+      "updated": "2026-10-24",
+      "folder": "2026-10-24_rumah-sitaan",
+      "steps": [
+        {
+          "name": "GDD Utama",
+          "path": "gdd.md"
+        }
+      ],
+      "status": "active",
+      "pinned": false,
+      "defaultStep": 0
     }
   ]
 }

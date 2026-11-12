@@ -51,7 +51,7 @@ const asGroup = args.group === true || String(values.ROBLOX_CREATOR_TYPE || '').
 const file = path.resolve(String(args.file));
 if (!existsSync(file)) { console.error(`File not found: ${file}`); process.exit(1); }
 const types = {
-  '.fbx': ['Model', 'model/fbx'], '.glb': ['Model', 'model/gltf-binary'], '.gltf': ['Model', 'model/gltf+json'], '.obj': ['Model', 'model/obj'], '.rbxm': ['Model', 'model/x-rbxm'],
+  '.fbx': ['Model', 'model/fbx'], '.glb': ['Model', 'model/gltf-binary'], '.gltf': ['Model', 'model/gltf+json'], '.obj': ['Model', 'model/obj'], '.rbxm': ['Model', 'model/x-rbxm'], '.rbxmx': ['Model', 'model/x-rbxm'],
   '.mp3': ['Audio', 'audio/mpeg'], '.ogg': ['Audio', 'audio/ogg'], '.wav': ['Audio', 'audio/wav'], '.flac': ['Audio', 'audio/flac'],
   '.png': ['Decal', 'image/png'], '.jpg': ['Decal', 'image/jpeg'], '.jpeg': ['Decal', 'image/jpeg'], '.bmp': ['Decal', 'image/bmp'], '.tga': ['Decal', 'image/tga'],
 };

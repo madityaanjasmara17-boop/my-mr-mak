@@ -1,13 +1,14 @@
 """Start Google's Colab MCP server (github.com/googlecolab/colab-mcp) so that the
-Colab page opens in the user's own Chrome and the AI approves the connection there.
+Colab page opens in the user's own AdFree Browser and the AI approves the connection there.
 
 The server normally opens Colab with Python's webbrowser module, which picks the
 Windows default browser (Edge on this computer) and leaves the approval to the
 user. Here that one call is sent to scripts/colab-connect.mjs instead, which opens
-the page through the Mr. Mak Chrome Bridge and clicks the approval itself.
+the page through AdFree Browser's AI control and clicks the approval itself.
 
-Run by .mcp.json:
-  uv run --no-project --quiet --with git+https://github.com/googlecolab/colab-mcp python scripts/colab-mcp.py
+Run by .mcp.json, pinned to a commit so uv starts from its cache instead of asking
+GitHub on every start (unpinned, that check pushed startup past the MCP timeout):
+  uv run --no-project --quiet --with git+https://github.com/googlecolab/colab-mcp@<commit> python scripts/colab-mcp.py
 """
 
 import os
@@ -21,7 +22,7 @@ CONNECT = Path(__file__).resolve().parent / "colab-connect.mjs"
 LOG = Path(tempfile.gettempdir()) / "colab-connect.log"
 
 
-def open_in_users_chrome(url, *args, **kwargs):
+def open_in_users_adfree(url, *args, **kwargs):
     # stdout is the MCP channel, so the helper must never write to it.
     with open(LOG, "a", encoding="utf-8") as log:
         subprocess.Popen(
@@ -35,7 +36,7 @@ def open_in_users_chrome(url, *args, **kwargs):
     return True
 
 
-webbrowser.open = webbrowser.open_new = webbrowser.open_new_tab = open_in_users_chrome
+webbrowser.open = webbrowser.open_new = webbrowser.open_new_tab = open_in_users_adfree
 
 from colab_mcp import main  # noqa: E402  (after the patch on purpose)
 

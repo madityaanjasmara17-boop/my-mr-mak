@@ -13,6 +13,9 @@ For fal material generation, discover the current Patina/material endpoint and
 read its schema using the [fal module](../fal-ai-generation/SKILL.md). The chosen
 material should be evaluated on the intended surface, not only as a preview tile.
 For mesh retexturing, inspect the chosen service's geometry/UV inputs separately.
+An open-source model run by ourselves instead of a hosted service runs in Google
+Colab ([colab-ai-setup](../colab-ai-setup/SKILL.md)), never installed on this computer. That covers open material-map and
+texture models; the bake below is Blender work, not AI.
 
 For a high-to-low workflow:
 
