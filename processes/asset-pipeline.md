@@ -253,10 +253,11 @@ Through the hyper3d MCP, details in
 3. `rodin_wait` for each, then `rodin_get_result` and save the GLB to the file
    its list line names, `<card>/3d/<asset>.glb`.
 4. **Parts:** `rodin_generate_bang` on each generation id, `resolution:
-   "High"`, `instruction` = that model's part prompt (hair, head, left hand,
-   right hand, body, left leg, right leg, skirt, left shoe, right shoe … —
-   whatever this character really has, every paired piece split into left and
-   right). Save
+   "High"`, `instruction` = that model's part prompt (hair, head, hands, body,
+   legs, skirt, shoes … — kept short: only the big pieces this character
+   really has, one or two words each, no small details, paired pieces never
+   split into left and right, because a long prompt loses parts). Check that
+   no part went missing. Save
    `<card>/3d/<asset>-parts.glb`.
 5. **Bones:** `rodin_generate_rigging` on each split model, `bone_template:
    "custom"`, `skeleton_description` = that model's bone prompt (whole body,

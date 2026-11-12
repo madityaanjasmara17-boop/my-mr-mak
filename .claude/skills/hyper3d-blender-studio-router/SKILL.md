@@ -125,29 +125,29 @@ step below, in this order, for every Hyper3D model.
      `<card>/3d/<asset>.glb`, and keep its generation id.
 3. **Split into parts with the agent** (`rodin_generate_bang`, the Hyper3D
    split agent) on that generation id, with `resolution: "High"` and a part
-   prompt in `instruction`. The prompt is **written for this character**: every
-   separate piece it really has, as a comma-separated list of part names only.
-   **Left and right are always separate parts** (the user's rule, 2026-11-13):
-   every paired piece is named twice, `left …` and `right …` — arms, hands,
-   legs, shoes, ears, eyes, gloves, boots, shoulder pads, front and back legs,
-   twin tails, earrings — never one plural name such as `hands`, `legs` or
-   `shoes`. Left and right are the character's own left and right.
-   `strength` = the number of parts named (the tool takes at most 12; more
-   parts than that → merge the smallest into their neighbour **on the same
-   side**, never a left part with a right part, and split them in Blender).
-   Save it as `<card>/3d/<asset>-parts.glb`.
+   prompt in `instruction`. The prompt is **written for this character** and
+   **kept short** (the user's rule, 2026-11-13: a long prompt is prone to the
+   bug where a part goes missing):
+   - only the big pieces the character really has, one or two plain words
+     each, comma-separated, nothing else — no descriptions, colours or
+     sentences;
+   - small details (ribbon, buttons, earrings, buckles, a collar) are not
+     named; they stay with the piece they sit on and are separated in Blender
+     if needed;
+   - paired pieces stay one part, never left and right: `hands`, `legs`,
+     `shoes`, never `left hand, right hand`.
+   `strength` = the number of parts named. Save it as
+   `<card>/3d/<asset>-parts.glb`, then check that every named part is there and
+   nothing of the model is missing; a missing part → run the split again with
+   an even shorter prompt.
    The user's own example (2026-11-13) was *"pisahkan bagian rambut, kepala,
-   tangan, badan, kaki, rok dan sepatu, dll"*, split left and right. It is an
-   **example, never a template** — copy its idea, not its words. For instance:
-   - a schoolgirl with twin tails and a pleated skirt → `hair, head, left arm,
-     right arm, left hand, right hand, torso, skirt, left leg, right leg, left
-     shoe, right shoe`
-   - a *pocong* (no visible arms or feet) → `face, head knot, left knot tail,
-     right knot tail, shroud body, bottom knot`
-   - a zombie dog → `head, jaw, left ear, right ear, torso, left front leg,
-     right front leg, left back leg, right back leg, tail, collar`
-   - a knight with a cape → `helmet, head, left gauntlet, right gauntlet,
-     chest armour, left leg, right leg, left boot, right boot, cape, sword`
+   tangan, badan, kaki, rok dan sepatu, dll"*. It is an **example, never a
+   template** — copy its idea, not its words. For instance:
+   - a schoolgirl with twin tails and a pleated skirt → `hair, head, hands,
+     body, legs, skirt, shoes`
+   - a *pocong* → `head, shroud`
+   - a zombie dog → `head, body, legs, tail`
+   - a knight with a cape → `helmet, body, legs, cape, sword`
 4. **Rig down to every bone with the agent** (`rodin_generate_rigging`,
    `bone_template: "custom"`) on the split model: `asset_id` = the split's
    generation id; if the tool refuses it, upload `<asset>-parts.glb` with
