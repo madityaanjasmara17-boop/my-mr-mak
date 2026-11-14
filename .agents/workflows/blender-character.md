@@ -16,6 +16,6 @@ Read `.agents/skills/blender-detail-parts/SKILL.md` and `.agents/skills/blender-
 10. Bake textures, export FBX/GLB, re-import, write the report with the numbers (review-checklist.md §5).
 11. Write the report file and tell the user where it is. Switch back to Claude only when the user tells you to. Never tell the user the whole project is done yourself.
 
-This workflow is for assets whose route is Blender (`processes/asset-pipeline.md`, "Which route": simple ones and those AI 3D cannot make well, such as bottle, gentong, weapons, cars). Detailed assets come from Hyper3D instead, and Roblox maps and buildings are built in Roblox Studio.
+This workflow is for assets whose route is Blender (`processes/asset-pipeline.md`, "Which route": simple ones and those AI 3D cannot make well, such as bottle, weapons, cars; a gentong or tree is Studio first, else Hyper3D production mode). Detailed assets come from Hyper3D instead, and Roblox maps and buildings are built in Roblox Studio.
 
 Forbidden: image-to-3D services for a Blender-route asset, placeholder primitives, one blob mesh, building several parts at once, pasting the sketch as texture, skipping the comparison, showing unchecked work.

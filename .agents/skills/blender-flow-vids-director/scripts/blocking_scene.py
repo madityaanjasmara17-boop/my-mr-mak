@@ -31,7 +31,7 @@ import re
 import bmesh
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ROLE_COLORS = {  # the user's colour code: never reuse these for walls or props
     "main": (0.0, 0.0, 0.0, 1.0),
@@ -139,17 +139,55 @@ def build_room(room, coll):
     return built
 
 
+MARK_COLOR = (0.85, 0.05, 0.05, 1.0)  # red marks: tail lights, the key small object
+
+
 def build_character(ch, coll):
+    """One block per actor. "body": "car" makes a vehicle (front = -Y at facing 0).
+    Two look-alike vehicles must differ in SHAPE as well as colour (AI video swaps
+    look-alikes): give them a different "mark" (stripe / dots) and "back" (sloped / trunk)."""
     role = ch.get("role", "npc")
     if role not in ROLE_COLORS:
         raise ValueError(f"character {ch.get('id')}: role must be main, second or npc")
     h = float(ch.get("height", 1.7))
     w = float(ch.get("width", 0.45))
     bm = bmesh.new()
-    box(bm, (w, w * 0.6, h), (0, 0, h / 2))
-    box(bm, (w * 0.3, w * 0.3, h * 0.08), (0, -w * 0.45, h * 0.9))  # nose: front = -Y at facing 0
-    ob = mesh_object(f"CHAR_{ROLE_NAMES[role]}_{slug(ch.get('id', ch.get('label', role)))}", bm, coll,
-                     [material(f"BLK_{ROLE_NAMES[role].lower()}", ROLE_COLORS[role])])
+    mats = [material(f"BLK_{ROLE_NAMES[role].lower()}", ROLE_COLORS[role])]
+    if ch.get("body") == "car":
+        L, W, H = (float(v) for v in ch.get("size", [4.2, 1.8, 1.3]))
+        clear = 0.25
+        box(bm, (W, L, H * 0.45), (0, 0, clear + H * 0.225))
+        sloped = ch.get("back", "trunk") == "sloped"
+        cabin_len = L * (0.62 if sloped else 0.45)
+        box(bm, (W * 0.86, cabin_len, H * 0.42), (0, L * (0.08 if sloped else 0.0), clear + H * 0.66))
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                res = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.33, radius2=0.33, depth=0.24)
+                bmesh.ops.rotate(bm, verts=res["verts"], cent=Vector((0, 0, 0)),
+                                 matrix=Matrix.Rotation(math.radians(90), 3, "Y"))  # axle along X
+                bmesh.ops.translate(bm, verts=res["verts"], vec=Vector((sx * W / 2, sy * L * 0.32, 0.33)))
+        n_body = len(bm.faces)
+        mark = ch.get("mark", "stripe")
+        rear_y, z = L / 2 + 0.01, clear + H * 0.32
+        if mark == "dots":  # four round lights
+            for x in (-0.6, -0.35, 0.35, 0.6):
+                res = bmesh.ops.create_cone(bm, cap_ends=True, segments=12, radius1=0.09, radius2=0.09, depth=0.04)
+                bmesh.ops.rotate(bm, verts=res["verts"], cent=Vector((0, 0, 0)),
+                                 matrix=Matrix.Rotation(math.radians(90), 3, "X"))  # faces +Y (rear)
+                bmesh.ops.translate(bm, verts=res["verts"], vec=Vector((x * W / 1.8, rear_y, z)))
+        else:  # one long stripe
+            box(bm, (W * 0.8, 0.04, 0.12), (0, rear_y, z))
+        bm.faces.ensure_lookup_table()
+        for f in bm.faces[n_body:]:
+            f.material_index = 1
+        mats.append(material("BLK_mark_red", MARK_COLOR))
+        h = clear + H * 0.87
+    else:
+        box(bm, (w, w * 0.6, h), (0, 0, h / 2))
+        box(bm, (w * 0.3, w * 0.3, h * 0.08), (0, -w * 0.45, h * 0.9))  # nose: front = -Y at facing 0
+    ob = mesh_object(f"CHAR_{ROLE_NAMES[role]}_{slug(ch.get('id', ch.get('label', role)))}", bm, coll, mats)
+    # the point used for frame position and visibility: a person's head, a vehicle's body
+    ch["_center_z"] = h * (0.6 if ch.get("body") == "car" else 0.9)
     keys = ch.get("keys") or [{"frame": 1, "location": ch.get("location", [0, 0]), "facing": ch.get("facing", 0)}]
     for k in keys:
         loc = list(k["location"]) + [0.0] * (3 - len(k["location"]))
@@ -185,27 +223,137 @@ def follow(ob, rail, keys, frame_start, frame_end):
     return con
 
 
-def build_camera(cam_plan, coll, frame_start, frame_end):
+def build_camera(cam_plan, coll, frame_start, frame_end, name="CAM_Blocking"):
+    """A camera on its own Bezier rail, aimed (Track To) at an Empty on a second rail.
+    The default name keeps the single-camera mode; shot cameras are CAM_NN_<shot id>."""
     path = cam_plan.get("path") or [[0, -4, 1.6], [1, -3.5, 1.6]]
     target_path = cam_plan.get("target_path") or [[0, 0, 1.2]]
     if len(path) < 2:
         path = [path[0], path[0]]
-    cam_rail = bezier_rail("CAM_Rail", path, coll)
-    cam = bpy.data.objects.new("CAM_Blocking", bpy.data.cameras.new("CAM_Blocking"))
+    tag = name[len("CAM_"):] if name.startswith("CAM_") and name != "CAM_Blocking" else ""
+    rail_name, tgt_name, tgt_rail = ((f"CAMRAIL_{tag}", f"CAMTGT_{tag}", f"CAMTGTRAIL_{tag}") if tag
+                                     else ("CAM_Rail", "CAM_Target", "CAM_TargetRail"))
+    cam = bpy.data.objects.new(name, bpy.data.cameras.new(name))
     coll.objects.link(cam)
     cam.data.lens = float(cam_plan.get("lens", 35))
     cam.data.sensor_width = float(cam_plan.get("sensor_width", 36))
-    follow(cam, cam_rail, cam_plan.get("rail_keys"), frame_start, frame_end)
-    target = bpy.data.objects.new("CAM_Target", None)
+    span = max((Vector(p) - Vector(path[0])).length for p in path)
+    if span < 1e-3:
+        # a locked-off camera: Follow Path on a zero-length rail throws the camera
+        # elsewhere between the keys, so place it still instead
+        cam.location = path[0]
+    else:
+        follow(cam, bezier_rail(rail_name, path, coll), cam_plan.get("rail_keys"), frame_start, frame_end)
+    target = bpy.data.objects.new(tgt_name, None)
     target.empty_display_type, target.empty_display_size = "SPHERE", 0.2
     coll.objects.link(target)
-    if len(target_path) > 1:
-        follow(target, bezier_rail("CAM_TargetRail", target_path, coll), cam_plan.get("target_keys"), frame_start, frame_end)
+    if len(target_path) > 1 and max((Vector(p) - Vector(target_path[0])).length for p in target_path) >= 1e-3:
+        follow(target, bezier_rail(tgt_rail, target_path, coll), cam_plan.get("target_keys"), frame_start, frame_end)
     else:
         target.location = target_path[0]
     track = cam.constraints.new("TRACK_TO")
     track.target, track.track_axis, track.up_axis = target, "TRACK_NEGATIVE_Z", "UP_Y"
     return cam, target
+
+
+def shot_frames(plan, fps):
+    """Shots are contiguous camera cuts in ONE continuous world: shot k+1 starts on the
+    frame after shot k ends. Each gets "start"/"end" frames (inclusive)."""
+    out, start = [], 1
+    for i, shot in enumerate(plan.get("shots") or [], 1):
+        if "start" in shot and "end" in shot:
+            s, e = int(shot["start"]), int(shot["end"])
+        else:
+            s = start
+            e = s + max(1, round(float(shot.get("seconds", 2)) * fps)) - 1
+        out.append({**shot, "index": i, "id": slug(shot.get("id", i)), "start": s, "end": e,
+                    "seconds": round((e - s + 1) / fps, 3)})
+        start = e + 1
+    return out
+
+
+def build_shot_cameras(shots, coll, sc):
+    """One camera per shot (CAM_NN_<id>) bound to a timeline marker at the shot's first
+    frame, so the render cuts between cameras exactly like an edit."""
+    cams = []
+    for m in list(sc.timeline_markers):
+        sc.timeline_markers.remove(m)
+    for shot in shots:
+        name = f"CAM_{shot['index']:02d}_{shot['id']}"
+        cam, target = build_camera(shot, coll, shot["start"], shot["end"], name=name)
+        marker = sc.timeline_markers.new(f"S{shot['index']:02d}_{shot['id']}", frame=shot["start"])
+        marker.camera = cam
+        cams.append((shot, cam, target))
+    return cams
+
+
+VIDS_MAX_SECONDS = 15.0   # Google Vids Omni: the "Durasi video" slider goes up to 15 s
+CAMERA_MAX_SECONDS = 15.0  # the camera changes in under 15 s so the film never drags
+
+
+def shot_warnings(shots):
+    """Every shot must cut to a new camera in under 15 s."""
+    return [f"shot {s['index']:02d} ({s['id']}) holds one camera for {s['seconds']:.2f} s; "
+            f"cut to a new camera before {CAMERA_MAX_SECONDS:.0f} s so it does not drag"
+            for s in shots if s["seconds"] >= CAMERA_MAX_SECONDS]
+
+
+def segments_from_shots(shots, fps, longest=VIDS_MAX_SECONDS):
+    """One Google Vids Omni clip is up to 15 s (its length set to what the clip needs):
+    group whole shots into segments up to `longest` seconds, cutting only on shot
+    boundaries (a shot longer than that is split)."""
+    out, cur = [], []
+    for shot in shots:
+        if cur and (shot["end"] - cur[0]["start"] + 1) / fps > longest:
+            out.append(cur)
+            cur = []
+        cur.append(shot)
+    if cur:
+        out.append(cur)
+    segs = []
+    for group in out:
+        s, e = group[0]["start"], group[-1]["end"]
+        while (e - s + 1) / fps > longest:  # one very long shot
+            cut = s + round(longest * fps) - 1
+            segs.append({"start": s, "end": cut, "shots": [g["index"] for g in group]})
+            s = cut + 1
+        segs.append({"start": s, "end": e, "shots": [g["index"] for g in group]})
+    return segs
+
+
+def active_camera(sc, frame, default):
+    best = None
+    for m in sc.timeline_markers:
+        if m.camera and m.frame <= frame and (best is None or m.frame > best.frame):
+            best = m
+    return best.camera if best else default
+
+
+def visible(sc, dg, cam_e, point, own_name):
+    """In frame AND not hidden behind other geometry: what the camera cannot see, the
+    video model cannot see either. Back faces of the room are skipped (the render culls
+    them, so a dollhouse camera outside a wall still sees in)."""
+    v = world_to_camera_view(sc, cam_e, point)
+    in_frame = bool(0 <= v.x <= 1 and 0 <= v.y <= 1 and v.z > 0)
+    origin = cam_e.matrix_world.translation.copy()
+    direction = point - origin
+    dist = direction.length
+    direction.normalize()
+    blocker = None
+    for _ in range(6):
+        hit, loc, normal, _i, ob, _m = sc.ray_cast(dg, origin, direction, distance=dist)
+        if not hit:
+            break
+        name = ob.original.name if ob else ""
+        if name == own_name:
+            break
+        if name.startswith("ROOM_") and normal.dot(direction) > 0:  # culled back face
+            step = (loc - origin).length + 1e-3
+            origin, dist = origin + direction * step, dist - step
+            continue
+        blocker = name
+        break
+    return v, in_frame, blocker
 
 
 def segment_frames(plan, fps):
@@ -217,32 +365,66 @@ def segment_frames(plan, fps):
         else:
             s, e = start, start + round(float(seg.get("seconds", 6)) * fps)
         seconds = (e - s) / fps
-        if not 5 <= seconds <= 8:
-            warnings.append(f"segment {i} is {seconds:.2f} s; the rule is 5-8 s per segment")
+        if seconds > VIDS_MAX_SECONDS:
+            warnings.append(f"segment {i} is {seconds:.2f} s; a Google Vids Omni clip is at most {VIDS_MAX_SECONDS:.0f} s")
         out.append({"index": i, "id": seg.get("id", i), "start": s, "end": e, "seconds": round(seconds, 3)})
         start = e
     return out, warnings
 
 
-def frame_state(sc, cam, target, chars):
+def frame_state(sc, cam, target, chars, props=()):
     dg = bpy.context.evaluated_depsgraph_get()
     cam_e = cam.evaluated_get(dg)
     cam_loc = cam_e.matrix_world.translation
-    state = {"camera": {"location": [round(v, 3) for v in cam_loc],
+    track = next((c for c in cam.constraints if c.type == "TRACK_TO"), None)
+    target = track.target if track and track.target else target
+    state = {"camera": {"name": cam.name, "location": [round(v, 3) for v in cam_loc],
                         "target": [round(v, 3) for v in target.evaluated_get(dg).matrix_world.translation],
                         "lens": cam.data.lens},
-             "characters": {}}
+             "characters": {}, "props": {}}
     for ch, ob in chars:
         e = ob.evaluated_get(dg)
-        head = e.matrix_world @ Vector((0, 0, float(ch.get("height", 1.7)) * 0.9))
-        v = world_to_camera_view(sc, cam_e, head)
+        point = e.matrix_world @ Vector((0, 0, float(ch.get("_center_z", float(ch.get("height", 1.7)) * 0.9))))
+        v, in_frame, blocker = visible(sc, dg, cam_e, point, ob.name)
         state["characters"][ch["id"]] = {
             "location": [round(c, 3) for c in e.matrix_world.translation],
             "facing_deg": round(math.degrees(e.matrix_world.to_euler().z) % 360, 1),
             "screen_x": round(v.x, 3), "screen_y": round(v.y, 3),
-            "distance_m": round((head - cam_loc).length, 2),
-            "in_frame": bool(0 <= v.x <= 1 and 0 <= v.y <= 1 and v.z > 0)}
+            "distance_m": round((point - cam_loc).length, 2),
+            "in_frame": in_frame, "hidden_by": blocker if in_frame else None}
+    for name, ob, height in props:
+        e = ob.evaluated_get(dg)
+        point = e.matrix_world @ Vector((0, 0, height / 2))
+        v, in_frame, blocker = visible(sc, dg, cam_e, point, ob.name)
+        state["props"][name] = {"screen_x": round(v.x, 3), "screen_y": round(v.y, 3),
+                                "distance_m": round((point - cam_loc).length, 2),
+                                "in_frame": in_frame, "hidden_by": blocker if in_frame else None}
     return state
+
+
+def shot_report(sc, shots_cams, chars, props):
+    """Samples every shot at its first, middle and last frame. A problem is any actor or
+    important prop that is in the frame but hidden behind geometry, and anything the
+    shot's "must_see" list names that is not visible."""
+    report, problems = [], []
+    for shot, cam, target in shots_cams:
+        samples = {}
+        for label, f in (("first", shot["start"]), ("mid", (shot["start"] + shot["end"]) // 2), ("last", shot["end"])):
+            sc.frame_set(f)
+            st = frame_state(sc, cam, target, chars, props)
+            samples[label] = {"frame": f, **st}
+            for kind in ("characters", "props"):
+                for name, info in st[kind].items():
+                    if info["in_frame"] and info["hidden_by"]:
+                        problems.append(f"shot {shot['index']:02d} frame {f}: {name} is in frame but hidden by {info['hidden_by']}")
+            for name in shot.get("must_see", []):
+                info = st["characters"].get(name) or st["props"].get(slug(name))
+                if not info or not info["in_frame"] or info["hidden_by"]:
+                    problems.append(f"shot {shot['index']:02d} frame {f}: must_see '{name}' is not visible")
+        report.append({k: shot[k] for k in ("index", "id", "start", "end", "seconds")}
+                      | {"camera_name": cam.name, "camera": shot.get("camera_move", ""), "action": shot.get("action", ""),
+                         "samples": samples})
+    return report, problems
 
 
 def set_output(sc, path):
@@ -252,7 +434,10 @@ def set_output(sc, path):
         st.file_format = "FFMPEG"
         ff = sc.render.ffmpeg
         ff.format, ff.codec, ff.constant_rate_factor, ff.ffmpeg_preset = "MPEG4", "H264", "MEDIUM", "GOOD"
-        ff.audio_codec = "NONE"
+        se = sc.sequence_editor
+        every = (se.strips_all if hasattr(se, "strips_all") else se.sequences_all) if se else []
+        has_sound = any(s.type == "SOUND" for s in every)
+        ff.audio_codec = "AAC" if has_sound else "NONE"
     else:
         st.media_type, st.file_format = "IMAGE", "PNG"
     sc.render.use_file_extension = True
@@ -297,7 +482,19 @@ def run(plan, plan_path):
                                 if plan_path else os.getcwd())
     prod_dir = os.path.dirname(os.path.abspath(plan_path)) if plan_path else os.path.join(root, "productions", scene_slug)
     temp_dir = os.path.join(root, "temp_disposable", scene_slug)
-    segments, warnings = segment_frames(plan, fps)
+    shots = shot_frames(plan, fps)
+    if shots and not plan.get("segments"):
+        segments, warnings = [], shot_warnings(shots)
+        for i, g in enumerate(segments_from_shots(shots, fps), 1):
+            seconds = round((g["end"] - g["start"] + 1) / fps, 3)
+            segments.append({"index": i, "id": i, "start": g["start"], "end": g["end"], "seconds": seconds,
+                             "shots": g["shots"], "opens_on_cut": True})
+    else:
+        segments, warnings = segment_frames(plan, fps)
+        total = (segments[-1]["end"] - segments[0]["start"]) / fps if segments else 0
+        if total >= CAMERA_MAX_SECONDS:
+            warnings.append(f"one camera runs {total:.2f} s; cut to a new camera before {CAMERA_MAX_SECONDS:.0f} s "
+                            f"(use \"shots\" in the plan) so it does not drag")
     roles = [c.get("role") for c in plan.get("characters", [])]
     for r in ("main", "second"):
         if roles.count(r) > 1:
@@ -345,8 +542,27 @@ def run(plan, plan_path):
         sc.collection.children.link(c)
     room_objects = build_room(plan["room"], room_coll)
     chars = [(ch, build_character(ch, char_coll)) for ch in plan.get("characters", [])]
-    cam, target = build_camera(plan.get("camera", {}), rig, sc.frame_start, sc.frame_end)
+    def own_prop(name):  # the object of THIS scene (other BLK_ scenes may hold PROP_x, PROP_x.001, ...)
+        base = f"PROP_{slug(name)}"
+        return next(o for o in room_coll.objects if o.name == base or (o.name.startswith(base + ".") and o.name[len(base) + 1:].isdigit()))
+    props = [(slug(p.get("name", "prop")), own_prop(p.get("name", "prop")), float(p.get("size", [1, 1, 1])[2]))
+             for p in plan["room"].get("props", []) if p.get("important")]
+    shots_cams = []
+    if shots:
+        shots_cams = build_shot_cameras(shots, rig, sc)
+        cam, target = shots_cams[0][1], shots_cams[0][2]
+    else:
+        cam, target = build_camera(plan.get("camera", {}), rig, sc.frame_start, sc.frame_end)
     sc.camera = cam
+    music = plan.get("music") or {}
+    if music.get("path") and os.path.exists(music["path"]):
+        # watch the blocking with its music: the beat sets the cuts (sound only, the
+        # sequencer is not used for the picture)
+        sc.sequence_editor_create()
+        se = sc.sequence_editor  # 5.0+: strips (an empty collection is falsy, so no `or`)
+        strips = se.strips if hasattr(se, "strips") else se.sequences
+        strips.new_sound("MUSIC", music["path"], channel=1, frame_start=int(music.get("start_frame", 1)))
+        sc.render.use_sequencer = False
     win = getattr(bpy.context, "window", None)
     if win is not None:
         win.scene = sc  # show it in the viewport for checking
@@ -357,17 +573,40 @@ def run(plan, plan_path):
                              "block": ROLE_NAMES[ch.get("role", "npc")], "object": ob.name} for ch, ob in chars]}
     for seg in segments:
         sc.frame_set(seg["start"])
-        first = frame_state(sc, cam, target, chars)
+        first = frame_state(sc, active_camera(sc, seg["start"], cam), target, chars, props)
         sc.frame_set(seg["end"])
-        last = frame_state(sc, cam, target, chars)
+        last = frame_state(sc, active_camera(sc, seg["end"], cam), target, chars, props)
         timeline["segments"].append({**seg, "first": first, "last": last})
+    problems = []
+    if shots_cams:
+        timeline["shots"], problems = shot_report(sc, shots_cams, chars, props)
+    else:  # one camera: check every segment at its first, middle and last frame
+        for seg in timeline["segments"]:
+            mid = (seg["start"] + seg["end"]) // 2
+            sc.frame_set(mid)
+            states = {seg["start"]: seg["first"], mid: frame_state(sc, cam, target, chars, props), seg["end"]: seg["last"]}
+            for f, st in states.items():
+                for kind in ("characters", "props"):
+                    for name, info in st[kind].items():
+                        if info["in_frame"] and info["hidden_by"]:
+                            problems.append(f"segment {seg['index']:02d} frame {f}: {name} is in frame but hidden by {info['hidden_by']}")
+                for cid, info in st["characters"].items():  # the subject leaving the frame mid-shot is a camera fault
+                    if not info["in_frame"] and f == mid and seg["first"]["characters"][cid]["in_frame"] and seg["last"]["characters"][cid]["in_frame"]:
+                        problems.append(f"segment {seg['index']:02d} frame {f}: {cid} leaves the frame mid-shot (camera jump?)")
+    timeline["visibility_problems"] = problems
     sc.frame_set(1)
 
     result = {"ok": True, "scene": sc.name, "temp_dir": temp_dir, "segments": segments, "warnings": warnings,
-              "renders": []}
+              "visibility_problems": problems, "renders": []}
     if globals().get("RENDER", True) and segments:
         os.makedirs(temp_dir, exist_ok=True)
         result["renders"].append(render(sc, os.path.join(temp_dir, f"layout_temp_{scene_slug}.png"), False))
+        for shot, _cam, _t in shots_cams:  # one still per shot (middle frame) to check every cut
+            sc.frame_set((shot["start"] + shot["end"]) // 2)
+            result["renders"].append(render(sc, os.path.join(temp_dir, f"shot_still_{scene_slug}_{shot['index']:02d}.png"), False))
+        if shots_cams:  # the whole cut, with music when there is some: watch it before any generation
+            sc.frame_start, sc.frame_end = 1, timeline["frame_end"]
+            result["renders"].append(render(sc, os.path.join(temp_dir, f"blocking_full_{scene_slug}.mp4"), True))
         for seg in segments:
             sc.frame_start, sc.frame_end = seg["start"], seg["end"]
             name = f"blocking_chunk_{scene_slug}_seg{seg['index']:02d}.mp4"

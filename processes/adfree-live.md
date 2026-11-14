@@ -24,7 +24,7 @@ Any AI with a shell has the same tools as a command, run from the repository:
 
 | MCP tool | Terminal | What it does |
 | --- | --- | --- |
-| `adfree_open` | `node scripts/adfree.mjs open <url>` | Opens the page in AdFree Browser (starts it if closed) and makes it this chat's tab. `--profileId` opens it in another AdFree profile |
+| `adfree_open` | `node scripts/adfree.mjs open <url>` | Opens the page in a tab of AdFree's **AI window** (starts AdFree if closed) and makes it this chat's tab. The AI window is its own window, shown without taking focus; the user's windows and tabs are never switched or navigated. `--profileId` opens it in another AdFree profile |
 | `adfree_snapshot` | `... snapshot` | Lists controls and images with refs such as `[e12]` |
 | `adfree_find` | `... find <text>` | Finds controls by text |
 | `adfree_click` | `... click e12` | Real mouse click: ref, `--text`, `--selector`, or `--x --y` |
@@ -42,7 +42,10 @@ screenshot to check. Take a new snapshot after the page changes; old refs can go
 Good habits:
 
 - Google Flow: one tab, and one message with up to 24 numbered items, the rest in the
-  next message: `adfree_type` with `paste`. To attach references, click **Add ingredients** in the prompt box, then
+  next message: `adfree_type` with `paste`. Never one prompt and then wait for
+  its picture before the next one (the user's rule, 2026-11-14: far too slow):
+  list every image the step needs first, send up to 24 in one message, wait once
+  for the whole message, then send the next 24. To attach references, click **Add ingredients** in the prompt box, then
   `adfree_upload` with `clickText: "Upload media"`. Never press an upload button with
   `adfree_click`: that opens the file window, which no tool can answer.
 - Hyper3D (https://hyper3d.ai): the Hyper3D generate step whenever the texture
@@ -88,8 +91,11 @@ Good habits:
   results are not sent to Drive by themselves but kept in the runtime's history
   for the user to pick ([result-history](../.agents/skills/colab-ai-setup/references/result-history.md)).
 - Each chat remembers its own tab (in `%USERPROFILE%\.mrmak\adfree\tabs.json`,
-  forgotten when AdFree Browser restarts). Touch the user's other tabs only when
-  the task needs it.
+  forgotten when AdFree Browser restarts). AI tabs live in the AI window
+  ("AdFree — Jendela AI", one per profile). `adfree_tabs` marks each tab
+  `owner: ai` or `owner: user`; a user's tab is never brought to the front, and a
+  screenshot of one the user is not looking at fails, so open its address in an
+  AI tab instead.
 - Accounts: AdFree Browser keeps Google sign-ins per profile. `adfree_profiles`
   lists them and `adfree_open --profileId` opens a page in one. Adding an account
   is the user's job (Settings → accounts in AdFree Browser); an AI never signs in.

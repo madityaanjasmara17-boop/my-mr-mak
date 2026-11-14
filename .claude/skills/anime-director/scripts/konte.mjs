@@ -312,7 +312,8 @@ function dialogueLine(konte, cut) {
   const chars = new Map((konte.characters ?? []).map((c) => [c.id, c]));
   return (cut.dialogue ?? []).map((l) => {
     const name = chars.get(l.who)?.label ?? l.who;
-    const how = [l.off ? 'off-screen, not seen speaking' : 'speaks on screen, lips moving', l.delivery].filter(Boolean).join(', ');
+    const voice = typeof chars.get(l.who)?.voice === 'string' ? `voice: ${chars.get(l.who).voice}` : null;
+    const how = [l.off ? 'off-screen, not seen speaking' : 'speaks on screen, lips moving', voice, l.delivery].filter(Boolean).join(', ');
     return `${name} (${how}) says in Japanese: "${l.ja}"${l.en ? ` (meaning: ${l.en})` : ''}`;
   }).join(' Then ');
 }
@@ -335,6 +336,7 @@ function check(konte) {
     if (!cut.id) fail(at, 'cut has no id');
     if (!Number.isFinite(s) || s <= 0) fail(at, 'seconds missing (number or "s+frames", e.g. "3+12")');
     else { total += s; cuts++; }
+    if (Number.isFinite(s) && s >= 15) fail(at, `one camera for ${s.toFixed(1)} s: the camera must change in under 15 s so the film never drags — split it into two cuts (another size or angle)`);
     if (!SIZES[cut.size]) fail(at, `size must be one of ${Object.keys(SIZES).join(' ')}`);
     if (cut.angle && !ANGLES[cut.angle]) fail(at, `angle must be one of ${Object.keys(ANGLES).join(' ')}`);
     if (cut.view && !VIEWS.includes(cut.view)) fail(at, `view must be one of ${VIEWS.join(' ')}`);
@@ -445,12 +447,13 @@ function board(konte, film) {
 }
 
 // ---------- plans ----------
+// Google Vids Omni makes one clip of up to 15 s, its length set to what the cut needs.
+const VIDS_MAX = 15;
 function segmentsFor(seconds) {
-  const s = Math.max(5, seconds);
-  const n = Math.ceil(s / 8);
-  const each = Math.max(5, s / n);
-  return Array.from({ length: n }, () => Math.round(each * 100) / 100);
+  const n = Math.max(1, Math.ceil(seconds / VIDS_MAX - 1e-9));
+  return Array.from({ length: n }, () => Math.round((seconds / n) * 100) / 100);
 }
+const vidsDuration = (s) => Math.min(VIDS_MAX, Math.ceil(s - 1e-6));
 
 function planFor(konte, film, item) {
   const { scene, cut, start, end } = item;
@@ -502,9 +505,12 @@ function planFor(konte, film, item) {
     })),
     konte: {
       film, scene: scene.id, cut: cut.id, seconds: r2(seconds), time: koma(seconds, fps),
-      trim: seconds < segs.reduce((a, b) => a + b, 0) ? `keep ${koma(seconds, fps)} of the accepted take in the edit` : 'use the whole take',
+      vids: { model: 'Omni', resolution: '1080p', aspect: 'Lanskap', duration_s: segs.map(vidsDuration) },
+      trim: segs.some((sec) => vidsDuration(sec) > sec + 0.01) ? `Vids makes whole seconds: keep ${koma(seconds, fps)} of the accepted take in the join` : 'use the whole take',
+      sound: 'the Vids clip sound as generated (voices, ambience); no MiniMax voice, no voice swap',
       transition: cut.transition ?? 'cut', sfx: cut.sfx ?? null, music: cut.music ?? null,
       lines: (cut.dialogue ?? []).map((l) => ({ who: l.who, ja: l.ja, en: l.en ?? null, off: !!l.off, delivery: l.delivery ?? null, voice: chars.get(l.who)?.voice ?? null })),
+      // voice = the character's fixed voice description, written into every Vids prompt (no MiniMax)
     },
   };
 }

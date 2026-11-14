@@ -8,8 +8,12 @@ description: 'Direct an anime film or scene the way Japanese anime directors (ka
 You are the *kantoku*: you decide what each cut makes the audience **feel**, then
 how the camera shows it. Anime grammar, not Hollywood coverage: fewer, designed
 cuts; feeling carried by the listener, hands, feet, sky and silence; motion spent
-only where it matters. Dialogue is **Japanese** (MiniMax voice, language
-Japanese). The mandatory workflow still applies (five documents, execution log).
+only where it matters. Dialogue is **Japanese**, spoken by the characters inside
+the Google Vids clip itself; that original sound is the film's sound (no MiniMax,
+no voice swap, no voice generated again). Each character's `voice` is one short
+description ("soft, clear young female voice, speaking Japanese") that goes into
+every prompt unchanged so Vids keeps the voice close. The mandatory workflow
+still applies (five documents, execution log).
 
 Script: `scripts/konte.mjs` (Node), template `scripts/konte.example.json`.
 
@@ -77,17 +81,26 @@ camera by hand in a way that breaks the side. Rules:
 `check` fails on broken data and lines that do not fit, and warns on: no
 establishing shot, jump cuts, three same sizes in a row, plain axis crossing, no
 reaction cut, no ma, a device used 3+ times, missing jo/ha/kyu, all close, flat
-rhythm; it prints the average shot length (TV anime ≈ 3–5 s). Fix every FAIL and
+rhythm; it prints the average shot length (TV anime ≈ 3–5 s). It also **fails a
+cut of 15 s or more**: the camera changes in under 15 s so the film never drags
+(split it into two cuts with another size or angle). Fix every FAIL and
 answer every WARN (fix it, or keep it on purpose and say why in `purpose`).
 `board` writes `konte.md` for review (TIME in seconds+frames, Blender thumbnails
-once rendered). `plans` writes one director plan per cut (5–8 s segments; a
-shorter cut keeps only its own length in the edit, noted in `plan.konte.trim`).
+once rendered). `plans` writes one director plan per cut: one segment of the
+cut's own length, and in `plan.konte.vids` the Vids settings — **Model video
+Omni, 1080p, Lanskap, Durasi video** = the cut rounded up to whole seconds
+(up to 15 s); when that is longer than the cut, `plan.konte.trim` says what to
+keep in the join.
 Then per cut: blender-flow-vids-director Stages 1–4 (one Vids take per cut, no
-cuts inside a take), voices in MiniMax (Japanese), music/SFX via ElevenLabs API,
-and the edit in Klip Studio following `transition`, `sfx`, `music` and `trim`.
+cuts inside a take, the lines spoken in the take). Keep the Vids sound as it is.
+Join all accepted cuts in order **with their audio** into one film of one
+continuous duration (`vse_edit.py`, `crossfade=0`, `durations` from each
+`trim`), following `transition`. Music/SFX via the ElevenLabs API only when the
+user asks for them.
 
 ## 6. Review every take as the director
 Does the cut do its `purpose`? Same side of the line as the cut before? Eyelines
 meet across the cut? Props and hands continuous? Lips move only on on-screen lines?
-No invented halo or effect? Feeling readable with the sound off? Reject and
-regenerate before the next cut.
+No invented halo or effect? Feeling readable with the sound off? The line spoken
+in Japanese, whole, in a voice that matches the character's other cuts? Reject
+and regenerate before the next cut.

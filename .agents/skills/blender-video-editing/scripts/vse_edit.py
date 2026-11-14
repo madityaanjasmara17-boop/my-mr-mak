@@ -9,7 +9,7 @@ A clip may be a movie file, a single image (held --still-seconds), a folder of f
 frame pattern with # (render_####.png).
 Usage:
   blender -b -P vse_edit.py -- --clips intro.mp4 //shots/sh010/ //logo.png [--fps 30]
-      [--resolution 1920 1080] [--crossfade 12] [--still-seconds 3] [--title "My Film"]
+      [--resolution 1920 1080] [--crossfade 12] [--durations 4 3.5 0] [--still-seconds 3] [--title "My Film"]
       [--title-seconds 3] [--audio music.wav] [--audio-fade 1.0] [--out //edit.mp4] [--render]
       [--scene Edit] [--save out.blend]
   MCP: import vse_edit; print(vse_edit.run(clips=["a.mp4", "b.mp4"], crossfade=12, out="//edit.mp4", render=True))
@@ -82,7 +82,11 @@ def _output(sc, out):
 
 
 def run(clips=None, fps=30, resolution=(1920, 1080), crossfade=12, still_seconds=3.0, title=None,
-        title_seconds=3.0, audio=None, audio_fade=1.0, out=None, render=False, scene="Edit", **_):
+        title_seconds=3.0, audio=None, audio_fade=1.0, out=None, render=False, scene="Edit",
+        durations=None, **_):
+    """durations: optional seconds per clip (same order as clips; 0/None = the whole clip).
+    A clip is cut to that length from its start, its own audio with it (e.g. a whole-second
+    AI video take trimmed to its planned 3.5 s)."""
     if not clips:
         raise ValueError("--clips is required")
     sc = bpy.data.scenes.get(scene) or bpy.data.scenes.new(scene)
@@ -100,6 +104,13 @@ def run(clips=None, fps=30, resolution=(1920, 1080), crossfade=12, still_seconds
     for i, c in enumerate(clips):
         ch = 1 + i % 2
         st, snd = _add_clip(sed, c, ch, start, fps, still_seconds)
+        keep = (durations[i] if durations and i < len(durations) else None) or 0
+        if keep > 0:
+            cut = st.left_handle + max(1, round(float(keep) * fps))
+            if cut < st.right_handle:
+                st.right_handle = cut
+            if snd and cut < snd.right_handle:
+                snd.right_handle = cut
         info = {"name": st.name, "start": st.left_handle, "end": st.right_handle}
         if prev is not None and crossfade > 0:
             xf = min(crossfade, prev.right_handle - prev.left_handle - 1, st.right_handle - st.left_handle - 1)
@@ -152,6 +163,8 @@ if __name__ == "__main__":
     p.add_argument("--fps", type=int, default=30)
     p.add_argument("--resolution", type=int, nargs=2, default=(1920, 1080))
     p.add_argument("--crossfade", type=int, default=12, help="frames (0 = hard cuts)")
+    p.add_argument("--durations", type=float, nargs="+", default=None,
+                   help="seconds to keep per clip, in clip order (0 = whole clip)")
     p.add_argument("--still-seconds", type=float, default=3.0)
     p.add_argument("--title", default=None)
     p.add_argument("--title-seconds", type=float, default=3.0)

@@ -21,6 +21,7 @@ identifier. The fixed routes, set by the user on 2026-11-12:
 | --- | --- |
 | Music, songs, sound effects, foley, impacts, ambience, UI cues, stingers | ElevenLabs, **API only** (`npm run voices -- sfx|music`, [elevenlabs-api](../elevenlabs-api/SKILL.md)) |
 | A character's voice: dialogue, NPC lines, unit barks, grunts, screams, a mascot or narrator-character | **MiniMax Audio website**, made by you live in the user's AdFree Browser, **never an API** (below) |
+| Dialogue in a film or anime made in Google Vids | **The Vids clip's own sound**, kept as generated and joined into one film — no MiniMax, no voice swap ([blender-flow-vids-director](../blender-flow-vids-director/SKILL.md)) |
 
 Use ElevenLabs for a character only when the user asks for it by name.
 An open-source model run by ourselves instead of a hosted service runs in Google

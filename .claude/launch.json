@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["projects/klip-studio/server/index.mjs"],
       "port": 5177
+    },
+    {
+      "name": "dsh-web",
+      "runtimeExecutable": "cmd.exe",
+      "runtimeArgs": ["/d", "/c", "%LOCALAPPDATA%\\MrMak\\dsh\\bin\\dsh.cmd", "web", "--no-open", "--port", "3080"],
+      "port": 3080
     }
   ]
 }

@@ -230,13 +230,21 @@ async function prompts() {
     const p = plan.segments?.[i] ?? {};
     const k = String(seg.index).padStart(2, '0');
     const prev = String(seg.index - 1).padStart(2, '0');
-    const start = seg.index === 1
-      ? `Start frame: \`${env ?? '(environment photo missing)'}\` (environment master photo)`
+    const start = seg.index === 1 || seg.opens_on_cut
+      ? `Start frame: \`${env ?? '(environment photo missing)'}\` (environment master photo${seg.opens_on_cut && seg.index > 1 ? '; this segment opens on a new shot, so no chain frame' : ''})`
       : `Start frame: \`${rel(path.join(d.temp, `chain_frame_${scene}_seg${prev}.png`))}\` (last frame of \`${rel(path.join(d.prod, 'segments', `${scene}_seg${prev}.mp4`))}\`)`;
     const who = (state) => [...Object.entries(state.characters)].map(([id, c]) =>
       `${ROLE[chars.get(id)?.role] ?? 'YELLOW'} = ${chars.get(id)?.label ?? id}: ${c.in_frame ? `${screenWords(c)}, ${facingWords(c, state.camera)}` : 'out of frame'}`).join('; ');
     const t0 = r1((seg.start - 1) / tl.fps), t1 = r1((seg.end - 1) / tl.fps);
+    // Shot mode: one timed line per shot, times relative to this clip ("Shot 03 — (1.5–3.0 s)").
+    const shotList = (seg.shots ?? []).map((n) => tl.shots?.find((s) => s.index === n)).filter(Boolean).map((s) => {
+      const a = r1((s.start - seg.start) / tl.fps), b = r1((s.end + 1 - seg.start) / tl.fps);
+      return `Shot ${String(s.index).padStart(2, '0')} — (${a}–${b} s) ${s.camera || '(camera move)'}; ${cameraWords(s.samples.first.camera)}. ${s.action || '(action)'}. Start: ${who(s.samples.first) || 'no characters'}. End: ${who(s.samples.last) || 'no characters'}.`;
+    });
+    const vidsSeconds = Math.min(15, Math.ceil(seg.seconds - 1e-6));
     return `## Segment ${k} — ${seg.seconds} s (Blender frames ${seg.start}–${seg.end}, timeline ${t0}–${t1} s)
+
+**[Vids Settings]** Model video **Omni** · Resolusi **1080p** · Rasio aspek **Lanskap** · Durasi video **${vidsSeconds} s**${vidsSeconds > seg.seconds + 0.01 ? ` (keep the first ${seg.seconds} s in the join)` : ''}${seg.seconds > 15 ? ' — WARNING: longer than the 15 s Omni maximum, split it' : ''} · keep the clip's own sound
 
 **[Input Assets]**
 - ${start}
@@ -253,7 +261,8 @@ ${mapping}
 
 **[Camera & Action Prompt]**
 \`\`\`
-${seg.seconds}-second shot. Camera: ${p.camera ?? '(describe the camera move)'}. It starts with the ${cameraWords(seg.first.camera)} and ends with the ${cameraWords(seg.last.camera)}, moving smoothly with no cuts. Action: ${p.action ?? '(describe the action)'}. At the start: ${who(seg.first) || 'no characters'}. At the end: ${who(seg.last) || 'no characters'}.${p.dialogue ? ` Dialogue: ${p.dialogue}` : ''}
+${shotList.length ? `${seg.seconds}-second clip, ${shotList.length} shot(s), hard cuts exactly at these times, following the blocking video cut for cut:
+${shotList.join('\n')}` : `${seg.seconds}-second shot. Camera: ${p.camera ?? '(describe the camera move)'}.`}${shotList.length ? '' : ` It starts with the ${cameraWords(seg.first.camera)} and ends with the ${cameraWords(seg.last.camera)}, moving smoothly with no cuts. Action: ${p.action ?? '(describe the action)'}. At the start: ${who(seg.first) || 'no characters'}. At the end: ${who(seg.last) || 'no characters'}.`}${p.dialogue ? ` Dialogue: ${p.dialogue}` : ''}
 \`\`\`
 
 **[End-Frame Hook]**
@@ -265,7 +274,8 @@ Final frame at ${seg.seconds} s: ${cameraWords(seg.last.camera)}. ${who(seg.last
   const notes = (tl.warnings ?? []).map((w) => `> warning: ${w}`).join('\n');
   await writeFile(out, `# Google Vids prompts — ${scene}
 
-${tl.segments.length} segments, ${tl.fps} fps. Generate them in order in Google Vids (the user's own AdFree Browser).
+${tl.segments.length} segments, ${tl.fps} fps. Generate them in order in Google Vids (the user's own AdFree Browser) with Model video Omni, 1080p, Lanskap, and Durasi video set to each segment's length (up to 15 s).
+Every line of dialogue is spoken by the characters in the clip itself: the Vids sound is the final sound (no voice re-made in MiniMax, no voice swap).
 After each accepted segment: save it as \`${rel(path.join(d.prod, 'segments'))}/${scene}_segNN.mp4\`, make its chain frame with \`scripts/chain_frame.py\`, then generate the next segment from that frame. A rejected take is saved as \`${rel(d.temp)}/reroll_${scene}_segNN_<n>.mp4\`.
 The Master Environment Lock below is identical in every segment: paste it verbatim.
 ${notes ? `\n${notes}\n` : ''}
@@ -277,7 +287,7 @@ ${blocks.join('\n\n---\n\n')}
 }
 
 // ---------- Stage 5: cleanup ----------
-const DISPOSABLE = [/^layout_temp_.*\.png$/i, /^blocking_chunk_.*\.mp4$/i, /^chain_frame_.*\.png$/i, /^reroll_.*\.mp4$/i, /\.blend\d+$/i];
+const DISPOSABLE = [/^layout_temp_.*\.png$/i, /^blocking_chunk_.*\.mp4$/i, /^blocking_full_.*\.mp4$/i, /^shot_still_.*\.png$/i, /^chain_frame_.*\.png$/i, /^reroll_.*\.mp4$/i, /\.blend\d+$/i];
 const hash = async (p) => createHash('sha256').update(await readFile(p)).digest('hex');
 async function freeName(dir, name) {
   const { name: base, ext } = path.parse(name);

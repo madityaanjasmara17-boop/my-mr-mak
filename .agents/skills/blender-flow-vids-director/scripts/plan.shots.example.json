@@ -1,0 +1,255 @@
+{
+  "scene": "start_line_example",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "music": {
+    "path": null,
+    "start_frame": 1
+  },
+  "room": {
+    "name": "industrial_street",
+    "label": "a narrow wet industrial street between brick warehouses at night",
+    "shape": "box",
+    "size": [
+      12,
+      40,
+      6
+    ],
+    "ceiling": false,
+    "wall_color": "#7d7a78",
+    "floor_color": "#4a4746",
+    "env_master": null,
+    "props": [
+      {
+        "name": "dumpster",
+        "shape": "box",
+        "size": [
+          1.6,
+          1,
+          1.4
+        ],
+        "location": [
+          4.2,
+          -11
+        ],
+        "rotation_z": 0
+      },
+      {
+        "name": "bottle",
+        "shape": "cylinder",
+        "size": [
+          0.12,
+          0.12,
+          0.3
+        ],
+        "location": [
+          0.35,
+          -3.4,
+          1.05
+        ],
+        "important": true
+      }
+    ]
+  },
+  "look": {
+    "style": "cinematic, photorealistic, anamorphic night street racing film look",
+    "architecture": "two rows of old red-brick warehouses with tall windows, metal roller doors, wet asphalt road between them",
+    "wall_material": "dark weathered red brick",
+    "floor_material": "wet black asphalt with puddles reflecting the lights",
+    "key_props": "a green metal dumpster against the right wall, steam from a drain",
+    "key_light": "warm orange sodium streetlights on the warehouse walls every 10 metres",
+    "fill_light": "cool blue moonlight from above, headlights of the two cars",
+    "time_of_day": "late night after rain",
+    "color_grade": "orange highlights, deep teal shadows, high contrast",
+    "lens_mm": 28,
+    "aspect": "16:9"
+  },
+  "environment_lock": "",
+  "characters": [
+    {
+      "id": "hero_car",
+      "label": "the hero car",
+      "role": "main",
+      "body": "car",
+      "mark": "stripe",
+      "back": "trunk",
+      "description": "black 1980s Japanese coupe drift car with a yellow graffiti livery and a big rear wing",
+      "sheet": null,
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            -1.6,
+            0
+          ],
+          "facing": 0
+        },
+        {
+          "frame": 96,
+          "location": [
+            -1.6,
+            0
+          ],
+          "facing": 0
+        },
+        {
+          "frame": 168,
+          "location": [
+            -1.6,
+            -11
+          ],
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "id": "rival_car",
+      "label": "the rival car",
+      "role": "second",
+      "body": "car",
+      "mark": "dots",
+      "back": "sloped",
+      "description": "deep purple 1990s Japanese sports coupe with four round tail lights and a white winged livery",
+      "sheet": null,
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            1.6,
+            0
+          ],
+          "facing": 0
+        },
+        {
+          "frame": 96,
+          "location": [
+            1.6,
+            0
+          ],
+          "facing": 0
+        },
+        {
+          "frame": 168,
+          "location": [
+            1.6,
+            -9.5
+          ],
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "id": "girl",
+      "label": "the starter girl",
+      "role": "npc",
+      "height": 1.65,
+      "description": "young woman with long straight hot-pink hair, cropped white T-shirt, red plaid skirt, fishnets, holding a beer bottle",
+      "sheet": null,
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0,
+            -3
+          ],
+          "facing": 180
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "start_line",
+      "seconds": 2.5,
+      "lens": 28,
+      "camera_move": "low camera behind both cars, slow push forward",
+      "action": "the two cars idle side by side, engines rumbling; the girl stands between their headlights facing them",
+      "must_see": [
+        "hero_car",
+        "rival_car",
+        "girl"
+      ],
+      "path": [
+        [
+          0,
+          9,
+          1.1
+        ],
+        [
+          0,
+          7.5,
+          1.2
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "girl_close",
+      "seconds": 1.5,
+      "lens": 50,
+      "camera_move": "static medium close-up on the girl from the front",
+      "action": "she raises the beer bottle as the start signal, the two cars' headlights glare behind her",
+      "must_see": [
+        "girl"
+      ],
+      "path": [
+        [
+          0.5,
+          -6.5,
+          1.5
+        ],
+        [
+          0.4,
+          -6.3,
+          1.5
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -3,
+          1.4
+        ]
+      ]
+    },
+    {
+      "id": "launch",
+      "seconds": 3,
+      "lens": 24,
+      "camera_move": "ground-level camera in the middle of the road ahead, locked",
+      "action": "both cars launch, pass the girl on each side and rush at the lens, the hero car's flank sliding past within a metre",
+      "must_see": [
+        "hero_car",
+        "rival_car"
+      ],
+      "path": [
+        [
+          0,
+          -14,
+          0.35
+        ],
+        [
+          0,
+          -13.8,
+          0.35
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -2,
+          0.6
+        ]
+      ]
+    }
+  ]
+}

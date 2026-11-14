@@ -38,6 +38,7 @@ Example request:
 | workspace-authoring | `processes/workspace-authoring.md` and `workspace/_shared/{report.css,report.js,examples.css}`. Merge these with your own styles if needed. A report viewer/app is separate. |
 | video-watch | `knowledge/video-watch.md`, `scripts/video-watch/` and the shared report assets. Install the optional Python requirements in a local virtual environment. |
 | voice-dictation-setup | `knowledge/voice-dictation.md`. The dictation application and its model are separate installations. |
+| youtube-learn | `scripts/yt-learn/watch.mjs` and `scripts/adfree-bridge/` (AdFree Browser with AI control on). No Python, FFmpeg or yt-dlp needed. |
 | Production routing | Choose and copy the relevant sibling skills from the index; a route name does not install that workflow. |
 
 No generation is required to install the pack. Tools, accounts, API access,

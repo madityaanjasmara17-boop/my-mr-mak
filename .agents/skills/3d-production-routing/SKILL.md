@@ -13,13 +13,17 @@ items in one message, the rest in the next, all references attached and named by
 sound effects through the ElevenLabs API, character voices on the MiniMax Audio website. Each asset takes one of three routes, picked per asset
 without being told (`processes/asset-pipeline.md`, "Which route", and
 `hyper3d-blender-studio-router`): **detailed** (characters, creatures, animals,
-statues, sculpted props) → **AI 3D** in Hyper3D (Rodin, hyper3d MCP) from four
-views at Extreme High, split into parts and rigged down to every bone by its
-agent (prompts written per character), then checked beside the reference and
+statues, sculpted props) → **AI 3D** in Hyper3D (Rodin): **production mode**
+for many Roblox characters/NPCs and props Studio cannot make (*gentong*, trees)
+— hyper3d MCP only, `Gen-2.5-High`, clean light Quad topology, rigged in
+Blender — or **detail mode** for hero characters (four views at Extreme High /
+High, split and rigged by its agent; MCP only and rigged in Blender once the
+user has told us to separate the parts), then checked beside the reference and
 fixed in Blender; **the
 Roblox world** (maps, terrain, buildings, houses, rooms, roads, obbies) → built
-in the open Roblox Studio, piece by piece; **simple or hard for AI 3D** (bottle,
-*gentong*, barrel, crate, furniture, weapons, cars, curved building pieces) →
+in the open Roblox Studio, piece by piece; **exact or hard for AI 3D** (bottle,
+furniture with curves, weapons, cars, curved building pieces; plain props Parts
+can make stay in Studio) →
 built by hand in Blender, one part at a time (`blender-detail-parts`). Then the rig (Hyper3D models keep their Hyper3D rig, checked in Blender) and hand-keyed animation in Blender,
 no video (`processes/animation-pipeline.md`), upload with
 `scripts/roblox-upload.mjs` and insert into the Roblox Studio place that is open.
@@ -39,7 +43,7 @@ Inspect the supplied assets and the target engine before selecting a route.
 | Which tool makes each asset or task: Hyper3D, Blender or Roblox Studio (maps and buildings in Studio, animation in Blender, organic models in Hyper3D) | `hyper3d-blender-studio-router` |
 | Detailed model (character, creature, sculpted prop): AI 3D in Hyper3D, then check and fix | `processes/asset-pipeline.md` steps 4A and 5, with `blender-detail-parts` §1 for the comparison |
 | Roblox map, terrain, building or room, in Studio piece by piece | `processes/asset-pipeline.md` step 4C, with `game-level-design` |
-| Simple or hard-for-AI-3D model (bottle, *gentong*, weapon, car), in Blender part by part | `blender-detail-parts` with `blender-mcp-character` |
+| Exact or hard-for-AI-3D model (bottle, weapon, car), in Blender part by part | `blender-detail-parts` with `blender-mcp-character` |
 | Run any open-source AI model ourselves (3D, image, audio, speech, vision, LLM) | `colab-ai-setup` (Google Colab), saved with `colab-save-local` |
 | Explore silhouettes or edit an accepted image | `image-reference-workflow` |
 | Front sheet, parts and modeling references | `character-sheet-pipeline` |

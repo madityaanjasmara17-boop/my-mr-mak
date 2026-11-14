@@ -74,13 +74,13 @@ control cannot be reached, reply `BLOCKED:` with what it says, and stop.
 | Need | Where | How |
 | --- | --- | --- |
 | Images (concepts, NPCs, props, maps, UI, modeling references) | Google Flow — https://labs.google/fx/tools/flow | Write every prompt first as **numbered batch messages** (`Image 1: …`, `Image 2: …`, … at most 24 items in one message, the rest in the next message, all reference images attached and named by file); one tab; download into the card folder (`visuals/`) |
-| 3D models, **detailed** (characters, creatures, animals, statues, sculpted props) | **AI 3D**: Hyper3D (Rodin) through the hyper3d MCP, run by Claude (Hunyuan 3D only when the user names it) | Four views per model (front, back, left, right) at Extreme High, from **one numbered model list** (`Model 1: <images> → <file>`): every model started one after the other without waiting, then split into parts and rigged down to every bone by Hyper3D's agent with part and bone prompts written for that character, saved into the card's `3d/`; then checked and fixed in Blender ([asset-pipeline.md](asset-pipeline.md) step 4A) |
+| 3D models, **detailed** (characters, creatures, animals, statues, sculpted props) | **AI 3D**: Hyper3D (Rodin), run by Claude (Hunyuan 3D only when the user names it) | **Production mode** for many Roblox characters/NPCs and props Studio cannot make (*gentong*, trees): hyper3d MCP only, `Gen-2.5-High`, clean light Quad topology, rig and animation in Blender. **Detail mode** for hero characters: website or MCP (MCP only and the rig in Blender once the user has told Claude to separate the parts): four views per model (front, back, left, right) at Extreme High, from **one numbered model list** (`Model 1: <images> → <file>`): every model started one after the other without waiting, then split into parts and rigged down to every bone by Hyper3D's agent with part and bone prompts written for that character, saved into the card's `3d/`; then checked and fixed in Blender ([asset-pipeline.md](asset-pipeline.md) step 4A) |
 | **The Roblox world** (maps, terrain, roads, buildings, houses, rooms, obbies) | **Roblox Studio**, built by Claude in the open place | Blockout first, then piece by piece ([asset-pipeline.md](asset-pipeline.md) step 4C) |
-| 3D models, **simple or hard for AI 3D** (bottle, *gentong*, barrel, crate, furniture, weapons, cars, curved building pieces) | **Blender**, built by hand in the open app | One part at a time ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)) |
+| 3D models, **exact or hard for AI 3D** (bottle, furniture with curves, weapons, cars, curved building pieces; plain props Parts can make are built in Studio) | **Blender**, built by hand in the open app | One part at a time ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)) |
 | Which of the three makes an asset or task | [hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) | Decided without being told, one `asset · tool · reason` line per item in the plan |
 | Animation | **Blender only**, keyed by hand | [animation-pipeline.md](animation-pipeline.md). No video, no mocap |
 | Songs, music, sound effects, ambience, UI sounds | ElevenLabs **API only** — `npm run voices` ([elevenlabs-api](../.agents/skills/elevenlabs-api/SKILL.md)), never the website | sfx and music by prompt, into `assets/<game>/audio/`; API keys rotate by themselves, used-up keys come back on the 1st |
-| Character voices (dialogue, NPC lines, barks, mascot lines) | **MiniMax Audio website** — https://www.minimax.io/audio, live in AdFree Browser, **never an API** | Emotion, sound tags and pauses per line, one take per character cut into lines ([game-audio-workflow](../.agents/skills/game-audio-workflow/SKILL.md), Mak Buddy: [mak-buddy-voice](../.agents/skills/mak-buddy-voice/SKILL.md)) |
+| Character voices (dialogue, NPC lines, barks, mascot lines) | **MiniMax Audio website** — https://www.minimax.io/audio, live in AdFree Browser, **never an API** | Emotion, sound tags and pauses per line, one take per character cut into lines ([game-audio-workflow](../.agents/skills/game-audio-workflow/SKILL.md), Mak Buddy: [mak-buddy-voice](../.agents/skills/mak-buddy-voice/SKILL.md)). **Not for films/anime made in Google Vids**: the lines are spoken in the Vids clips (Omni, 1080p, Lanskap) and that original sound is kept and joined into one film ([blender-flow-vids-director](../.agents/skills/blender-flow-vids-director/SKILL.md)) |
 
 How every asset is made is in [asset-pipeline.md](asset-pipeline.md). Follow
 it step by step:
@@ -95,9 +95,13 @@ it step by step:
    AI 3D in Hyper3D**, **the Roblox world → Studio**, **simple or hard for AI
    3D → Blender**. It writes the numbered model list for the AI 3D assets, the
    part list for the Blender assets and the piece list for the Studio world.
-4. **AI 3D:** Claude starts every AI 3D model in Hyper3D from its four views
-   at Extreme High, then has Hyper3D's agent split it into parts and rig it
-   down to every bone, each prompt written for that character.
+4. **AI 3D:** Claude starts every AI 3D model in Hyper3D. Production mode
+   (many Roblox NPCs, props Studio cannot make): MCP only, `Gen-2.5-High`, clean
+   light Quad topology, rigged and animated in Blender. Detail mode (hero
+   characters): four views at Extreme High / High, then Hyper3D's agent splits
+   it into parts and rigs it down to every bone, each prompt written for that
+   character — or, once the user has told Claude to separate the parts, MCP
+   only and the rig in Blender.
    **Blender:** while those jobs run Claude models every Blender asset **one part at
    a time**: a character base body without clothes, hair or eyes → underwear →
    each garment → shoes → eyes → hair → each accessory; a car body → wheels →

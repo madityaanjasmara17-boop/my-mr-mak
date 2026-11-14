@@ -1,6 +1,6 @@
 # Project skills
 
-Twenty skills live in this project. `.agents/skills` is the maintained source
+Twenty-one skills live in this project. `.agents/skills` is the maintained source
 for Codex; `.claude/skills` contains complete, identical copies for Claude Code,
 including scripts and references. Both Skills sections open the full instructions.
 These are local project files, not global installations.
@@ -18,6 +18,8 @@ maintained source. `npm run test:template` checks that the two copies agree.
 | --- | --- |
 | [3d-production-routing](../.agents/skills/3d-production-routing/SKILL.md) | Choose a practical workflow for 3D concepts, generated meshes, material maps, procedural Three.js reconstruction and game animation. |
 | [blender-game-animation](../.agents/skills/blender-game-animation/SKILL.md) | Rig and animate supplied characters in Blender, revise motion from references, and deliver editable sources plus a verified game export. |
+| [blender-flow-vids-director](../.agents/skills/blender-flow-vids-director/SKILL.md) | Turn a Blender grey-box blocking into an AI video in Google Vids: story brief and Flow storyboard, shot cameras cut by markers, visibility check (what the camera cannot see the AI cannot see), the blocking clip given to Vids Edit with the character sheet, take checks, watermark removal and cleanup. Grey-box lessons learned from a YouTube build with youtube-learn. |
+| [blender-walk-cycle](../.agents/skills/blender-walk-cycle/SKILL.md) | Key a walk cycle by hand in the open Blender through the MCP: contact, down, passing, up on frames 1 4 7 10 (mirrored on 13-22), IK foot layer baked to FK, with numeric checks. Learned from a YouTube tutorial with youtube-learn. |
 | [character-sheet-pipeline](../.agents/skills/character-sheet-pipeline/SKILL.md) | Prepare strict-front character sheets, isolated parts and optional multiview references for 3D modeling from an approved image. |
 | [fal-ai-generation](../.agents/skills/fal-ai-generation/SKILL.md) | Generate and edit images, create video, audio, 3D assets or material maps through fal.ai MCP or the Python queue client. Use for fal model discovery, reference uploads, generation, recovery and local delivery. |
 | [feature-handoff](../.agents/skills/feature-handoff/SKILL.md) | Prepare a precise handoff for an agent or developer implementing a feature, continuing a task or reviewing a finished change. |
@@ -28,6 +30,7 @@ maintained source. `npm run test:template` checks that the two copies agree.
 | [game-vfx-workflow](../.agents/skills/game-vfx-workflow/SKILL.md) | Develop effect layers, event timing, attachment, cleanup and in-game visual comparisons. |
 | [gameplay-visual-review](../.agents/skills/gameplay-visual-review/SKILL.md) | Verify game changes with controlled native captures and separate implementation, visual review and acceptance. |
 | [higgsfield-workflow](../.agents/skills/higgsfield-workflow/SKILL.md) | Use the official Higgsfield CLI or its Blender integration to discover models, generate requested assets and resume recorded jobs. |
+| [hyper3d-character-fix](../.agents/skills/hyper3d-character-fix/SKILL.md) | Repair an AI-made (Hyper3D) character in Blender: parts by texture colour, hidden garments removed, empty torso filled, underwear, per-pixel texture fixes, one skin tone, mouth with teeth and jaw, eyes cut with an almond Boolean plus eye bones and blink. Helpers in scripts/fixkit.py. |
 | [hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) | Decide per asset or task whether Hyper3D, Blender or Roblox Studio makes it (maps and buildings in Studio, animation in Blender, detailed organic models in Hyper3D), then run each route into the open Studio place. |
 | [image-reference-workflow](../.agents/skills/image-reference-workflow/SKILL.md) | Explore image concepts and make faithful edits of accepted references for 3D or creative production, with explicit model choices and visual review. |
 | [img2threejs](../.agents/skills/img2threejs/SKILL.md) | Turn an object or character reference image into a quality-gated, animation-ready procedural Three.js model built in code. Use for image-to-3D reconstruction, detail-accurate object rebuilds, stylized/likeness-maximized human characters, sculpt specs, and staged code generation. |
@@ -38,6 +41,7 @@ maintained source. `npm run test:template` checks that the two copies agree.
 | [video-watch](../.agents/skills/video-watch/SKILL.md) | Inspect a local or publicly accessible video through sampled scene frames, timestamps and a visual report, especially for motion and 3D reference analysis. |
 | [voice-dictation-setup](../.agents/skills/voice-dictation-setup/SKILL.md) | Help configure optional local Whisper dictation into terminals and other apps, with language, hotkey and CPU or GPU checks. |
 | [workspace-authoring](../.agents/skills/workspace-authoring/SKILL.md) | Create or maintain Workspace cards, report tabs and Markdown deliverables with consistent styling, working media previews and clear project organization. |
+| [youtube-learn](../.agents/skills/youtube-learn/SKILL.md) | Watch YouTube links live in AdFree Browser (timed transcript, chapters, 1080p frames, contact sheets via scripts/yt-learn/watch.mjs), study and cross-check them, and turn the lesson into a tested skill adapted to this workspace. |
 
 ## Game production in 0.4.14
 

@@ -1,6 +1,141 @@
 {
   "entities": [
     {
+      "id": "gadis-rambut-perak-turnaround",
+      "title": "Gadis Rambut Perak Turnaround",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-14",
+      "updated": "2026-11-14",
+      "folder": "2026-11-14_gadis-rambut-perak-turnaround",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Gadis Rambut Perak"
+    },
+    {
+      "id": "hoshi-wo-musubu-anime-pendek",
+      "title": "Hoshi wo Musubu - anime pendek",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-14",
+      "updated": "2026-11-14",
+      "folder": "2026-11-14_hoshi-wo-musubu-anime-pendek",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Hoshi wo Musubu"
+    },
+    {
+      "id": "karakter-3d-uji-charakuru",
+      "title": "Karakter 3D Uji Charakuru Hyper3D",
+      "description": "Uji workflow Charakuru (tanpa Tripo) di Hyper3D Extreme High: rig badan+pakaian, perbaikan Blender, mulut+gigi+rahang, mata bergerak",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-14",
+      "updated": "2026-11-14",
+      "folder": "2026-11-14_karakter-3d-uji-charakuru",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "gelinding",
+      "title": "Gelinding",
+      "description": "Roblox: berdiri di atas bola gulali lengket, gelindingkan, telan semua yang lebih kecil, tumbuh sebesar gunung, lalu lempar ke langit.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-13",
+      "updated": "2026-11-13",
+      "folder": "2026-11-13_gelinding",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Gelinding"
+    },
+    {
       "id": "asset-tracker",
       "title": "Asset Tracker",
       "description": "Where every asset of every project stands: reference in Flow, model in Hyper3D, Blender or Studio, check, rig, animation, export and Roblox ID. Rebuilt with npm run assets.",

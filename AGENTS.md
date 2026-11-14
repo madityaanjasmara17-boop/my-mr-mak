@@ -20,10 +20,15 @@ every task. In short:
    for images, ElevenLabs for songs, music and sound effects **through its API only** (`npm run voices`,
    [elevenlabs-api](.agents/skills/elevenlabs-api/SKILL.md), rotating the user's API keys),
    **MiniMax Audio website for every character voice** (live in AdFree Browser, never an API:
-   [game-audio-workflow](.agents/skills/game-audio-workflow/SKILL.md)),
-   **Hyper3D (Rodin, hyper3d MCP) for detailed 3D models**
-   (characters, creatures, statues, sculpted props), **Blender** for simple 3D
-   models and those AI 3D cannot make well (bottle, *gentong*, weapons, cars) and
+   [game-audio-workflow](.agents/skills/game-audio-workflow/SKILL.md)) — except films and anime made in
+   Google Vids, whose original Vids sound is kept as generated and joined into one film, with no voice
+   re-made or swapped ([blender-flow-vids-director](.agents/skills/blender-flow-vids-director/SKILL.md)),
+   **Hyper3D (Rodin) for characters, creatures, statues, sculpted props, and props
+   Studio cannot make** (two modes: **production** — many Roblox NPCs, *gentong*,
+   trees — hyper3d MCP only, `Gen-2.5-High`, clean light Quad topology, rigged in
+   Blender; **detail** — hero characters at Extreme High / High, website or MCP,
+   MCP and a Blender rig once the parts are separated), **Blender** for exact 3D
+   models and those AI 3D cannot make well (bottle, weapons, cars) and
    for every animation (keyed by hand: no video, no mocap),
    `scripts/roblox-upload.mjs` for the Roblox upload, **Roblox Studio** for the
    Roblox world (maps, terrain, buildings, houses, rooms, roads, obbies) and the
@@ -55,13 +60,17 @@ every task. In short:
    per character in Flow itself, plus any other view it needs → Claude checks and
    picks the route per asset, **without being told**: **detailed** (characters,
    creatures, animals, statues, sculpted props) → **AI 3D**, Claude makes it in
-   Hyper3D (Rodin, hyper3d MCP) from four views (front, back, left, right) at
-   Extreme High, has Hyper3D's agent split it into parts and rig it down to
-   every bone (prompts written for that character, never a fixed template), and
-   checks and fixes it in Blender; **the Roblox world** (maps, terrain, buildings, houses, rooms, roads,
+   Hyper3D (Rodin) in **production mode** (many Roblox characters/NPCs and props
+   Studio cannot make: hyper3d MCP only, `Gen-2.5-High`, clean light Quad
+   topology, rig and animation in Blender) or **detail mode** (hero characters:
+   four views at Extreme High / High, website or MCP, Hyper3D's agent splits
+   and rigs it with prompts written for that character — but once the user has
+   told Claude to separate the parts, MCP only and the rig in Blender), and
+   checks and fixes it in Blender ([hyper3d-character-fix](.agents/skills/hyper3d-character-fix/SKILL.md)); **the Roblox world** (maps, terrain, buildings, houses, rooms, roads,
    obbies) → Claude builds it in the open Roblox Studio, piece by piece;
-   **simple or hard for AI 3D** (bottle, *gentong*, barrel, crate, furniture,
-   weapons, cars, curved building pieces) → Claude models it in Blender **one part
+   props Parts, Unions or Terrain can make (crate, plain barrel, simple tree) →
+   Studio too, before any Hyper3D; **exact or hard for AI 3D** (bottle,
+   furniture with curves, weapons, cars, curved building pieces) → Claude models it in Blender **one part
    at a time**: a character's base body without clothes, hair or eyes →
    underwear → each garment → shoes → eyes → hair → each accessory, a car's body
    → wheels → windows → …
@@ -75,7 +84,9 @@ every task. In short:
    that is open. Flow batch: submit every item of a step, wait for all, then move
    on. Prompts go as **numbered batch messages** (`Image 1: …`, `Image 2: …`, …
    at most 24 items in one Flow message, the rest in the next message, all
-   references attached and named by file), never one prompt per message.
+   references attached and named by file), never one prompt per message and
+   never one prompt then wait for its picture before the next: list every image
+   first, send up to 24 at once, then wait once for all of them.
 8. **Roblox games** ([roblox-gdd-ship](.agents/skills/roblox-gdd-ship/SKILL.md)),
    always, without being asked: no lobby, menu or anything else the user did not
    ask for, and the player is playing the moment they join, with new players going
@@ -88,6 +99,12 @@ every task. In short:
    commands in `.commandcode/commands/` and `.mcp.json`. In Mr. Mak it is a
    terminal chat: it follows this workflow like Codex, does what its brief says
    and switches only when the user tells it to.
+   **DeepSeek Harness** (`dsh`, the official desktop app; set up with
+   `npm run dsh:install`, kept current with `npm run dsh:update`,
+   [docs/deepseek-harness.md](docs/deepseek-harness.md)) reads this file,
+   `CLAUDE.md`, `.agents/skills/` (plus the copies in `~/.dsh/skills`) and the MCP
+   servers in `~/.dsh/cordis.patch.yml`. It follows this workflow like Codex,
+   does what its brief says and switches only when the user tells it to.
 10. **"Set up / make an AI"** ("pasangkan AI", "buatkan AI", any model, chatbot,
     generator, TTS, speech to text, upscaler, …)
     ([colab-ai-setup](.agents/skills/colab-ai-setup/SKILL.md)), always: it runs

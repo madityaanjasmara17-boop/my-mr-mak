@@ -16,7 +16,7 @@ check that caught one. The step scripts of that build are the worked example:
 **Read [blender-detail-parts](../blender-detail-parts/SKILL.md) first.** It sets
 the part order and how details are compared, and it wins where the two differ.
 This skill is for the models Mr. Mak builds in Blender: simple assets and those
-AI 3D cannot make well (bottle, *gentong*, weapons, cars, curved building pieces; a Roblox map or building is built in Studio), and a detailed asset
+AI 3D cannot make well (bottle, weapons, cars, curved building pieces; a *gentong* or tree is Studio first, else Hyper3D production mode; a Roblox map or building is built in Studio), and a detailed asset
 whose AI 3D model failed. Detailed characters and creatures come from AI 3D
 (Hyper3D) first and are only checked and fixed here
 (`processes/asset-pipeline.md`, "Which route" and step 5). Rules 2 and below

@@ -17,8 +17,8 @@
   },
   "environment_lock": "",
   "characters": [
-    { "id": "seren", "label": "Seren", "role": "main", "height": 1.6, "description": "teenage girl, long silver hair, dark blue school uniform", "sheet": null, "voice": { "site": "minimax", "language": "Japanese" } },
-    { "id": "kai", "label": "Kai", "role": "second", "height": 1.72, "description": "teenage boy, short black hair, white shirt", "sheet": null, "voice": { "site": "minimax", "language": "Japanese" } }
+    { "id": "seren", "label": "Seren", "role": "main", "height": 1.6, "description": "teenage girl, long silver hair, dark blue school uniform", "sheet": null, "voice": "soft, clear young female voice, speaking Japanese, quiet and hesitant" },
+    { "id": "kai", "label": "Kai", "role": "second", "height": 1.72, "description": "teenage boy, short black hair, white shirt", "sheet": null, "voice": "calm, low young male voice, speaking Japanese" }
   ],
   "rooms": {
     "balcony": { "name": "tower_balcony", "label": "a top-floor apartment balcony at night", "shape": "box", "size": [6, 3, 3], "ceiling": false,

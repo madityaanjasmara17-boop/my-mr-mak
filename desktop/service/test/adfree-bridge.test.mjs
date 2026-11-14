@@ -101,7 +101,9 @@ async function withAdfree(run) {
   const state = temp();
   const token = 'secret-token';
   const seen = [];
-  const tabs = [{ tabId: 2, title: 'Home', url: 'adfree://home/', active: true }];
+  // The user's own window, and the AI window that AdFree opens AI tabs in.
+  const tabs = [{ tabId: 2, title: 'Home', url: 'adfree://home/', active: true }, { tabId: 3, title: 'Mine', url: 'https://mine.test/', active: false }];
+  const aiTabs = [];
   const server = http.createServer(async (request, response) => {
     let body = '';
     for await (const chunk of request) body += chunk;
@@ -111,10 +113,13 @@ async function withAdfree(run) {
     const args = body ? JSON.parse(body) : {};
     seen.push({ name, args });
     if (name === 'ping') return reply(200, { ok: true, result: { app: 'AdFree Browser', windows: 1 } });
-    if (name === 'state') return reply(200, { ok: true, result: { windows: [{ windowId: 1, focused: true, incognito: false, profile: { name: 'Profil 1' }, tabs }] } });
-    if (name === 'open') { const tab = { tabId: 41, title: 'Example', url: args.url, active: true }; tabs.push(tab); return reply(200, { ok: true, result: tab }); }
+    if (name === 'state') return reply(200, { ok: true, result: { windows: [
+      { windowId: 1, focused: true, incognito: false, profile: { name: 'Profil 1' }, tabs },
+      ...(aiTabs.length ? [{ windowId: 2, focused: false, incognito: false, agent: true, profile: { name: 'Profil 1' }, tabs: aiTabs }] : []),
+    ] } });
+    if (name === 'open') { const tab = { tabId: 41 + aiTabs.length, title: 'Example', url: args.url, active: true }; aiTabs.push(tab); return reply(200, { ok: true, result: tab }); }
     if (name === 'eval') {
-      if (!tabs.some(tab => tab.tabId === args.tabId)) return reply(200, { ok: false, error: `tab ${args.tabId} tidak ada (lihat browser_state)` });
+      if (![...tabs, ...aiTabs].some(tab => tab.tabId === args.tabId)) return reply(200, { ok: false, error: `tab ${args.tabId} tidak ada (lihat browser_state)` });
       return reply(200, { ok: true, result: { result: { ok: { url: 'https://example.test/', title: 'Example', viewport: { width: 800, height: 600 }, truncated: false, text: `tab ${args.tabId}` } } } });
     }
     return reply(200, { ok: true, result: { ok: true } });
@@ -138,9 +143,14 @@ test('each chat keeps its own tab, and a chat without one is told to open it', a
     assert.equal((await bridge.call('snapshot')).text, 'tab 41');
     // A second command is a new process: the tab is remembered on disk.
     assert.equal((await new Bridge({ client: 'one', env }).call('snapshot')).text, 'tab 41');
-    // A tab already at that address is reused, not opened again.
+    // An AI tab already at that address is reused, not opened again.
     await bridge.call('open', { url: 'https://example.test/' });
     assert.equal(seen.filter(item => item.name === 'open').length, 1);
+    // A user's tab at the address is never taken over: the AI gets its own.
+    const mine = await bridge.call('open', { url: 'https://mine.test/' });
+    assert.equal(seen.filter(item => item.name === 'open').length, 2);
+    assert.equal(mine.owner, 'ai');
+    assert.ok(!seen.some(item => item.name === 'tab' && item.args.tabId === 3));
     const other = new Bridge({ client: 'two', env });
     await assert.rejects(other.call('snapshot'), /No tab yet/);
     assert.equal((await other.call('snapshot', { tabId: 2 })).text, 'tab 2');

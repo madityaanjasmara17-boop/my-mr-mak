@@ -28,6 +28,11 @@
     "test:elevenlabs": "node --test scripts/test/elevenlabs-keys.test.mjs",
     "test:tools": "node --test scripts/test/asset-tracker.test.mjs",
     "doctor": "node scripts/doctor.mjs",
+    "dsh": "node scripts/dsh.mjs open",
+    "dsh:install": "node scripts/dsh.mjs install",
+    "dsh:update": "node scripts/dsh.mjs update",
+    "dsh:setup": "node scripts/dsh.mjs setup",
+    "dsh:coarena": "node scripts/dsh.mjs coarena",
     "assets": "node scripts/asset-tracker.mjs",
     "tidy": "node scripts/tidy.mjs"
   },

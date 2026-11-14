@@ -5,6 +5,11 @@ description: Inspect a local or publicly accessible video through sampled scene 
 
 # Video Watch
 
+For a YouTube link use `node scripts/yt-learn/watch.mjs <url>` from
+[youtube-learn](../youtube-learn/SKILL.md) instead: it watches in the user's
+AdFree Browser with the full transcript and needs no Python, FFmpeg or yt-dlp.
+This helper is for local files and other video sites.
+
 Read [the workflow](../../../knowledge/video-watch.md). Use the project helper
 at `scripts/video-watch/extract.py` with a local file or supported video URL and
 a new dated Workspace folder. Install its optional dependencies in a local

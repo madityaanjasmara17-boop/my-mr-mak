@@ -161,7 +161,9 @@ export class Bridge {
 
   async tabs() {
     const state = await this.api('state');
-    return state.windows.flatMap(w => w.tabs.map(t => ({ tabId: t.tabId, url: t.url, title: t.title, active: t.active && w.focused, windowId: w.windowId, account: w.profile?.email || w.profile?.name || '', incognito: w.incognito })));
+    // owner "ai": the AI window's tabs. owner "user": the user's own tabs, which
+    // AdFree never brings to the front for an AI.
+    return state.windows.flatMap(w => w.tabs.map(t => ({ tabId: t.tabId, url: t.url, title: t.title, active: t.active && (w.focused || !!w.agent), owner: w.agent ? 'ai' : 'user', windowId: w.windowId, account: w.profile?.email || w.profile?.name || '', incognito: w.incognito })));
   }
 
   async call(command, args = {}, { timeoutMs = 45000 } = {}) {
@@ -253,7 +255,8 @@ Bridge.prototype.handlers = {
 
   async open({ url, newTab = false, background = false, profileId }) {
     if (!url) throw new Error('Give a url.');
-    let tab = newTab || profileId ? null : (await this.tabs()).find(item => !item.incognito && sameAddress(item.url, url));
+    // Only a tab of the AI window is reused; the user's tabs are never taken over.
+    let tab = newTab || profileId ? null : (await this.tabs()).find(item => item.owner === 'ai' && sameAddress(item.url, url));
     if (tab) {
       if (!background) await this.api('tab', { tabId: tab.tabId, action: 'activate' });
       return tab;

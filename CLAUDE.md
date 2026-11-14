@@ -13,9 +13,15 @@ AdFree Browser, check them, never hand work to another agent unless the user
 tells you to switch (then `node scripts/switch.mjs`, once, for that task), pick
 the tool for each asset and task without being told
 ([hyper3d-blender-studio-router](.agents/skills/hyper3d-blender-studio-router/SKILL.md)) —
-**detailed** (characters, creatures, statues, sculpted props) → AI 3D in Hyper3D
-(Rodin) through the hyper3d MCP, run by you, then checked and fixed by you in
-Blender; **simple or hard for AI 3D** (bottle, *gentong*, weapons, cars) → built
+**characters, creatures, statues, sculpted props** → AI 3D in Hyper3D (Rodin),
+run by you, then checked and fixed by you in Blender, in one of two modes:
+**production** (many Roblox characters/NPCs, and props such as *gentong* or trees
+that need a little detail and that Studio cannot make — Studio first when it
+can, to save credits and keep the map light) → hyper3d MCP only, `Gen-2.5-High`
+(never Low/Medium), clean light Quad topology, rig and animation in Blender;
+**detail** (hero characters such as our female characters) → Extreme High /
+High, website or MCP, but MCP only and the rig in Blender once the user has
+told you to separate the parts; **exact or hard for AI 3D** (bottle, weapons, cars) → built
 by you in Blender one part at a time
 ([blender-detail-parts](.agents/skills/blender-detail-parts/SKILL.md)); **the
 Roblox world** (maps, terrain, buildings, houses, rooms, roads, obbies) → built

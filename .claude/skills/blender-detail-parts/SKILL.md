@@ -129,7 +129,9 @@ Never guess a detail. Ask Flow when:
 - two references disagree and neither settles it.
 
 Ask for exactly what is missing, for several parts in one numbered message (at most
-24 items per message):
+24 items per message). Before the first part, look over the whole reference and
+put every unclear detail of every part in that one message; never send one item
+and wait for it, then the next (`adfree-live` step 7):
 
 ```
 Generate 2 images, one per item, in this order. Each item uses only the attached

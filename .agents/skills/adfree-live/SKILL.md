@@ -20,3 +20,21 @@ Follow [processes/adfree-live.md](../../../processes/adfree-live.md).
    or key, and never solve a captcha.
 6. On a sign-in, a captcha, used-up credits or AdFree Browser that cannot be
    reached: reply with one line starting with `BLOCKED:` and stop.
+7. **Google Flow images go in batches, never one by one** (the user's rule,
+   2026-11-14: sending one prompt and waiting for it takes far too long).
+   - Before typing anything in Flow, write down **every** image the step needs:
+     all assets, all views, all close-ups, all fixes.
+   - Put them in **one** message as numbered items (`Image 1: …`, `Image 2: …`),
+     up to 24 items, all references attached and named by file. Send it, then
+     wait **once** for the whole message with `adfree_wait`.
+   - More than 24 → the next message takes the next 24 (numbers run on), until
+     the list is done.
+   - Forbidden: one prompt per message and waiting for its picture before typing
+     the next one, whenever two or more images are needed.
+   - Only an image that needs another image that is not made yet (the other
+     views need the approved front) waits for it, and even then it goes in a
+     batch: every front together, then every other view together.
+   - Failed or missing items are collected and sent again together in one
+     message, never one at a time.
+   Details: [asset-pipeline.md](../../../processes/asset-pipeline.md) "Numbered
+   batch messages".

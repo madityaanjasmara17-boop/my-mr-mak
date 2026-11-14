@@ -8,9 +8,10 @@ takes one of three routes, chosen per asset
 
 | The asset | Route | Examples |
 | --- | --- | --- |
-| **Detailed**: organic shapes and fine surface detail — a face, hair, clothing folds, fur, scales, muscles, many small sculpted pieces | **AI 3D**: Hyper3D (Rodin) through the hyper3d MCP, run by Claude: four views per model (front, back, left, right), Extreme High, split into parts and rigged down to every bone by its agent (step 4A) | characters, NPCs, monsters, animals, creatures, statues, ornate sculpted props |
+| **Detailed**: organic shapes and fine surface detail — a face, hair, clothing folds, fur, scales, muscles, many small sculpted pieces | **AI 3D**: Hyper3D (Rodin), run by Claude, in one of two modes (step 4A): **production** — many Roblox characters/NPCs made fast: hyper3d MCP only, `Gen-2.5-High`, clean light Quad topology, rig and animation in Blender; **detail** — hero characters: four views, Extreme High / High, website or MCP, split and rigged by its agent, but MCP only and rigged in Blender once the user has told Claude to separate the parts | characters, NPCs, monsters, animals, creatures, statues, ornate sculpted props |
+| **Prop or nature piece with a little detail** for a Roblox map | **Studio** from Parts, Unions or Terrain whenever that gives the look (no credits, light map); only otherwise **Hyper3D production mode** → Blender check | *gentong* (clay jar), tree, rock, stump, sack |
 | **The Roblox world**: the place the player walks in, on or through | **Roblox Studio**, built by Claude in the open place, piece by piece (step 4C) | map, terrain, roads, rivers, house and other buildings, rooms and interiors, walls, floors, stairs, fences, doors and windows that open, obbies |
-| **Simple, or hard for AI 3D**: plain shapes, exact straight or round geometry, real measurements, separate moving parts | **Blender**, built by hand one part at a time (step 4B) | bottle, *gentong* (clay jar), barrel, crate, table, chair, weapons, car and other vehicles, curved or carved building pieces Parts cannot shape (dome, carved gate) |
+| **Exact, or hard for AI 3D**: exact straight or round geometry, real measurements, separate moving parts (plain boxes and barrels Parts can make go to Studio) | **Blender**, built by hand one part at a time (step 4B) | bottle, table, chair with curves, weapons, car and other vehicles, curved or carved building pieces Parts cannot shape (dome, carved gate) |
 
 - Decide this **without being told**, for every asset, and write it in the asset
   list of the execution plan: `asset · route (Hyper3D / Blender / Studio) ·
@@ -54,6 +55,16 @@ Flow: one tab (two tabs triggered "unusual activity"), up to 24 items in one
 message. Hyper3D: every model of the numbered list started one after the other
 without waiting, then waited for together (step 4A). In Blender the opposite holds inside
 one asset: parts never go in a batch.
+
+**Never one by one (the user's rule, 2026-11-14):** Claude and OpenCode kept
+sending one prompt, waiting for its picture, then sending the next. That takes
+far too long. Before typing in Flow, list every image the step needs (all
+assets, views, close-ups and fixes), send up to 24 of them in one message, wait
+once for that whole message, then send the next 24. An image that needs another
+image not made yet (the other views need the approved front) waits only for
+that, still in a batch: every asset's front in one message, then every other
+view of every asset in the next. Failed items go again together, not one at a
+time.
 
 **Numbered batch messages (the user's experiment, 2026-10-30):** never send
 one prompt per item. Put several items in **one** message, numbered
@@ -238,8 +249,20 @@ run.
 
 ## 4A. AI 3D in Hyper3D (Claude)
 
-Through the hyper3d MCP, details in
-[hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3:
+Details in
+[hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3.
+
+**Production mode** (many Roblox characters/NPCs, props Studio cannot make):
+hyper3d MCP only, never the website; every model of the list started without
+waiting with `tier: "Gen-2.5-High"` (never Low or Medium), `mesh_mode: "Quad"`
+at a light face count (clean topology, inside Roblox's 20,000-triangle
+MeshPart limit), `texture_delight: true`; no split, no Hyper3D rig or
+animation preset — rig (R15) and hand-keyed animation in Blender.
+
+**Detail mode** (hero characters) runs the steps below. Once the user has told
+Claude to separate the parts (separate images of hair, head … or a split),
+every generation and split runs on the MCP only and step 5 is replaced by a
+rig made in Blender:
 
 1. Upload each model's four views with `rodin_create_uploads` (front first,
    then back, left, right).
