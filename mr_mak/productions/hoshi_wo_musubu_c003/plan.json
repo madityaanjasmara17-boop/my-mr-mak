@@ -1,0 +1,200 @@
+{
+  "scene": "hoshi_wo_musubu_c003",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "room": {
+    "name": "bell_tower_top_tower_top",
+    "label": "the open top of an old stone bell tower above a sleeping city at night",
+    "shape": "box",
+    "size": [
+      6,
+      6,
+      1.1
+    ],
+    "ceiling": false,
+    "props": [
+      {
+        "name": "parapet",
+        "shape": "box",
+        "size": [
+          6,
+          0.4,
+          1
+        ],
+        "location": [
+          0,
+          -2.8
+        ]
+      },
+      {
+        "name": "bell",
+        "shape": "cylinder",
+        "size": [
+          1.2,
+          1.2,
+          1.3
+        ],
+        "location": [
+          0,
+          2,
+          1.6
+        ]
+      },
+      {
+        "name": "hairpin",
+        "shape": "cylinder",
+        "size": [
+          0.08,
+          0.08,
+          0.08
+        ],
+        "location": [
+          0.27,
+          -1.6,
+          1.42
+        ],
+        "important": true
+      },
+      {
+        "name": "bell_post_l",
+        "shape": "box",
+        "size": [
+          0.25,
+          0.25,
+          2.6
+        ],
+        "location": [
+          -0.95,
+          2
+        ]
+      },
+      {
+        "name": "bell_post_r",
+        "shape": "box",
+        "size": [
+          0.25,
+          0.25,
+          2.6
+        ],
+        "location": [
+          0.95,
+          2
+        ]
+      },
+      {
+        "name": "bell_beam",
+        "shape": "box",
+        "size": [
+          2.2,
+          0.3,
+          0.25
+        ],
+        "location": [
+          0,
+          2,
+          2.5
+        ]
+      }
+    ],
+    "env_master": null
+  },
+  "look": {
+    "style": "2D Japanese anime, cel shading, clean fine line art, soft watercolour-like hand-painted background, sparkling light particles",
+    "architecture": "the top of an old stone bell tower above a sleeping European-style city of tiled roofs, low stone parapet, bronze bell behind her",
+    "key_light": "cool silver moonlight from camera left",
+    "fill_light": "faint warm glow from the city windows far below",
+    "time_of_day": "late night, almost starless sky",
+    "color_grade": "deep indigo and grey-violet shadows, gold and pale violet highlights",
+    "aspect": "16:9",
+    "lens_mm": 85
+  },
+  "environment_lock": "MASTER ENVIRONMENT & LIGHTING LOCK - copy verbatim, never change. Location: the open top of an old stone bell tower above a sleeping city at night, the top of an old stone bell tower above a sleeping European-style city of tiled roofs, low stone parapet, bronze bell behind her. Key light: cool silver moonlight from camera left. Fill and ambient light: faint warm glow from the city windows far below. Time of day: late night, almost starless sky. Colour grading: deep indigo and grey-violet shadows, gold and pale violet highlights. Lens: 85 mm (full-frame equivalent), 16:9. Style: 2D Japanese anime, cel shading, clean fine line art, soft watercolour-like hand-painted background, sparkling light particles. The room, every prop, the light direction and colour, the grading and the lens stay identical in every shot; nothing is added, removed or moved except the characters.",
+  "characters": [
+    {
+      "id": "shizuku",
+      "label": "Shizuku",
+      "role": "main",
+      "height": 1.6,
+      "description": "young woman, very long dark-brown hair with loose strands and side bangs, soft violet eyes, gold eight-point star hairpin with a violet-blue crystal on the left side of her head (screen right when she faces the camera) with gold chain tassels, long gold-and-crystal drop earrings, off-shoulder white lace bodice, high black sheer collar and long black sheer sleeves covered in gold thorn-vine ornaments with small crystals",
+      "sheet": "mr_mak/assets_vault/characters/shizuku_character_sheet.webp",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0,
+            -1.6
+          ],
+          "facing": 0
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "lens": 85,
+    "path": [
+      [
+        0.4,
+        -3.1,
+        1.07
+      ],
+      [
+        0.4,
+        -3.1,
+        1.07
+      ]
+    ],
+    "target_path": [
+      [
+        0,
+        -1.6,
+        1.49
+      ]
+    ],
+    "rail_keys": [
+      [
+        1,
+        0
+      ],
+      [
+        97,
+        1
+      ]
+    ],
+    "target_keys": null
+  },
+  "segments": [
+    {
+      "seconds": 5,
+      "camera": "close-up (face fills the frame) of Shizuku, low angle looking up, locked-off camera, no movement at all (FIX), 85 mm lens",
+      "action": "Close-up of her face looking up, the faint star reflected in her violet eyes. Acting: brows slightly drawn, lips parted",
+      "dialogue": "Shizuku (speaks on screen, lips moving, whisper, worried) says in Japanese: \"…まだ、消えないで。\" (meaning: ...Don't go out yet.)"
+    }
+  ],
+  "konte": {
+    "film": "hoshi_wo_musubu",
+    "scene": "S01",
+    "cut": "C003",
+    "seconds": 4,
+    "time": "4+0",
+    "trim": "keep 4+0 of the accepted take in the edit",
+    "transition": "cut",
+    "sfx": null,
+    "music": null,
+    "lines": [
+      {
+        "who": "shizuku",
+        "ja": "…まだ、消えないで。",
+        "en": "...Don't go out yet.",
+        "off": false,
+        "delivery": "whisper, worried",
+        "voice": {
+          "site": "minimax",
+          "language": "Japanese"
+        }
+      }
+    ]
+  }
+}

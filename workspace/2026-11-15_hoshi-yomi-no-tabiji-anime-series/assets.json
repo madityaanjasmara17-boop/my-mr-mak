@@ -1,0 +1,65 @@
+{
+  "card": "hoshi-yomi-no-tabiji-anime-series",
+  "assetDirs": [],
+  "assets": [
+    {
+      "id": "vids_png",
+      "name": "Vids Png",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_albert.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_crowd.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_elias_mc.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_fio.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_karl.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_livia.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_mina.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_noa.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_olga.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_selena.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_toto.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/env_barn.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/env_camp.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/env_cell.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/env_channel.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/env_gate.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/env_highway.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/env_milltop.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/env_valley.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/flow01_env_aethelgard_library.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/flow04_prop_hourglass.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/flow60_livia_gold_v2.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_boathook.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_coal.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_furnace.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_gears.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_ice.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_lamp.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_ledger.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_lotus.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_notebook.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_sail.png",
+          "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/prop_staff.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/vids_png/char_albert.png"
+    }
+  ],
+  "title": "Hoshi Yomi no Tabiji (Anime Series)",
+  "folder": "2026-11-15_hoshi-yomi-no-tabiji-anime-series",
+  "scanned": "2026-11-25T08:06:31.654Z"
+}

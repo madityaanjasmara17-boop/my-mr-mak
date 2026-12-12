@@ -5,9 +5,15 @@ license: MIT
 metadata:
   author: blender-agent-skills
   version: "1.2.0"
+card-type: game, animation
 ---
 
 # Export Pipelines
+
+> **Note:** For Roblox games, build and animate **100% inside Roblox Studio
+> ONLY** ([roblox-npc-only](../roblox-npc-only/SKILL.md)) — do **not** use
+> Blender. Use these export pipelines for non-Roblox engines (Unity, Unreal,
+> Godot, web, USD) and `animation` targets.
 
 The execution model is in `blender-core`. Run `blender-asset-qa` (and `blender-game-optimization` for budgets) **before** exporting.
 

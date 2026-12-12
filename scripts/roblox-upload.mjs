@@ -21,14 +21,14 @@ if (!args.file || args.help) {
 }
 
 function env() {
-  const values = {};
+  const values = Object.fromEntries(Object.entries(process.env).filter(([name]) => name.startsWith('ROBLOX_')));
   try {
-    for (const line of readFileSync(path.join(repo, '.env'), 'utf8').split(/\r?\n/)) {
+    for (const line of readFileSync(path.join(repo, '.env'), 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)) {
       const match = /^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*)$/.exec(line);
       if (match) values[match[1]] = match[2].trim().replace(/^(["'])(.*)\1$/, '$2');
     }
   } catch { /* No .env yet. */ }
-  return { ...values, ...Object.fromEntries(Object.entries(process.env).filter(([name]) => name.startsWith('ROBLOX_'))) };
+  return values;
 }
 function apiKey(values) {
   if (values.ROBLOX_OPEN_CLOUD_API_KEY) return values.ROBLOX_OPEN_CLOUD_API_KEY;

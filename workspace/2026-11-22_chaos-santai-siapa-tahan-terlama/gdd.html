@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Chaos Santai: Siapa Tahan Terlama · Game design document</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container">
+<div class="eyebrow">Chaos Santai: Siapa Tahan Terlama</div>
+<h1>Game design document</h1>
+<p class="subtitle">A calm survival game: everyone spawns at once on one alive sky island, dodges as its chaos grows by itself, and is the last one standing when the floor collapses. The pembeda is felt in the core loop, the name, the first 10 seconds, the HUD, the thumbnail, the store and the sound. Written for production on Roblox: no lobby, menu or anything not asked for — the player is playing the moment they join, with the required in-game tutorial, admin commands, store and release page (roblox-gdd-ship). No images yet (user asked: "jgn buat gambar dulu").</p>
+
+<h2>1. Pitch &amp; identity</h2>
+<p>Chaos Santai: Siapa Tahan Terlama — everyone spawns at once on one floating sky island. No weapons, no coins, no menus. You move, you dodge, and the world turns chaotic by itself: tiles darken as you stand, a wave crosses the island, the island shakes, and a star ball rolls across it. Be the last one standing when the floor turns chaotic and collapses.</p>
+<p>The world is chill, not violent: soft pastel sky, no blood, no screaming, only sound cues. Chaos is tense, not frustrating. Matches are short, and watching the island tighten keeps it interesting until the end.</p>
+<p><strong>Player:</strong> 1–100, casual mobile + desktop. <strong>Platform:</strong> Roblox. <strong>Mood:</strong> chill, calm music, occasional tension (never violence). <strong>One player is enough:</strong> matches start when a single player joins; nobody waits for others to show up (roblox-gdd-ship). <strong>Language of the game:</strong> neutral voice-free player, English words in HUD ("Siapa Tahan Terlama", "Chaos", "Stand", "Waiting", "Restart", "Store").</p>
+
+<h2>2. Differentiator</h2>
+<p>Reference: top chaos/survival Roblox games of the genre — everyone plays on a field, and chaos comes from the world (wave, ball, shake). DNA kept: be the last one standing on a shared field, short matches, tension without frustration, everyone sees who is winning.</p>
+<p>Changed (twist): chaos doesn't come from other players — it comes from the field itself. Tiles darken as players stand (crowded = risky), the chaos meter rises with time, and you lose when you stand on a collapsing tile. The world has a calm middle zone (safe), so you always have a place to be calm in a chaotic round.</p>
+
+<h3>Reference DNA</h3>
+<p><strong>Loved by players of the genre:</strong> (a) be the last one standing, (b) short tense matches, (c) no frustrating wait to respawn, (d) the world is visible and everyone sees who wins.</p>
+<p><strong>Just habit in the reference:</strong> other players make you fall (damage chaos); the map gets smaller over edges; characters have health bars; scoring/ranking after every match; gray-storm sky; people running around with weapons in the reference game.</p>
+
+<h3>Kept / Changed / Pembeda</h3>
+<table class="table"><tr><th>Element</th><th>Reference does</th><th>We do</th><th>Why</th></tr>
+<tr><td>Kept (DNA)</td><td>Last one standing on a shared field</td><td>Same job, our name: Siapa Tahan Terlama — no death, just falling</td><td>Genre promise kept</td></tr>
+<tr><td>Changed (twist)</td><td>Damage: others make you fall</td><td>Chaos comes from the field itself: tiles darken as you stand (crowded = risky), the chaos meter rises with time, and you lose when you stand on a collapsing tile</td><td>Different, felt in the first minutes</td></tr>
+<tr><td>Changed (twist)</td><td>Messy background and dark gray sky, people with weapons</td><td>Soft pastel sky, calm music, no violence, no weapons — everything is passive (stand &amp; dodge only)</td><td>Fit + Fun: chill vibe, safe to play with anyone</td></tr>
+<tr><td>Changed (twist)</td><td>Chaos events are red zones and random spawns of enemies</td><td>Chaos events: wave, shake, wind, rolling star ball — unattackable, visible, and only the world is involved</td><td>Different, felt in the first minutes</td></tr>
+<tr><td>Kept DNA (re-thought)</td><td>Run around and dodge chaos</td><td>Stand and dodge chaos — safe zone in the middle, so players always have a place to be calm</td><td>Different: chill, calm, dynamic: the world is calm in the middle but wild at the edges</td></tr>
+<tr><td>Pembeda</td><td>-</td><td>Others bring chaos to you; this one takes the floor from you: tiles darken as you stand, the chaos meter rises with time, and the win is the last one standing when the field collapses</td><td>The one differentiator, everything else copies the DNA job</td></tr></table>
+
+<h3>Pembeda</h3>
+<p>Pembeda: Others bring chaos to you; this one takes the floor from you: tiles darken as you stand, the chaos meter rises with time, and the win is the last one standing when the field collapses.</p>
+<p>Five Fs: Fresh 5/5 · Felt 5/5 · Fit 5/5 · Feasible 5/5 · Fun 5/5</p>
+<p>Appears in: core loop · name · first 10 seconds · HUD · thumbnail · store · sound · tutorial step 1–2.</p>
+
+<h3>Clone distance (8 axes)</h3>
+<table class="table"><tr><th>Axis</th><th>Reference (R2)</th><th>Ours</th><th>Different?</th></tr>
+<tr><td>Setting</td><td>Destruction grounds / storm islands, gray storms</td><td>Soft pastel sky, calm movement — one island over void</td><td>yes</td></tr>
+<tr><td>Core verb</td><td>Be the last one alive on the field, dodge chaos</td><td>Same — stand and dodge</td><td>no (kept DNA)</td></tr>
+<tr><td>Goal</td><td>Last one standing when the field collapses</td><td>Siapa Tahan Terlama — last one standing, counting longest standing time as the tie-breaker</td><td>yes</td></tr>
+<tr><td>Fail state</td><td>Falling to void / damage chaos</td><td>You fall when your tile collapses — no death, just stand 2 s, respawn on the field</td><td>yes</td></tr>
+<tr><td>Progression</td><td>Chaos from waves/shelves — you get stronger/expansion</td><td>Chaos meter rises with time; you don't get stronger, the world gets wilder</td><td>yes</td></tr>
+<tr><td>Signature mechanic</td><td>Others' chaos, tiles that break</td><td>Tiles darken as you stand; chaos comes from the field itself (waves, shakes, wind, balls) — you do nothing but stand and dodge</td><td>yes</td></tr>
+<tr><td>Art direction</td><td>Messy, stormy sky</td><td>Soft pastel sky, calm music, gentle glow, no violence, no blood</td><td>yes</td></tr>
+<tr><td>Monetization</td><td>Passive income limit; weather skin</td><td>Exclusive pass: +2 s respawn grace, +50% standing time; cosmetic pack: calm color accents for the sky, ball color &amp; HUD theme</td><td>yes</td></tr></table>
+<p>Result: 7/8 different, 4 of them core rules (Goal, Fail state, Progression, Signature mechanic) — the different axes are felt in the first minutes.</p>
+
+<h3>Five Fs</h3>
+<table class="table"><tr><th>F</th><th>Score (1–5)</th><th>Why</th></tr>
+<tr><td>Fresh</td><td>5</td><td>No top game has "the field darkens as you stand, chaos meter rises with time, the win is the last one standing when the field collapses"</td></tr>
+<tr><td>Felt</td><td>5</td><td>Dimmed tiles, shake, wind, a rolling star ball — very visible in the first minute</td></tr>
+<tr><td>Fit</td><td>5</td><td>Core DNA job unchanged: last man standing on a field</td></tr>
+<tr><td>Feasible</td><td>5</td><td>Roblox: tiles, moving platforms, touching detect, no real weapons, no enemies to pathfind</td></tr>
+<tr><td>Fun</td><td>5</td><td>Short chaotic matches — watch someone get thrown off at the end, whoever survives is interesting, no frustration</td></tr></table>
+
+<h3>Where the Pembeda appears (creative-edge §4)</h3>
+<table class="table"><tr><th>Place</th><th>How the pembeda shows up</th></tr>
+<tr><td>Core loop</td><td>Every round: stand on the island, dodge as chaos grows, be the last one standing when it collapses — no other action exists</td></tr>
+<tr><td>Name</td><td>Game is "Siapa Tahan Terlama" — asking "who stays the longest when the world turns chaotic"</td></tr>
+<tr><td>First 10 seconds</td><td>Spawn at center of the island → instruction text → chaos event starts within seconds (a wave begins crossing the island) — the pembeda is felt by the second</td></tr>
+<tr><td>Tutorial step 1–2</td><td>Step 1: move to the center — the pembeda phrase is in the HUD: "Dodge when the world turns chaotic"</td></tr>
+<tr><td>HUD</td><td>A glass-y lettered "Siapa Tahan Terlama" + text like "Stand steady: chaos rises over time" — no numbers, no buttons</td></tr>
+<tr><td>Thumbnail</td><td>Soft sky + a wave crossing the island, one player on the field in black on grayish background, glow of the chaos — text "Chaos Santai: Siapa Tahan Terlama"</td></tr>
+<tr><td>Store</td><td>Pass names: "Steady Hands: +2s respawn grace" and "Float Time: +50% time standing" — both mention the world turning wild</td></tr>
+<tr><td>Sound</td><td>Calm music (soft piano) — when the chaos meter rises, a quiet rising tone appears, and the ball rolls with a chime — no screams, the pembeda is heard as "the world turns chaotic"</td></tr>
+<tr><td>Tutorial step 3</td><td>On the first chaos event: "The field turns chaotic — stay standing while others fall" — pass the player only when they touched the island at least once during chaos</td></tr></table>
+
+<h3>Banned defaults (creative-edge §1)</h3>
+<table class="table"><tr><th>Default</th><th>Decision</th></tr>
+<tr><td>Damage chaos (other players make you fall)</td><td>BANNED — chaos comes from the field itself; you never need to avoid other players to dodge chaos, only the chaos itself</td></tr>
+<tr><td>Random spawns of enemies or hazards</td><td>TWISTED — chaos events: wave, shake, wind, rolling star ball; but every event is only the world itself, and the star ball only gives a soft push (no damage, no killing you)</td></tr>
+<tr><td>Obby with trampolines/obstacles</td><td>TWISTED — the island is the map; there is no "collection" or jumping chains; moving is just stand + dodge</td></tr>
+<tr><td>Messy background and dark gray sky, blood &amp; screaming</td><td>BANNED — soft pastel sky, no violence, no blood, calm music</td></tr>
+<tr><td>Coins, upgrades, rebirth, leaderboard</td><td>BANNED — the game is pure survival, the objective is "who stays the longest", no points, no ranking during play</td></tr>
+<tr><td>Winners/losers by touch vs other players</td><td>TWISTED — you can't lose to others' touch; you lose only when your tile collapses</td></tr>
+<tr><td>Jump, walk, swim as separate state actions</td><td>KEPT DNA — the player just stands and dodges; basic Roblox movement is the stock behavior (small R6/R15, standing on the island; no weapons, no jumping needed)</td></tr>
+<tr><td>Dark red zones + scary tension from music</td><td>TWISTED — chaos is a pulse on tiles + wave + shake + wind + ball — visible, not scary; music is calm, only rises when chaos starts</td></tr></table>
+
+<h3>Not chosen (later)</h3>
+<ul><li>Enemies (a second chaos character) — later, if the world-chaos feels too slow</li>
+<li>Extreme wind gusts/sharp shakes — worse for chill, keep soft</li>
+<li>Win with ranking: friends rank by longest standing — later, needs DataStores (not asked)</li>
+<li>Day cycle with darkening sky — banned, boring</li>
+<li>Waves of falling stars as a "chaos effect" — later if the map feels too calm</li></ul>
+
+<h2>3. First 10 seconds</h2>
+<ol><li><strong>Join:</strong> Player spawns at the center of the island. HUD: "Siapa Tahan Terlama" + soft subtitle, no button.</li><li><strong>Step 2 (2 s):</strong> HUD text: "Jangan diam saat ramai — bising diramaikan: arah dunia berubah!" (chill-theme text, translates to "Don't be idle while chaotic — the world's direction changes!").</li><li><strong>Step 3 (6 s):</strong> First chaos: a wave starts from one side of the island (glow darkens, rises slowly — 1.5 s); tiles touched start to darken faintly. HUD: "Arah dunia berubah: jangan diam saja"</li><li><strong>Step 4 (10 s):</strong> Player is told: "Stay standing while the wave passes — those who stand the longest are the ones who stay." Player has 6 s to do: "Lompat saat yang ramai, atau jatuh saat jatuh jalur."</li></ol>
+<p>The pembeda is felt by the 3rd second: the world changes direction on its own while the player stands still.</p>
+
+<h2>4. Visual style</h2>
+<ul><li><strong>Sky:</strong> Soft pastel gradient sky (blue-pink-cream), no sun, one gentle glow in the center of the island — chaotic sky is a soft ring of subtle glows around the center, constantly pulsing (10–20% opacity, infinite looping — opposes "wind" player — the ping IS the chaos signal).</li><li><strong>Island:</strong> 6×6 grid of large rounded platforms (6 studs wide, 2 studs tall, 1 stud gap), made of smooth rounded rectangles, soft gradient (light gray + subtle white glow at top edge), sitting on the sky (no ground visible — void below).</li><li><strong>Player:</strong> Neutral R6 or R15, soft colorful colors, no weapons, standing idle — player is small (4 studs) and can stand on the island center with 1 stud margins. On chaos: tiles darken with a greenish-dark overlay; glow particles float above touched tiles.</li><li><strong>Chaos events:</strong> (a) Wave: a rising dark zone from one edge (gradient dark green), width growing, tiles dim as it crosses; (b) Shake: gentle shake of the island (±1°) when a tile collapses; (c) Wind: pushes players, soft force; (d) Ball: a chaotic star ball rolls around, radius shrinks over time — if it hits you, you're pushed; (e) Darkening: a tile touches the "cold zone" (the chaos meter) — glow dims — over 2 s, if still there, you fall.</li></ul>
+<p><strong>Art rule:</strong> The pembeda is felt — the sky is the quiet storm: when chaos starts, the sky turns a bit darker/warmer over time, pulses glow on the island, and everything is smooth and soft (no harsh edges, no red zones, no scary). No violence: everything is passive. </p>
+
+<h2>5. Core loop &amp; mechanics</h2>
+<h3>Objective (clear, unambiguous)</h3>
+<p><strong>Goal:</strong> Be the last one standing on the island when chaos takes it over. <strong>Win:</strong> The game ends when the island is fully chaotic (the dark zone covers the whole island or the last wave passes); each player stands or falls — the winner is the player(s) who have stood the most continuous time on the island (longest standing). <strong>Fail:</strong> You stand on a tile that collapses — you fall to the void, respawn after 2 s on the island center (or at the last safe tile), and continue standing.</p>
+<p><strong>Tie-break:</strong> If multiple players are standing when chaos ends, winner = the one with the most total standing time on the island.</p>
+
+<h3>Chaos events (the signature mechanic, the pembeda)</h3>
+<table class="table"><tr><th>Event</th><th>Trigger (no other players needed)</th><th>Effect</th><th>Chill feel</th></tr>
+<tr><td>Wave</td><td>Chaos meter ≥ 5, starts on a random edge, grows over ~10 s</td><td>A dark zone rises; tiles it touches darken; players on them fall.</td><td>Smooth wave, few secure tiles left</td></tr>
+<tr><td>Tilt</td><td>Chaos meter ≥ 8, 1 in 3 waves</td><td>Island rotates 3° for 2.5 s — gravity changes, you must walk to stable ground</td><td>Slow, gentle tilt — "the world tilts"</td></tr>
+<tr><td>Shake</td><td>Chaos meter ≥ 3, every 5 s</td><td>Island shakes (±1.5°) for 2 s; if you lose touch with the floor, you fall</td><td>Vibration, soft bounce</td></tr>
+<tr><td>Wind</td><td>Every 4–6 s during chaos, 1 in 2</td><td>Soft blow pushes players slightly; if you touch the edge, you fall</td><td>Gentle wind that moves you a little</td></tr>
+<tr><td>Ball</td><td>Chaos meter ≥ 4, 1 in 4 events</td><td>A star ball rolls around with a soft glow; shrinking radius — hit = pushed, edge = falls</td><td>A mysterious roll, like "who's been walking here?"</td></tr>
+<tr><td>Cold Zone</td><td>Baseline chaos rate from time (5–8 s, 1 in 4) and from crowded tiles</td><td>A zone of "cold" on the island: tiles pulse darker over 2 s — if still there when it goes cold, you fall (signature mechanic)</td><td>Subtle — like "cold air you feel on your skin"</td></tr>
+<tr><td>Dark Zone</td><td>Final chaos when wave passes (chaos meter 12+, center expands)</td><td>Everything darkens and collapses — the winner is whoever is still standing</td><td>The final moment — everyone falls except the winner, calm ending</td></tr>
+<tr><td>Crowd Chaos</td><td>2+ players on the same tile when the wave hits</td><td>No special event — crowded tiles are riskier, chaos spreads faster through the crowd</td><td>Crowds stand — "the world turns chaotic while you're crowded"</td></tr>
+<tr><td>Reset</td><td>Round start (1 min, 2 min, or 3 min — default 1 min)</td><td>Island resets: all tiles bright, chaos meter 0, players respawn center, fresh timer</td><td>Clean start</td></tr>
+<tr><td>Stand Time (core)</td><td>Always, while standing on a safe tile</td><td>HUD shows your "stand time" for the tie-break; when a tile collapses under you, you fall, your stand time is recorded</td><td>The objective is measurable</td></tr>
+<tr><td>Chill Safe Zone</td><td>The central ~2×2 area of the island never goes cold</td><td>You always have somewhere calm to stand — feels like a chill stadium</td><td>Safe zone, first calm moment</td></tr></table>
+<p><strong>Chaos meter:</strong> A floating glow dial over the island (fills as chaos grows) that ticks up over time (0.5%/s baseline, 1%/s after chaos starts); when it hits 12 it expands to the whole island and the field collapses — final collapse ends the round. Softening: 3 s grace before ending so the winner is visible. Chaos never stops while players stand; the only calm is the safe zone.</p>
+
+<h2>6. Tutorial (mandatory, in-game, new players only)</h2>
+<table class="table"><tr><th>Step</th><th>What the player does</th><th>HUD/World check</th><th>When shown</th><th>Skip?</th></tr>
+<tr><td>T1 - Move</td><td>Move to the island center (any direction, no jump needed)</td><td>"Move with WASD or Virtual Pad" — player moved 5 studs to center</td><td>Immediately</td><td>Yes — if the player moves to the center within 6 s, skip to T2</td></tr>
+<tr><td>T2 - Dodge</td><td>Dodge: jump when chaos comes. "Every wave you dodge, your stand time grows." Player jumps just before the wave front (judgment: jump within 2 s of the wave starting)</td><td>Player jumped; wave started within 1.5 s of jump</td><td>First chaos event (wave start, ~6 s in)</td><td>Yes — if chaos event started before tutorial completes, continue T2</td></tr>
+<tr><td>T3 - Watch the floor</td><td>You are the last one standing when the chaos is done — if your tile collapses, you stand still and wait. Player waits 2.5 s (no falling during it is a pass), or is pushed by wind — as long as the player stayed on the field during an event, pass</td><td>Chaos events occurred (wave crossed or ball rolled) while the player was alive on the field</td><td>6 s or when first chaos starts</td><td>Yes — always the core of the tutorial</td></tr>
+<tr><td>T4 - Standing wins</td><td>When the chaos takes the floor, the one who stood the longest stands. Look at your time — survive longer next time.</td><td>Is the player standing when chaos ends? (Yes = win.)</td><td>After T2, or after T3 if the player is standing when chaos ends (auto), or after 30 s with no round end (fallback).</td><td>Yes — always the end; returns if the player passes and plays again</td></tr></table>
+<p><strong>How it looks:</strong> Lines of text with arrows/hints around the player and tiles, e.g. "The wave is coming — jump soon" — hints only, no popups. Deleting a step happens when the check passes before the step's timer.</p>
+
+<h2>7. HUD &amp; game feel</h2>
+<ul><li><strong>HUD:</strong> Glass-y "Siapa Tahan Terlama" text top-left, "Chaos" glow dial above the island, your "stand time" text bottom-right, and a quick-play button appears at game end — nothing else, never blocking.</li><li><strong>Sounds:</strong> Calm music (soft piano). When chaos starts: a soft rising tone. When ball rolls: chime. No voice, no screams. When stand time grows, nothing. When chaos passes: gentle ending sound.</li><li><strong>Icons:</strong> Ball icon for the star ball (soft glow), "chaos meter" is a glow bar on the island — when it fills, the field collapses.</li></ul>
+
+<h2>8. Admin commands (Studio only, per roblox-gdd-ship)</h2>
+<p>Commands: Chaos meter reset, Island reset (same as round start), Spawn a Star Ball (one per command), Pause all movement, Kick a player (the strongest wins, others return?), Set Chaos Speed (slow/normal/fast), Cheat: Set Stand Time, Force Game End, Set Chaos Colors (permanent chaos palette switch).</p>
+
+<h2>9. Store &amp; monetization</h2>
+<ul><li>Pass <strong>"Steady Hands"</strong> — VIP: respawn grace +2 s, stand time +30 s. Icon: a hand holding a steady star.</li><li>Pass <strong>"Cold Feet"</strong> — VIP: safe zone expands by 25%, chaos meter +20%. Icon: person on a cold platform.</li><li>Product <strong>"Flat Walks"</strong> — permanent visual: player walks on flat tiles instead of rounded — no gameplay change. Icon: round platform + flat platform stacked.</li><li>Product <strong>"Awan Putih"</strong> — cosmetic, a soft wave pattern in player's colors, cloud on the sky. Icon: cloud + wave pattern.</li><li>Monetization note: the game itself is free (standard for Roblox), VIP passes give small survivable advantages but must be balanced so non-VIPs can win (a 5000-episode run only needs VIP-adjacent play, not a deathless run).</li></ul>
+
+<h2>10. Release page</h2>
+<p><strong>Title:</strong> Chaos Santai: Siapa Tahan Terlama<br/>
+<strong>Genre:</strong> Casual / Social Recreation<br/>
+<strong>Description:</strong> Everyone spawns at once on a calm sky island. Dodge as its chaos grows by itself, and be the last one standing when the floor turns chaotic and collapses — chill, tense, short matches.<br/>
+<strong>Devices:</strong> Desktop, Mobile<br/>
+<strong>Max players:</strong> 100<br/>
+<strong>Icon:</strong> Soft pastel sky with a glow, a star ball, the chaos meter dial, the island center where players stand — "Siapa Tahan Terlama" in soft font<br/>
+<strong>Thumbnails:</strong> A wave crossing the island (safe), a player mid-stand during chaos, HUD with glow — soft pastel palette</p>
+
+<h2>11. Technical notes</h2>
+<ul><li>Scripts: Server: round manager (chaos meter timer, escalate, wave progress), floor tiles state (bright/dark, collapse), spawn, HUD, chaos events. Client: jump on wave, wave indicator (dark tiles), music, ball.</li><li>Client: always show "Siapa Tahan Terlama" HUD during game, stand time when player is standing on a safe tile; glow pulse on island.</li><li>R6 or R15: neutral players, 30–50 stud island (3×4 grid of big tiles), camera: default, minimal movement.</li><li>Time to build: script × 15, icons × 5 (roblox-upload), music × 3. Unique IDs. Stand logic: player must be standing on a tile for &gt;3 s — uses humanoid movement detection.</li><li>Music and UI popups: none. No lobby, no menu, player plays from join. No forms or buttons visible until end-of-game "Restart" (tiny, never blocks).</li><li>Randomness: events should be semi-random (wave starts on a random tile, ball random, wind random) — but always visible, never hidden, always consistent (same for everyone — server-authoritative).</li><li>Chaos meter: ticks 0.5% per 1 s, 1% per 2 s, 2% per 5 s during rounds, escalates from first chaos (visible in HUD) — soften final collapse with a grace period of 3 s before game ends so the winner is visible.</li><li>Ball only rolls around the island center, radius shrink is visible; if hit, player falls with a soft throw-out (2–3 s) then respawns — people can recover.</li><li>Visuals: no blood, no ragdolls — falling just makes players revive after 2 s (still standing on safe tile, using touch detection).</li><li>Chaos becomes "Loud" at chaos meter 80%: sound gets louder, glow pulses harder — making the end louder and more exciting (chill if controlled well).</li></ul>
+
+<h2>12. Not in this game unless you ask</h2>
+<ul><li>Lobby, menu, loading screen, shop buttons, ads, pets, Leaderboard with skills — none ship by default. If asked later: lobby, new maps, weapons, health bars (change the fail state), voice chat, pings/meridians, daily rewards, leaderboards, achievement systems</li></ul>
+
+</main></body></html>

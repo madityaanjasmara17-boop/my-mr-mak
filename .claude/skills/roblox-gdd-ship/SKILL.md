@@ -1,6 +1,7 @@
 ---
 name: roblox-gdd-ship
 description: Mandatory for every Roblox game, from the first GDD line to the live release, even when the user does not mention it. The GDD has no lobby, menu or anything else the user did not ask for and the player is playing the moment they join, with a required tutorial that new players go through while already playing. Every game gets an admin panel that works only in Studio and never ships. The agent then does the whole release itself - publish, game passes, developer products, regional pricing, icon, thumbnails, public - until every check passes.
+card-type: game
 ---
 
 # Roblox: playable at once, admin in Studio only, shipped by the agent
@@ -8,6 +9,12 @@ description: Mandatory for every Roblox game, from the first GDD line to the liv
 This skill wins over `roblox-game` and its genre templates where they differ (they
 suggest lobbies, main menus and loading screens). Use them for how to build a
 system, not for what the game contains.
+
+Assets and places always follow `roblox-game` §Roblox-native design and
+`roblox-npc-only`: every NPC, character, animation, prop, weapon, vehicle, and
+place is built **100% inside Roblox Studio ONLY** (NPCs match the reference image
+or use default Roblox R6/R15; zero Blender and zero external AI 3D), and never
+another game's design, map, logo or IP.
 
 ## 1. The GDD: only what was asked, playable at once
 
@@ -22,6 +29,9 @@ action within seconds.
 - settings screen, daily reward popup, shop that opens by itself, anything else
   that stands between joining and playing.
 
+> **Exception when a lobby + play area IS requested ("ada lobby dan tempat main"):**
+> Follow [roblox-lobby-private-server](../roblox-lobby-private-server/SKILL.md) automatically. The **Main Server (Start Place)** MUST be the public Lobby (with instant 3D spawn and solo-capable launch pads — no title menu gate), and the **Play Area** MUST be a separate Sub-Place running **exclusively in a Reserved Private Server**, with all anti-swap locks active so they never get swapped.
+
 Features the user did not ask for stay out too. Ideas go in a short "Not in this
 game unless you ask" list at the end of the GDD, never into the plan.
 
@@ -29,7 +39,9 @@ The GDD must contain:
 
 | Section | What it says |
 | --- | --- |
+| **Differentiator** | Right after the pitch: the one pembeda against the reference game the user named (or the genre's top games), kept / changed table, clone distance of at least 4 of 8 axes with 2 core rules, and where the pembeda appears ([creative-edge](../creative-edge/SKILL.md) §5). It must be felt in the first 10 seconds |
 | **First 10 seconds** | Second by second, from join to the first action. Nothing clicks to start |
+| **Visual style** | Characters/NPCs built 100% inside Roblox Studio ONLY (`roblox-npc-only`: match reference image or default Roblox **R6/R15**), the place and all props/animations built in Studio (zero Blender, zero external AI 3D), and 3–5 rules that make it recognisable. No other game's map, art, logo or IP |
 | **One player is enough** | The game runs with one player. A round game starts or joins the current round at once; nobody waits for others |
 | **Tutorial** | Required in every game: each step, what the player does to pass it, and how it looks on touch and keyboard (below) |
 | **Admin commands** | One command per system (§2) |

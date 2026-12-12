@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Parasite Woods: Survive 100+ Days · Visuals &amp; models</title>
+  <link href="../_shared/report.css" rel="stylesheet"/>
+  <link href="../_shared/examples.css" rel="stylesheet"/>
+  <script defer src="../_shared/report.js"></script>
+  <style>
+    .table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--mak-border);border-radius:10px;margin:14px 0}
+    html[data-mak-report=document] .table-wrap table{display:table;width:100%;min-width:520px;margin:0;border-collapse:collapse}
+    html[data-mak-report=document] .table-wrap th{white-space:normal;overflow-wrap:normal;word-break:normal;background:#1c3829;color:#edf7f1}
+    html[data-mak-report=document] .table-wrap td{overflow-wrap:break-word;word-break:normal}
+    html[data-mak-report=document] .table-wrap td:first-child code{white-space:nowrap}
+    html[data-mrmak-theme=light][data-mak-report=document] .table-wrap th{background:#e4eee8!important;color:#173826!important}
+    .variant-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+    .strip-grid{display:grid;gap:8px;margin-top:10px}
+    .strip-grid.cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .strip-grid.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .strip-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .strip-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .strip-cell{padding:8px;border:1px solid var(--mak-border);border-radius:8px;background:var(--mak-surface);text-align:center;font-size:12px;line-height:1.45}
+    .strip-cell strong{display:block}
+    .strip-cell span{color:var(--mak-muted)}
+    .tile-strip{margin-top:10px;padding:10px 12px;border:1px solid #3c8c6244;border-radius:8px;background:#245a3d1c;font-size:12.5px;line-height:1.55}
+    .tile-strip strong{display:block;margin-bottom:3px;color:#bdecd0}
+    .tile-strip p{margin:3px 0 0}
+    html[data-mrmak-theme=light] .tile-strip{background:#eef5f0!important;border-color:#245a3d33!important;color:#223128!important}
+    html[data-mrmak-theme=light] .tile-strip strong{color:#174a2e!important}
+    .catalog-stack{display:grid;gap:16px}
+    @media(max-width:860px){
+      .strip-grid.cols-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .strip-grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:650px){
+      .strip-grid.cols-2,.strip-grid.cols-3,.strip-grid.cols-4,.strip-grid.cols-6{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+<main class="container">
+  <div class="eyebrow">Parasite Woods: Survive 100+ Days · Katalog Visual &amp; Aset dari GDD (Revisi V8 — Tile Bebas Air/Pohon &amp; Roblox R6)</div>
+  <h1>Visuals &amp; models</h1>
+  <p class="subtitle">Seluruh materi visual dan katalog model di halaman ini diekstrak langsung dari dokumen sumber <code>GDDRobloxParasiteWoodsSurvive100Hariv8.pdf</code> tanpa mengubah desain, label, maupun spesifikasi aslinya. Klik gambar untuk pratinjau penuh atau unduh berkas lokal.</p>
+
+  <div class="stats">
+    <div class="kpi"><strong>17 Gambar</strong><small>Hero, Base, 50 Tile Biome, 2 Arena Bos, Api Unggun, Class, Musuh &amp; Cutscene</small></div>
+    <div class="kpi"><strong>6 + 7 + 9</strong><small>Api Unggun Lvl 1–6 · 7 Class Roblox R6 · 9 Musuh Roblox R6</small></div>
+    <div class="kpi"><strong>50 Blueprint</strong><small>Tile kering tanpa air/pohon di ServerStorage/Biomes/</small></div>
+  </div>
+
+  <section class="mak-card">
+    <h2>1. Ilustrasi Utama &amp; Katalog Area Base, Biome (100×100) &amp; Arena Bos (300×300)</h2>
+    <p class="meta"><strong>Aturan Seamless V8:</strong> Seluruh blueprint <code>100×100</code> wajib berupa daratan kering rata tanpa air/sungai/kolam dan tanpa pohon agar tepiannya menyatu natural saat diacak; pohon hutan di-<em>scatter</em> terpisah oleh skrip.</p>
+    <div class="catalog-stack">
+      <figure class="variant">
+        <div class="var-label">Halaman 1 · Sampul Utama GDD Revisi V8</div>
+        <img loading="lazy" src="visuals/hero-parasite-woods.jpg" alt="Ilustrasi utama Parasite Woods: Survive 100+ Days"/>
+        <div class="variant-actions"><span class="status">Sumber PDF V8</span><a class="media-download" download="hero-parasite-woods.jpg" href="visuals/hero-parasite-woods.jpg">Unduh</a></div>
+      </figure>
+
+      <figure class="variant">
+        <div class="var-label">Gambar 1A · Area Base Utama — 300×300 Studs (Posisi Tetap 0,0,0)</div>
+        <img loading="lazy" src="visuals/gambar-01a-area-base-utama.jpg" alt="Referensi visual Area Base Utama 300×300 studs"/>
+        <div class="tile-strip">
+          <strong>Area Base Utama — 300×300 Studs (Posisi Tetap 0,0,0)</strong>
+          <p>Lahan Kosong Full Tanah Rata • Api Unggun Lvl 1–6 • Meja Crafting Kayu &amp; Besi • Tombol Flare Escape</p>
+        </div>
+        <div class="variant-actions"><span class="status">Sumber PDF V8 · Halaman 4</span><a class="media-download" download="gambar-01a-area-base-utama.jpg" href="visuals/gambar-01a-area-base-utama.jpg">Unduh</a></div>
+      </figure>
+
+      <figure class="variant">
+        <div class="var-label">Gambar 1B · Biome Biasa 1: Hutan Pinus Gelap — 10 Lokasi 100×100 Studs</div>
+        <img loading="lazy" src="visuals/gambar-01b-biome-1-hutan-pinus.jpg" alt="Katalog 10 lokasi 100×100 studs Biome Biasa 1 Hutan Pinus Gelap"/>
+        <div class="tile-strip">
+          <strong>ServerStorage/Biomes/Normal1_Pine/ (10 Model 100×100)</strong>
+          <p><strong>Baris Atas (1–5):</strong> (1) Kabin Kayu • (2) Kawah Meteor Kecil • (3) Menara Pandang • (4) Gudang Penebang • (5) Reruntuhan Gerobak &amp; Pagar</p>
+          <p><strong>Baris Bawah (6–10):</strong> (6) Pos Penjaga Hutan • (7) Kapel Hutan Tua • (8) Gua Tambang Besi • (9) Truk Kayu • (10) Perkemahan NPC Explorer</p>
+        </div>
+        <div class="variant-actions"><span class="status">Sumber PDF V8 · Halaman 4</span><a class="media-download" download="gambar-01b-biome-1-hutan-pinus.jpg" href="visuals/gambar-01b-biome-1-hutan-pinus.jpg">Unduh</a></div>
+      </figure>
+
+      <figure class="variant">
+        <div class="var-label">Gambar 1C · Biome Biasa 2: Lahan Spora Berkabut — 10 Lokasi 100×100 Studs</div>
+        <img loading="lazy" src="visuals/gambar-01c-biome-2-lahan-spora.jpg" alt="Katalog 10 lokasi 100×100 studs Biome Biasa 2 Lahan Spora Berkabut"/>
+        <div class="tile-strip">
+          <strong>ServerStorage/Biomes/Normal2_SporeWastes/ (10 Model 100×100)</strong>
+          <p><strong>Baris Atas (1–5):</strong> (1) Rumah Kayu Tua • (2) Kawah Meteor Spora • (3) Menara Radio/Tower • (4) Reruntuhan Gudang • (5) Stasiun Generator Tua</p>
+          <p><strong>Baris Bawah (6–10):</strong> (6) Truk Kontainer Karat • (7) Retakan Kristal Spora • (8) Pos Penelitian • (9) Tembok Karantina • (10) Gardu Listrik Tua</p>
+        </div>
+        <div class="variant-actions"><span class="status">Sumber PDF V8 · Halaman 5</span><a class="media-download" download="gambar-01c-biome-2-lahan-spora.jpg" href="visuals/gambar-01c-biome-2-lahan-spora.jpg">Unduh</a></div>
+      </figure>
+
+      <figure class="variant">
+        <div class="var-label">Gambar 1D · Biome Biasa 3: Perkemahan Terbengkalai — 10 Lokasi 100×100 Studs</div>
+        <img loading="lazy" src="visuals/gambar-01d-biome-3-perkemahan.jpg" alt="Katalog 10 lokasi 100×100 studs Biome Biasa 3 Perkemahan Terbengkalai"/>
+        <div class="tile-strip">
+          <strong>ServerStorage/Biomes/Normal3_Camp/ (10 Model 100×100)</strong>
+          <p><strong>Baris Atas (1–5):</strong> (1) Rumah Barak Militer • (2) Kawah Meteor Logam • (3) Konvoi Truk Evakuasi • (4) Bunker Bawah Tanah Mini • (5) Helipad Retak</p>
+          <p><strong>Baris Bawah (6–10):</strong> (6) Klinik Tenda Medis • (7) Gudang Senjata • (8) Menara Air Besi • (9) Pos Pemeriksaan Polisi • (10) Bengkel Mekanik</p>
+        </div>
+        <div class="variant-actions"><span class="status">Sumber PDF V8 · Halaman 5</span><a class="media-download" download="gambar-01d-biome-3-perkemahan.jpg" href="visuals/gambar-01d-biome-3-perkemahan.jpg">Unduh</a></div>
+      </figure>
+
+      <figure class="variant">
+        <div class="var-label">Gambar 1E · Biome Bos 1: Sarang Spora Raksasa — 9 Lokasi Pendukung 100×100 Studs</div>
+        <img loading="lazy" src="visuals/gambar-01e-biome-bos-1-sarang-spora.jpg" alt="Katalog 9 lokasi pendukung 100×100 studs Biome Bos 1 Sarang Spora Raksasa"/>
+        <div class="tile-strip">
+          <strong>ServerStorage/Biomes/Boss1_SporeNest/ (#1–#9, masing-masing 100×100)</strong>
+          <p><strong>Baris 1 (1–3):</strong> (1) Rumah Akar Spora • (2) Kawah Meteor Jamur • (3) Terowongan Spora | <strong>Baris 2 (4–6):</strong> (4) Koloni Telur Parasit • (5) Tumpukan Akar &amp; Tulang • (6) Pos Peneliti Hancur | <strong>Baris 3 (7–9):</strong> (7) Monolit Jamur Raksasa • (8) Lubang Kristal Spora • (9) Gerbang Duri</p>
+        </div>
+        <div class="variant-actions"><span class="status">Sumber PDF V8 · Halaman 6</span><a class="media-download" download="gambar-01e-biome-bos-1-sarang-spora.jpg" href="visuals/gambar-01e-biome-bos-1-sarang-spora.jpg">Unduh</a></div>
+      </figure>
+
+      <figure class="variant">
+        <div class="var-label">Gambar 1F · Biome Bos 2: Reruntuhan Lab Parasit — 9 Lokasi Pendukung 100×100 Studs</div>
+        <img loading="lazy" src="visuals/gambar-01f-biome-bos-2-reruntuhan-lab.jpg" alt="Katalog 9 lokasi pendukung 100×100 studs Biome Bos 2 Reruntuhan Lab Parasit"/>
+        <div class="tile-strip">
+          <strong>ServerStorage/Biomes/Boss2_DarkLab/ (#1–#9, masing-masing 100×100)</strong>
+          <p><strong>Baris 1 (1–3):</strong> (1) Rumah Mess Ilmuwan • (2) Kawah Meteor Void Ungu • (3) Parabola Tumbang | <strong>Baris 2 (4–6):</strong> (4) Koridor Karantina Pecah • (5) Reaktor Kristal Retak • (6) Gudang Tabung Kering | <strong>Baris 3 (7–9):</strong> (7) Helipad Lab Hancur • (8) Pos Keamanan Baja • (9) Jalur Kereta Tambang</p>
+        </div>
+        <div class="variant-actions"><span class="status">Sumber PDF V8 · Halaman 6</span><a class="media-download" download="gambar-01f-biome-bos-2-reruntuhan-lab.jpg" href="visuals/gambar-01f-biome-bos-2-reruntuhan-lab.jpg">Unduh</a></div>
+      </figure>
+
+      <div class="grid">
+        <article class="obj-card">
+          <div class="card-header"><div><span class="card-num">GAMBAR 1G</span><div class="card-title">Area Bos 1: Kawah Sarang Spora Raksasa</div><div class="card-desc">300×300 Studs · Lokasi #10 Biome Bos 1</div></div></div>
+          <figure class="variant">
+            <img loading="lazy" src="visuals/gambar-01g-arena-bos-1.jpg" alt="Referensi visual Arena Bos 1 300×300 studs"/>
+            <div class="tile-strip">
+              <strong>Arena Fungal Parasite Behemoth (4× R6)</strong>
+              <p>Pintu Baja Ruangan Rahasia Terkunci (2 Epic, 2 Diamond, 1 Secret Weapon)</p>
+            </div>
+            <div class="variant-actions"><span class="status">Sumber PDF V8 · Halaman 7</span><a class="media-download" download="gambar-01g-arena-bos-1.jpg" href="visuals/gambar-01g-arena-bos-1.jpg">Unduh</a></div>
+          </figure>
+        </article>
+        <article class="obj-card">
+          <div class="card-header"><div><span class="card-num">GAMBAR 1H</span><div class="card-title">Area Bos 2: Reruntuhan Lab Parasit</div><div class="card-desc">300×300 Studs · Lokasi #10 Biome Bos 2</div></div></div>
+          <figure class="variant">
+            <img loading="lazy" src="visuals/gambar-01h-arena-bos-2.jpg" alt="Referensi visual Arena Bos 2 300×300 studs"/>
+            <div class="tile-strip">
+              <strong>Arena Void Parasite Alpha (4,5× R6)</strong>
+              <p>Pintu Bunker Baja Terkunci (2 Epic, 2 Diamond, 1 Secret Weapon)</p>
+            </div>
+            <div class="variant-actions"><span class="status">Sumber PDF V8 · Halaman 7</span><a class="media-download" download="gambar-01h-arena-bos-2.jpg" href="visuals/gambar-01h-arena-bos-2.jpg">Unduh</a></div>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mak-card">
+    <h2>2. Model 3D Api Unggun Level 1–6 (ServerStorage/Campfires/)</h2>
+    <figure class="variant">
+      <div class="var-label">Gambar 3 · Campfire_Lvl1 s/d Campfire_Lvl6 (500–2500 studs)</div>
+      <img loading="lazy" src="visuals/gambar-03-api-unggun-lvl1-6.jpg" alt="Katalog 6 model 3D Api Unggun Level 1 hingga Level 6"/>
+      <div class="strip-grid cols-6">
+        <div class="strip-cell"><strong>Lvl 1: Kayu Dasar</strong><span>500 studs</span></div>
+        <div class="strip-cell"><strong>Lvl 2: Lingkar Batu</strong><span>900 studs</span></div>
+        <div class="strip-cell"><strong>Lvl 3: Tungku Besi</strong><span>1.300 studs</span></div>
+        <div class="strip-cell"><strong>Lvl 4: Menara Api</strong><span>1.700 studs</span></div>
+        <div class="strip-cell"><strong>Lvl 5: Api Biru</strong><span>2.100 studs</span></div>
+        <div class="strip-cell"><strong>Lvl 6: Api Agung</strong><span>2.500 studs</span></div>
+      </div>
+      <div class="variant-actions"><span class="status">6 Model di ServerStorage/Campfires/</span><a class="media-download" download="gambar-03-api-unggun-lvl1-6.jpg" href="visuals/gambar-03-api-unggun-lvl1-6.jpg">Unduh</a></div>
+    </figure>
+  </section>
+
+  <section class="mak-card">
+    <h2>3. Katalog 7 Class Lobby &amp; 3 NPC Pemberi Objektif (ServerStorage/Classes/)</h2>
+    <p class="meta"><strong>Aturan Rig Wajib:</strong> Seluruh pemain, NPC, dan 7 model Class wajib menggunakan <strong>Roblox R6</strong> (6 part balok klasik: <code>Head</code>, <code>Torso</code>, <code>Left/Right Arm</code>, <code>Left/Right Leg</code>; set <code>Game Settings → Avatar → R6 Only</code>, dilarang R15 atau rig lain).</p>
+    <figure class="variant">
+      <div class="var-label">Gambar 4 · Bagian 1 (Roblox R6) — Explorer, Polisi, dan Engineer</div>
+      <img loading="lazy" src="visuals/gambar-04-katalog-class-1-3.jpg" alt="Katalog Model Class Bagian 1 Roblox R6 — Explorer, Polisi, Engineer"/>
+      <div class="strip-grid cols-3">
+        <div class="strip-cell"><strong>1. Explorer (20 Diamond)</strong><span>Speed +10% • +5 Tas • Map Luas</span></div>
+        <div class="strip-cell"><strong>2. Polisi (35 Diamond)</strong><span>Pistol Awal • Reload +10% • Dmg +10%</span></div>
+        <div class="strip-cell"><strong>3. Engineer (65 Diamond)</strong><span>Diskon Craft • Bonus Ammo • Auto-Repair</span></div>
+      </div>
+      <div class="variant-actions"><span class="status">Juga model 3 NPC Pemberi Objektif (R6)</span><a class="media-download" download="gambar-04-katalog-class-1-3.jpg" href="visuals/gambar-04-katalog-class-1-3.jpg">Unduh</a></div>
+    </figure>
+
+    <figure class="variant" style="margin-top:16px">
+      <div class="var-label">Gambar 5 · Bagian 2 (Roblox R6) — Lumberjack, Medic, Hunter, dan Juggernaut</div>
+      <img loading="lazy" src="visuals/gambar-05-katalog-class-4-7.jpg" alt="Katalog Model Class Bagian 2 Roblox R6 — Lumberjack, Medic, Hunter, Juggernaut"/>
+      <div class="strip-grid cols-4">
+        <div class="strip-cell"><strong>4. Lumberjack (10 Dm)</strong><span>Tebang Kayu +25%</span></div>
+        <div class="strip-cell"><strong>5. Medic (45 Dm)</strong><span>Medkit &amp; Heal +20%</span></div>
+        <div class="strip-cell"><strong>6. Hunter (80 Dm)</strong><span>Radar &amp; Crit +15%</span></div>
+        <div class="strip-cell"><strong>7. Juggernaut (100 Dm)</strong><span>HP +40% &amp; Tank</span></div>
+      </div>
+      <div class="variant-actions"><span class="status">7 Model Class Roblox R6</span><a class="media-download" download="gambar-05-katalog-class-4-7.jpg" href="visuals/gambar-05-katalog-class-4-7.jpg">Unduh</a></div>
+    </figure>
+  </section>
+
+  <section class="mak-card">
+    <h2>4. Katalog 9 Musuh Monster Parasit (ServerStorage/Enemies/)</h2>
+    <p class="meta">Seluruh 9 entitas musuh wajib menggunakan rig <strong>Roblox R6</strong> (6 part balok klasik). Khusus 2 Bos Utama ditampilkan terpisah pada gambar berskala raksasa (4×–4,5× tinggi avatar R6 normal).</p>
+    <figure class="variant">
+      <div class="var-label">Gambar 6 · Bagian 1 (Roblox R6) — Parasite Zombie, Spore Spitter, dan Crimson Stalker</div>
+      <img loading="lazy" src="visuals/gambar-06-katalog-musuh-1-3.jpg" alt="Katalog Musuh Bagian 1 Roblox R6 — Parasite Zombie, Spore Spitter, Crimson Stalker"/>
+      <div class="strip-grid cols-3">
+        <div class="strip-cell"><strong>1. Parasite Zombie</strong><span>Min: Hari 1+ (Dasar) · 1× R6</span></div>
+        <div class="strip-cell"><strong>2. Spore Spitter</strong><span>Min: Hari 5+ (Jarak Jauh) · 1× R6</span></div>
+        <div class="strip-cell"><strong>3. Crimson Stalker</strong><span>Bloodmoon Mini-Boss (10%) · 1,3× R6</span></div>
+      </div>
+      <div class="variant-actions"><span class="status">Sumber PDF V8</span><a class="media-download" download="gambar-06-katalog-musuh-1-3.jpg" href="visuals/gambar-06-katalog-musuh-1-3.jpg">Unduh</a></div>
+    </figure>
+
+    <figure class="variant" style="margin-top:16px">
+      <div class="var-label">Gambar 7 · Bagian 2 (Roblox R6) — Parasite Runner, Blight Exploder, Armored Brute, dan Abyssal Overlord</div>
+      <img loading="lazy" src="visuals/gambar-07-katalog-musuh-4-7.jpg" alt="Katalog Musuh Bagian 2 Roblox R6 — Parasite Runner, Blight Exploder, Armored Brute, Abyssal Overlord"/>
+      <div class="strip-grid cols-4">
+        <div class="strip-cell"><strong>4. Parasite Runner</strong><span>Min: Hari 15+ · 1× R6</span></div>
+        <div class="strip-cell"><strong>5. Blight Exploder</strong><span>Min: Hari 30+ · 1,1× R6</span></div>
+        <div class="strip-cell"><strong>6. Armored Brute</strong><span>Min: Hari 50+ · 1,4× R6</span></div>
+        <div class="strip-cell"><strong>7. Abyssal Overlord</strong><span>Min: Hari 80+ · 1,6× R6</span></div>
+      </div>
+      <div class="variant-actions"><span class="status">Sumber PDF V8</span><a class="media-download" download="gambar-07-katalog-musuh-4-7.jpg" href="visuals/gambar-07-katalog-musuh-4-7.jpg">Unduh</a></div>
+    </figure>
+
+    <figure class="variant" style="margin-top:16px">
+      <div class="var-label">Gambar 8 · Katalog Khusus 2 Bos Utama Raksasa (Roblox R6) — dibanding dummy R6 normal (1×) di tengah bawah</div>
+      <img loading="lazy" src="visuals/gambar-08-katalog-bos-raksasa-8-9.jpg" alt="Katalog Khusus 2 Bos Utama Raksasa Roblox R6 — Fungal Parasite Behemoth 4x R6 dan Void Parasite Alpha 4,5x R6"/>
+      <div class="strip-grid cols-2">
+        <div class="strip-cell"><strong>8. Bos Utama 1: Fungal Parasite Behemoth</strong><span>Skala Raksasa 4× R6 • Respawn 15 Menit</span></div>
+        <div class="strip-cell"><strong>9. Bos Utama 2: Void Parasite Alpha</strong><span>Skala Raksasa 4,5× R6 • Respawn 5 Malam</span></div>
+      </div>
+      <div class="variant-actions"><span class="status">9 Model Musuh Roblox R6 Lengkap</span><a class="media-download" download="gambar-08-katalog-bos-raksasa-8-9.jpg" href="visuals/gambar-08-katalog-bos-raksasa-8-9.jpg">Unduh</a></div>
+    </figure>
+  </section>
+
+  <section class="mak-card">
+    <h2>5. Frame Referensi Cutscene Sinematik (Bab 8)</h2>
+    <div class="grid">
+      <article class="obj-card">
+        <div class="card-header"><div><span class="card-num">GAMBAR 9</span><div class="card-title">Cutscene 2 · Kebangkitan Bloodmoon</div><div class="card-desc">Durasi 8 dtk · Pemicu Malam Bloodmoon (10%)</div></div></div>
+        <figure class="variant">
+          <img loading="lazy" src="visuals/gambar-09-cutscene-2-bloodmoon.jpg" alt="Frame referensi Cutscene 2 Kebangkitan Bloodmoon"/>
+          <div class="variant-actions"><span class="status">Sumber PDF V8</span><a class="media-download" download="gambar-09-cutscene-2-bloodmoon.jpg" href="visuals/gambar-09-cutscene-2-bloodmoon.jpg">Unduh</a></div>
+        </figure>
+      </article>
+      <article class="obj-card">
+        <div class="card-header"><div><span class="card-num">GAMBAR 10</span><div class="card-title">Cutscene 4 · Flare &amp; Evakuasi Hari 100+</div><div class="card-desc">Durasi 15 dtk · Pemicu Tekan Flare (Hari ≥ 100)</div></div></div>
+        <figure class="variant">
+          <img loading="lazy" src="visuals/gambar-10-cutscene-4-evakuasi.jpg" alt="Frame referensi Cutscene 4 Flare dan Evakuasi Hari 100+"/>
+          <div class="variant-actions"><span class="status">Sumber PDF V8</span><a class="media-download" download="gambar-10-cutscene-4-evakuasi.jpg" href="visuals/gambar-10-cutscene-4-evakuasi.jpg">Unduh</a></div>
+        </figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="mak-card">
+    <h2>6. Inventaris Aset ServerStorage Sesuai GDD (Bab 10)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Folder ServerStorage</th><th>Daftar Aset Menurut GDD</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ServerStorage/Biomes/</code></td><td>50 model lokasi (tile 100×100 bebas air/pohon): <code>Normal1_Pine/</code> (10), <code>Normal2_SporeWastes/</code> (10), <code>Normal3_Camp/</code> (10), <code>Boss1_SporeNest/</code> (9 + Arena Bos 1 300×300 + Vault), <code>Boss2_DarkLab/</code> (9 + Arena Bos 2 300×300 + Vault)</td></tr>
+          <tr><td><code>ServerStorage/Campfires/</code></td><td>6 model 3D Api Unggun: <code>Campfire_Lvl1</code> s/d <code>Campfire_Lvl6</code></td></tr>
+          <tr><td><code>ServerStorage/BaseProps/</code></td><td><code>CraftingBench</code>, <code>Bed</code>, <code>TimeMachine</code>, <code>FlareButton</code> (+ item crafting: Barikade Kayu, Dinding Besi Berduri, Menara Lampu Sorot, Turret Senapan Otomatis, Kotak Peluru Standar, Medkit Lapangan)</td></tr>
+          <tr><td><code>ServerStorage/Enemies/</code></td><td>9 model <strong>Roblox R6 Only</strong>: 1. Parasite Zombie (1× R6), 2. Spore Spitter (1× R6), 3. Crimson Stalker (1,3× R6), 4. Parasite Runner (1× R6), 5. Blight Exploder (1,1× R6), 6. Armored Parasite Brute (1,4× R6), 7. Abyssal Parasite Overlord (1,6× R6), 8. Fungal Parasite Behemoth (Raksasa 4× R6), 9. Void Parasite Alpha (Raksasa 4,5× R6)</td></tr>
+          <tr><td><code>ServerStorage/Classes/</code></td><td>7 model <strong>Roblox R6 Only</strong> (6 part balok klasik): Lumberjack, Explorer, Polisi, Medic, Engineer, Hunter, Juggernaut</td></tr>
+          <tr><td><code>ServerStorage/SecretWeapons/</code></td><td><code>Tool RPGLauncher</code> &amp; <code>LaserCannon</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

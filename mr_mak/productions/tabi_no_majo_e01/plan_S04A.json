@@ -1,0 +1,639 @@
+{
+  "_notes": [
+    "C138 LS: room clamps 8.6m -> 2.8m, lens 35 -> 18",
+    "C139 MCU: room clamps 4.2m -> 2.7m, lens 65 -> 42.5",
+    "C141 MCU: room clamps 4.2m -> 2.7m, lens 65 -> 42.5",
+    "C142 MCU: room clamps 4.2m -> 2.9m, lens 65 -> 45.5",
+    "C143 CU: room clamps 2.9m -> 2.7m, lens 85 -> 78.5",
+    "C145 MCU: room clamps 4.2m -> 2.7m, lens 65 -> 42.5",
+    "C146 LS: room clamps 8.6m -> 3.1m, lens 35 -> 18",
+    "C147 CU: room clamps 2.9m -> 2.7m, lens 85 -> 78.5",
+    "C148 MCU: room clamps 4.2m -> 2.9m, lens 65 -> 45.5",
+    "C150 MS: room clamps 5.4m -> 2.8m, lens 50 -> 26",
+    "C151 CU: room clamps 2.9m -> 2.7m, lens 85 -> 78.5",
+    "C152 MCU: room clamps 4.2m -> 2.9m, lens 65 -> 45.5"
+  ],
+  "scene": "tabi_e01_s04a",
+  "fps": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "room": {
+    "name": "windmill_no7_platform",
+    "label": "the wooden top platform of Windmill No. 7 beside the jammed drive axle",
+    "shape": "box",
+    "size": [
+      8,
+      8,
+      5
+    ],
+    "ceiling": false,
+    "props": [
+      {
+        "name": "gear_axle",
+        "shape": "cylinder",
+        "size": [
+          0.8,
+          0.8,
+          3.4
+        ],
+        "location": [
+          0,
+          1.2,
+          1.7
+        ],
+        "important": true
+      },
+      {
+        "name": "sail_frame",
+        "shape": "box",
+        "size": [
+          6,
+          0.3,
+          0.3
+        ],
+        "location": [
+          0,
+          -2.5,
+          2.6
+        ]
+      },
+      {
+        "name": "platform_rail",
+        "shape": "box",
+        "size": [
+          8,
+          0.2,
+          0.9
+        ],
+        "location": [
+          0,
+          3.6,
+          0.45
+        ]
+      }
+    ]
+  },
+  "look": {},
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            -0.8,
+            0.4
+          ],
+          "facing": 90
+        },
+        {
+          "frame": 2016,
+          "location": [
+            -0.8,
+            0.4
+          ],
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "id": "fio",
+      "label": "フィオ (Fio)",
+      "role": "second",
+      "height": 1.52,
+      "description": "Windmill mechanic of Zephyria, a girl with brown hair in two short tails, a leather work apron.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_fio.webp",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0.9,
+            0.2
+          ],
+          "facing": 270
+        },
+        {
+          "frame": 2016,
+          "location": [
+            0.9,
+            0.2
+          ],
+          "facing": 270
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "C138",
+      "seconds": 6,
+      "lens": 18,
+      "camera_move": "LS eye fix",
+      "action": "Elia with both palms on the axle housing; Fio behind her with her arms folded",
+      "must_see": [
+        "hero",
+        "fio"
+      ],
+      "path": [
+        [
+          0.3794117647058823,
+          3.0999999999999996,
+          1.395
+        ],
+        [
+          0.3794117647058823,
+          3.0999999999999996,
+          1.395
+        ]
+      ],
+      "target_path": [
+        [
+          0.04999999999999999,
+          0.30000000000000004,
+          1.395
+        ],
+        [
+          0.04999999999999999,
+          0.30000000000000004,
+          1.395
+        ]
+      ]
+    },
+    {
+      "id": "C139",
+      "seconds": 6,
+      "lens": 42.5,
+      "camera_move": "MCU eye fix",
+      "action": "Elia's eyes close; silver light runs under the paint of the housing",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C140",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "ECU eye fix",
+      "action": "The silver light hits the seam and skids off along the metal",
+      "must_see": [],
+      "path": [
+        [
+          -0.09,
+          1.174,
+          1.2
+        ],
+        [
+          -0.09,
+          1.174,
+          1.2
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.15
+        ],
+        [
+          -0.8,
+          0.4,
+          1.15
+        ]
+      ]
+    },
+    {
+      "id": "C141",
+      "seconds": 2,
+      "lens": 42.5,
+      "camera_move": "MCU eye fix",
+      "action": "Elia's eyes open; her hands lift off the metal",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C142",
+      "seconds": 5,
+      "lens": 45.5,
+      "camera_move": "MCU eye fix",
+      "action": "Fio leans in, hands on her knees",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ],
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.2,
+          1.368
+        ],
+        [
+          0.9,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C143",
+      "seconds": 6,
+      "lens": 78.5,
+      "camera_move": "CU eye fix",
+      "action": "Elia looks at her own palms as if they belonged to someone else",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C144",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Through the seam: a thin whistling that rises when her hand comes near",
+      "must_see": [],
+      "path": [
+        [
+          0.343311320012846,
+          2.9181462201091914,
+          2.7
+        ],
+        [
+          0.343311320012846,
+          2.9181462201091914,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C145",
+      "seconds": 10,
+      "lens": 42.5,
+      "camera_move": "MCU eye fix",
+      "action": "Elia plants both hands flat and leans her weight in",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C146",
+      "seconds": 6,
+      "lens": 18,
+      "camera_move": "LS low dolly_in",
+      "action": "Silver light floods out of her hands and wraps the whole housing; the platform shakes",
+      "must_see": [],
+      "path": [
+        [
+          0.36470588235294116,
+          3.1,
+          0.4
+        ],
+        [
+          0.27352941176470585,
+          2.325,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C147",
+      "seconds": 5,
+      "lens": 78.5,
+      "camera_move": "CU eye fix",
+      "action": "Elia's face tight: teeth, sweat at her temple, hair lifting",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C148",
+      "seconds": 5,
+      "lens": 45.5,
+      "camera_move": "MCU eye fix",
+      "action": "Fio grabs the back of Elia's robe with both hands",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ],
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.2,
+          1.368
+        ],
+        [
+          0.9,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C149",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "ECU high fix",
+      "action": "The light collapses into the seam with a hard white flash; a bolt jumps out",
+      "must_see": [],
+      "path": [
+        [
+          -0.09,
+          1.174,
+          2
+        ],
+        [
+          -0.09,
+          1.174,
+          2
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.15
+        ],
+        [
+          -0.8,
+          0.4,
+          1.15
+        ]
+      ]
+    },
+    {
+      "id": "C150",
+      "seconds": 6,
+      "lens": 26,
+      "camera_move": "MS eye handheld",
+      "action": "Fio pulls Elia back; they both sit down hard; dust falls",
+      "must_see": [
+        "hero",
+        "fio"
+      ],
+      "path": [
+        [
+          0.3794117647058823,
+          3.0999999999999996,
+          1.395
+        ],
+        [
+          0.4494117647058823,
+          3.05,
+          1.435
+        ]
+      ],
+      "target_path": [
+        [
+          0.04999999999999999,
+          0.30000000000000004,
+          1.395
+        ],
+        [
+          0.04999999999999999,
+          0.30000000000000004,
+          1.395
+        ]
+      ]
+    },
+    {
+      "id": "C151",
+      "seconds": 6,
+      "lens": 78.5,
+      "camera_move": "CU eye fix",
+      "action": "Elia on the planks, breathing hard, staring at the housing",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C152",
+      "seconds": 5,
+      "lens": 45.5,
+      "camera_move": "MCU eye fix",
+      "action": "Fio looks at Elia sideways, then at the loose bolt in her own hand",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ],
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.2,
+          1.368
+        ],
+        [
+          0.9,
+          0.2,
+          1.368
+        ]
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 ---
 name: feature-handoff
 description: Prepare a precise handoff for an agent or developer implementing a feature, continuing a task or reviewing a finished change.
+card-type: any
 ---
 
 # Feature handoff

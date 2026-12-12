@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pos Jaga: Terowongan Inunaki · P2 · Entities, Cutscenes &amp; 4 Endings</title>
+<link href="../../../_shared/report.css" rel="stylesheet"/>
+<link href="../../../_shared/examples.css" rel="stylesheet"/>
+<script defer src="../../../_shared/report.js"></script>
+<style>
+.ref-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0 24px}
+.ref-box{border:1px solid var(--mak-border);border-radius:11px;overflow:hidden;background:var(--mak-surface)}
+.ref-box img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#0c0d11}
+.ref-box figcaption{padding:10px 12px;font-size:12px;color:var(--mak-muted);line-height:1.45}
+.rule-banner{padding:14px 16px;border:1px solid color-mix(in srgb,var(--mak-accent) 42%,transparent);border-radius:10px;background:color-mix(in srgb,var(--mak-accent) 8%,transparent);margin:14px 0 22px;font-size:13px;line-height:1.55}
+.zone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0 24px}
+.zone-card{padding:14px 16px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.zone-card strong{display:block;font-size:14px;margin-bottom:4px;color:var(--mak-accent)}
+.zone-card p{margin:0;font-size:13px;line-height:1.5;color:var(--mak-muted)}
+.table-wrap{overflow-x:auto;margin:14px 0 24px}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>P2 · Entitas R6, 4 Cutscene, 4 Ending &amp; Sistem Veteran</h1>
+<p class="subtitle">Sub-Place · Kompleks Terowongan Lama Inunaki (Private Reserved Server · 1–4 Pemain Co-Op) · Classic Roblox R6 Anti-Gliding · Audio English (en-US) + Subtitle Indonesia Aktif Default</p>
+
+<div class="rule-banner">
+  <strong>Kontrak Rig &amp; Anti-Gliding Wajib:</strong> Seluruh karakter pemain, NPC ramah, entitas horor, dan Boss menggunakan <strong>Classic Roblox R6</strong>. Setiap entitas bergerak <strong>WAJIB</strong> menjalankan animasi R6 (<code>Humanoid.Animator</code> atau fallback prosedural <code>Motor6D</code> CFrame untuk ayunan kaki/lengan, kepala menoleh, dan tebasan serangan) agar tidak pernah meluncur kaku. NPC ramah memakai <code>Anchored=true</code>.
+</div>
+
+<div class="ref-strip">
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place2_karakter_ui_peta/p2_char_protagonist_r6.jpg" alt="Karakter Utama R6 Petugas Shift Malam depan samping belakang" data-mak-zoom/>
+    <figcaption>Karakter Utama R6: Petugas Shift Malam (tampak depan, samping, belakang).</figcaption>
+  </figure>
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place2_karakter_ui_peta/p2_npc_friendly_r6.jpg" alt="Lineup NPC Ramah R6: Kakek Genji, Turis Rina, Mandor Kenji" data-mak-zoom/>
+    <figcaption>NPC Pembawa Cerita R6: Kakek Genji (Pom Bensin R02), Turis Rina (Tersesat R02/R12), dan Mandor Kenji (Radio Ch-4).</figcaption>
+  </figure>
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place2_karakter_ui_peta/p2_entities_horror_boss_r6.jpg" alt="Lineup Entitas Horor dan Boss R6 Terowongan Inunaki" data-mak-zoom/>
+    <figcaption>Entitas &amp; Boss R6: Penjaga Bayangan, Warga Berkabut, Manifestasi SOS, dan Sesepuh Inunaki (Boss).</figcaption>
+  </figure>
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place2_karakter_ui_peta/p2_props_equipment_lore.jpg" alt="Lembar Properti Peralatan dan Item Lore Kunci Place 2" data-mak-zoom/>
+    <figcaption>Peralatan &amp; Item Lore Kunci: Senter Industri, Walkie-Talkie Ch-4, Jimat Ofuda #1–#3, Kaset Dokter 1988, Dokumen Tragedi 1988, Kunci Arsip/Bunker/Tebing.</figcaption>
+  </figure>
+</div>
+
+<h2>Spesifikasi Numerik &amp; Kontrak Animasi R6 Semua NPC &amp; Entitas (6)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Nama &amp; Peran</th><th>Archetype &amp; Fisika</th><th>Statistik Numerik Persis</th><th>Spawn &amp; Respawn</th><th>Kontrak Animasi R6 Wajib (Anti-Gliding)</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>Kakek Genji</strong><br/>(NPC Ramah)</td>
+  <td>Diam Mematung · <code>Anchored=true</code>, <code>CanCollide=true</code></td>
+  <td><code>MaxHealth=Inf</code>, <code>Damage=0</code>, <code>WalkSpeed=0</code>, <code>Vision=18 studs</code></td>
+  <td>Spawn: <code>R02</code> (Hari 1–7) · Respawn: Permanen</td>
+  <td><strong>Idle:</strong> napas torso &amp; elus kain oli (CFrame loop 2.6s). <strong>Interact:</strong> menoleh ke pemain, anggukan serius, &amp; gestur menunjuk terowongan saat audio en-US diputar.</td>
+</tr>
+<tr>
+  <td><strong>Turis Rina</strong><br/>(NPC Cerita / Secret)</td>
+  <td>Diam Mematung (H2) → Friendly Follow (H6) · <code>CanCollide=false</code> saat follow</td>
+  <td><code>MaxHealth=Inf</code>, <code>WalkSpeed=14</code> (saat dievakuasi H6)</td>
+  <td>Spawn: <code>R02</code> (H2), <code>R12</code> (H6) · Aman setelah tiba di <code>R02</code></td>
+  <td><strong>Idle:</strong> memeluk kamera &amp; menengok gelisah. <strong>Walk/Run:</strong> siklus langkah kaki + ayunan lengan R6 penuh via <code>Humanoid.Animator</code> saat mengikuti pemain dari R12 ke R02.</td>
+</tr>
+<tr>
+  <td><strong>Penjaga Bayangan</strong><br/>(Stalker / Patrol)</td>
+  <td>Patrol &amp; Chase (<code>PathfindingService</code>) · <code>Anchored=false</code></td>
+  <td><code>MaxHealth=Invulnerable</code>, <code>Damage=35 HP / -25 Composure</code>, <code>Range=5.5 studs</code>, <code>CD=2.2s</code>, <code>Walk=11 / Chase=17.5</code>, <code>Vision=42 / Hear=28</code></td>
+  <td>Aktif: Hari 4–7 · Spawn: <code>R12</code> / <code>R09</code> · Stun 8 dtk oleh Lonceng R14 / Jimat</td>
+  <td><strong>Idle:</strong> bungkuk gelisah + kepala bergetar. <strong>Walk:</strong> langkah berat pincang R6. <strong>Run/Chase:</strong> condong depan + ayunan lengan cepat (speed sync). <strong>Attack:</strong> sabetan 2 tangan + camera shake.</td>
+</tr>
+<tr>
+  <td><strong>Warga Berkabut</strong><br/>(Sound-Hunter)</td>
+  <td>Aggressive Attacker · <code>Anchored=false</code>, <code>CanCollide=true</code></td>
+  <td><code>MaxHealth=Invulnerable</code>, <code>Damage=40 HP</code>, <code>Range=5 studs</code>, <code>CD=1.8s</code>, <code>Walk=10 / Chase=19</code>, <code>Vision=22 / Hear=55</code></td>
+  <td>Aktif: Hari 5–7 · Spawn: <code>R13</code> / <code>R15</code> / <code>R16</code> · Respawn 25 dtk jika hilang jejak</td>
+  <td><strong>Idle:</strong> goyangan tubuh kanan-kiri perlahan. <strong>Walk:</strong> langkah kaki menyeret R6. <strong>Run/Chase:</strong> lari agresif dengan tangan terentang ke depan. <strong>Attack:</strong> terkaman cepat + vignette kabut.</td>
+</tr>
+<tr>
+  <td><strong>Manifestasi SOS</strong><br/>(Soft-Scare / Trap)</td>
+  <td>Jumpscare-Only / Soft-Scare · <code>Anchored=true</code></td>
+  <td><code>MaxHealth=Invulnerable</code>, <code>Damage=20 HP + -40 Composure</code>, <code>Range=10 studs</code>, <code>CD=45s</code></td>
+  <td>Aktif: Hari 4–7 di <code>R07</code> jika telepon diangkat tanpa <code>Card_SOSVerify</code></td>
+  <td><strong>SoftScare/Jumpscare:</strong> kemunculan glitch 1.2 dtk menembus kaca bilik dengan animasi kepala memutar 180° &amp; kabel merah menjulur + <code>sfx_jumpscare_sting.wav</code>.</td>
+</tr>
+<tr>
+  <td><strong>Sesepuh Inunaki</strong><br/>(Main Boss)</td>
+  <td>Multi-Phase / Puzzle Boss · <code>Anchored=false</code></td>
+  <td><code>MaxHealth=Invulnerable</code> (kalah via 4 Batu Segel R19), <code>Damage=50 HP</code>, <code>Range=7 studs</code>, <code>CD=2.0s</code>, <code>Walk=12 / Chase=18.5</code> (Fase 2: <code>20.5</code>), <code>Vision=55 / Hear=45</code></td>
+  <td>Aktif: Hari 6–7 · Spawn: <code>R17</code> → <code>R19</code> · Tersegel permanen setelah 4 Pedestal R19 aktif</td>
+  <td><strong>Idle:</strong> berdiri tegak mengetukkan tongkat besi tiap 3 dtk (audio cue). <strong>Walk:</strong> langkah berwibawa lambat. <strong>Run/Chase:</strong> melangkah cepat dengan tongkat terangkat. <strong>Attack:</strong> hantaman tongkat vertikal + shockwave merah. <strong>Defeat:</strong> berlutut tersedot kabut ke sumur R19.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2>4 Cutscene Sinematik (Camera CFrame + Subtitle ID + Audio en-US)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>ID</th><th>Trigger</th><th>Durasi</th><th>Arahan Kamera Sinematik &amp; Efek Audio</th></tr></thead>
+<tbody>
+<tr><td><strong>CS-01</strong></td><td>Masuk Place 2 (Hari 1)</td><td>18 dtk</td><td>Kamera <em>dolly</em> dari dasbor truk proyek menembus kabut menuju <code>R02</code> &amp; <code>R05</code>, berhenti di papan larangan berkarat lalu fade-in ke tangan pemain di <code>R01</code> saat radio Mandor Kenji berbunyi.</td></tr>
+<tr><td><strong>CS-02</strong></td><td>Hari 4 jam 02:00 (<code>OBJ-15</code>)</td><td>16 dtk</td><td>Kamera <em>slow-zoom</em> pada gagang telepon SOS merah <code>R07</code> yang bergetar sendiri meski kabel putus (<code>voice_sos_phone_whisper.wav</code>), lalu <em>cut</em> dramatis ke Dinding Beton <code>R13</code> yang retak mengeluarkan asap hitam.</td></tr>
+<tr><td><strong>CS-03</strong></td><td>Awal Malam Hari 6 (<code>OBJ-21</code>)</td><td>20 dtk</td><td>Dinding Segel <code>R13</code> runtuh dengan partikel beton dan kabut merah; kamera <em>pan</em> melewati Gerbang Kayu <code>R17</code> memperlihatkan siluet <strong>Sesepuh Inunaki</strong> mengangkat tongkat besi (<code>voice_sesepuh_inunaki_boss.wav</code>).</td></tr>
+<tr><td><strong>CS-04</strong></td><td>Trigger Ending Hari 7 (<code>OBJ-28</code>)</td><td>22 dtk</td><td>4 cabang kamera sinematik sesuai ending: <strong>(A)</strong> Beton baru menutup R13 saat fajar; <strong>(B)</strong> 4 sinar emas menyegel sumur R19 &amp; truk melaju di tebing fajar R20; <strong>(C)</strong> Gerbang kayu R17 menutup menjebak pemain; <strong>(D)</strong> Truk R20 melaju membawa pemain, Kakek Genji &amp; Rina (<code>sfx_ending_chime.wav</code>).</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Katalog 4 Ending Resmi &amp; Syarat Trigger Server-Authoritative</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Nama Ending</th><th>Syarat Trigger Persis</th><th>Ringkasan Cerita</th><th>Hadiah &amp; Badge</th></tr></thead>
+<tbody>
+<tr>
+  <td><strong>1. Normal Ending</strong><br/><em>"Terowongan Disegel"</em></td>
+  <td>Selesaikan Hari 7, aktifkan 3 sakelar R15 (<code>2-1-3</code>), turunkan gerbang segel <code>R13</code>, lalu kabur lewat <code>R02</code>.</td>
+  <td>Kamu selamat dan proyek penutupan selesai, namun di akhir cutscene terdengar dering telepon SOS kembali berbunyi dari balik beton.</td>
+  <td><code>+300 Yen</code> · Badge <em>Penjaga Selamat</em> · Plakat Normal Z5</td>
+</tr>
+<tr>
+  <td><strong>2. True Ending</strong><br/><em>"Kebenaran 1988"</em></td>
+  <td>Miliki <code>Lore_Doc1988</code> (R18) + pasang 4 Segel Sumur <code>R19</code> (3 Jimat Ofuda) + buka gerbang <code>R20</code>.</td>
+  <td>Kutukan Sesepuh Inunaki tersegel permanen, fajar menyingsing, dan dokumen malapraktik proyek 1988 diserahkan ke publik.</td>
+  <td><code>+500 Yen</code> · Badge <em>Pembongkar Inunaki</em> · Skin Lentera Emas · Plakat True Z5</td>
+</tr>
+<tr>
+  <td><strong>3. Bad Ending</strong><br/><em>"Warga Baru Inunaki"</em></td>
+  <td>HP mencapai 0 pada Hari 7 (tanpa revive co-op) <strong>ATAU</strong> melangkah ke Sumur <code>R19</code> tanpa membawa 1 pun Jimat Ofuda.</td>
+  <td>Kabut merah menelan terowongan; gerbang <code>R17</code> menutup abadi dan kamera menunjukkan namamu kini terukir di papan kayu Desa Inunaki.</td>
+  <td><code>+100 Yen</code> · Badge <em>Hilang di Kabut</em> · Plakat Bad Z5</td>
+</tr>
+<tr>
+  <td><strong>4. Secret Ending</strong><br/><em>"Tak Ada yang Tertinggal"</em></td>
+  <td>Penuhi seluruh syarat <strong>True Ending</strong> + selamatkan <strong>Turis Rina</strong> di <code>R12</code> ke <code>R02</code> pada Hari 6 + ajak <strong>Kakek Genji</strong> ke truk <code>R20</code>.</td>
+  <td>Seluruh penyintas keluar menembus fajar tebing utara; Kakek Genji menutup pom bensin tua selamanya dan desa resmi damai.</td>
+  <td><code>+750 Yen</code> · Badge <em>Pahlawan Inunaki</em> · Helm Mandor Khusus · Plakat Secret Z5</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2>Sistem Developer Veteran &amp; QA Verification Checklist</h2>
+<div class="zone-grid">
+  <article class="zone-card"><strong>3Cs Cross-Platform (ContextActionService)</strong><p>Gerak <code>WASD</code>/Thumbstick/Left Stick · Sprint <code>Shift</code>/Lari/<code>L3</code> · Jongkok Stealth <code>C</code>/Jongkok/<code>B</code> · Senter <code>F</code>/Senter/<code>RB</code> · Interaksi <code>E</code>/Tap/<code>X</code> · Bantuan Kompas <code>H</code>/Kompas/<code>Y</code>.</p></article>
+  <article class="zone-card"><strong>Solo vs 2–4P Co-Op Scaling</strong><p><strong>Solo (1P):</strong> kecepatan patroli standar, 1× revive darurat otomatis dari Kakek Genji (Hari 4–6), 3 batu puing R06.<br/><strong>Co-Op (2–4P):</strong> status <em>Downed</em> 35 dtk (revive rekan 3 dtk), baterai &amp; loker R09/R18 ditambah proporsional, objektif &amp; kode sinkron satu party.</p></article>
+  <article class="zone-card"><strong>StreamingEnabled &amp; Anti-Exploit</strong><p><code>StreamingEnabled=true</code> (Target <code>256</code>, Min <code>96</code>, <code>Opportunistic</code>); model kunci (Pintu, Sakelar, Boss, Telepon R07) <code>ModelStreamingMode=Atomic</code>. Validasi kode (<code>0417</code>, <code>1988</code>, <code>7392</code>), jarak <code>&lt;12 studs</code>, 3 Ofuda, Hari 1→7, &amp; Badge 100% server.</p></article>
+  <article class="zone-card"><strong>DataStore, Return-to-Lobby &amp; Aksesibilitas</strong><p>Auto-Save Checkpoint tiap akhir hari di R03 &amp; saat Ending (<code>SessionLock</code>); tombol <code>KEMBALI KE LOBBY</code> memanggil <code>TeleportAsync(PLACE1_ID, players)</code>. Subtitle ID aktif default + opsi <code>Reduce Flashing / Comfort Mode</code>.</p></article>
+</div>
+
+<h3>AI-Builder QA Verification Checklist (Wajib 100% Sebelum Publish)</h3>
+<ul>
+  <li>Hanya 1 Peta Master Resmi Place 2 (20 ruangan <code>R01..R20</code>, nol peta ganda/konflik).</li>
+  <li>Seluruh 20 ruangan terisi prop, lampu, titik sembunyi, dan lebar koridor &ge; 18 studs (zero dead-end traps).</li>
+  <li>Seluruh 28 objektif (<code>OBJ-01..OBJ-28</code>) tersambung mulus ke Panel Kanan Atas &amp; kompas <code>[H]</code>.</li>
+  <li>Semua 6 NPC/Entitas R6 memiliki kontrak animasi aktif (zero stiff gliding) &amp; NPC ramah <code>Anchored=true</code>.</li>
+  <li>Semua kode puzzle (<code>0417</code>, <code>1988</code>, <code>7392</code>, <code>ATAS-BAWAH-ATAS</code>, <code>2-1-3</code>) terverifikasi ada petunjuk fisiknya di map.</li>
+  <li>4 Cutscene (<code>CS-01..CS-04</code>) &amp; 4 Ending (Normal, True, Bad, Secret) dapat dipicu dan kembali mulus ke Place 1.</li>
+</ul>
+</main>
+</body>
+</html>

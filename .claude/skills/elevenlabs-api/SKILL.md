@@ -1,6 +1,7 @@
 ---
 name: elevenlabs-api
-description: Mandatory for every song, music track, sound effect, ambience, foley, UI sound and other non-character audio, even when the user does not mention ElevenLabs or the API. Generates only through the ElevenLabs API with `npm run voices` (scripts/elevenlabs/), never the ElevenLabs website or AdFree Browser. Character voices (dialogue, NPC lines, barks, grunts, a mascot's lines) are NOT made here - they are made on the MiniMax Audio website (game-audio-workflow, mak-buddy-voice), unless the user asks for ElevenLabs. Rotates the user's many ElevenLabs API keys by itself - a key whose credits are used up is written in the "habis" log with the moment, the next key takes over the same request, and the log is emptied on the 1st of each month so those keys come back. Also use for "lagu", "musik", "backsound", "efek suara", "sound effect", "sfx", "ambience", "tambah api key elevenlabs", "ganti api key", "api key habis", "sisa kredit elevenlabs".
+description: Mandatory for every song, music track, sound effect, ambience, foley, UI sound and other non-character audio, even when the user does not mention ElevenLabs or the API. Generates only through the ElevenLabs API with `npm run voices` (scripts/elevenlabs/), never the ElevenLabs website or AdFree Browser. Character voices (dialogue, NPC lines, barks, grunts, a mascot's lines) are NOT made here - they are made on the MiniMax Audio website (minimax-audio, game-audio-workflow), unless the user asks for ElevenLabs. Rotates the user's many ElevenLabs API keys by itself - a key whose credits are used up is written in the "habis" log with the moment, the next key takes over the same request, and the log is emptied on the 1st of each month so those keys come back. Also use for "lagu", "musik", "backsound", "efek suara", "sound effect", "sfx", "ambience", "tambah api key elevenlabs", "ganti api key", "api key habis", "sisa kredit elevenlabs".
+card-type: any
 ---
 
 # ElevenLabs audio through the API, with key rotation
@@ -10,8 +11,8 @@ effects, ambience, foley, UI sounds, stingers and any other audio that is not a
 character speaking. **What does not:** a character's voice (dialogue, NPC lines,
 barks, grunts and screams, a mascot's or a narrator-character's lines) is made
 on the MiniMax Audio website in the user's AdFree Browser, never through an API
-([game-audio-workflow](../game-audio-workflow/SKILL.md), "Character voices";
-Mak Buddy: [mak-buddy-voice](../mak-buddy-voice/SKILL.md)). The user set this on
+([minimax-audio](../minimax-audio/SKILL.md); game manifests:
+[game-audio-workflow](../game-audio-workflow/SKILL.md), "Character voices"). The user set this on
 2026-11-12. Use the cast file below for a character only when the user asks for
 ElevenLabs by name.
 

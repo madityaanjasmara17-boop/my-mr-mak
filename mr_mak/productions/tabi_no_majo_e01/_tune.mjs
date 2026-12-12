@@ -1,0 +1,13 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const p = 'mr_mak/productions/tabi_no_majo_e01/konte.json';
+const k = JSON.parse(await readFile(p, 'utf8'));
+const cuts = k.scenes.flatMap((s) => s.cuts);
+const total = cuts.reduce((a, c) => a + c.seconds, 0);
+console.log('total before', total, 'cuts', cuts.length);
+const need = 1260 - total;
+const holds = cuts.filter((c) => !c.dialogue && c.seconds < 13).sort((a, b) => b.seconds - a.seconds).slice(0, 3);
+console.log('holds', holds.map((h) => `${h.id}:${h.seconds}`).join(' '));
+for (const h of holds) h.seconds += Math.ceil(need / 3);
+const after = k.scenes.flatMap((s) => s.cuts).reduce((a, c) => a + c.seconds, 0);
+console.log('total after', after, 'avg', (after / cuts.length).toFixed(2));
+await writeFile(p, JSON.stringify(k, null, 2) + '\n', 'utf8');

@@ -5,6 +5,7 @@ license: MIT
 metadata:
   author: blender-agent-skills
   version: "1.2.0"
+card-type: game, animation
 ---
 
 # Rendering
@@ -58,6 +59,8 @@ ng.links.new(rl.outputs["Image"], glare.inputs["Image"]); ng.links.new(glare.out
 There's no Composite node anymore: the group output is the final image. Many node options are now **input sockets** (Glare `Type`, `Threshold`, `Strength`), so `--describe` them with `blender-geometry-nodes/scripts/gn_builder.py`. File Output node: `directory`, `file_name`, `file_output_items`.
 
 ## CLI rendering (render farms, CI)
+**Mr. Mak:** run `blender -b` only when the user explicitly requests a headless batch render; normal renders run live in the open Blender via MCP (`blender-core`).
+
 - `blender -b scene.blend -E CYCLES -o //out/frame_#### -F PNG -s 1 -e 120 -a` renders an animation. `-f 10` renders a single frame. Python args go after `--`.
 - `-- --cycles-device OPTIX` (or CUDA/HIP/METAL/ONEAPI) selects the device without Python.
 - Split frames across machines with `-s/-e`, or with Placeholders + No Overwrite (`render.use_placeholder`, `use_overwrite=False`) on shared storage.

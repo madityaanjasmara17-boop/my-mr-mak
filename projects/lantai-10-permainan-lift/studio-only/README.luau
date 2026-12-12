@@ -1,0 +1,10 @@
+-- STUDIO_ONLY_ADMIN_PANEL
+-- Mirror of Place 1 (MenaraCakra_Lobby) Studio-Only Admin Panel scripts.
+-- Kept outside src/ so Rojo/live builds can never include it; stripped by Release Gate before publish.
+-- Live Studio paths:
+--   ServerScriptService.StudioOnlyAdmin.AdminCommands (ModuleScript, tag: StudioOnly)
+--   ServerScriptService.StudioOnlyAdmin.AdminPanelServer (Script, tag: StudioOnly)
+--   StarterPlayer.StarterPlayerScripts.AdminPanelClient (LocalScript, tag: StudioOnly)
+-- Commands: add_coins, daily_claim, unlock_lore, unlock_ending, sim_return_p2,
+--           grant_vip, grant_lantern, grant_satchel, grant_detective, grant_compass,
+--           grant_boost, freeze_0214, launch_lift, tutorial_restart, tutorial_finish, tp_zone.

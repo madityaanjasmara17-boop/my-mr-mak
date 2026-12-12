@@ -1,0 +1,3 @@
+<roblox version="4"><Item class="Folder" referent="RBX4"><Properties><string name="Name">Pack</string></Properties><Item class="Folder" referent="RBX3"><Properties><string name="Name">ptest</string></Properties><Item class="Folder" referent="RBX2"><Properties><string name="Name">ServerScriptService</string></Properties><Item class="ModuleScript" referent="RBX1"><Properties><string name="Name">Hello</string><ProtectedString name="Source"><![CDATA[print("pack test ok")
+return 42
+]]></ProtectedString></Properties></Item></Item></Item></Item></roblox>

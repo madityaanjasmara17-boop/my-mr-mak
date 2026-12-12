@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>SULUR: 100 Hari di Hutan Kelabu · Dokumen desain game</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#14180f;margin:16px 0}
+.diagram svg{display:block;width:100%;min-width:680px;height:auto}
+.tight td,.tight th{padding:8px 10px}
+.tight th{white-space:normal}
+.num td:not(:first-child),.num th:not(:first-child){text-align:center}
+.lamp{border-left:3px solid #f0c060;padding:10px 16px;background:#f0c06008;border-radius:0 8px 8px 0;margin:14px 0}
+.mono{font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid #ffffff22;background:#ffffff08}
+.badge-yes{color:#9ee6a8;border-color:#9ee6a844;background:#9ee6a812}
+.badge-no{color:#a29baa;border-color:#ffffff18}
+@media (max-width:650px){table.tight{display:block;overflow-x:auto;white-space:nowrap}}
+</style></head>
+<body><main class="container"><div class="eyebrow">SULUR: 100 Hari di Hutan Kelabu · Survival open world co-op Roblox</div><h1>Dokumen desain game</h1>
+<p class="subtitle">Helikopter tim survei jatuh di Taman Nasional Rimba Kelabu, kawasan karantina yang dikuasai parasit tumbuhan bernama Sulur. Pemain bertahan 100 hari dengan memperluas jangkauan genset dan menuntaskan setiap malam tanpa batas waktu — karena fajar baru terbit setelah semua musuh jatah malam itu mati dan setiap suara memancing gerombolan — lalu memilih di hari terakhir: evakuasi dengan helikopter atau membatalkan Protokol Api dan menetap.</p>
+
+<div class="callout"><strong>Glosarium singkat:</strong> <em>Run</em> = satu sesi perjalanan dunia dari Hari 1 hingga ending (bisa disimpan lewat seed); <em>Zona Aman</em> = radius cahaya genset yang menahan Kabut Spora; <em>Zona Kunci</em> = 7 lokasi cerita yang menyimpan Inti Daya di dalam brankas 3 digit; <em>Multiplier Hari</em> = pengali kenaikan Hari saat fajar (×1 sampai ×11).</div>
+
+<section><h2>1. Identitas game</h2>
+<table class="tight">
+<thead><tr><th>Aspek</th><th>Keputusan</th></tr></thead>
+<tbody>
+<tr><td>Judul kerja</td><td><strong>SULUR: 100 Hari di Hutan Kelabu</strong></td></tr>
+<tr><td>Genre</td><td>Survival open world, crafting, base defense, co-op PvE</td></tr>
+<tr><td>Platform dan engine</td><td>Roblox (Luau), lintas perangkat (PC, ponsel, tablet, konsol)</td></tr>
+<tr><td>Mode dan kapasitas</td><td>Solo hingga co-op 1–12 pemain per server (rekomendasi 8 pemain); satu pemain cukup</td></tr>
+<tr><td>Durasi satu sesi</td><td>1 siklus = 6 menit siang + 3–6 menit malam tanpa timer; 100 hari butuh 10–100 siklus (2–20 jam) dan progres Run tersimpan</td></tr>
+<tr><td>Target pemain</td><td>Pemain Roblox usia 13+ penyuka survival co-op, pertahanan markas, dan ekspedisi bos</td></tr>
+<tr><td>Rating usia</td><td>Moderate (kekerasan kartun/blok melawan makhluk tanaman, tema karantina dan infeksi fiktif)</td></tr>
+<tr><td>Gaya visual</td><td>Roblox R15 proporsional (tinggi ~5 stud); tempat dibangun di Roblox Studio dari Parts, Unions, dan Terrain dengan palet rimba pinus kelabu, beton karantina retak, sulur parasit hijau-kelabu bercahaya redup, dan Dinding Awan putih padat</td></tr>
+<tr><td>Bahasa game</td><td>Bahasa Indonesia (teks layar memakai sapaan "kamu")</td></tr>
+</tbody>
+</table>
+<p class="lamp">Semua nama makhluk, zona, class, senjata, dan barang disimpan konsisten dalam bahasa Indonesia di seluruh dokumen kartu ini.</p>
+</section>
+
+<section><h2>2. Pitch</h2>
+<p>Pemain adalah relawan tim survei sipil yang selamat dari kecelakaan helikopter di lapangan kosong tengah Taman Nasional Rimba Kelabu, Zona Karantina 7. Tiga bulan sebelum kejadian, perusahaan riset Verdant Corp menguji <em>Proyek Akar</em> — tanaman penyubur yang bermutasi menjadi sulur parasit pengendali tubuh hewan dan manusia setiap kali matahari terbenam. Hanya satu genset rusak, satu Meja Kerja, dan radio setengah hidup milik operator evakuasi Sari yang tersisa di lokasi jatuh.</p>
+<p>Setiap hari berjalan dalam ritme kontras: 6 menit siang dipakai menebang, menambang, membuka Brankas Zona berkode 3 digit, dan membangun pagar di balik radius genset, sedangkan malam datang tanpa penghitung waktu. Fajar hanya terbit setelah seluruh musuh jatah malam itu tumbang, dan setiap getaran mesin, hantaman palu, serta letusan senjata api (60–200 stud) menarik gelombang sulur langsung ke sumber suara.</p>
+<p>Setiap naik level genset (Lv1 ke Lv8), Dinding Awan putih mundur nyata untuk membangun sel dunia 50×50 stud baru dari peta random seed hingga 2.000×2.000 stud. Di Hari 100, ancaman berubah menjadi dilema akhir: bertahan di landasan helipad untuk kabur sebelum pemerintah membakar seluruh hutan lewat Protokol Api, atau menaklukkan Induk Sulur di Fasilitas Akar untuk membatalkan pembakaran dan membuka Mode Penjaga tanpa batas hari.</p>
+</section>
+
+<section><h2>3. Pembeda</h2>
+<p><strong>Referensi:</strong> Game survival hutan 100 hari teratas di Roblox (seperti <em>99 Nights in the Forest</em> dan game survival gelombang berbasis api unggun).</p>
+
+<h3>DNA Referensi</h3>
+<ul>
+<li><strong>Disukai pemain referensi:</strong> ritme siang mengumpulkan bahan dan malam mempertahankan pusat cahaya; perluasan peta bertahap saat sumber daya utama naik level; mekanik percepatan hari lewat tempat tidur dan mesin; class permanen dari mata uang jangka panjang.</li>
+<li><strong>Kebiasaan bawaan genre:</strong> lobi pemilih class sebelum masuk dunia; malam ber-timer sehingga pemain cukup bersembunyi di dalam zona aman; musuh hutan generik tanpa sistem suara; satu kondisi menang pasif saat hari target terlewati.</li>
+</ul>
+
+<h3>Dipertahankan, Diubah, dan Pembeda</h3>
+<table class="tight">
+<thead><tr><th>Unsur</th><th>Game referensi</th><th>Keputusan SULUR</th><th>Alasan desain</th></tr></thead>
+<tbody>
+<tr><td>Dipertahankan (DNA)</td><td>Pusat api membuka kabut, 100 hari dengan percepatan kasur/mesin, class permanen</td><td>Genset Lv1–Lv8 membuka Dinding Awan (600×600 ke 2.000×2.000 stud), Multiplier Hari ×1–×11, 10 class via Diamond</td><td>Menjaga kepuasan progresi visual dunia yang langsung dikenali penggemar survival 100 hari</td></tr>
+<tr><td>Diubah (Twist)</td><td>Lobi terpisah sebelum main dan malam berjalan di atas timer tetap</td><td>Masuk server langsung spawn di lapangan jatuh (tanpa lobi/menu), dan Class diganti lewat Meja Perlengkapan di base</td><td>Memenuhi aturan main instan Roblox sambil tetap menjaga progresi class permanen</td></tr>
+<tr><td>Pembeda utama</td><td>—</td><td><strong>Malam Tanpa Timer + Akustik Sulur:</strong> malam hanya berakhir jika semua musuh jatah mati, dan setiap suara (genset, palu, tembakan 60–200 stud) mengarahkan serbuan</td><td>Melarang strategi bersembunyi pasif sampai pagi dan mengubah pilihan senjata senyap vs api menjadi keputusan bertahan hidup</td></tr>
+</tbody>
+</table>
+
+<h3>Jarak Klon</h3>
+<table class="tight">
+<thead><tr><th>Sumbu</th><th>Referensi</th><th>SULUR: 100 Hari di Hutan Kelabu</th><th>Berbeda?</th></tr></thead>
+<tbody>
+<tr><td>Latar</td><td>Hutan dongeng gelap ber-monster rusa/serigala</td><td>Taman Nasional Rimba Kelabu pasca-karantina Proyek Akar (klinik desa, kamp penebang, tambang, pos radar, stasiun pompa)</td><td><span class="badge badge-yes">Ya</span></td></tr>
+<tr><td>Aksi utama</td><td>Mengumpulkan bahan siang hari lalu bertahan sampai timer malam habis</td><td>Berburu dan menuntaskan seluruh jatah musuh malam sambil mengelola kebisingan senjata</td><td><span class="badge badge-yes">Ya</span> (aturan inti)</td></tr>
+<tr><td>Tujuan</td><td>Bertahan hidup hingga malam target selesai</td><td>Dua ending bercabang di Hari 100 (Evakuasi Helipad vs batalkan Protokol Api ke Mode Penjaga 101+) plus ending rahasia Simbiosis</td><td><span class="badge badge-yes">Ya</span> (aturan inti)</td></tr>
+<tr><td>Kondisi kalah</td><td>Api padam / semua mati mengakhiri run</td><td>Genset padam memutus lampu, turret, dan bonus Mesin Hari (bisa diperbaiki); semua mati respawn 30 detik di base dan malam berlanjut</td><td><span class="badge badge-yes">Ya</span> (aturan inti)</td></tr>
+<tr><td>Progresi</td><td>Upgrade api + bangun base bebas</td><td>8 langkah objektif terarah: 7 Zona Kunci berkode 3 digit (Inti Daya) + 2 Boss utama berhadiah Senjata Rahasia (posisi acak per seed) + kontrol batas Multiplier</td><td><span class="badge badge-yes">Ya</span> (aturan inti)</td></tr>
+<tr><td>Mekanik khas</td><td>Timer malam pasif &amp; api unggun hangat</td><td>Malam tanpa batas waktu (Sisa Musuh X/Y) + radar suara senjata (60–200 stud) + Infeksi Kabut Spora</td><td><span class="badge badge-yes">Ya</span> (aturan inti)</td></tr>
+<tr><td>Gaya visual</td><td>Siluet hutan rendah dengan lentera oranye hangat</td><td>Rimba pinus kelabu berkabut, sulur parasit hijau-kelabu bercahaya redup, beton karantina, dan Dinding Awan putih</td><td><span class="badge badge-yes">Ya</span></td></tr>
+<tr><td>Monetisasi</td><td>VIP, 2x Diamond, class pack generik</td><td>Perlengkapan bertema Rimba Kelabu (Senter Kabut, Tas Lapangan Ranger, Radioset Pencari Peti, Peti Darurat Penawar)</td><td><span class="badge badge-yes">Ya</span></td></tr>
+</tbody>
+</table>
+<p><strong>Hasil jarak klon:</strong> 8 dari 8 sumbu berbeda, dan 5 di antaranya adalah aturan inti (melampaui batas minimal 4 sumbu dan 2 aturan inti).</p>
+
+<h3>Pembeda</h3>
+<p><strong>Pembeda:</strong> Game survival hutan 100 hari di mana <em>malam tidak pernah berakhir lewat jam — matahari baru terbit setelah kamu membunuh musuh terakhir malam itu, sementara setiap tembakan dan hentakan palu memanggil sulur ke sumber suara</em>.</p>
+<p><strong>Five Fs:</strong> Fresh 4/5 · Felt 5/5 · Fit 5/5 · Feasible 5/5 · Fun 5/5 (Total 24/25).</p>
+<p><strong>Muncul di:</strong> core loop (malam tanpa timer) · judul game · sepuluh detik pertama (genset mati, suara ranting, siaran Radio Sari) · tutorial langkah 1–5 (nyalakan genset lalu bunuh musuh malam pertama agar fajar tiba) · HUD (Sisa Musuh X/Y, indikator radius suara, kompas 5 musuh terakhir) · ikon dan thumbnail rilis · toko (Senter Kabut dan Radioset Pencari Peti) · audio (sirene genset dan gaung tembakan).</p>
+<p><strong>Tutorial mengajarkannya dengan cara:</strong> langkah 1–4 menyuruh pemain menebang kayu, menyalakan Genset Lv1 sebelum senja, lalu menumbangkan gelombang malam pertama sambil melihat hitungan <code>Sisa Musuh</code> turun ke <code>0</code> sebelum fajar benar-benar muncul.</p>
+
+<h3>Default yang Dilarang</h3>
+<ul>
+<li><strong>Lobi / menu pilih class sebelum masuk hutan:</strong> dilarang; pemain langsung turun di lokasi jatuh dan mengganti class lewat Meja Perlengkapan Base.</li>
+<li><strong>Malam berbasis timer 3 menit:</strong> dilarang; malam tanpa timer memaksa pemain menghadapi gelombang sampai habis atau keluar memburu sisa 5 musuh terakhir lewat kompas.</li>
+<li><strong>Hutan gelap tanpa batas fisik jelas:</strong> diganti Dinding Awan putih hidup yang mundur bertahap per level genset dan membangun sel 50×50 stud baru di baliknya.</li>
+<li><strong>Monster zombie tanpa mekanik pemicu:</strong> diganti ekosistem 12 jenis makhluk Sulur dengan animasi muncul khas dan kepekaan terhadap radius suara.</li>
+</ul>
+
+<h3>Ide yang Belum Dipilih</h3>
+<ul>
+<li>Musim gugur daun kelabu yang mengganti warna seluruh hutan setiap 30 hari — disimpan untuk pembaruan konten setelah rilis.</li>
+<li>Peran operator radio yang dimainkan pemain secara bergantian dari menara pemancar — tidak masuk plan karena memisahkan satu pemain dari pertempuran.</li>
+</ul>
+</section>
+
+<section><h2>4. Pemain dan pengalaman</h2>
+<p>Game ini dibangun untuk pemain Roblox lintas perangkat (kontrol sentuh HP sebagai standar ergonomi utama, keyboard-mouse PC untuk bidikan cepat, dan gamepad) dalam sesi singkat 20 menit hingga sesi maraton 2 jam yang bisa disimpan dengan kode seed dan dilanjutkan kembali di server privat berkode.</p>
+<p>Pemain harus merasakan pergeseran ritme yang tegas antara siang dan malam: siang terasa sibuk dan penuh pertimbangan waktu sebelum sirene senja berbunyi, sedangkan malam memicu kewaspadaan akustik — satu tembakan shotgun menyelamatkan nyawa sekaligus menarik gerombolan dari jarak 150 stud, dan 5 musuh terakhir selalu memaksa pemain keluar dari balik pagar untuk menuntaskan malam.</p>
+
+<h3>Satu pemain cukup</h3>
+<p>Server yang dimasuki 1 pemain langsung memulai Run di Hari 1 pada lapangan base 200×200 stud tanpa lobi, tanpa tombol "Ready", dan tanpa menunggu pemain kedua. Rumus jumlah musuh malam memakai variabel pemain aktif secara langsung: untuk 1 pemain pada Hari 1, jatah malam hanya <strong>8 musuh T1</strong>, sehingga solo tetap imbang. Rekan baru (hingga 12 orang) bisa bergabung kapan saja dan langsung spawn di base dengan jatah malam gelombang berikutnya menyesuaikan jumlah pemain aktif secara dinamis.</p>
+</section>
+
+<section><h2>5. Sepuluh detik pertama</h2>
+<table class="tight">
+<thead><tr><th>Detik</th><th>Yang terjadi di layar dan dunia</th></tr></thead>
+<tbody>
+<tr><td>0–2</td><td>Kamera langsung aktif di tubuh karakter R15 di lapangan kosong 200×200 stud bekas jatuhnya helikopter. Tidak ada layar judul, lobi, atau tombol Play yang menghalangi kendali.</td></tr>
+<tr><td>2–4</td><td>Di depan pemain tampak rongsokan ekor helikopter berasap, <strong>Genset Lv1 rusak</strong> berjarak 10 stud, dan <strong>Meja Kerja</strong> di sebelahnya. Radio Sari berbunyi singkat: <em>"Sinyal darurat masuk! Nyalakan genset sebelum gelap."</em></td></tr>
+<tr><td>4–7</td><td>Untuk pemain baru, sorotan panah kuning menandai pohon pinus (8 stud di kanan) dan 2 kotak kayu awal berisi 3 Bensin serta 2 Kabel di sebelah rongsokan helikopter.</td></tr>
+<tr><td>7–10</td><td>Pemain langsung bergerak (WASD / joystick sentuh), memungut kotak atau menebang kayu pertama untuk mengisi bahan Genset Lv1 sambil mendengar gemerisik sulur di balik Dinding Awan putih berjarak 300 stud dari pusat.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section><h2>6. Alur permainan</h2>
+<p>Satu putaran penuh harian terdiri dari 4 fase berurutan, dengan rata-rata durasi <strong>9–12 menit per siklus</strong> pada Multiplier ×1. Seluruh kampanye berjalan dari Hari 1 hingga Hari 100 (10–100 siklus tergantung Multiplier Hari) menuju Ending A atau Ending B, dan dapat berlanjut ke Mode Penjaga (Hari 101+).</p>
+
+<div class="diagram">
+<svg viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram alur harian SULUR">
+<rect width="820" height="170" fill="#14180f"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#f0c060"/></marker></defs>
+<g font-family="Inter,Segoe UI,sans-serif" font-size="12" fill="#ece8f0">
+<rect x="20" y="34" width="165" height="96" rx="10" fill="#1e2418" stroke="#f0c06066"/>
+<text x="34" y="58" font-weight="700" fill="#f0c060">1 · FAJAR (30 dtk)</text>
+<text x="34" y="78" fill="#c6c1ce">Hari +Multiplier (×1–11)</text>
+<text x="34" y="96" fill="#c6c1ce">Roll Bloodmoon 10%</text>
+<text x="34" y="114" fill="#c6c1ce">Jatuhan Logistik tiap 5 mlm</text>
+
+<line x1="185" y1="82" x2="215" y2="82" stroke="#f0c060" stroke-width="2" marker-end="url(#arr)"/>
+
+<rect x="220" y="34" width="180" height="96" rx="10" fill="#1e2418" stroke="#9ee6a855"/>
+<text x="234" y="58" font-weight="700" fill="#9ee6a8">2 · SIANG (6 mnt)</text>
+<text x="234" y="78" fill="#c6c1ce">Jelajah Zona &amp; Brankas</text>
+<text x="234" y="96" fill="#c6c1ce">Naikkan Genset Lv1–8</text>
+<text x="234" y="114" fill="#c6c1ce">Tidur di kasur lewati siang</text>
+
+<line x1="400" y1="82" x2="430" y2="82" stroke="#f0c060" stroke-width="2" marker-end="url(#arr)"/>
+
+<rect x="435" y="34" width="165" height="96" rx="10" fill="#1e2418" stroke="#f0a0b066"/>
+<text x="449" y="58" font-weight="700" fill="#f0a0b0">3 · SENJA (30 dtk)</text>
+<text x="449" y="78" fill="#c6c1ce">Sirene genset berbunyi</text>
+<text x="449" y="96" fill="#c6c1ce">Pasang pagar &amp; turret</text>
+<text x="449" y="114" fill="#c6c1ce">Kunci batas Multiplier</text>
+
+<line x1="600" y1="82" x2="630" y2="82" stroke="#f0c060" stroke-width="2" marker-end="url(#arr)"/>
+
+<rect x="635" y="34" width="165" height="96" rx="10" fill="#25191d" stroke="#ff7a8a88"/>
+<text x="649" y="58" font-weight="700" fill="#ff8f9e">4 · MALAM (∞)</text>
+<text x="649" y="78" fill="#c6c1ce">Bunuh semua jatah musuh</text>
+<text x="649" y="96" fill="#c6c1ce">Suara panggil gelombang</text>
+<text x="649" y="114" fill="#c6c1ce">Sisa ≤5 ditandai kompas</text>
+</g>
+</svg>
+</div>
+
+<table class="tight">
+<thead><tr><th>Fase</th><th>Durasi</th><th>Aksi utama pemain</th><th>Syarat fase berakhir</th></tr></thead>
+<tbody>
+<tr><td>Fajar</td><td>30 detik (transisi)</td><td>Panen drop Sisa Malam di sekitar base, perbaiki pagar, isi bensin genset, cek siaran Radio Sari dan peringatan Bloodmoon</td><td>Transisi cahaya matahari penuh masuk ke Siang</td></tr>
+<tr><td>Siang</td><td>6 menit</td><td>Jelajah biome, tebang/tambang bahan, bakar Sarang Sulur, buka Brankas Zona (kode 3 digit), lawan Boss, crafting, atau tidur bersama di kasur</td><td>Waktu 6 menit habis atau seluruh pemain aktif tidur di kasur</td></tr>
+<tr><td>Senja</td><td>30 detik</td><td>Sirene genset berbunyi, pemain kembali ke Zona Aman, siapkan turret dan jebakan, atur batas Multiplier (×1–×11) via suara mayoritas di Terminal Base</td><td>Penghitung 30 detik habis dan Kabut Spora aktif</td></tr>
+<tr><td>Malam</td><td>Tanpa batas waktu (3–6 menit rata-rata)</td><td>Bertahan hidup sambil memburu seluruh jatah musuh malam per gelombang, menjaga HP genset, dan memantau Lapar, Haus, Suhu, serta Infeksi</td><td>Musuh terakhir dari jatah malam itu mati</td></tr>
+<tr><td>Hari 100</td><td>Malam Terakhir + Fajar Keputusan</td><td>Tahan landasan Helipad (Ending A) atau masukkan Kode Pembatalan Protokol Api di Terminal Base (Ending B)</td><td>Pemain naik helikopter atau memilih menetap ke Mode Penjaga</td></tr>
+</tbody>
+</table>
+</section>
+
+<section><h2>7. Mekanik inti</h2>
+
+<h3>7.1 Mekanik Aksi Utama</h3>
+<table class="tight">
+<thead><tr><th>Aksi</th><th>Input</th><th>Aturan</th><th>Hasil</th><th>Gagal</th></tr></thead>
+<tbody>
+<tr><td>Gerak dan Sprint</td><td>WASD / stik kiri / joystick sentuh + Shift / tombol Lari</td><td>Kecepatan jalan 16 stud/detik, sprint 24 stud/detik mengonsumsi 12 Stamina/detik (maks 100 Stamina, pulih 15/detik saat jalan)</td><td>Pemain berpindah cepat menghindar dari Pelari atau Serigala</td><td>Stamina habis (0): kecepatan turun ke 16 stud/detik selama 2 detik hingga stamina ≥ 20</td></tr>
+<tr><td>Tebang, Tambang, dan Bongkar</td><td>Klik kiri / tombol Aksi sambil pegang kapak atau beliung</td><td>Setiap ayunan butuh 0,6 detik dan memancarkan suara 35 stud; item temuan bisa dibongkar di Meja Kerja jadi 50% bahan dasar</td><td>Kayu, Batu, Besi, atau Kristal Sulur masuk ke tas</td><td>Tas penuh (20 slot dasar): barang jatuh di tanah 120 detik</td></tr>
+<tr><td>Serang Melee dan Tembak Hitscan</td><td>Klik kiri / tombol Tembak, klik kanan / tombol Bidik</td><td>Senjata api memakai hitscan raycast diverifikasi server (shotgun 6 raycast) dan memancarkan radius Suara 60–200 stud; busur dan crossbow senyap (15 stud)</td><td>Damage masuk ke hitbox musuh, musuh dalam radius suara bergerak ke titik tembakan</td><td>Amunisi habis atau daya tahan 0: senjata macet hingga diperbaiki di Bengkel</td></tr>
+<tr><td>Bangun Base dan Isi Genset</td><td>E / Tap pada Meja Kerja, slot bangunan, atau Genset</td><td>Bangunan ditempatkan di grid 4 stud dalam radius base; palu bangunan memancarkan suara 40 stud; Genset menyala memberi Zona Aman (radius 35–80 stud)</td><td>Pagar, tembok, menara jaga, turret, dan lampu aktif menyokong pertahanan</td><td>HP genset 0: lampu, turret, dan Mesin Hari padam hingga diperbaiki (bukan game over)</td></tr>
+<tr><td>Buka Brankas dan Ambil Diamond</td><td>E / Tap pada peti, masukkan 3 digit kode pada Brankas Zona</td><td>Setiap chest 1× per pemain dengan isi pribadi; Chest Diamond menjatuhkan 3 diamond fisik di klien pemilik yang harus diklik 1/1</td><td>Loot masuk ke inventori pribadi; item misi (1 per Run) masuk ke pembuka pertama</td><td>Salah kode 3×: alarm berbunyi 3 detik tanpa mengunci brankas</td></tr>
+</tbody>
+</table>
+<p class="lamp">Semua aksi di atas dirancang agar memicu pilihan antara kecepatan dan kebisingan: menembak atau membangun di malam hari mempercepat datangnya gerombolan ke titik suara.</p>
+
+<h3>7.2 Statistik Bertahan Hidup dan Kematian</h3>
+<ul>
+<li><strong>Lima meter tubuh:</strong> Lapar (turun 1,2/menit), Haus (turun 1,5/menit), Stamina (0–100), Suhu (turun di luar api unggun/Zona Aman pada malam hari), dan <strong>Infeksi</strong> (naik 4/detik saat berada di Kabut Spora di luar Zona Aman pada malam hari).</li>
+<li><strong>Efek Infeksi penuh (100%):</strong> pemain melihat halusinasi musuh palsu selama 8 detik lalu kehilangan 3 HP/detik. Sembuh instan memakai Penawar Spora atau skill pasif/aktif Botanis.</li>
+<li><strong>Kematian dan Revive:</strong> pemain yang tumbang menjatuhkan barang inventori ke <strong>Kantong Jenazah</strong> selama 300 detik dan respawn di base setelah 30 detik. Rekan satu tim bisa melakukan revive di tempat selama 4 detik (2 detik untuk class Medis).</li>
+<li><strong>Semua pemain mati bersamaan:</strong> tidak ada hukuman reset Run; semua pemain respawn di base setelah 30 detik dan malam berlanjut dengan sisa jatah musuh yang sama.</li>
+</ul>
+
+<h3>7.3 Base, Genset, dan Progresi Peta (Lv1–Lv8)</h3>
+<p>Base awal adalah lapangan kosong 200×200 stud di titik (0, 0) dengan Meja Kerja dan Genset Lv1 rusak di tengah, tanpa tembok awal. Genset yang menyala menenagai lampu base, Pagar Listrik, Turret Otomatis, Mesin Hari, dan menahan Kabut Spora lewat Zona Aman (mulai r35 stud sampai r80 stud yang muat utuh di dalam area base). Musuh menyerang genset saat malam jika tidak ada pemain di dekatnya.</p>
+<table class="tight">
+<thead><tr><th>Lv</th><th>Luas peta terbuka</th><th>Syarat naik level</th><th>Fitur dan stasiun baru</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>600×600 stud</td><td>Awal: 3 Bensin, 2 Kabel</td><td>Lampu base, Meja Kerja, Zona Aman r35 stud</td></tr>
+<tr><td>2</td><td>800×800 stud</td><td>Inti Daya Zona 1, 20 Besi, 10 Kabel</td><td>Bengkel, Pagar Listrik</td></tr>
+<tr><td>3</td><td>1.000×1.000 stud</td><td>Inti Daya Zona 2, 40 Besi, 20 Bensin</td><td>Turret Otomatis, Kasur Jerami (+1 Hari)</td></tr>
+<tr><td>4</td><td>1.200×1.200 stud</td><td>Inti Daya Zona 3, 15 Elektronik</td><td>Pandai Besi, Lab Amunisi, Mesin Hari Mk1 (+1 Hari)</td></tr>
+<tr><td>5</td><td>1.400×1.400 stud</td><td>Inti Daya Zona 4, 30 Elektronik, 30 Bensin</td><td>Radar minimap musuh, Kasur Nyaman (+2 Hari), Mesin Hari Mk2 (+2 Hari)</td></tr>
+<tr><td>6</td><td>1.600×1.600 stud</td><td>Inti Daya Zona 5, 60 Besi, 20 Elektronik</td><td>Lampu Sorot, Menara Jaga, Mesin Hari Mk3 (+3 Hari)</td></tr>
+<tr><td>7</td><td>1.800×1.800 stud</td><td>Inti Daya Zona 6, 40 Elektronik, 50 Bensin</td><td>Pembersih Kabut (Zona Aman r80 stud), Mesin Hari Mk4 (+4 Hari)</td></tr>
+<tr><td>8</td><td>2.000×2.000 stud</td><td>Inti Daya Zona 7, 80 Besi, 60 Elektronik</td><td>Izin bangun Mercusuar Sinyal dan membuka ring terluar ke Boss 1 &amp; Boss 2</td></tr>
+</tbody>
+</table>
+<p><strong>Momen naik level:</strong> layar bergetar 1,2 detik, genset meraung, notifikasi "Sektor Terbuka", dan Dinding Awan putih mundur lewat tween sementara sel 50×50 stud baru dibangun di baliknya.</p>
+
+<h3>7.4 Malam Tanpa Batas Waktu dan Multiplier Hari (×1 sampai ×11)</h3>
+<p>Malam tidak memiliki penghitung waktu mundur; matahari baru terbit saat musuh terakhir jatah malam itu mati. HUD menampilkan <code>Sisa Musuh X/Y</code> dan nomor gelombang. Saat tersisa 5 musuh atau kurang, penanda kompas menyala pada posisi mereka; musuh yang tersangkut lebih dari 20 detik dipindah server ke titik spawn dekat base.</p>
+<p>Setiap fajar, angka Hari naik sesuai total <strong>Multiplier Hari</strong> (maksimal <strong>×11</strong>):</p>
+<table class="tight">
+<thead><tr><th>Sumber Multiplier</th><th>Maks</th><th>Syarat aktif per malam</th></tr></thead>
+<tbody>
+<tr><td>Dasar</td><td>+1</td><td>Aktif otomatis setiap malam yang berhasil dibersihkan</td></tr>
+<tr><td>Objektif Harian</td><td>+4</td><td>4 tugas acak tiap pagi (2 siang, 2 malam; masing-masing +1), misal bakar 1 Sarang Sulur, kumpulkan 30 Kayu, jaga HP genset di atas 50%, tanpa kematian pemain</td></tr>
+<tr><td>Kasur</td><td>+2</td><td>Kasur Jerami +1 (Lv3) atau Kasur Nyaman +2 (Lv5); seluruh pemain aktif tidur saat siang masih tersisa lalu siang langsung berakhir</td></tr>
+<tr><td>Mesin Hari (Mk1–Mk4)</td><td>+4</td><td>Dibuka genset Lv4–Lv7 (+1 per tingkat), dirakit dari Besi dan Elektronik; butuh listrik genset dan bensin per malam (5 / 10 / 15 / 20 Bensin)</td></tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Batas Multiplier oleh pemain:</strong> sebelum senja, pemain bisa memasang batas atas ×1 sampai ×11 di Terminal Base lewat suara mayoritas (solo langsung berlaku) agar tidak terpaksa melompat terlalu cepat.</li>
+<li><strong>Risiko lompatan Hari:</strong> rumus musuh malam berikutnya membaca angka Hari saat senja, sedangkan siaran Radio Sari dan peristiwa cerita yang terlewati dipicu berurutan saat fajar berikutnya.</li>
+<li><strong>Durasi total:</strong> mencapai Hari 100 butuh 10 malam (jika rata-rata ×10–×11) hingga 100 malam (jika ×1).</li>
+<li><strong>Aturan Hari 100+:</strong> Malam Terakhir dipicu pada malam pertama saat Hari mencapai ≥ 100. Bloodmoon dilempar 1× per fajar, bukan per Hari yang dilompati.</li>
+</ul>
+
+<h3>7.5 Dunia Random Seed dan Lima Biome</h3>
+<p>Server membangkitkan satu angka seed (acak atau diketik pemain, misal <code>48213</code>) lalu menyusun <strong>Blueprint Data 2.000×2.000 stud</strong> (ketinggian, kelembapan, gradien infeksi, jaringan jalan, lokasi acak 5 biome, 7 Zona Kunci, 2 Boss, Helipad, dan kandidat Titik Jatuhan Logistik — tidak ada posisi tetap di luar Base Awal 200×200). Dunia dibagi ke sel 50×50 stud yang baru dibangun ketika sektor terbuka dan didekati pemain. Validator otomatis mengacak ulang seed jika ada Zona Kunci, Boss, Helipad, atau Titik Jatuhan Logistik yang terputus jalurnya atau kekurangan kuota bahan (minimal 1 sumber makanan, 1 besi, 1 pos senjata per level, plus 1 node Kristal Sulur mulai Lv5).</p>
+<table class="tight">
+<thead><tr><th>Biome</th><th>Zona yang muncul</th><th>Aturan penempatan</th></tr></thead>
+<tbody>
+<tr><td>Hutan Pinus Padat</td><td>Pos Ranger, Perkemahan, Kamp Penebang, Pondok Pemburu</td><td>Sektor awal–menengah, tajuk pohon rapat untuk Penyergap Pohon</td></tr>
+<tr><td>Dataran dan Lembah</td><td>Desa (rumah, ladang, lumbung), Kota Kecil Tua, Klinik Desa</td><td>Kemiringan datar (&lt;12°), terhubung jalan raya utama</td></tr>
+<tr><td>Pegunungan dan Tebing</td><td>Tambang Gunung, Pos Radar, Gua, jalan serpentin</td><td>Elevasi tinggi mulai sektor Lv5, kaya node Besi dan Kristal Sulur</td></tr>
+<tr><td>Rawa dan Danau</td><td>Dermaga, Rumah Panggung, Stasiun Pompa</td><td>Area lembap dekat air, membatasi Titik Jatuhan Logistik</td></tr>
+<tr><td>Kawasan Infeksi (ring luar)</td><td>Lab Verdant, Pos Karantina, Fasilitas Akar, Sarang Sulur</td><td>Terbuka penuh di Lv8; sumber Kabut Spora dan 2 Boss utama</td></tr>
+</tbody>
+</table>
+<p>Ukuran zona acak: Kecil 100×100, Sedang 200×200, Besar 300×300 stud. Tersedia juga opsi <strong>Mode Ribuan / Ekspedisi</strong> (2.500–4.000 stud) untuk Run eksplorasi ekstra luas.</p>
+
+<h3>7.6 Crafting, Senjata, Amunisi, dan Senjata Rahasia</h3>
+<p>Empat stasiun crafting: <strong>Meja Kerja</strong> (awal), <strong>Bengkel</strong> (Lv2), <strong>Pandai Besi</strong> (Lv4), dan <strong>Lab Amunisi</strong> (Lv4). Bahan baku terdiri dari 18 jenis: Kayu, Batu, Serat, Kain, Besi, Kabel, Elektronik, Bensin, Arang, Belerang, Kalium Nitrat, Selongsong, Getah Sulur, Daging, Air, Tanaman Obat, <strong>Kristal Sulur</strong> (Tambang/Gua/Fasilitas Akar, Brankas Zona 5 isi 5, drop Elit T5 15%, Kotak Militer), dan <strong>Darah Bulan</strong> (eksklusif Bloodmoon).</p>
+
+<h4>Peralatan, Perangkap, dan Senjata Dasar</h4>
+<table class="tight">
+<thead><tr><th>Item</th><th>Bahan</th><th>Stasiun</th><th>Catatan</th></tr></thead>
+<tbody>
+<tr><td>Kapak Batu</td><td>3 Kayu, 2 Batu, 1 Serat</td><td>Meja Kerja</td><td>Alat tebang dan melee awal</td></tr>
+<tr><td>Busur dan 5 Panah</td><td>4 Kayu, 3 Serat, 2 Batu</td><td>Meja Kerja</td><td>Serangan senyap jarak jauh (suara 15 stud)</td></tr>
+<tr><td>Molotov</td><td>1 Botol, 1 Bensin, 1 Kain</td><td>Meja Kerja</td><td>Membakar Sarang Sulur; padam saat hujan</td></tr>
+<tr><td>Penawar Spora</td><td>2 Tanaman Obat, 1 Air Bersih</td><td>Meja Kerja</td><td>Mengembalikan meter Infeksi ke 0%</td></tr>
+<tr><td>Parang Besi</td><td>3 Besi, 1 Kayu</td><td>Bengkel</td><td>Melee cepat jarak dekat (tersedia juga Palu Godam dan Katana)</td></tr>
+<tr><td>Crossbow dan 5 Baut</td><td>5 Besi, 3 Kayu, 2 Serat</td><td>Bengkel</td><td>Damage tembus tinggi tanpa memancing gerombolan</td></tr>
+<tr><td>Perangkap Beruang</td><td>4 Besi, 2 Serat</td><td>Bengkel</td><td>Menahan musuh T1–T3 selama 4 detik (tersedia juga Paku Kayu dan Ranjau)</td></tr>
+<tr><td>Turret Otomatis</td><td>10 Besi, 5 Kabel, 1 Motor</td><td>Bengkel</td><td>Syarat genset Lv3 dan listrik menyala; menembak musuh radius 45 stud</td></tr>
+</tbody>
+</table>
+
+<h4>Sembilan Senjata Api (Pandai Besi dan Blueprint Brankas)</h4>
+<p>Setiap Brankas Zona memberi 1 senjata acak dari daftar zona terkait agar tiap Run punya senjata andalan berbeda. Kolom Suara menentukan radius pemicu gerombolan: Sedang = 60 stud, Keras = 100 stud, Sangat keras = 150 stud.</p>
+<table class="tight">
+<thead><tr><th>Senjata</th><th>Amunisi</th><th>Magasin</th><th>Suara</th><th>Resep Pandai Besi</th><th>Muncul dari</th><th>Ciri tempur</th></tr></thead>
+<tbody>
+<tr><td>Pistol</td><td>Peluru Pistol</td><td>12</td><td>Sedang (60)</td><td>6 Besi, 2 Elektronik</td><td>Zona 1–2</td><td>Andalan awal, stabil, damage ringan</td></tr>
+<tr><td>Shotgun Pump</td><td>Peluru Shotgun</td><td>6</td><td>Keras (100)</td><td>8 Besi, 3 Kayu, 2 Elektronik</td><td>Zona 2–3</td><td>6 pelet per tembakan, kuat jarak dekat, reload per butir</td></tr>
+<tr><td>SMG Kompak</td><td>Peluru Pistol</td><td>30</td><td>Sedang (60)</td><td>10 Besi, 4 Elektronik</td><td>Zona 3–4</td><td>Tembak cepat, recoil rendah untuk membersihkan kroco</td></tr>
+<tr><td>Senapan Buru</td><td>Peluru 7,62</td><td>5</td><td>Keras (100)</td><td>8 Besi, 4 Kayu, 3 Elektronik</td><td>Zona 3–4, Pondok Pemburu</td><td>Bolt-action, satu tembakan akurat jarak jauh</td></tr>
+<tr><td>M4 Karabin</td><td>Peluru 5,56</td><td>30</td><td>Keras (100)</td><td>14 Besi, 6 Elektronik</td><td>Zona 5–6</td><td>Serbaguna semi dan otomatis, recoil terkendali</td></tr>
+<tr><td>AK-47</td><td>Peluru 7,62</td><td>30</td><td>Sangat keras (150)</td><td>12 Besi, 4 Elektronik, 2 Kayu</td><td>Zona 5–6</td><td>Damage tinggi per peluru, recoil besar, daya tahan paling awet</td></tr>
+<tr><td>Shotgun Otomatis</td><td>Peluru Shotgun</td><td>12</td><td>Sangat keras (150)</td><td>16 Besi, 8 Elektronik</td><td>Zona 6–7</td><td>Semi-otomatis penghancur kerumunan jarak dekat</td></tr>
+<tr><td>Senapan Runduk</td><td>Kaliber Berat</td><td>5</td><td>Sangat keras (150)</td><td>16 Besi, 8 Elektronik, 1 Kristal Sulur</td><td>Zona 6–7</td><td>Menembus 2 musuh, bonus headshot ×2,5</td></tr>
+<tr><td>Senapan Mesin (LMG)</td><td>Peluru 7,62</td><td>60</td><td>Sangat keras (150)</td><td>24 Besi, 10 Elektronik</td><td>Zona 7, Boss 1</td><td>Rentetan panjang, laras memanas, kecepatan jalan turun 30% saat menembak</td></tr>
+</tbody>
+</table>
+
+<h4>Amunisi dan Peluru Khusus (Lab Amunisi)</h4>
+<table class="tight">
+<thead><tr><th>Item</th><th>Bahan</th><th>Stasiun / Efek</th></tr></thead>
+<tbody>
+<tr><td>Mesiu (×10)</td><td>2 Arang, 1 Belerang, 1 Kalium Nitrat</td><td>Lab Amunisi</td></tr>
+<tr><td>Peluru Pistol (×12)</td><td>1 Mesiu, 12 Selongsong, 1 Besi</td><td>Lab Amunisi (Pistol dan SMG)</td></tr>
+<tr><td>Peluru Shotgun (×6)</td><td>2 Mesiu, 6 Selongsong, 1 Kain</td><td>Lab Amunisi (kedua shotgun)</td></tr>
+<tr><td>Peluru 5,56 (×15)</td><td>2 Mesiu, 15 Selongsong, 2 Besi</td><td>Lab Amunisi (M4)</td></tr>
+<tr><td>Peluru 7,62 (×15)</td><td>3 Mesiu, 15 Selongsong, 3 Besi</td><td>Lab Amunisi (AK-47, Senapan Buru, LMG)</td></tr>
+<tr><td>Peluru Kaliber Berat (×5)</td><td>3 Mesiu, 5 Selongsong, 4 Besi</td><td>Lab Amunisi (Senapan Runduk)</td></tr>
+<tr><td>Baut Crossbow (×5)</td><td>2 Besi, 2 Kayu, 1 Serat</td><td>Bengkel</td></tr>
+<tr><td>Peluru Api (ubah ×10 peluru)</td><td>+ 2 Belerang, 1 Bensin</td><td>Membakar target 5 detik (padam saat hujan)</td></tr>
+<tr><td>Peluru Tembus (ubah ×10 peluru)</td><td>+ 2 Besi, 1 Elektronik</td><td>Menembus 2 musuh, memotong kekebalan depan Bongkah</td></tr>
+<tr><td>Peluru Darah Bulan (ubah ×10 peluru)</td><td>+ 1 Darah Bulan</td><td>Damage +50%, efektif melawan Elit T5 dan Boss</td></tr>
+</tbody>
+</table>
+
+<h4>Dua Senjata Rahasia (Tidak Muncul di Menu Objektif atau Daftar Blueprint Awal)</h4>
+<table class="tight">
+<thead><tr><th>Senjata Rahasia</th><th>Sumber dan Isi Peti (Kill Pertama)</th><th>Aturan Pakai</th><th>Amunisi Khusus (Lab Amunisi, listrik nyala)</th></tr></thead>
+<tbody>
+<tr><td><strong>RPG Pemusnah</strong> (Boss 1)</td><td>Pasti jatuh saat Boss 1 tumbang pertama kali. Pembuka pertama: 1 RPG + 2 Roket HE + 3 Kristal Sulur. Semua pembuka: blueprint 3 jenis Roket. Maks 1 per Run, jatuh di Kantong Jenazah bila pemilik mati</td><td>1 roket/magasin, reload 3,5 detik, maks bawa 6 Roket, tanpa daya tahan, suara 200 stud, ledakan tidak merusak pemain atau struktur base (hanya mendorong)</td><td><strong>Roket HE:</strong> 8 Besi, 4 Elektronik, 3 Mesiu, 2 Bensin, 1 Kristal Sulur (radius 10 stud). <strong>Roket Api:</strong> 6 Besi, 3 Elektronik, 2 Mesiu, 6 Bensin, 1 Kristal Sulur (kubangan api 8 detik, bakar Sarang Sulur 1 tembakan). <strong>Roket Darah Bulan:</strong> 10 Besi, 5 Elektronik, 3 Mesiu, 2 Kristal Sulur, 1 Darah Bulan (radius 14 stud, 2× damage HE). Waktu rakit 20 detik/roket</td></tr>
+<tr><td><strong>Laser Pemangkas</strong> (Boss 2)</td><td>Pasti jatuh saat Boss 2 tumbang pertama kali. Pembuka pertama: 1 Laser + 3 Sel Daya. Semua pembuka: blueprint Sel Daya. Maks 1 per Run, jatuh di Kantong Jenazah bila pemilik mati</td><td>Sinar lurus menembus hingga 8 musuh per 0,1 detik, tanpa peluru/daya tahan, meter Energi habis dalam 8 detik tembak terus. Isi ulang instan via Sel Daya atau berdiri di Zona Aman genset menyala (5 detik). Damage ×2 ke Sarang Sulur, suara 60 stud, aman bagi base</td><td><strong>Sel Daya (×3):</strong> 3 Elektronik, 3 Kabel, 1 Bensin</td></tr>
+</tbody>
+</table>
+
+<h3>7.7 Musuh, Formula Spawn, dan Bloodmoon</h3>
+<p><strong>Rumus jatah musuh malam:</strong> <code>⌈ 8 × (1 + 0,10 × (Hari − 1)) × (1 + 0,25 × (Pemain aktif − 1)) ⌉</code>, dikali 2 saat Bloodmoon. Contoh: Hari 1 solo = 8; Hari 50 solo = 48; Hari 100 solo = 88 (176 saat Bloodmoon); Hari 100 dengan 8 pemain = 240 (480 saat Bloodmoon).</p>
+<p><strong>Batas aktif:</strong> maksimal <strong>100 musuh hidup bersamaan</strong> di server (termasuk Bloodmoon) agar FPS terjaga; sisa jatah malam mengantre dalam gelombang berikutnya. Statistik musuh naik +1% HP dan +0,5% damage per Hari. Musuh spawn di luar jarak pandang (60–120 stud dari base atau pemain) dengan animasi kebal 1–2,5 detik (maks 5 animasi berat bersamaan; sisanya fade-in).</p>
+<table class="tight">
+<thead><tr><th>Rentang Hari</th><th>Kroco (T1)</th><th>Menengah (T2)</th><th>Berat (T3–T4)</th><th>Elit (T5)</th></tr></thead>
+<tbody>
+<tr><td>Hari 1–10</td><td>100%</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>Hari 11–25</td><td>70%</td><td>30%</td><td>—</td><td>—</td></tr>
+<tr><td>Hari 26–50</td><td>40%</td><td>30%</td><td>30%</td><td>—</td></tr>
+<tr><td>Hari 51–75</td><td>20%</td><td>30%</td><td>40%</td><td>10%</td></tr>
+<tr><td>Hari 76–100</td><td>10%</td><td>25%</td><td>45%</td><td>20%</td></tr>
+</tbody>
+</table>
+<p><strong>Bloodmoon (peluang 10% per fajar):</strong> diundi sekali tiap fajar (aman 0% di Hari 1–3 sebagai rekomendasi pemula, atau aktif normal setelahnya). Jika kena, langit memerah, kicau burung berhenti, Radio Sari memperingatkan, dan HUD menampilkan hitung mundur. Malam Bloodmoon menggandakan total jatah musuh, menaikkan komposisi 1 tier, memunculkan 1 Elit Merah per 20 musuh (disambar petir merah), menggandakan drop langka, dan menjatuhkan <strong>Darah Bulan</strong>. Peluang tetap 10% di Hari 100 (Malam Terakhir).</p>
+
+<table class="tight">
+<thead><tr><th>Tier</th><th>Nama Musuh</th><th>Mulai Hari</th><th>Ciri Tempur</th><th>Animasi Muncul (1–2,5 detik)</th></tr></thead>
+<tbody>
+<tr><td>T1</td><td>Terinfeksi Pejalan</td><td>1</td><td>Lambat, banyak, melee</td><td>Merangkak keluar dari tanah, tangan muncul lebih dulu</td></tr>
+<tr><td>T1</td><td>Gagak Spora</td><td>1</td><td>Kecil, terbang, menyerbu berkelompok</td><td>Kepompong sulur di pohon meletus, gagak berhamburan</td></tr>
+<tr><td>T2</td><td>Pelari</td><td>11</td><td>Cepat, rapuh, mengejar pemain langsung</td><td>Melompat dari balik pohon sambil berguling</td></tr>
+<tr><td>T2</td><td>Serigala Terinfeksi</td><td>14</td><td>Berkelompok, mengepung dari sisi berlawanan</td><td>Menerobos keluar dari semak sambil melolong</td></tr>
+<tr><td>T3</td><td>Peludah Asam</td><td>26</td><td>Jarak jauh, merusak pagar kayu/listrik</td><td>Naik dari kubangan lendir hijau yang menggelegak</td></tr>
+<tr><td>T3</td><td>Penyergap Pohon</td><td>28</td><td>Bersembunyi di tajuk, menerjang saat pemain lewat</td><td>Menjatuhkan diri dari tajuk pohon</td></tr>
+<tr><td>T3</td><td>Pelolong</td><td>30</td><td>Menjerit memanggil gerombolan tambahan</td><td>Tanah retak, berdiri menjerit disertai getar layar singkat</td></tr>
+<tr><td>T4</td><td>Gembung</td><td>35</td><td>Meledak saat mati menjadi awan Kabut Spora 6 detik</td><td>Menggembung dari akar hingga membesar seperti balon</td></tr>
+<tr><td>T4</td><td>Bongkah</td><td>40</td><td>Tank berat, kebal serangan depan (kecuali Peluru Tembus/ledakan), merobohkan tembok</td><td>Merobek tanah dan mendobrak keluar sambil mengepulkan debu</td></tr>
+<tr><td>T4</td><td>Pemburu Kabut</td><td>50</td><td>Siluet nyaris tembus pandang, mengincar pemain yang terpisah jauh</td><td>Mewujud pelan dari kabut hingga siluet mengeras</td></tr>
+<tr><td>T5</td><td>Ahli Sulur</td><td>55</td><td>Memanggil kroco dan menumbuhkan sulur penghalang</td><td>Berputar di pusaran sulur yang menyusut ke tubuhnya</td></tr>
+<tr><td>T5</td><td>Berserker</td><td>60</td><td>Cepat, mengamuk +40% kecepatan saat HP di bawah 40%</td><td>Memecah kepompong sulur sambil meraung</td></tr>
+<tr><td>Elit</td><td>Elit Merah (Bloodmoon)</td><td>Bloodmoon</td><td>HP ×2,5, menjatuhkan Darah Bulan dan bahan langka ×2</td><td>Disambar petir merah dari langit</td></tr>
+</tbody>
+</table>
+
+<h3>7.8 Zona Kunci, Dua Boss, Peti, dan Jatuhan Logistik</h3>
+<p>Membakar <strong>Sarang Sulur</strong> di siang hari menurunkan spawn malam di sektor terkait. Setiap sektor Lv1–Lv7 menyimpan 1 Zona Kunci berisi gerombolan siang, 1 Sarang Sulur Besar yang wajib dibakar sebelum brankas terbuka, 1 Brankas Zona (kode 3 digit), dan 1 Chest Diamond.</p>
+<table class="tight">
+<thead><tr><th>#</th><th>Zona Kunci</th><th>Biome</th><th>Petunjuk kode 3 digit dan cerita</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Kamp Penebang</td><td>Hutan Pinus</td><td>Kode di papan jadwal tebang; rekaman penebang pertama yang terinfeksi</td></tr>
+<tr><td>2</td><td>Lembah Berkabut</td><td>Dataran / Lembah</td><td>Kode di jurnal ranger yang mengejar kawanan serigala</td></tr>
+<tr><td>3</td><td>Rawa</td><td>Rawa dan Danau</td><td>Kode di peta penelitian jamur milik ahli botani</td></tr>
+<tr><td>4</td><td>Klinik Desa</td><td>Dataran / Lembah</td><td>Kode di rekam medis Dr. Halim, awal mula serum Proyek Akar</td></tr>
+<tr><td>5</td><td>Tambang Gunung</td><td>Pegunungan</td><td>Kode di buku catatan mandor saat Kristal Sulur mulai tumbuh</td></tr>
+<tr><td>6</td><td>Gua</td><td>Pegunungan</td><td>Kode di dinding gua, jejak tim peneliti Verdant terakhir</td></tr>
+<tr><td>7</td><td>Danau Dalam</td><td>Rawa dan Danau</td><td>Kode di log Stasiun Pompa, bukti kebocoran kabut spora</td></tr>
+</tbody>
+</table>
+
+<h4>Dua Boss (Ring Terluar, Terbuka di Genset Lv8)</h4>
+<table class="tight">
+<thead><tr><th>#</th><th>Boss</th><th>Lokasi</th><th>Mekanik Khusus</th><th>Respawn dan Hadiah</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Komandan Karantina</strong></td><td>Pos Karantina</td><td>Tentara terinfeksi berzirah dengan senapan mesin, bom asap, dan salvo roket berpola merah di tanah</td><td>Respawn tiap <strong>15 menit</strong> (timer tersimpan di data Run). Kill pertama: Kode Evakuasi + Peti RPG Pemusnah + 2 Chest Diamond. Respawn: lebih lemah + 2 Chest Diamond baru (tanpa Senjata Rahasia dan kode)</td></tr>
+<tr><td>2</td><td><strong>Induk Sulur</strong></td><td>Fasilitas Akar</td><td>3 fase pertarungan arena akar menyeluruh yang menyerang dari lantai, menelan prototipe laser Verdant</td><td>Respawn tiap <strong>5 malam</strong> dibersihkan (bukan per Hari). Kill pertama: Kode Pembatalan + Peti Laser Pemangkas + 2 Chest Diamond. Respawn: lebih lemah + 2 Chest Diamond baru</td></tr>
+</tbody>
+</table>
+
+<h4>Aturan Semua Chest dan Jatuhan Logistik</h4>
+<ul>
+<li><strong>Aturan Chest universal:</strong> berlaku bagi peti kayu, besi, militer, Jatuhan Logistik, Brankas Zona, Chest Diamond, dan Peti Senjata Rahasia. Semua chest dibuka <strong>1× per pemain</strong> dengan isi pribadi (loot tidak pernah hilang bila diambil pemain lain). Hanya item misi (Inti Daya, Kapasitor Radio, 3 Fragmen Peta Helipad, dan 2 Senjata Rahasia) yang berjumlah 1 per Run untuk pembuka pertama dan bisa dipindahtangankan antar pemain.</li>
+<li><strong>Jatuhan Logistik:</strong> supply drop parasut (turun 10 detik) setiap <strong>fajar setelah malam ke-5, ke-10, ke-15, dan kelipatannya</strong> dibersihkan. Jatuhan hanya mendarat di lahan terbuka acak di luar Base Awal 200×200 dan Zona Aman (minimal 110 stud dari pusat, divalidasi raycast vertikal agar tidak pernah di atap/air/lereng curam). Saat mendarat, suar asap dan suara menarik musuh dalam 150 stud serta memunculkan gerombolan penjaga sebesar 25% jatah malam hari itu. Berisi 1 senjata tier tertinggi + 3 magasin amunisi, 1–2 blueprint baru, bahan langka (Besi, Elektronik, Bensin, plus 1–2 Kristal Sulur mulai Lv5), dan Penawar Spora. Tidak berisi item misi, Senjata Rahasia, Darah Bulan, atau Diamond.</li>
+</ul>
+
+<h3>7.9 Sistem Dunia dan Mode Tambahan</h3>
+<ul>
+<li><strong>Pedagang Kabut:</strong> NPC statis ber-ProximityPrompt yang muncul di tepi Zona Aman setiap 7 hari saat senja hingga tengah malam, menukar bahan langka dengan blueprint atau komponen.</li>
+<li><strong>Cuaca dinamis:</strong> Hujan (memadamkan api Molotov/Roket Api dan meredam suara tembakan 30%), Badai Petir (membuat listrik genset berkedip tiap 20 detik), dan Kabut Tebal (Pemburu Kabut bisa muncul di hari lebih awal).</li>
+<li><strong>Teman Anjing "Ranger":</strong> diselamatkan dari kandang di Pos Ranger; berjalan mendampingi pemain, menyalak ke arah peti terdekat dalam radius 45 stud, dan memberi tanda peringatan saat Pemburu Kabut mendekat.</li>
+<li><strong>Mode tambahan:</strong> <em>Hardcore</em> (mati = Run berakhir, hadiah diamond ×2), <em>Tanpa Senjata Api</em> (RPG dan Laser ikut dinonaktifkan), <em>Speedrun 50 Hari</em> (Malam Terakhir maju ke Hari 50), dan <em>Seed Harian</em> (1 seed global harian dengan papan peringkat waktu tercepat).</li>
+<li><strong>Pencapaian (Badge Roblox):</strong> Hari 100 Tanpa Mati, Pembakar 20 Sarang Sulur, dan Bertahan 3× Bloodmoon Tanpa Genset Padam.</li>
+</ul>
+</section>
+
+<section><h2>8. Tutorial pemain baru</h2>
+<p>Tutorial berjalan langsung di dalam dunia game tanpa peta terpisah atau jendela popup yang membekukan kontrol. Status penyelesaian disimpan per akun di DataStore sehingga pemain lama tidak pernah melihat langkah tutorial lagi. Jika pemain mati atau keluar di tengah jalan, langkah berlanjut dari progres terakhir, dan langkah yang sudah tercapai lebih dulu langsung terlewati otomatis agar pemain cepat tidak tertahan. Toko Robux dan tombol penawaran tidak aktif hingga tutorial selesai.</p>
+<table class="tight">
+<thead><tr><th>Langkah</th><th>Yang dilakukan pemain</th><th>Syarat lulus</th><th>Keyboard dan Mouse</th><th>Sentuh (HP)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Ambil 3 Bensin dan 2 Kabel dari kotak di sebelah rongsokan helikopter lalu tebang 1 pohon pinus</td><td>Bensin ≥ 3, Kabel ≥ 2, dan Kayu ≥ 3 di tas</td><td>Gerak WASD, tahan E ambil kotak, klik kiri tebang</td><td>Joystick kiri, tahan tombol Ambil, ketuk tombol Aksi</td></tr>
+<tr><td>2</td><td>Perbaiki dan nyalakan Genset Lv1 di samping Meja Kerja</td><td>Genset menyala dan Zona Aman r35 aktif</td><td>Dekati genset lalu tekan E</td><td>Dekati genset lalu ketuk tombol Nyalakan</td></tr>
+<tr><td>3</td><td>Buat Kapak Batu atau Busur di Meja Kerja untuk bersiap menghadapi gelap</td><td>Minimal 1 senjata terpasang di slot hotbar</td><td>Tekan E di Meja Kerja lalu klik Rakit</td><td>Ketuk tombol Rakit di Meja Kerja</td></tr>
+<tr><td>4</td><td>Bertahan hidup dan bunuh seluruh 8 musuh gelombang Malam 1 hingga fajar tiba</td><td>Sisa Musuh mencapai 0/8 dan Hari naik ke Hari 2</td><td>Klik kiri serang/tembak, Shift untuk sprint</td><td>Ketuk tombol Serang, tombol Lari untuk sprint</td></tr>
+<tr><td>5</td><td>Ikuti penanda kompas menuju Kamp Penebang (Zona Kunci 1) sebagai arah ekspedisi pertama</td><td>Pemain melangkah minimal 40 stud keluar Zona Aman mengikuti arah kompas</td><td>Lihat kompas atas layar lalu jalan ke penanda</td><td>Lihat kompas atas layar lalu gerak ke penanda</td></tr>
+</tbody>
+</table>
+</section>
+
+<section><h2>9. Progresi</h2>
+<p>Progresi jangka menengah mengikuti 8 langkah objektif di dalam satu Run (Hari 1–100 pada Multiplier ×1, atau lebih cepat dengan Multiplier Hari), dipadukan dengan 5 babak cerita lewat siaran harian Radio Sari dan rekaman Brankas Zona, serta progresi permanen lintas Run berupa 10 Class yang dibuka dengan Diamond.</p>
+
+<h3>Delapan Langkah Objektif Evakuasi</h3>
+<table class="tight">
+<thead><tr><th>Langkah</th><th>Perkiraan Hari (×1)</th><th>Objektif pemain</th><th>Hasil terbuka</th><th>Waktu tempuh rata-rata</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1–3</td><td>Kumpulkan bahan, perbaiki Genset Lv1, nyalakan lampu sebelum malam</td><td>Zona Aman r35 aktif, tutorial selesai</td><td>5–15 menit</td></tr>
+<tr><td>2</td><td>3–10</td><td>Buka Brankas Zona 1 (Kamp Penebang), ambil Inti Daya dan Kapasitor Radio</td><td>Radio Sari terhubung ke Sinyal Evakuasi Hari 100, Genset Lv2</td><td>20–45 menit</td></tr>
+<tr><td>3</td><td>10–35</td><td>Naikkan Genset Lv3–Lv5, buka Brankas Zona 2–4</td><td>Peta 1.000–1.400 stud, resep senjata modern, Mesin Hari Mk1–Mk2</td><td>1–2,5 jam</td></tr>
+<tr><td>4</td><td>35–60</td><td>Naikkan Genset Lv6–Lv7, buka Brankas Zona 5–6, kumpulkan 3 Fragmen Peta Helipad</td><td>Lokasi Helipad terungkap di ring terluar</td><td>2,5–4 jam</td></tr>
+<tr><td>5</td><td>60–80</td><td>Buka Brankas Zona 7, naikkan Genset Lv8, bangun jalur aman ke Helipad</td><td>Seluruh peta 2.000×2.000 stud terbuka</td><td>4–6 jam</td></tr>
+<tr><td>6</td><td>80–90</td><td>Kalahkan Boss 1 (Komandan Karantina) di Pos Karantina</td><td>Kode Evakuasi, Kunci Helipad, dan RPG Pemusnah</td><td>15–30 menit</td></tr>
+<tr><td>7</td><td>90–99</td><td>Bangun Mercusuar Sinyal di Helipad, nyalakan, tahan 3 Serbuan Sinyal</td><td>Evakuasi terkonfirmasi untuk Hari 100</td><td>20–40 menit</td></tr>
+<tr><td>8</td><td>100</td><td>Selesaikan Malam Terakhir sambil menahan landasan atau kalahkan Boss 2, pilih ending saat fajar</td><td>Ending A (Kabur), Ending B (Menetap), atau Ending Simbiosis</td><td>15–30 menit</td></tr>
+</tbody>
+</table>
+
+<h3>Lima Babak Cerita dan Tiga Akhir Cerita</h3>
+<ul>
+<li><strong>Babak 1 (Hari 1–10, Terdampar):</strong> bertahan di puing helikopter hingga Radio Sari menangkap sinyal evakuasi Hari 100.</li>
+<li><strong>Babak 2 (Hari 11–35, Jejak Verdant):</strong> pos ranger, klinik desa, dan tambang membuka arsip eksperimen Proyek Akar.</li>
+<li><strong>Babak 3 (Hari 36–65, Hutan Bangkit):</strong> sulur agresif menyebar ke danau dan gunung; Pemburu Kabut serta Ahli Sulur muncul.</li>
+<li><strong>Babak 4 (Hari 66–90, Protokol Api):</strong> terungkap bahwa pemerintah membakar habis seluruh Zona Karantina setelah Hari 100.</li>
+<li><strong>Babak 5 (Hari 91–100, Malam Terakhir):</strong> memilih kabur lewat helikopter atau membobol jantung fasilitas untuk menghentikan api.</li>
+<li><strong>Ending A — Evakuasi (Kabur):</strong> aktifkan Mercusuar dan Kode Evakuasi, tahan Malam Terakhir, lalu naik helikopter saat fajar. Berhadiah 2 Chest Diamond (6 diamond) dan akses <strong>Seed Terkunci</strong> (ulang seed sama dengan musuh lebih berat).</li>
+<li><strong>Ending B — Menetap (Penjaga Rimba):</strong> kalahkan Boss 2 (Induk Sulur), ambil Kode Pembatalan Protokol Api, lalu masukkan di Terminal Base. Berhadiah 2 Chest Diamond (6 diamond) dan membuka <strong>Mode Penjaga (Hari 101+)</strong> tanpa batas hari dengan kedatangan NPC penyintas dan peringkat Penjaga.</li>
+<li><strong>Aturan multiplayer dan Ending Rahasia:</strong> di server co-op, tiap pemain memilih nasibnya sendiri saat fajar Hari 100 (pemain yang menetap tanpa Kode Pembatalan gugur pada ending buruk "Abu"; yang tidak memilih dianggap menetap). Tersedia juga ending rahasia <strong>Simbiosis</strong> (menyuntik serum Dr. Halim: kroco tidak menyerang di siang hari, namun kursi helikopter evakuasi tertutup selamanya).</li>
+</ul>
+
+<h3>Sepuluh Class Permanen (Dibuka dan Dipilih di Meja Perlengkapan Base)</h3>
+<p>Class dibuka permanen dengan Diamond akun dan bisa diganti langsung di <strong>Meja Perlengkapan Base</strong> (atau tombol kecil Class di HUD selama siang sebelum Hari 2) tanpa harus keluar ke lobi.</p>
+<table class="tight">
+<thead><tr><th>Class</th><th>Harga (Diamond)</th><th>Pasif</th><th>Skill Aktif (Q / tombol Skill)</th><th>Kelemahan</th></tr></thead>
+<tbody>
+<tr><td>Penyintas</td><td>0 (Gratis)</td><td>Stamina +10%</td><td>Perban Cepat (pulih 25 HP, cooldown 30 detik)</td><td>Tanpa keunggulan tempur atau panen</td></tr>
+<tr><td>Penebang</td><td>100</td><td>Panen kayu ×2, damage kapak +30%</td><td>Tebasan Putar (serangan area 8 stud, cooldown 12 detik)</td><td>Kecepatan jalan dasar −10%</td></tr>
+<tr><td>Pemulung</td><td>100</td><td>Jumlah loot peti +25%, tas +5 slot</td><td>Pindai Peti (tandai semua peti dalam 40 stud selama 10 detik)</td><td>HP dasar −15%</td></tr>
+<tr><td>Pemburu</td><td>100</td><td>Damage busur/crossbow +25%, langkah senyap</td><td>Panah Pelacak (tandai target menembus kabut 20 detik)</td><td>Damage melee −20%</td></tr>
+<tr><td>Teknisi</td><td>500</td><td>Biaya turret dan pagar listrik −30%, perbaikan 2×</td><td>Turret Portabel (pasang turret mini 45 detik, cooldown 90 detik)</td><td>Damage senjata api −15%</td></tr>
+<tr><td>Medis</td><td>500</td><td>Efek Penawar dan perban +50%, revive 2× lebih cepat</td><td>Suar Penyembuh (aura pulih 6 HP/detik di radius 15 stud selama 10 detik)</td><td>Semua damage −20%</td></tr>
+<tr><td>Penembak Jitu</td><td>500</td><td>Bonus headshot +50%, zoom bidikan ×2</td><td>Tembakan Tembus (peluru berikutnya menembus 4 musuh, cooldown 20 detik)</td><td>Kecepatan reload −20%</td></tr>
+<tr><td>Prajurit Karantina</td><td>1.000</td><td>HP +30%, damage senjata api +15%</td><td>Tameng Rentetan (tahan 50% damage depan 6 detik, cooldown 35 detik)</td><td>Radius suara langkah +50%, Stamina cepat habis</td></tr>
+<tr><td>Botanis</td><td>1.000</td><td>Kebal Kabut Spora, Getah Sulur bisa diolah jadi Penawar</td><td>Sulur Sekutu (akar menjerat 5 musuh selama 8 detik, cooldown 30 detik)</td><td>HP dasar −20%</td></tr>
+<tr><td>Bayangan</td><td>1.000</td><td>Senyap total saat berjongkok, serangan belakang ×3</td><td>Lenyap di Kabut (tak terlihat musuh 6 detik, cooldown 35 detik)</td><td>HP dasar −25%</td></tr>
+</tbody>
+</table>
+</section>
+
+<section><h2>10. Ekonomi</h2>
+<p>Game ini memisahkan dua lapis ekonomi: <strong>Bahan Crafting</strong> (habis pakai per Run untuk bertahan 100 hari) dan <strong>Diamond</strong> (mata uang meta permanen akun untuk membuka Class). Pemisahan ini mencegah pemain membayar jalan pintas sumber daya harian sekaligus memberi alasan kuat menuntaskan Zona Kunci dan mengulang Boss.</p>
+
+<table class="tight">
+<thead><tr><th>Sumber Diamond</th><th>Jumlah per Chest / Aksi</th><th>Total per 1 Run Lengkap (tanpa farming respawn)</th></tr></thead>
+<tbody>
+<tr><td>7 Zona Kunci (Kamp Penebang sampai Danau Dalam)</td><td>1 Chest Diamond = 3 Diamond (diklik 1/1 per pemain)</td><td>21 Diamond</td></tr>
+<tr><td>2 Boss Utama (kill pertama)</td><td>2 Chest Diamond = 6 Diamond per Boss</td><td>12 Diamond</td></tr>
+<tr><td>Respawn Boss 1 (tiap 15 menit) dan Boss 2 (tiap 5 malam)</td><td>2 Chest Diamond baru = 6 Diamond per respawn</td><td>6–24 Diamond tambahan per Run panjang</td></tr>
+<tr><td>Ending A atau Ending B</td><td>2 Chest Diamond di titik ending = 6 Diamond</td><td>6 Diamond (×2 di Mode Hardcore)</td></tr>
+</tbody>
+</table>
+
+<table class="tight">
+<thead><tr><th>Pengeluaran Diamond</th><th>Harga (Diamond)</th><th>Alasan Penetapan Angka</th></tr></thead>
+<tbody>
+<tr><td>Class Tier Awal (Penebang, Pemulung, Pemburu)</td><td>100</td><td>Dengan hasil 39 Diamond per Run standar (atau ~55 dengan 2–3 respawn Boss), pemain membuka Class pertama di akhir Run ke-2 atau awal Run ke-3 — pas untuk memberi tujuan balik tanpa terasa murah</td></tr>
+<tr><td>Class Tier Menengah (Teknisi, Medis, Penembak Jitu)</td><td>500</td><td>Target jangka menengah sekitar 8–12 Run atau 4–6 Run Mode Hardcore (×2 diamond) yang membangun spesialisasi peran tim co-op</td></tr>
+<tr><td>Class Tier Akhir (Prajurit Karantina, Botanis, Bayangan)</td><td>1.000</td><td>Target prestise akhir permainan bagi pemain Mode Penjaga Hari 101+ yang rutin memanen respawn Boss 1 dan Boss 2</td></tr>
+</tbody>
+</table>
+
+<p><strong>Ringkasan hitungan satu Run (1–2 jam via Multiplier ×5–×11):</strong> pemain meraih 39 Diamond dari 7 Zona Kunci, 2 Boss, dan 1 Ending, ditambah 6–18 Diamond bila sempat mengulang Boss 1 atau Boss 2, menghasilkan total 45–57 Diamond per sesi penuh (90–114 Diamond di Mode Hardcore). Karena semua hadiah permanen hanya membuka Class tanpa menjual bahan Run atau amunisi, keseimbangan ekonomi dalam satu Run tidak pernah bertabrakan dengan progresi akun.</p>
+</section>
+
+<section><h2>11. Kontrol</h2>
+<table class="tight">
+<thead><tr><th>Aksi</th><th>Keyboard dan Mouse</th><th>Gamepad</th><th>Sentuh (HP dan Tablet)</th></tr></thead>
+<tbody>
+<tr><td>Berjalan</td><td>W, A, S, D</td><td>Stik kiri</td><td>Joystick virtual kiri</td></tr>
+<tr><td>Sprint</td><td>Tahan Shift</td><td>Tekan Stik kiri (L3)</td><td>Tombol Lari (kanan bawah, toggle/tahan)</td></tr>
+<tr><td>Lompat</td><td>Spasi</td><td>Tombol A / Silang</td><td>Tombol Lompat (kanan bawah)</td></tr>
+<tr><td>Jongkok / Senyap</td><td>C atau Ctrl</td><td>Tombol B / Lingkaran</td><td>Tombol Jongkok (di atas Lompat)</td></tr>
+<tr><td>Tebang, Serang Melee, atau Tembak</td><td>Klik kiri</td><td>R2 / RT</td><td>Tombol Serang/Tembak utama (kanan bawah)</td></tr>
+<tr><td>Bidik dan Zoom</td><td>Tahan Klik kanan</td><td>L2 / LT</td><td>Tombol Bidik (di samping Tembak)</td></tr>
+<tr><td>Reload senjata</td><td>R</td><td>Tombol X / Kotak</td><td>Ketuk ikon Peluru / tombol Reload</td></tr>
+<tr><td>Interaksi, Buka Peti, Bangun, dan Ambil Diamond</td><td>E (atau klik langsung pada Diamond)</td><td>Tombol Y / Segitiga</td><td>ProximityPrompt sentuh / ketuk langsung Diamond di layar</td></tr>
+<tr><td>Aktifkan Skill Class</td><td>Q</td><td>LB / L1</td><td>Tombol Skill Class dengan ring cooldown</td></tr>
+<tr><td>Pilih Slot Hotbar (1–5)</td><td>Angka 1–5 atau gulir Mouse</td><td>RB / LB atau D-pad kiri-kanan</td><td>Ketuk langsung kotak hotbar bawah</td></tr>
+<tr><td>Buka Peta, Jurnal, dan Objektif</td><td>M (Peta) / J (Jurnal dan Kode)</td><td>D-pad atas / View</td><td>Ikon kompas/peta kecil di kanan atas</td></tr>
+<tr><td>Buka Toko atau Ganti Class di Base</td><td>B atau interaksi Meja Perlengkapan</td><td>D-pad bawah</td><td>Ikon keranjang kecil di kanan atas (terkunci saat tutorial)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section><h2>12. UI dan HUD</h2>
+<p>Antarmuka dirancang bebas gangguan agar pemandangan kabut dan ancaman malam tetap terbaca di layar ponsel 390 px maupun desktop. <strong>Tidak ada layar lobi, menu utama, tombol Play, atau popup toko yang menutup pandangan saat pertama kali masuk server.</strong></p>
+
+<table class="tight">
+<thead><tr><th>Posisi Layar</th><th>Elemen HUD</th><th>Kapan Muncul</th></tr></thead>
+<tbody>
+<tr><td>Atas tengah</td><td>Kompas arah (penanda Zona Kunci, Jatuhan Logistik, Helipad, dan 5 musuh terakhir malam), penghitung <strong>Hari X/100</strong>, fase (Siang 05:12 / Malam), dan penghitung <strong>Sisa Musuh X/Y</strong> + nomor gelombang saat malam</td><td>Selalu tampil ringkas di tepi atas</td></tr>
+<tr><td>Kiri bawah</td><td>Bar HP, Stamina, dan 4 ikon status ringkas (Lapar, Haus, Suhu, Infeksi Spora %) beserta peringatan warna saat di bawah 25% atau Infeksi ≥ 75%</td><td>Selalu tampil; efek kilat merah pelan saat kritis</td></tr>
+<tr><td>Kanan bawah</td><td>Meter Kebisingan singkat (muncul 2 detik saat menembak/membangun), amunisi aktif, tombol Skill Class (Q), serta tombol sentuh di HP</td><td>Muncul kontekstual saat memegang senjata/beraksi</td></tr>
+<tr><td>Bawah tengah</td><td>Hotbar 5 slot + tombol buka tas (20–25 slot)</td><td>Selalu tampil di tepi bawah</td></tr>
+<tr><td>Kiri atas (kecil)</td><td>Daftar 1–3 baris Objektif aktif dan tugas tutorial pemain baru (hilang permanen setelah tutorial lulus)</td><td>Bisa dilipat jadi 1 baris</td></tr>
+<tr><td>Kanan atas (ikon kecil)</td><td>Ikon Peta/Jurnal (M/J) dan ikon Toko &amp; Class (baru tampil setelah tutorial selesai)</td><td>Hanya membuka panel geser saat diketuk manual</td></tr>
+</tbody>
+</table>
+<p><strong>Layar yang sengaja tidak ada saat join:</strong> tidak ada menu utama, layar pilih karakter/class, layar loading klik-untuk-mulai, popup hadiah harian, atau tawaran toko otomatis.</p>
+</section>
+
+<section><h2>13. Arah audio</h2>
+<p>Seluruh musik, ambience hutan, foley, dan efek suara dibuat lewat <strong>ElevenLabs API</strong>, sedangkan suara karakter (siaran <strong>Radio Sari</strong> dan bisikan transaksi <strong>Pedagang Kabut</strong>) dibuat di situs <strong>MiniMax Audio</strong> melalui AdFree Browser.</p>
+<table class="tight">
+<thead><tr><th>Momen</th><th>Arah Suara</th><th>Pemicu</th></tr></thead>
+<tbody>
+<tr><td>Join dan Siang Hutan</td><td>Ambience angin pinus lembut, kicau burung jarang, dan petikan gitar/senar akordeon pelan yang sunyi</td><td>Pemain masuk ke dunia dan fase Fajar/Siang normal</td></tr>
+<tr><td>Fajar Bloodmoon (10%)</td><td>Kicau burung terputus mendadak, dengung bass rendah bergetar, dan transmisi statis Radio Sari bernada darurat</td><td>Undian fajar menghasilkan Bloodmoon</td></tr>
+<tr><td>Senja dan Malam</td><td>Sirene mekanik genset berputar (5 detik), disusul ketukan perkusi kayu berjarak dan napas/desis sulur dari arah datang gelombang</td><td>Fase Senja dimulai hingga gelombang pertama muncul</td></tr>
+<tr><td>Tembakan dan Kebisingan</td><td>Letusan senjata tajam dengan gema panjang (berbeda untuk 60/100/150/200 stud) diikuti geraman jauh dari arah hutan yang terpancing</td><td>Setiap tembakan senjata api atau dentuman RPG</td></tr>
+<tr><td>Sisa ≤ 5 Musuh Malam</td><td>Musik tempur menipis menyisakan detak jantung pelan; lonceng fajar jernih berbunyi begitu musuh terakhir tumbang</td><td>Sisa Musuh ≤ 5 lalu turun ke 0</td></tr>
+<tr><td>Genset Naik Level dan Bos</td><td>Raungan turbin berat + suara tirai kabut tersibak (naik level); tema orkestra perkusi logam untuk Boss 1 dan paduan suara akar organik untuk Boss 2</td><td>Naik level Genset atau memasuki arena Boss 1/Boss 2</td></tr>
+</tbody>
+</table>
+</section>
+
+<section><h2>14. Monetisasi</h2>
+<p>Seluruh pembelian Roblox diaktifkan dengan <strong>Regional Pricing</strong> dan <strong>Managed Pricing</strong> aktif; harga yang tampil di UI game diambil langsung dari <code>MarketplaceService:GetProductInfoAsync</code> agar pembeli di wilayah berharga khusus melihat nominal tepat. Semua pemberian hadiah diverifikasi server (<code>UserOwnsGamePassAsync</code> dan <code>ProcessReceipt</code> idempoten).</p>
+
+<table class="tight">
+<thead><tr><th>Nama Item</th><th>Jenis</th><th>Isi dan Efek</th><th>Harga (Robux)</th><th>Alasan Harga</th><th>Prompt Ikon 512×512 (di bawah 25 kata)</th></tr></thead>
+<tbody>
+<tr><td><strong>Tas Lapangan Ranger</strong></td><td>Game Pass</td><td>+4 slot inventori permanen di setiap Run dan kecepatan bongkar barang di Meja Kerja 2×</td><td>149</td><td>Harga kelas menengah untuk kenyamanan jangka panjang tanpa memberi senjata atau stat tempur gratis</td><td>ransel kanvas hijau tua dengan lencana kompas emas. gaya roblox, di tengah lingkaran, latar polos</td></tr>
+<tr><td><strong>Senter Kabut Verdant</strong></td><td>Game Pass</td><td>Lampu dada jarak pandang +40% menembus kabut malam tanpa mengurangi baterai atau mengisi slot hotbar</td><td>249</td><td>Kenyamanan visual dan orientasi malam yang bernilai tinggi untuk pemain solo tanpa mengganggu keseimbangan damage</td><td>senter taktis logam kuning-kelabu menyala sinar hijau lembut. gaya roblox, di tengah lingkaran, latar polos</td></tr>
+<tr><td><strong>Radioset Pencari Peti</strong></td><td>Game Pass</td><td>Bunyi bip arah saat berada dalam 30 stud dari peti dunia atau petunjuk kode 3 digit yang belum dibuka</td><td>199</td><td>Memangkas waktu mencari petunjuk kode Zona Kunci di Run co-op maupun solo</td><td>radio genggam hijau dengan antena kecil dan gelombang sinyal. gaya roblox, di tengah lingkaran, latar polos</td></tr>
+<tr><td><strong>Kulit Kosmetik Penjaga</strong></td><td>Game Pass</td><td>Paket 3 skin baju seragam Tim Survei Oranye, Penjaga Rimba Hijau, dan Peneliti Verdant Putih (kosmetik murni)</td><td>99</td><td>Titik masuk murah di rentang 99 Robux untuk kustomisasi visual pemain</td><td>tiga jaket lapangan survei warna oranye hijau putih berjajar. gaya roblox, di tengah lingkaran, latar polos</td></tr>
+<tr><td><strong>Peti Darurat Penawar</strong></td><td>Developer Product</td><td>Menjatuhkan 1 paket darurat berisi 2 Penawar Spora dan 2 Perban Cepat di kaki pemain (cooldown pakai 1× per malam)</td><td>29</td><td>Harga minimum sehat (di atas lantai 25 Robux) sebagai penolong darurat malam tanpa merusak ekonomi senjata</td><td>kotak medis kecil putih bertanda daun hijau dan perban. gaya roblox, di tengah lingkaran, latar polos</td></tr>
+<tr><td><strong>Suar Revive Lapangan</strong></td><td>Developer Product</td><td>Menghidupkan diri seketika di tempat saat tumbang beserta isi tas tetap aman (tidak berlaku di Mode Hardcore)</td><td>49</td><td>Harga ganjil 49 Robux untuk penyelamatan instan saat tim jauh dari Kantong Jenazah</td><td>suar tabung merah menyala asap oranye di kotak logam. gaya roblox, di tengah lingkaran, latar polos</td></tr>
+<tr><td><strong>Kantong 25 Diamond</strong></td><td>Developer Product</td><td>Menambah 25 Diamond permanen akun untuk mempercepat pembukaan Class tanpa melewati pencapaian Run</td><td>79</td><td>Setara ~60% hasil satu Run penuh; pemain tetap perlu bermain untuk memahami taktik tiap Class</td><td>kantong kain kelabu berisi kristal berlian biru menyala. gaya roblox, di tengah lingkaran, latar polos</td></tr>
+</tbody>
+</table>
+
+<p><strong>Apa yang tidak dijual:</strong> game ini <strong>tidak pernah menjual</strong> Senjata Rahasia (RPG Pemusnah dan Laser Pemangkas), Inti Daya genset, Kode Evakuasi/Pembatalan, peluru Darah Bulan, kekebalan mati di Mode Hardcore, maupun akses lompat langsung ke Hari 100.</p>
+</section>
+
+<section><h2>15. Catatan teknis</h2>
+<ul>
+<li><strong>Standar Aset dan Rig Roblox:</strong> seluruh karakter pemain, Class, NPC manusia, dan musuh humanoid menggunakan rig <strong>Roblox R15</strong> (~5 stud) dengan maksimal 10.742 tris per avatar/NPC dan ≤ 4 bobot tulang per verteks; animasi dibuat hand-keyed di Blender.</li>
+<li><strong>Prinsip utama optimasi:</strong> bagian peta di balik Dinding Awan belum dibangun sama sekali (bukan sekadar disembunyikan).</li>
+<li><strong>11 Aturan Anti-Lag:</strong>
+  <ol>
+  <li><em>Pembangunan malas per sel 50×50 stud:</em> antrean bangun dibatasi 3 ms per frame agar bebas freeze saat sektor terbuka; sel jauh kembali ke pool.</li>
+  <li><em>StreamingEnabled:</em> <code>StreamingTargetRadius</code> 350 stud, <code>StreamingMinRadius</code> 64 stud; objek penting (genset, meja kerja, boss) diset <code>Persistent</code>.</li>
+  <li><em>Kabut penutup render:</em> Atmosphere menutup jarak pandang pada 300 stud untuk menyembunyikan pop-in.</li>
+  <li><em>Dinding Awan putih:</em> cincin awan dirender klien hanya saat pemain berjarak ≤ 200 stud dari batas peta, disertai dinding tabrakan tak kasatmata.</li>
+  <li><em>AI musuh berjenjang:</em> dekat (&lt;80 stud) AI dan animasi penuh; menengah (80–200 stud) gerak lurus tanpa pathfinding; jauh (&gt;200 stud) musuh siang masuk pool, musuh malam tetap hidup dan dipindah jika tersangkut &gt; 20 detik. Pembaruan AI 10× per detik acak per musuh memakai spatial grid.</li>
+  <li><em>Anggaran spawn:</em> maksimal 100 musuh hidup bersamaan, laju spawn 3/detik, pooling musuh/peluru/angka damage, maksimal 5 animasi muncul berat bersamaan.</li>
+  <li><em>Tempur ringan:</em> peluru hitscan raycast diverifikasi server (Shotgun 6 raycast), Laser Pemangkas 1 raycast tembus maks 8 target tiap 0,1 detik dengan sinar di klien, dan Roket digerakkan skrip lurus tanpa fisika (maks 6 aktif, <code>DestroyJointRadiusPercent = 0</code> agar struktur base tidak hancur).</li>
+  <li><em>Aturan aset:</em> MeshPart low-poly, Anchored untuk statis, <code>CanCollide</code>/<code>CanTouch</code>/<code>CanQuery</code> mati untuk dedaunan dan dekorasi, tanpa Union berat, satu skrip pengatur pusat per sistem.</li>
+  <li><em>Penjaga kualitas otomatis:</em> jika FPS klien turun (&lt;28) atau Heartbeat server naik (&gt;14 ms), game menurunkan kerapatan dedaunan, partikel, dan laju cek AI bertahap, lengkap dengan profil khusus HP.</li>
+  <li><em>Simpan hemat:</em> DataStore hanya menyimpan seed, perubahan struktur base terkompresi, bos mati dan timer respawn, status peti terbuka per pemain, serta Jatuhan Logistik aktif.</li>
+  <li><em>Diamond pribadi di klien:</em> visual diamond dibuat lokal di klien pemilik chest sehingga tidak menyedot bandwidth pemain lain; server menyimpan daftar kepemilikan dan memvalidasi jarak saat diklaim.</li>
+  </ol>
+</li>
+<li><strong>Target performa terukur:</strong> FPS 60 di PC dan ≥ 30 di HP menengah; part terlihat &lt; 15.000; musuh hidup bersamaan ≤ 100; rata-rata Heartbeat server &lt; 12 ms; waktu muat awal Run &lt; 15 detik.</li>
+<li><strong>Arsitektur Modul Luau:</strong> <code>WorldSeedService</code>, <code>CellStreamer</code>, <code>DayNightService</code>, <code>SpawnDirector</code>, <code>EnemyAI</code>, <code>GensetService</code>, <code>CraftingService</code>, <code>WeaponService</code>, <code>ClassService</code>, <code>ObjectiveService</code>, <code>SaveService</code>.</li>
+<li><strong>Keamanan dan DataStore:</strong> DataStore terpisah antara profil akun (diamond, class dimiliki, pencapaian, status tutorial) dan data Run (server privat berkode). Semua damage, crafting, pembukaan peti, dan klaim diamond divalidasi server dengan pembatasan laju RemoteEvent dan pengecekan jarak.</li>
+<li><strong>Parameter Keseimbangan Awal:</strong> durasi siang 360 detik, jatah dasar 8 musuh (+10% per Hari, +25% per pemain aktif), batas hidup 100 musuh, batas Multiplier ×11, peluang Bloodmoon 10%, respawn Boss 15 menit / 5 malam, jeda Jatuhan Logistik 5 malam (penjaga 25%), batas bawa 6 Roket, energi Laser 8 detik.</li>
+</ul>
+
+<h3>Perintah admin</h3>
+<p>Panel admin tinggal di <code>projects/sulur-100-hari-di-hutan-kelabu/studio-only/</code> (di luar <code>src/</code>), memakai tag <code>StudioOnly</code> dan penanda <code>STUDIO_ONLY_ADMIN_PANEL</code>, dibuka lewat <strong>F2</strong> atau tombol <code>ADMIN</code> hanya saat <code>RunService:IsStudio()</code> bernilai benar. Pemain yang menyentuh perintah admin ditandai <code>StudioAdminUsed = true</code> sehingga datanya tidak tersimpan ke DataStore live, dan gerbang rilis menghapus 100% panel sebelum terbit.</p>
+<table class="tight">
+<thead><tr><th>Perintah Admin</th><th>Sistem Terkait</th><th>Fungsi Uji di Studio</th></tr></thead>
+<tbody>
+<tr><td><code>SetHari(n)</code></td><td>DayNightService</td><td>Melompat langsung ke Hari N (mis. Hari 1, 10, 50, 100) untuk uji skala gelombang</td></tr>
+<tr><td><code>SetFase(nama)</code></td><td>DayNightService</td><td>Mengubah waktu ke Fajar, Siang, Senja, atau Malam seketika</td></tr>
+<tr><td><code>SetMultiplier(x)</code></td><td>ObjectiveService</td><td>Menguji lompatan Hari ×1 sampai ×11 beserta sinkronisasi cerita Radio Sari</td></tr>
+<tr><td><code>SetGensetLv(1..8)</code></td><td>GensetService</td><td>Menaikkan level Genset, membuka sektor peta dan Dinding Awan seketika</td></tr>
+<tr><td><code>SpawnGelombang(jumlah, tier)</code></td><td>SpawnDirector</td><td>Memicu spawn gelombang malam dengan tier T1–T5 tertentu</td></tr>
+<tr><td><code>BersihkanMalam()</code></td><td>SpawnDirector</td><td>Membunuh seluruh musuh malam aktif untuk memicu kondisi Fajar tanpa timer</td></tr>
+<tr><td><code>TriggerBloodmoon()</code></td><td>DayNightService</td><td>Mengaktifkan roll Bloodmoon 100% pada fajar/malam aktif</td></tr>
+<tr><td><code>SetCuaca(jenis)</code></td><td>WorldWeather</td><td>Menguji Hujan (pemadam api &amp; peredam suara), Badai Petir, atau Kabut Tebal</td></tr>
+<tr><td><code>BukaZonaKunci(1..7)</code></td><td>ObjectiveService</td><td>Teleport ke Zona Kunci dan membuka brankas beserta Inti Daya untuk uji progresi</td></tr>
+<tr><td><code>SpawnBoss(1|2)</code></td><td>EnemyAI</td><td>Memunculkan Komandan Karantina atau Induk Sulur beserta mekanik loot kill pertama</td></tr>
+<tr><td><code>SpawnJatuhanLogistik()</code></td><td>LootService</td><td>Menjalankan raycast titik terbuka dan menurunkan parasut Jatuhan Logistik</td></tr>
+<tr><td><code>BeriBahanSemua(jumlah)</code></td><td>CraftingService</td><td>Mengisi bahan crafting termasuk Kristal Sulur dan Darah Bulan ke tas</td></tr>
+<tr><td><code>BeriSenjata(nama)</code></td><td>WeaponService</td><td>Memberikan senjata apa pun termasuk RPG Pemusnah dan Laser Pemangkas</td></tr>
+<tr><td><code>BeriDiamond(jumlah)</code></td><td>ClassService</td><td>Menambah diamond uji coba (tidak tersimpan ke profil asli)</td></tr>
+<tr><td><code>UjiEnding(A|B|Simbiosis)</code></td><td>ObjectiveService</td><td>Mengaktifkan syarat dan memicu sekuens Ending A, Ending B, atau Simbiosis</td></tr>
+<tr><td><code>ResetTutorial()</code> / <code>LoncatTutorial(step)</code></td><td>TutorialService</td><td>Mengulang tutorial pemain baru dari langkah 1 atau melompat ke langkah 1–5</td></tr>
+<tr><td><code>GrantPassTest(id)</code> / <code>GrantProductTest(id)</code></td><td>MonetizationService</td><td>Memanggil fungsi pemberi Game Pass atau <code>ProcessReceipt</code> tanpa Robux asli</td></tr>
+</tbody>
+</table>
+</section>
+
+<section><h2>16. Halaman rilis</h2>
+<table class="tight">
+<thead><tr><th>Kolom Halaman Roblox</th><th>Isi Siap Terbit</th></tr></thead>
+<tbody>
+<tr><td>Nama Experience</td><td><strong>SULUR: 100 Hari di Hutan Kelabu</strong></td></tr>
+<tr><td>Deskripsi Singkat</td><td>Helikopter tim survei jatuh di zona karantina Rimba Kelabu. Nyalakan genset untuk menguak Dinding Awan, tahan malam tanpa batas waktu di mana setiap tembakan mengundang gerombolan, taklukkan dua boss, lalu pilih kabur di Hari 100 atau hentikan Protokol Api dan menetap selamanya.</td></tr>
+<tr><td>Genre</td><td>Survival</td></tr>
+<tr><td>Perangkat Didukung</td><td>PC, Ponsel, Tablet, Konsol</td></tr>
+<tr><td>Maksimal Pemain per Server</td><td>12 pemain (rekomendasi 8)</td></tr>
+<tr><td>Prompt Ikon (512×512)</td><td>karakter roblox r15 menyalakan genset kuning di malam hutan kelabu berkabut, sulur hijau di belakang. di tengah lingkaran</td></tr>
+<tr><td>Prompt Thumbnail 1 (1920×1080)</td><td>pemain roblox r15 mempertahankan pagar kayu base saat malam melawan gelombang makhluk sulur di kabut kelabu. 16:9</td></tr>
+<tr><td>Prompt Thumbnail 2 (1920×1080)</td><td>dua pemain roblox membuka brankas besi tua di pos karantina hutan pinus berkabut. 16:9</td></tr>
+<tr><td>Prompt Thumbnail 3 (1920×1080)</td><td>pertempuran tim roblox melawan monster raksasa akar dan bunga spora di fasilitas hutan bawah tanah. 16:9</td></tr>
+</tbody>
+</table>
+</section>
+
+<section><h2>17. Tidak ada di game ini kecuali kamu minta</h2>
+<ul>
+<li><strong>Lobi terpisah, layar judul dengan tombol Play, atau layar pilih class sebelum masuk hutan:</strong> pemain langsung masuk ke lapangan jatuh Hutan Kelabu dalam 0 detik.</li>
+<li><strong>PvP atau friendly fire antar pemain:</strong> tembakan, ledakan RPG Pemusnah, dan sinar Laser Pemangkas tidak melukai rekan tim maupun struktur base.</li>
+<li><strong>Penjualan Senjata Rahasia, Inti Daya, atau Amunisi Darah Bulan dengan Robux:</strong> semua alat penentu ending hanya didapat dari eksplorasi dan pertempuran.</li>
+<li><strong>Perdagangan item atau diamond antar akun lintas server:</strong> untuk mencegah eksploitasi harga regional dan duplikasi.</li>
+<li><strong>Cutscene pembuka yang mengunci kamera atau kontrol pemain saat join.</strong></li>
+</ul>
+</section>
+
+</main></body></html>

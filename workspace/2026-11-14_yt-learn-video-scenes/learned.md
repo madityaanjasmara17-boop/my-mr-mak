@@ -1,0 +1,9 @@
+# Learned: grey-box blocking as the reference for AI video
+
+- Source: "Claude + Blender Fixed AI Video's Biggest Problem" (Artlist, 2026-11-11), https://www.youtube.com/watch?v=b5RI-tdtyE0 — every chapter, all 9 contact sheets, dense passes 00:00-00:14, 07:10-07:42, 07:46-08:20 and the 30 s film at 0.25 s. Notes: `notes-b5RI-tdtyE0.md`.
+- Skill improved (not duplicated): `.agents/skills/blender-flow-vids-director/` — Stage 0 story brief + Flow storyboard, shot mode (one camera per shot on timeline markers, segments of whole shots), visibility check, look-alikes differ in shape, music in the blocking, timed shot-list prompts, fix only the wrong part; references `lessons-blocking-to-ai-video.md`, `example-drift-race.md`, `sources.md`, template `plan.shots.example.json`.
+- Adapted for this workspace: Seedance/Artlist → Google Vids Edit (Omni) in AdFree Browser; Nano Banana → Google Flow; Artlist tags → @Gambar1 sheet + Character Mapping; Premiere scene detection → not needed (shot table); Artlist music → ElevenLabs API.
+- Try 1 (`mr_mak/productions/drift_try`, 3 shots, 7 s): the planted dumpster and a hidden bottle were reported by `visibility_problems`; after the fix the list was empty, the three markers cut the cameras at frames 1/61/97, and the two cars read apart (stripe+trunk vs four dots+sloped).
+- Try 2 (real use, `hoshi_wo_musubu`, 7 cuts, 33.5 s): blocking → Vids Edit for every cut; it found and fixed a camera that jumped into the actor between keys (zero-length rail), a hairpin hidden inside the head, cameras behind a parapet, and an open tower that needed low walls. The finished film follows the blocking cut for cut.
+- Also fixed: `scripts/yt-learn/watch.mjs` now gets captions when CC is already on or the tab is in the background.
+- Known gaps: ElevenLabs Music API needs a paid plan (402) on the current keys; MiniMax Audio was not signed in, so character voices could not be made.

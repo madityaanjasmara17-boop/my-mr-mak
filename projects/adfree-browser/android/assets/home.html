@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tab baru</title>
+<style>
+  :root { --bg: #f1f3f6; --text: #1b1f24; --muted: #5f6873; --panel: #ffffff; --line: #e3e7ec; --accent: #138a4b; --spring: cubic-bezier(.34,1.56,.64,1); color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121417; --text: #e8eaed; --muted: #9aa3ad; --panel: #1d2024; --line: #30353b; --accent: #4cc283; color-scheme: dark; } }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font: 15px/1.4 system-ui, Roboto, sans-serif; user-select: none; }
+  #bg, #bgvideo, #veil { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #bg { background-size: cover; background-position: center; }
+  #bg.anim { background-size: 300% 300%; animation: drift 18s ease-in-out infinite; }
+  @keyframes drift { 0%, 100% { background-position: 0% 30%; } 50% { background-position: 100% 70%; } }
+  #bgvideo { object-fit: cover; }
+  #veil { background: #000; pointer-events: none; }
+  .blob { position: fixed; width: 260px; height: 260px; border-radius: 50%; filter: blur(60px); opacity: .35; pointer-events: none; animation: float 14s ease-in-out infinite; }
+  .blob.b1 { background: #6ee7b7; top: -60px; left: -80px; }
+  .blob.b2 { background: #93c5fd; bottom: -80px; right: -60px; animation-delay: -6s; }
+  body.has-bg .blob { display: none; }
+  @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, 30px) scale(1.15); } }
+  body.has-bg { color: #fff; }
+  main { position: relative; height: 100%; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px 40px; }
+
+  /* mascot */
+  #mascot { position: relative; width: 92px; height: 100px; cursor: pointer; animation: bob 3.2s ease-in-out infinite; }
+  #mascot.jump { animation: jump .7s var(--spring); }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+  @keyframes jump { 0% { transform: translateY(0) scale(1, 1); } 25% { transform: translateY(4px) scale(1.15, .85); } 55% { transform: translateY(-26px) scale(.9, 1.1); } 100% { transform: translateY(0) scale(1); } }
+  #mascot svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 14px rgba(19, 138, 75, .35)); }
+  .eye { animation: blink 4.5s infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  .cheek { opacity: .55; }
+  #bubble {
+    position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%) scale(0); transform-origin: bottom center;
+    background: var(--panel); color: var(--text); padding: 9px 14px; border-radius: 16px; font-size: 13px; font-weight: 600; white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0,0,0,.18); transition: transform .35s var(--spring);
+  }
+  #bubble::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--panel); }
+  #bubble.on { transform: translateX(-50%) scale(1); }
+
+  #clock { font-size: 58px; font-weight: 300; letter-spacing: -2px; line-height: 1; animation: rise .6s .05s both var(--spring); }
+  #greet { opacity: .9; text-align: center; margin-top: -6px; animation: rise .6s .12s both var(--spring); }
+  body.has-bg #clock, body.has-bg #greet, body.has-bg .t, body.has-bg #stats { text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  form { width: 100%; max-width: 560px; animation: rise .6s .2s both var(--spring); }
+  .search { display: flex; align-items: center; gap: 10px; height: 52px; border-radius: 26px; padding: 0 18px; background: var(--panel); box-shadow: 0 8px 26px rgba(16,24,40,.12); transition: box-shadow .25s, transform .25s var(--spring); }
+  .search:focus-within { box-shadow: 0 0 0 3px rgba(19,138,75,.35), 0 10px 30px rgba(16,24,40,.16); transform: scale(1.02); }
+  .search svg { width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; flex: none; }
+  #q { flex: 1; min-width: 0; height: 100%; border: 0; background: none; outline: none; font: inherit; font-size: 16px; color: var(--text); }
+  body.has-bg .search { background: rgba(255,255,255,.95); }
+  body.has-bg #q { color: #1b1f24; }
+
+  #tiles { display: grid; grid-template-columns: repeat(4, 76px); gap: 6px; justify-content: center; margin-top: 4px; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px; border-radius: 16px; color: inherit; text-decoration: none; background: none; border: 0; font: inherit; animation: tilein .55s both var(--spring); transition: transform .2s var(--spring); }
+  .tile:active { transform: scale(.88); }
+  @keyframes tilein { from { opacity: 0; transform: translateY(18px) scale(.6); } to { opacity: 1; transform: none; } }
+  .ic { width: 50px; height: 50px; border-radius: 18px; display: grid; place-items: center; font-weight: 800; font-size: 19px; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.16); }
+  .t { font-size: 12px; max-width: 72px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #stats { font-size: 13px; opacity: .85; display: flex; align-items: center; gap: 6px; animation: rise .6s .35s both var(--spring); }
+  #stats b { font-variant-numeric: tabular-nums; }
+
+  #custom { position: fixed; right: 14px; bottom: 14px; border: 0; border-radius: 20px; padding: 10px 16px; background: var(--panel); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; box-shadow: 0 6px 18px rgba(0,0,0,.18); display: flex; gap: 8px; align-items: center; animation: rise .6s .45s both var(--spring); }
+  #custom svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #panel { position: fixed; left: 10px; right: 10px; bottom: 10px; background: var(--panel); color: var(--text); border-radius: 22px; padding: 18px; box-shadow: 0 16px 50px rgba(0,0,0,.35); transform: translateY(120%); transition: transform .4s var(--spring); }
+  #panel.open { transform: none; }
+  #panel h2 { margin: 0 0 12px; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
+  #panel h2 button { border: 0; background: none; color: var(--muted); font-size: 22px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .btn { border: 0; border-radius: 12px; padding: 11px 16px; font: inherit; font-weight: 600; background: #eef1f4; color: #1b1f24; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  #grads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  #grads button { height: 46px; border-radius: 14px; border: 2.5px solid transparent; transition: transform .25s var(--spring); }
+  #grads button.on { border-color: var(--accent); transform: scale(1.08); }
+  label { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  input[type=range] { flex: 1; accent-color: var(--accent); }
+  .pop { position: fixed; pointer-events: none; font-size: 22px; animation: popup 1s ease-out forwards; }
+  @keyframes popup { from { opacity: 1; transform: translate(-50%, 0) scale(.6); } to { opacity: 0; transform: translate(-50%, -90px) scale(1.4) rotate(20deg); } }
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<video id="bgvideo" autoplay muted loop playsinline style="display:none"></video>
+<div id="veil"></div>
+<div class="blob b1"></div><div class="blob b2"></div>
+<main>
+  <div id="mascot" aria-label="Maskot AdFree">
+    <div id="bubble"></div>
+    <svg viewBox="0 0 92 100">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34c77b"/><stop offset="1" stop-color="#0f7a41"/></linearGradient></defs>
+      <path d="M46 4 10 17v27c0 24 15 43 36 52 21-9 36-28 36-52V17z" fill="url(#g)"/>
+      <path d="M46 4 10 17v6l36-13 36 13v-6z" fill="#fff" opacity=".18"/>
+      <ellipse class="eye" cx="33" cy="44" rx="6" ry="8" fill="#fff"/>
+      <ellipse class="eye" cx="59" cy="44" rx="6" ry="8" fill="#fff"/>
+      <circle cx="34.5" cy="46" r="3.2" fill="#10331f"/>
+      <circle cx="60.5" cy="46" r="3.2" fill="#10331f"/>
+      <ellipse class="cheek" cx="25" cy="58" rx="5" ry="3" fill="#ffb4c1"/>
+      <ellipse class="cheek" cx="67" cy="58" rx="5" ry="3" fill="#ffb4c1"/>
+      <path id="mouth" d="M38 60q8 8 16 0" fill="none" stroke="#10331f" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div id="clock">--.--</div>
+  <div id="greet"></div>
+  <form id="f"><div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><input id="q" type="search" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Telusuri atau ketik alamat"></div></form>
+  <div id="tiles"></div>
+  <div id="stats">🛡️ <b id="statn">0</b> iklan & pelacak diblokir</div>
+</main>
+<button id="custom"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Sesuaikan</button>
+<div id="panel">
+  <h2>Latar belakang <button id="pclose" aria-label="Tutup">×</button></h2>
+  <div class="row"><button class="btn primary" id="pick">Pilih foto / video…</button><button class="btn" id="plain">Polos</button></div>
+  <div id="grads"></div>
+  <label>Gelapkan <input id="dim" type="range" min="0" max="90" step="5"> <span id="dimv"></span></label>
+</div>
+<script>
+var A = window.AdFreeHome;
+var GRADS = ['linear-gradient(135deg,#1e3c72,#2a5298,#4a7bd0)','linear-gradient(135deg,#0f2027,#2c5364,#3f7a8f)','linear-gradient(135deg,#ff7e5f,#feb47b,#ff9a8b)','linear-gradient(135deg,#43cea2,#185a9d,#43cea2)',
+  'linear-gradient(135deg,#8e2de2,#4a00e0,#b06ab3)','linear-gradient(135deg,#f953c6,#b91d73,#ff7eb3)','linear-gradient(135deg,#134e5e,#71b280,#134e5e)','linear-gradient(135deg,#232526,#414345,#5b5e62)'];
+var TILE_COLORS = ['#ef4444','#3b82f6','#f59e0b','#10b981','#8b5cf6','#ec4899','#0ea5e9','#64748b'];
+var st = {};
+function $(id) { return document.getElementById(id); }
+
+function apply() {
+  var img = $('bg'), vid = $('bgvideo'), has = true;
+  img.style.backgroundImage = ''; img.classList.remove('anim'); vid.style.display = 'none';
+  if (st.bgType === 'image' && st.bgUrl) img.style.backgroundImage = 'url("' + st.bgUrl + '")';
+  else if (st.bgType === 'video' && st.bgUrl) { if (vid.getAttribute('src') !== st.bgUrl) vid.src = st.bgUrl; vid.style.display = 'block'; vid.play().catch(function(){}); }
+  else if (st.bgType === 'gradient') { img.style.backgroundImage = GRADS[(st.gradient || 0) % GRADS.length]; img.classList.add('anim'); }
+  else has = false;
+  document.body.classList.toggle('has-bg', has);
+  var media = st.bgType === 'image' || st.bgType === 'video';
+  $('veil').style.opacity = has ? (media ? st.dim / 100 : Math.min(st.dim, 40) / 200) : 0;
+  $('dim').value = st.dim; $('dimv').textContent = st.dim + '%';
+  [].forEach.call($('grads').children, function (b, i) { b.classList.toggle('on', st.bgType === 'gradient' && st.gradient === i); });
+}
+
+function tiles() {
+  var box = $('tiles'); box.innerHTML = '';
+  (st.shortcuts || []).forEach(function (s, i) {
+    var a = document.createElement('a'); a.className = 'tile'; a.href = s.url; a.style.animationDelay = (0.25 + i * 0.06) + 's';
+    a.innerHTML = '<span class="ic"></span><span class="t"></span>';
+    a.firstChild.textContent = (s.title || '?').charAt(0).toUpperCase();
+    a.firstChild.style.background = TILE_COLORS[(s.title || '').length % TILE_COLORS.length];
+    a.lastChild.textContent = s.title;
+    var timer;
+    a.addEventListener('touchstart', function () { timer = setTimeout(function () { timer = null; if (confirm('Hapus pintasan ' + s.title + '?')) { st.shortcuts.splice(i, 1); A.saveShortcuts(JSON.stringify(st.shortcuts)); tiles(); } }, 600); }, { passive: true });
+    a.addEventListener('touchend', function (e) { if (timer) clearTimeout(timer); else e.preventDefault(); });
+    box.appendChild(a);
+  });
+  var add = document.createElement('button'); add.className = 'tile'; add.style.animationDelay = (0.25 + (st.shortcuts || []).length * 0.06) + 's';
+  add.innerHTML = '<span class="ic" style="background:var(--panel);color:var(--text)">+</span><span class="t">Tambah</span>';
+  add.onclick = function () {
+    var url = prompt('Alamat situs (mis. tokopedia.com)'); if (!url) return;
+    var title = prompt('Nama pintasan', url.replace(/^https?:\/\//, '').split('/')[0]) || url;
+    if (!/^https?:/.test(url)) url = 'https://' + url;
+    st.shortcuts.push({ title: title, url: url }); A.saveShortcuts(JSON.stringify(st.shortcuts)); tiles();
+  };
+  box.appendChild(add);
+}
+
+function clock() {
+  var d = new Date(), h = d.getHours();
+  $('clock').textContent = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  var name = st.name ? ', ' + (/^Akun d+$/.test(st.name) ? st.name : st.name.split(' ')[0]) : '';
+  $('greet').textContent = 'Selamat ' + (h < 11 ? 'pagi' : h < 15 ? 'siang' : h < 18 ? 'sore' : 'malam') + name + ' · ' + d.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+
+function countUp(el, to) {
+  var start = performance.now();
+  function step(t) { var p = Math.min((t - start) / 1100, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('id-ID'); if (p < 1) requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+
+// ---- mascot
+var LINES = [
+  function () { return 'Nyam! ' + (st.total || 0).toLocaleString('id-ID') + ' iklan sudah kumakan 😋'; },
+  function () { return 'Tenang, iklannya aku halau! 🛡️'; },
+  function () { return 'YouTube tanpa iklan? Beres! 🎬'; },
+  function () { return 'Hehe, jangan digelitik! 🤭'; },
+  function () { return 'Mau cari apa hari ini? 🔍'; },
+  function () { return 'Pop-up? Tidak di jagaanku! 💪'; },
+];
+var li = 0, bubbleTimer;
+function say(text) {
+  $('bubble').textContent = text; $('bubble').classList.add('on');
+  clearTimeout(bubbleTimer); bubbleTimer = setTimeout(function () { $('bubble').classList.remove('on'); }, 2600);
+}
+$('mascot').addEventListener('click', function (e) {
+  var m = $('mascot');
+  m.classList.remove('jump'); void m.offsetWidth; m.classList.add('jump');
+  setTimeout(function () { m.classList.remove('jump'); }, 700);
+  say(LINES[li++ % LINES.length]());
+  var hearts = ['💚', '✨', '🛡️', '⭐'];
+  for (var i = 0; i < 3; i++) {
+    var p = document.createElement('div'); p.className = 'pop'; p.textContent = hearts[(li + i) % hearts.length];
+    var r = m.getBoundingClientRect(); p.style.left = (r.left + r.width / 2 + (i - 1) * 26) + 'px'; p.style.top = (r.top + 10) + 'px'; p.style.animationDelay = (i * 0.08) + 's';
+    document.body.appendChild(p); setTimeout(function (n) { n.remove(); }, 1300, p);
+  }
+});
+// a wink now and then
+setInterval(function () { var mouth = $('mouth'); mouth.setAttribute('d', 'M38 58q8 12 16 0'); setTimeout(function () { mouth.setAttribute('d', 'M38 60q8 8 16 0'); }, 900); }, 7000);
+
+function load() {
+  st = JSON.parse(A ? A.state() : '{}');
+  $('q').placeholder = 'Telusuri dengan ' + (st.engine || 'Google') + ' atau ketik alamat';
+  apply(); tiles(); clock();
+  countUp($('statn'), st.total || 0);
+}
+GRADS.forEach(function (g, i) {
+  var b = document.createElement('button'); b.style.background = g;
+  b.onclick = function () { A.setGradient(i); st.bgType = 'gradient'; st.gradient = i; st.bgUrl = ''; apply(); };
+  $('grads').appendChild(b);
+});
+$('f').onsubmit = function (e) { e.preventDefault(); var v = $('q').value.trim(); if (v) A.go(v); };
+// Tapping the search box opens the browser's own address bar (normal keyboard + history suggestions).
+if (A && A.focusAddress) {
+  $('q').readOnly = true;
+  var toBar = function (e) { e.preventDefault(); $('q').blur(); A.focusAddress(); };
+  $('q').addEventListener('mousedown', toBar);
+  $('q').addEventListener('touchend', toBar);
+  $('q').addEventListener('focus', function () { $('q').blur(); });
+}
+$('custom').onclick = function () { $('panel').classList.add('open'); };
+$('pclose').onclick = function () { $('panel').classList.remove('open'); };
+$('pick').onclick = function () { A.pickBackground(); };
+$('plain').onclick = function () { A.plain(); st.bgType = 'none'; st.bgUrl = ''; apply(); };
+$('dim').oninput = function () { st.dim = +this.value; apply(); A.setDim(st.dim); };
+document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+load(); setInterval(clock, 1000);
+setTimeout(function () { say('Halo! Aku penjaga iklanmu 👋'); }, 900);
+</script>
+</body>
+</html>

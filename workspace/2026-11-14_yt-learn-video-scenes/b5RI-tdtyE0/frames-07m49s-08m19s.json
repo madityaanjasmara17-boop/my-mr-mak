@@ -1,0 +1,1169 @@
+{
+ "videoId": "b5RI-tdtyE0",
+ "from": 469,
+ "to": 499,
+ "step": 0.25,
+ "dedupe": 0.03,
+ "frames": [
+  {
+   "index": 1,
+   "t": 469,
+   "time": "07:49",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=469",
+   "file": "frames-07m49s-08m19s/0001_07m49s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 1,
+   "said": "Okay, so here's our drift race scene so far."
+  },
+  {
+   "index": 2,
+   "t": 469.25,
+   "time": "07:49",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=469",
+   "file": "frames-07m49s-08m19s/0002_07m49s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.344,
+   "said": "Okay, so here's our drift race scene so far."
+  },
+  {
+   "index": 3,
+   "t": 469.5,
+   "time": "07:49",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=469",
+   "file": "frames-07m49s-08m19s/0003_07m49s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.054,
+   "said": "Okay, so here's our drift race scene so far."
+  },
+  {
+   "index": 4,
+   "t": 469.75,
+   "time": "07:49",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=469",
+   "file": "frames-07m49s-08m19s/0004_07m49s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.054,
+   "said": "Okay, so here's our drift race scene so far."
+  },
+  {
+   "index": 5,
+   "t": 470,
+   "time": "07:50",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=470",
+   "file": "frames-07m49s-08m19s/0005_07m50s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.067,
+   "said": "Okay, so here's our drift race scene so far."
+  },
+  {
+   "index": 6,
+   "t": 470.25,
+   "time": "07:50",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=470",
+   "file": "frames-07m49s-08m19s/0006_07m50s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.058,
+   "said": "Okay, so here's our drift race scene so far."
+  },
+  {
+   "index": 7,
+   "t": 470.5,
+   "time": "07:50",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=470",
+   "file": "frames-07m49s-08m19s/0007_07m50s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.076,
+   "said": "Okay, so here's our drift race scene so far."
+  },
+  {
+   "index": 8,
+   "t": 470.75,
+   "time": "07:50",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=470",
+   "file": "frames-07m49s-08m19s/0008_07m50s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.099,
+   "said": "Okay, so here's our drift race scene so far."
+  },
+  {
+   "index": 9,
+   "t": 471,
+   "time": "07:51",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=471",
+   "file": "frames-07m49s-08m19s/0009_07m51s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.119,
+   "said": "Okay, so here's our drift race scene so far."
+  },
+  {
+   "index": 10,
+   "t": 471.25,
+   "time": "07:51",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=471",
+   "file": "frames-07m49s-08m19s/0010_07m51s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.123,
+   "said": ""
+  },
+  {
+   "index": 11,
+   "t": 471.5,
+   "time": "07:51",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=471",
+   "file": "frames-07m49s-08m19s/0011_07m51s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.102,
+   "said": ""
+  },
+  {
+   "index": 12,
+   "t": 471.75,
+   "time": "07:51",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=471",
+   "file": "frames-07m49s-08m19s/0012_07m51s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.045,
+   "said": ""
+  },
+  {
+   "index": 13,
+   "t": 472,
+   "time": "07:52",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=472",
+   "file": "frames-07m49s-08m19s/0013_07m52s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.144,
+   "said": ""
+  },
+  {
+   "index": 14,
+   "t": 472.25,
+   "time": "07:52",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=472",
+   "file": "frames-07m49s-08m19s/0014_07m52s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.17,
+   "said": ""
+  },
+  {
+   "index": 15,
+   "t": 472.5,
+   "time": "07:52",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=472",
+   "file": "frames-07m49s-08m19s/0015_07m52s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.153,
+   "said": ""
+  },
+  {
+   "index": 16,
+   "t": 472.75,
+   "time": "07:52",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=472",
+   "file": "frames-07m49s-08m19s/0016_07m52s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-01.jpg",
+   "change": 0.05,
+   "said": ""
+  },
+  {
+   "index": 17,
+   "t": 473,
+   "time": "07:53",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=473",
+   "file": "frames-07m49s-08m19s/0017_07m53s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.133,
+   "said": ""
+  },
+  {
+   "index": 18,
+   "t": 473.25,
+   "time": "07:53",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=473",
+   "file": "frames-07m49s-08m19s/0018_07m53s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.04,
+   "said": ""
+  },
+  {
+   "index": 19,
+   "t": 473.5,
+   "time": "07:53",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=473",
+   "file": "frames-07m49s-08m19s/0019_07m53s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.03,
+   "said": ""
+  },
+  {
+   "index": 20,
+   "t": 473.75,
+   "time": "07:53",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=473",
+   "file": "frames-07m49s-08m19s/0020_07m53s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.03,
+   "said": ""
+  },
+  {
+   "index": 21,
+   "t": 474,
+   "time": "07:54",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=474",
+   "file": "frames-07m49s-08m19s/0021_07m54s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.156,
+   "said": ""
+  },
+  {
+   "index": 22,
+   "t": 474.25,
+   "time": "07:54",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=474",
+   "file": "frames-07m49s-08m19s/0022_07m54s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.061,
+   "said": ""
+  },
+  {
+   "index": 23,
+   "t": 474.5,
+   "time": "07:54",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=474",
+   "file": "frames-07m49s-08m19s/0023_07m54s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.055,
+   "said": ""
+  },
+  {
+   "index": 24,
+   "t": 474.75,
+   "time": "07:54",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=474",
+   "file": "frames-07m49s-08m19s/0024_07m54s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.06,
+   "said": ""
+  },
+  {
+   "index": 25,
+   "t": 475,
+   "time": "07:55",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=475",
+   "file": "frames-07m49s-08m19s/0025_07m55s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.058,
+   "said": ""
+  },
+  {
+   "index": 26,
+   "t": 475.25,
+   "time": "07:55",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=475",
+   "file": "frames-07m49s-08m19s/0026_07m55s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.147,
+   "said": ""
+  },
+  {
+   "index": 27,
+   "t": 475.75,
+   "time": "07:55",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=475",
+   "file": "frames-07m49s-08m19s/0027_07m55s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.033,
+   "said": ""
+  },
+  {
+   "index": 28,
+   "t": 476.25,
+   "time": "07:56",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=476",
+   "file": "frames-07m49s-08m19s/0028_07m56s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.257,
+   "said": ""
+  },
+  {
+   "index": 29,
+   "t": 476.75,
+   "time": "07:56",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=476",
+   "file": "frames-07m49s-08m19s/0029_07m56s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.112,
+   "said": ""
+  },
+  {
+   "index": 30,
+   "t": 477,
+   "time": "07:57",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=477",
+   "file": "frames-07m49s-08m19s/0030_07m57s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.17,
+   "said": ""
+  },
+  {
+   "index": 31,
+   "t": 477.25,
+   "time": "07:57",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=477",
+   "file": "frames-07m49s-08m19s/0031_07m57s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.035,
+   "said": ""
+  },
+  {
+   "index": 32,
+   "t": 477.5,
+   "time": "07:57",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=477",
+   "file": "frames-07m49s-08m19s/0032_07m57s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-02.jpg",
+   "change": 0.191,
+   "said": ""
+  },
+  {
+   "index": 33,
+   "t": 477.75,
+   "time": "07:57",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=477",
+   "file": "frames-07m49s-08m19s/0033_07m57s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.15,
+   "said": ""
+  },
+  {
+   "index": 34,
+   "t": 478,
+   "time": "07:58",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=478",
+   "file": "frames-07m49s-08m19s/0034_07m58s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.222,
+   "said": ""
+  },
+  {
+   "index": 35,
+   "t": 478.25,
+   "time": "07:58",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=478",
+   "file": "frames-07m49s-08m19s/0035_07m58s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.046,
+   "said": ""
+  },
+  {
+   "index": 36,
+   "t": 478.5,
+   "time": "07:58",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=478",
+   "file": "frames-07m49s-08m19s/0036_07m58s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.106,
+   "said": ""
+  },
+  {
+   "index": 37,
+   "t": 478.75,
+   "time": "07:58",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=478",
+   "file": "frames-07m49s-08m19s/0037_07m58s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.255,
+   "said": ""
+  },
+  {
+   "index": 38,
+   "t": 479,
+   "time": "07:59",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=479",
+   "file": "frames-07m49s-08m19s/0038_07m59s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.147,
+   "said": ""
+  },
+  {
+   "index": 39,
+   "t": 479.25,
+   "time": "07:59",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=479",
+   "file": "frames-07m49s-08m19s/0039_07m59s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.072,
+   "said": ""
+  },
+  {
+   "index": 40,
+   "t": 479.5,
+   "time": "07:59",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=479",
+   "file": "frames-07m49s-08m19s/0040_07m59s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.228,
+   "said": ""
+  },
+  {
+   "index": 41,
+   "t": 479.75,
+   "time": "07:59",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=479",
+   "file": "frames-07m49s-08m19s/0041_07m59s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.135,
+   "said": ""
+  },
+  {
+   "index": 42,
+   "t": 480,
+   "time": "08:00",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=480",
+   "file": "frames-07m49s-08m19s/0042_08m00s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.084,
+   "said": ""
+  },
+  {
+   "index": 43,
+   "t": 480.25,
+   "time": "08:00",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=480",
+   "file": "frames-07m49s-08m19s/0043_08m00s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.039,
+   "said": ""
+  },
+  {
+   "index": 44,
+   "t": 480.5,
+   "time": "08:00",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=480",
+   "file": "frames-07m49s-08m19s/0044_08m00s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.045,
+   "said": ""
+  },
+  {
+   "index": 45,
+   "t": 480.75,
+   "time": "08:00",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=480",
+   "file": "frames-07m49s-08m19s/0045_08m00s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.061,
+   "said": ""
+  },
+  {
+   "index": 46,
+   "t": 481,
+   "time": "08:01",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=481",
+   "file": "frames-07m49s-08m19s/0046_08m01s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.078,
+   "said": ""
+  },
+  {
+   "index": 47,
+   "t": 481.25,
+   "time": "08:01",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=481",
+   "file": "frames-07m49s-08m19s/0047_08m01s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.078,
+   "said": ""
+  },
+  {
+   "index": 48,
+   "t": 481.5,
+   "time": "08:01",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=481",
+   "file": "frames-07m49s-08m19s/0048_08m01s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-03.jpg",
+   "change": 0.161,
+   "said": ""
+  },
+  {
+   "index": 49,
+   "t": 482,
+   "time": "08:02",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=482",
+   "file": "frames-07m49s-08m19s/0049_08m02s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.038,
+   "said": ""
+  },
+  {
+   "index": 50,
+   "t": 482.25,
+   "time": "08:02",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=482",
+   "file": "frames-07m49s-08m19s/0050_08m02s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.061,
+   "said": ""
+  },
+  {
+   "index": 51,
+   "t": 482.5,
+   "time": "08:02",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=482",
+   "file": "frames-07m49s-08m19s/0051_08m02s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.153,
+   "said": ""
+  },
+  {
+   "index": 52,
+   "t": 482.75,
+   "time": "08:02",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=482",
+   "file": "frames-07m49s-08m19s/0052_08m02s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.208,
+   "said": ""
+  },
+  {
+   "index": 53,
+   "t": 483,
+   "time": "08:03",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=483",
+   "file": "frames-07m49s-08m19s/0053_08m03s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.139,
+   "said": ""
+  },
+  {
+   "index": 54,
+   "t": 483.25,
+   "time": "08:03",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=483",
+   "file": "frames-07m49s-08m19s/0054_08m03s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.038,
+   "said": ""
+  },
+  {
+   "index": 55,
+   "t": 483.75,
+   "time": "08:03",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=483",
+   "file": "frames-07m49s-08m19s/0055_08m03s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.239,
+   "said": ""
+  },
+  {
+   "index": 56,
+   "t": 484,
+   "time": "08:04",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=484",
+   "file": "frames-07m49s-08m19s/0056_08m04s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.109,
+   "said": ""
+  },
+  {
+   "index": 57,
+   "t": 484.25,
+   "time": "08:04",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=484",
+   "file": "frames-07m49s-08m19s/0057_08m04s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.063,
+   "said": ""
+  },
+  {
+   "index": 58,
+   "t": 484.5,
+   "time": "08:04",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=484",
+   "file": "frames-07m49s-08m19s/0058_08m04s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.194,
+   "said": ""
+  },
+  {
+   "index": 59,
+   "t": 484.75,
+   "time": "08:04",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=484",
+   "file": "frames-07m49s-08m19s/0059_08m04s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.044,
+   "said": ""
+  },
+  {
+   "index": 60,
+   "t": 485,
+   "time": "08:05",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=485",
+   "file": "frames-07m49s-08m19s/0060_08m05s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.124,
+   "said": ""
+  },
+  {
+   "index": 61,
+   "t": 485.25,
+   "time": "08:05",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=485",
+   "file": "frames-07m49s-08m19s/0061_08m05s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.076,
+   "said": ""
+  },
+  {
+   "index": 62,
+   "t": 485.5,
+   "time": "08:05",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=485",
+   "file": "frames-07m49s-08m19s/0062_08m05s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.083,
+   "said": ""
+  },
+  {
+   "index": 63,
+   "t": 485.75,
+   "time": "08:05",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=485",
+   "file": "frames-07m49s-08m19s/0063_08m05s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.177,
+   "said": ""
+  },
+  {
+   "index": 64,
+   "t": 486,
+   "time": "08:06",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=486",
+   "file": "frames-07m49s-08m19s/0064_08m06s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-04.jpg",
+   "change": 0.077,
+   "said": ""
+  },
+  {
+   "index": 65,
+   "t": 486.25,
+   "time": "08:06",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=486",
+   "file": "frames-07m49s-08m19s/0065_08m06s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.086,
+   "said": ""
+  },
+  {
+   "index": 66,
+   "t": 486.5,
+   "time": "08:06",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=486",
+   "file": "frames-07m49s-08m19s/0066_08m06s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.183,
+   "said": ""
+  },
+  {
+   "index": 67,
+   "t": 486.75,
+   "time": "08:06",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=486",
+   "file": "frames-07m49s-08m19s/0067_08m06s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.11,
+   "said": ""
+  },
+  {
+   "index": 68,
+   "t": 487,
+   "time": "08:07",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=487",
+   "file": "frames-07m49s-08m19s/0068_08m07s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.092,
+   "said": ""
+  },
+  {
+   "index": 69,
+   "t": 487.25,
+   "time": "08:07",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=487",
+   "file": "frames-07m49s-08m19s/0069_08m07s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.085,
+   "said": ""
+  },
+  {
+   "index": 70,
+   "t": 487.5,
+   "time": "08:07",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=487",
+   "file": "frames-07m49s-08m19s/0070_08m07s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.089,
+   "said": ""
+  },
+  {
+   "index": 71,
+   "t": 487.75,
+   "time": "08:07",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=487",
+   "file": "frames-07m49s-08m19s/0071_08m07s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.091,
+   "said": ""
+  },
+  {
+   "index": 72,
+   "t": 488,
+   "time": "08:08",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=488",
+   "file": "frames-07m49s-08m19s/0072_08m08s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.201,
+   "said": ""
+  },
+  {
+   "index": 73,
+   "t": 488.25,
+   "time": "08:08",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=488",
+   "file": "frames-07m49s-08m19s/0073_08m08s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.094,
+   "said": ""
+  },
+  {
+   "index": 74,
+   "t": 488.5,
+   "time": "08:08",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=488",
+   "file": "frames-07m49s-08m19s/0074_08m08s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.091,
+   "said": ""
+  },
+  {
+   "index": 75,
+   "t": 488.75,
+   "time": "08:08",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=488",
+   "file": "frames-07m49s-08m19s/0075_08m08s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.083,
+   "said": ""
+  },
+  {
+   "index": 76,
+   "t": 489,
+   "time": "08:09",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=489",
+   "file": "frames-07m49s-08m19s/0076_08m09s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.099,
+   "said": ""
+  },
+  {
+   "index": 77,
+   "t": 489.25,
+   "time": "08:09",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=489",
+   "file": "frames-07m49s-08m19s/0077_08m09s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.095,
+   "said": ""
+  },
+  {
+   "index": 78,
+   "t": 489.5,
+   "time": "08:09",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=489",
+   "file": "frames-07m49s-08m19s/0078_08m09s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.092,
+   "said": ""
+  },
+  {
+   "index": 79,
+   "t": 489.75,
+   "time": "08:09",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=489",
+   "file": "frames-07m49s-08m19s/0079_08m09s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.099,
+   "said": ""
+  },
+  {
+   "index": 80,
+   "t": 490,
+   "time": "08:10",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=490",
+   "file": "frames-07m49s-08m19s/0080_08m10s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-05.jpg",
+   "change": 0.207,
+   "said": ""
+  },
+  {
+   "index": 81,
+   "t": 490.25,
+   "time": "08:10",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=490",
+   "file": "frames-07m49s-08m19s/0081_08m10s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.09,
+   "said": ""
+  },
+  {
+   "index": 82,
+   "t": 490.5,
+   "time": "08:10",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=490",
+   "file": "frames-07m49s-08m19s/0082_08m10s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.09,
+   "said": ">> [music]"
+  },
+  {
+   "index": 83,
+   "t": 490.75,
+   "time": "08:10",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=490",
+   "file": "frames-07m49s-08m19s/0083_08m10s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.09,
+   "said": ">> [music]"
+  },
+  {
+   "index": 84,
+   "t": 491,
+   "time": "08:11",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=491",
+   "file": "frames-07m49s-08m19s/0084_08m11s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.099,
+   "said": ">> [music]"
+  },
+  {
+   "index": 85,
+   "t": 491.25,
+   "time": "08:11",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=491",
+   "file": "frames-07m49s-08m19s/0085_08m11s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.089,
+   "said": ">> [music]"
+  },
+  {
+   "index": 86,
+   "t": 491.5,
+   "time": "08:11",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=491",
+   "file": "frames-07m49s-08m19s/0086_08m11s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.088,
+   "said": ">> [music]"
+  },
+  {
+   "index": 87,
+   "t": 491.75,
+   "time": "08:11",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=491",
+   "file": "frames-07m49s-08m19s/0087_08m11s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.092,
+   "said": ">> [music]"
+  },
+  {
+   "index": 88,
+   "t": 492,
+   "time": "08:12",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=492",
+   "file": "frames-07m49s-08m19s/0088_08m12s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.099,
+   "said": ">> [music]"
+  },
+  {
+   "index": 89,
+   "t": 492.25,
+   "time": "08:12",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=492",
+   "file": "frames-07m49s-08m19s/0089_08m12s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.093,
+   "said": ">> [music]"
+  },
+  {
+   "index": 90,
+   "t": 492.5,
+   "time": "08:12",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=492",
+   "file": "frames-07m49s-08m19s/0090_08m12s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.089,
+   "said": ">> [music]"
+  },
+  {
+   "index": 91,
+   "t": 492.75,
+   "time": "08:12",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=492",
+   "file": "frames-07m49s-08m19s/0091_08m12s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.097,
+   "said": ""
+  },
+  {
+   "index": 92,
+   "t": 493,
+   "time": "08:13",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=493",
+   "file": "frames-07m49s-08m19s/0092_08m13s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.1,
+   "said": ""
+  },
+  {
+   "index": 93,
+   "t": 493.25,
+   "time": "08:13",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=493",
+   "file": "frames-07m49s-08m19s/0093_08m13s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.104,
+   "said": ""
+  },
+  {
+   "index": 94,
+   "t": 493.5,
+   "time": "08:13",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=493",
+   "file": "frames-07m49s-08m19s/0094_08m13s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.098,
+   "said": ""
+  },
+  {
+   "index": 95,
+   "t": 493.75,
+   "time": "08:13",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=493",
+   "file": "frames-07m49s-08m19s/0095_08m13s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.086,
+   "said": ""
+  },
+  {
+   "index": 96,
+   "t": 494,
+   "time": "08:14",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=494",
+   "file": "frames-07m49s-08m19s/0096_08m14s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-06.jpg",
+   "change": 0.172,
+   "said": ""
+  },
+  {
+   "index": 97,
+   "t": 494.25,
+   "time": "08:14",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=494",
+   "file": "frames-07m49s-08m19s/0097_08m14s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.064,
+   "said": ""
+  },
+  {
+   "index": 98,
+   "t": 494.5,
+   "time": "08:14",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=494",
+   "file": "frames-07m49s-08m19s/0098_08m14s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.057,
+   "said": ""
+  },
+  {
+   "index": 99,
+   "t": 494.75,
+   "time": "08:14",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=494",
+   "file": "frames-07m49s-08m19s/0099_08m14s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.067,
+   "said": ""
+  },
+  {
+   "index": 100,
+   "t": 495,
+   "time": "08:15",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=495",
+   "file": "frames-07m49s-08m19s/0100_08m15s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.061,
+   "said": ""
+  },
+  {
+   "index": 101,
+   "t": 495.25,
+   "time": "08:15",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=495",
+   "file": "frames-07m49s-08m19s/0101_08m15s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.058,
+   "said": ""
+  },
+  {
+   "index": 102,
+   "t": 495.5,
+   "time": "08:15",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=495",
+   "file": "frames-07m49s-08m19s/0102_08m15s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.079,
+   "said": ""
+  },
+  {
+   "index": 103,
+   "t": 495.75,
+   "time": "08:15",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=495",
+   "file": "frames-07m49s-08m19s/0103_08m15s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.095,
+   "said": ""
+  },
+  {
+   "index": 104,
+   "t": 496,
+   "time": "08:16",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=496",
+   "file": "frames-07m49s-08m19s/0104_08m16s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.062,
+   "said": ""
+  },
+  {
+   "index": 105,
+   "t": 496.25,
+   "time": "08:16",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=496",
+   "file": "frames-07m49s-08m19s/0105_08m16s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.072,
+   "said": ""
+  },
+  {
+   "index": 106,
+   "t": 496.5,
+   "time": "08:16",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=496",
+   "file": "frames-07m49s-08m19s/0106_08m16s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.125,
+   "said": ""
+  },
+  {
+   "index": 107,
+   "t": 496.75,
+   "time": "08:16",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=496",
+   "file": "frames-07m49s-08m19s/0107_08m16s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.091,
+   "said": ""
+  },
+  {
+   "index": 108,
+   "t": 497,
+   "time": "08:17",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=497",
+   "file": "frames-07m49s-08m19s/0108_08m17s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.054,
+   "said": ""
+  },
+  {
+   "index": 109,
+   "t": 497.25,
+   "time": "08:17",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=497",
+   "file": "frames-07m49s-08m19s/0109_08m17s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.054,
+   "said": ""
+  },
+  {
+   "index": 110,
+   "t": 497.5,
+   "time": "08:17",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=497",
+   "file": "frames-07m49s-08m19s/0110_08m17s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.056,
+   "said": ""
+  },
+  {
+   "index": 111,
+   "t": 497.75,
+   "time": "08:17",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=497",
+   "file": "frames-07m49s-08m19s/0111_08m17s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.063,
+   "said": ""
+  },
+  {
+   "index": 112,
+   "t": 498,
+   "time": "08:18",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=498",
+   "file": "frames-07m49s-08m19s/0112_08m18s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-07.jpg",
+   "change": 0.073,
+   "said": ""
+  },
+  {
+   "index": 113,
+   "t": 498.25,
+   "time": "08:18",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=498",
+   "file": "frames-07m49s-08m19s/0113_08m18s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-08.jpg",
+   "change": 0.06,
+   "said": ""
+  },
+  {
+   "index": 114,
+   "t": 498.5,
+   "time": "08:18",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=498",
+   "file": "frames-07m49s-08m19s/0114_08m18s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-08.jpg",
+   "change": 0.052,
+   "said": ""
+  },
+  {
+   "index": 115,
+   "t": 498.75,
+   "time": "08:18",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=498",
+   "file": "frames-07m49s-08m19s/0115_08m18s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-08.jpg",
+   "change": 0.038,
+   "said": ""
+  },
+  {
+   "index": 116,
+   "t": 498.5,
+   "time": "08:18",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=498",
+   "file": "frames-07m49s-08m19s/0116_08m18s.jpg",
+   "sheet": "sheets-07m49s-08m19s/sheet-08.jpg",
+   "change": 0.038,
+   "said": ""
+  }
+ ]
+}

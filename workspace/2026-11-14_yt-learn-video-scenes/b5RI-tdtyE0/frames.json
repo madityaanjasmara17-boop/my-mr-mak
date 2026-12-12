@@ -1,0 +1,1449 @@
+{
+ "videoId": "b5RI-tdtyE0",
+ "from": 0,
+ "to": 1037,
+ "step": 7,
+ "dedupe": 0.012,
+ "frames": [
+  {
+   "index": 1,
+   "t": 0,
+   "time": "00:00",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=0",
+   "file": "frames/0001_00m00s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 1,
+   "said": ""
+  },
+  {
+   "index": 2,
+   "t": 7,
+   "time": "00:07",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=7",
+   "file": "frames/0002_00m07s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.181,
+   "said": ""
+  },
+  {
+   "index": 3,
+   "t": 14,
+   "time": "00:14",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=14",
+   "file": "frames/0003_00m14s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.223,
+   "said": ""
+  },
+  {
+   "index": 4,
+   "t": 21,
+   "time": "00:21",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=21",
+   "file": "frames/0004_00m21s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.227,
+   "said": ""
+  },
+  {
+   "index": 5,
+   "t": 28,
+   "time": "00:28",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=28",
+   "file": "frames/0005_00m28s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.254,
+   "said": ""
+  },
+  {
+   "index": 6,
+   "t": 35,
+   "time": "00:35",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=35",
+   "file": "frames/0006_00m35s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.319,
+   "said": ""
+  },
+  {
+   "index": 7,
+   "t": 42,
+   "time": "00:42",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=42",
+   "file": "frames/0007_00m42s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.455,
+   "said": ""
+  },
+  {
+   "index": 8,
+   "t": 49,
+   "time": "00:49",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=49",
+   "file": "frames/0008_00m49s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.451,
+   "said": ""
+  },
+  {
+   "index": 9,
+   "t": 56,
+   "time": "00:56",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=56",
+   "file": "frames/0009_00m56s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.648,
+   "said": ""
+  },
+  {
+   "index": 10,
+   "t": 63,
+   "time": "01:03",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=63",
+   "file": "frames/0010_01m03s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.363,
+   "said": ""
+  },
+  {
+   "index": 11,
+   "t": 70,
+   "time": "01:10",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=70",
+   "file": "frames/0011_01m10s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.333,
+   "said": ""
+  },
+  {
+   "index": 12,
+   "t": 77,
+   "time": "01:17",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=77",
+   "file": "frames/0012_01m17s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.477,
+   "said": ""
+  },
+  {
+   "index": 13,
+   "t": 84,
+   "time": "01:24",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=84",
+   "file": "frames/0013_01m24s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.453,
+   "said": ""
+  },
+  {
+   "index": 14,
+   "t": 91,
+   "time": "01:31",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=91",
+   "file": "frames/0014_01m31s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.328,
+   "said": ""
+  },
+  {
+   "index": 15,
+   "t": 105,
+   "time": "01:45",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=105",
+   "file": "frames/0015_01m45s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.234,
+   "said": ""
+  },
+  {
+   "index": 16,
+   "t": 112,
+   "time": "01:52",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=112",
+   "file": "frames/0016_01m52s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.064,
+   "said": ""
+  },
+  {
+   "index": 17,
+   "t": 119,
+   "time": "01:59",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=119",
+   "file": "frames/0017_01m59s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.018,
+   "said": ""
+  },
+  {
+   "index": 18,
+   "t": 126,
+   "time": "02:06",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=126",
+   "file": "frames/0018_02m06s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.052,
+   "said": ""
+  },
+  {
+   "index": 19,
+   "t": 133,
+   "time": "02:13",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=133",
+   "file": "frames/0019_02m13s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.663,
+   "said": ""
+  },
+  {
+   "index": 20,
+   "t": 140,
+   "time": "02:20",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=140",
+   "file": "frames/0020_02m20s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.27,
+   "said": ""
+  },
+  {
+   "index": 21,
+   "t": 147,
+   "time": "02:27",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=147",
+   "file": "frames/0021_02m27s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.449,
+   "said": ""
+  },
+  {
+   "index": 22,
+   "t": 154,
+   "time": "02:34",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=154",
+   "file": "frames/0022_02m34s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.161,
+   "said": ""
+  },
+  {
+   "index": 23,
+   "t": 161,
+   "time": "02:41",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=161",
+   "file": "frames/0023_02m41s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.08,
+   "said": ""
+  },
+  {
+   "index": 24,
+   "t": 168,
+   "time": "02:48",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=168",
+   "file": "frames/0024_02m48s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.538,
+   "said": ""
+  },
+  {
+   "index": 25,
+   "t": 175,
+   "time": "02:55",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=175",
+   "file": "frames/0025_02m55s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.429,
+   "said": ""
+  },
+  {
+   "index": 26,
+   "t": 182,
+   "time": "03:02",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=182",
+   "file": "frames/0026_03m02s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.689,
+   "said": ""
+  },
+  {
+   "index": 27,
+   "t": 189,
+   "time": "03:09",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=189",
+   "file": "frames/0027_03m09s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.337,
+   "said": ""
+  },
+  {
+   "index": 28,
+   "t": 196,
+   "time": "03:16",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=196",
+   "file": "frames/0028_03m16s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.405,
+   "said": ""
+  },
+  {
+   "index": 29,
+   "t": 203,
+   "time": "03:23",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=203",
+   "file": "frames/0029_03m23s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.404,
+   "said": ""
+  },
+  {
+   "index": 30,
+   "t": 210,
+   "time": "03:30",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=210",
+   "file": "frames/0030_03m30s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.572,
+   "said": ""
+  },
+  {
+   "index": 31,
+   "t": 217,
+   "time": "03:37",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=217",
+   "file": "frames/0031_03m37s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.576,
+   "said": ""
+  },
+  {
+   "index": 32,
+   "t": 224,
+   "time": "03:44",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=224",
+   "file": "frames/0032_03m44s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.59,
+   "said": ""
+  },
+  {
+   "index": 33,
+   "t": 231,
+   "time": "03:51",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=231",
+   "file": "frames/0033_03m51s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.074,
+   "said": ""
+  },
+  {
+   "index": 34,
+   "t": 238,
+   "time": "03:58",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=238",
+   "file": "frames/0034_03m58s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.136,
+   "said": ""
+  },
+  {
+   "index": 35,
+   "t": 245,
+   "time": "04:05",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=245",
+   "file": "frames/0035_04m05s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.543,
+   "said": ""
+  },
+  {
+   "index": 36,
+   "t": 252,
+   "time": "04:12",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=252",
+   "file": "frames/0036_04m12s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.516,
+   "said": ""
+  },
+  {
+   "index": 37,
+   "t": 259,
+   "time": "04:19",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=259",
+   "file": "frames/0037_04m19s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.09,
+   "said": ""
+  },
+  {
+   "index": 38,
+   "t": 266,
+   "time": "04:26",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=266",
+   "file": "frames/0038_04m26s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.469,
+   "said": ""
+  },
+  {
+   "index": 39,
+   "t": 273,
+   "time": "04:33",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=273",
+   "file": "frames/0039_04m33s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.331,
+   "said": ""
+  },
+  {
+   "index": 40,
+   "t": 280,
+   "time": "04:40",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=280",
+   "file": "frames/0040_04m40s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.342,
+   "said": ""
+  },
+  {
+   "index": 41,
+   "t": 287,
+   "time": "04:47",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=287",
+   "file": "frames/0041_04m47s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.35,
+   "said": ""
+  },
+  {
+   "index": 42,
+   "t": 294,
+   "time": "04:54",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=294",
+   "file": "frames/0042_04m54s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.217,
+   "said": ""
+  },
+  {
+   "index": 43,
+   "t": 301,
+   "time": "05:01",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=301",
+   "file": "frames/0043_05m01s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.319,
+   "said": ""
+  },
+  {
+   "index": 44,
+   "t": 308,
+   "time": "05:08",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=308",
+   "file": "frames/0044_05m08s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.241,
+   "said": ""
+  },
+  {
+   "index": 45,
+   "t": 315,
+   "time": "05:15",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=315",
+   "file": "frames/0045_05m15s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.242,
+   "said": ""
+  },
+  {
+   "index": 46,
+   "t": 322,
+   "time": "05:22",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=322",
+   "file": "frames/0046_05m22s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.353,
+   "said": ""
+  },
+  {
+   "index": 47,
+   "t": 329,
+   "time": "05:29",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=329",
+   "file": "frames/0047_05m29s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.361,
+   "said": ""
+  },
+  {
+   "index": 48,
+   "t": 336,
+   "time": "05:36",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=336",
+   "file": "frames/0048_05m36s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.283,
+   "said": ""
+  },
+  {
+   "index": 49,
+   "t": 343,
+   "time": "05:43",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=343",
+   "file": "frames/0049_05m43s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.456,
+   "said": ""
+  },
+  {
+   "index": 50,
+   "t": 350,
+   "time": "05:50",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=350",
+   "file": "frames/0050_05m50s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.076,
+   "said": ""
+  },
+  {
+   "index": 51,
+   "t": 357,
+   "time": "05:57",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=357",
+   "file": "frames/0051_05m57s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.575,
+   "said": ""
+  },
+  {
+   "index": 52,
+   "t": 364,
+   "time": "06:04",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=364",
+   "file": "frames/0052_06m04s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.564,
+   "said": ""
+  },
+  {
+   "index": 53,
+   "t": 371,
+   "time": "06:11",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=371",
+   "file": "frames/0053_06m11s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.074,
+   "said": ""
+  },
+  {
+   "index": 54,
+   "t": 378,
+   "time": "06:18",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=378",
+   "file": "frames/0054_06m18s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.867,
+   "said": ""
+  },
+  {
+   "index": 55,
+   "t": 385,
+   "time": "06:25",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=385",
+   "file": "frames/0055_06m25s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.837,
+   "said": ""
+  },
+  {
+   "index": 56,
+   "t": 392,
+   "time": "06:32",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=392",
+   "file": "frames/0056_06m32s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.163,
+   "said": ""
+  },
+  {
+   "index": 57,
+   "t": 399,
+   "time": "06:39",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=399",
+   "file": "frames/0057_06m39s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.437,
+   "said": ""
+  },
+  {
+   "index": 58,
+   "t": 406,
+   "time": "06:46",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=406",
+   "file": "frames/0058_06m46s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.485,
+   "said": ""
+  },
+  {
+   "index": 59,
+   "t": 413,
+   "time": "06:53",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=413",
+   "file": "frames/0059_06m53s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.483,
+   "said": ""
+  },
+  {
+   "index": 60,
+   "t": 420,
+   "time": "07:00",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=420",
+   "file": "frames/0060_07m00s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.464,
+   "said": ""
+  },
+  {
+   "index": 61,
+   "t": 427,
+   "time": "07:07",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=427",
+   "file": "frames/0061_07m07s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.554,
+   "said": ""
+  },
+  {
+   "index": 62,
+   "t": 434,
+   "time": "07:14",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=434",
+   "file": "frames/0062_07m14s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.57,
+   "said": ""
+  },
+  {
+   "index": 63,
+   "t": 441,
+   "time": "07:21",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=441",
+   "file": "frames/0063_07m21s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.079,
+   "said": ""
+  },
+  {
+   "index": 64,
+   "t": 448,
+   "time": "07:28",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=448",
+   "file": "frames/0064_07m28s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.836,
+   "said": ""
+  },
+  {
+   "index": 65,
+   "t": 455,
+   "time": "07:35",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=455",
+   "file": "frames/0065_07m35s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.343,
+   "said": ""
+  },
+  {
+   "index": 66,
+   "t": 462,
+   "time": "07:42",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=462",
+   "file": "frames/0066_07m42s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.076,
+   "said": ""
+  },
+  {
+   "index": 67,
+   "t": 469,
+   "time": "07:49",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=469",
+   "file": "frames/0067_07m49s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.244,
+   "said": ""
+  },
+  {
+   "index": 68,
+   "t": 476,
+   "time": "07:56",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=476",
+   "file": "frames/0068_07m56s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.366,
+   "said": ""
+  },
+  {
+   "index": 69,
+   "t": 483,
+   "time": "08:03",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=483",
+   "file": "frames/0069_08m03s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.229,
+   "said": ""
+  },
+  {
+   "index": 70,
+   "t": 490,
+   "time": "08:10",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=490",
+   "file": "frames/0070_08m10s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.214,
+   "said": ""
+  },
+  {
+   "index": 71,
+   "t": 497,
+   "time": "08:17",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=497",
+   "file": "frames/0071_08m17s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.255,
+   "said": ""
+  },
+  {
+   "index": 72,
+   "t": 504,
+   "time": "08:24",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=504",
+   "file": "frames/0072_08m24s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.185,
+   "said": ""
+  },
+  {
+   "index": 73,
+   "t": 511,
+   "time": "08:31",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=511",
+   "file": "frames/0073_08m31s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.253,
+   "said": ""
+  },
+  {
+   "index": 74,
+   "t": 518,
+   "time": "08:38",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=518",
+   "file": "frames/0074_08m38s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.282,
+   "said": ""
+  },
+  {
+   "index": 75,
+   "t": 525,
+   "time": "08:45",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=525",
+   "file": "frames/0075_08m45s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.195,
+   "said": ""
+  },
+  {
+   "index": 76,
+   "t": 532,
+   "time": "08:52",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=532",
+   "file": "frames/0076_08m52s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.181,
+   "said": ""
+  },
+  {
+   "index": 77,
+   "t": 539,
+   "time": "08:59",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=539",
+   "file": "frames/0077_08m59s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.182,
+   "said": ""
+  },
+  {
+   "index": 78,
+   "t": 546,
+   "time": "09:06",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=546",
+   "file": "frames/0078_09m06s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.158,
+   "said": ""
+  },
+  {
+   "index": 79,
+   "t": 553,
+   "time": "09:13",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=553",
+   "file": "frames/0079_09m13s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.422,
+   "said": ""
+  },
+  {
+   "index": 80,
+   "t": 560,
+   "time": "09:20",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=560",
+   "file": "frames/0080_09m20s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.077,
+   "said": ""
+  },
+  {
+   "index": 81,
+   "t": 567,
+   "time": "09:27",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=567",
+   "file": "frames/0081_09m27s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.123,
+   "said": ""
+  },
+  {
+   "index": 82,
+   "t": 574,
+   "time": "09:34",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=574",
+   "file": "frames/0082_09m34s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.107,
+   "said": ""
+  },
+  {
+   "index": 83,
+   "t": 581,
+   "time": "09:41",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=581",
+   "file": "frames/0083_09m41s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.084,
+   "said": ""
+  },
+  {
+   "index": 84,
+   "t": 588,
+   "time": "09:48",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=588",
+   "file": "frames/0084_09m48s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.122,
+   "said": ""
+  },
+  {
+   "index": 85,
+   "t": 595,
+   "time": "09:55",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=595",
+   "file": "frames/0085_09m55s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.408,
+   "said": ""
+  },
+  {
+   "index": 86,
+   "t": 602,
+   "time": "10:02",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=602",
+   "file": "frames/0086_10m02s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.367,
+   "said": ""
+  },
+  {
+   "index": 87,
+   "t": 609,
+   "time": "10:09",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=609",
+   "file": "frames/0087_10m09s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.315,
+   "said": ""
+  },
+  {
+   "index": 88,
+   "t": 616,
+   "time": "10:16",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=616",
+   "file": "frames/0088_10m16s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.325,
+   "said": ""
+  },
+  {
+   "index": 89,
+   "t": 623,
+   "time": "10:23",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=623",
+   "file": "frames/0089_10m23s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.403,
+   "said": ""
+  },
+  {
+   "index": 90,
+   "t": 630,
+   "time": "10:30",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=630",
+   "file": "frames/0090_10m30s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.406,
+   "said": ""
+  },
+  {
+   "index": 91,
+   "t": 637,
+   "time": "10:37",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=637",
+   "file": "frames/0091_10m37s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.137,
+   "said": ""
+  },
+  {
+   "index": 92,
+   "t": 644,
+   "time": "10:44",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=644",
+   "file": "frames/0092_10m44s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.546,
+   "said": ""
+  },
+  {
+   "index": 93,
+   "t": 651,
+   "time": "10:51",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=651",
+   "file": "frames/0093_10m51s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.204,
+   "said": ""
+  },
+  {
+   "index": 94,
+   "t": 658,
+   "time": "10:58",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=658",
+   "file": "frames/0094_10m58s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.403,
+   "said": ""
+  },
+  {
+   "index": 95,
+   "t": 665,
+   "time": "11:05",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=665",
+   "file": "frames/0095_11m05s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.319,
+   "said": ""
+  },
+  {
+   "index": 96,
+   "t": 672,
+   "time": "11:12",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=672",
+   "file": "frames/0096_11m12s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.394,
+   "said": ""
+  },
+  {
+   "index": 97,
+   "t": 679,
+   "time": "11:19",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=679",
+   "file": "frames/0097_11m19s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.532,
+   "said": ""
+  },
+  {
+   "index": 98,
+   "t": 686,
+   "time": "11:26",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=686",
+   "file": "frames/0098_11m26s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.03,
+   "said": ""
+  },
+  {
+   "index": 99,
+   "t": 693,
+   "time": "11:33",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=693",
+   "file": "frames/0099_11m33s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.594,
+   "said": ""
+  },
+  {
+   "index": 100,
+   "t": 700,
+   "time": "11:40",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=700",
+   "file": "frames/0100_11m40s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.235,
+   "said": ""
+  },
+  {
+   "index": 101,
+   "t": 707,
+   "time": "11:47",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=707",
+   "file": "frames/0101_11m47s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.076,
+   "said": ""
+  },
+  {
+   "index": 102,
+   "t": 714,
+   "time": "11:54",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=714",
+   "file": "frames/0102_11m54s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.805,
+   "said": ""
+  },
+  {
+   "index": 103,
+   "t": 721,
+   "time": "12:01",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=721",
+   "file": "frames/0103_12m01s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.849,
+   "said": ""
+  },
+  {
+   "index": 104,
+   "t": 728,
+   "time": "12:08",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=728",
+   "file": "frames/0104_12m08s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.427,
+   "said": ""
+  },
+  {
+   "index": 105,
+   "t": 735,
+   "time": "12:15",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=735",
+   "file": "frames/0105_12m15s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.415,
+   "said": ""
+  },
+  {
+   "index": 106,
+   "t": 742,
+   "time": "12:22",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=742",
+   "file": "frames/0106_12m22s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.142,
+   "said": ""
+  },
+  {
+   "index": 107,
+   "t": 749,
+   "time": "12:29",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=749",
+   "file": "frames/0107_12m29s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.162,
+   "said": ""
+  },
+  {
+   "index": 108,
+   "t": 756,
+   "time": "12:36",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=756",
+   "file": "frames/0108_12m36s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.323,
+   "said": ""
+  },
+  {
+   "index": 109,
+   "t": 763,
+   "time": "12:43",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=763",
+   "file": "frames/0109_12m43s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.073,
+   "said": ""
+  },
+  {
+   "index": 110,
+   "t": 770,
+   "time": "12:50",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=770",
+   "file": "frames/0110_12m50s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.24,
+   "said": ""
+  },
+  {
+   "index": 111,
+   "t": 777,
+   "time": "12:57",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=777",
+   "file": "frames/0111_12m57s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.225,
+   "said": ""
+  },
+  {
+   "index": 112,
+   "t": 784,
+   "time": "13:04",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=784",
+   "file": "frames/0112_13m04s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.079,
+   "said": ""
+  },
+  {
+   "index": 113,
+   "t": 791,
+   "time": "13:11",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=791",
+   "file": "frames/0113_13m11s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.367,
+   "said": ""
+  },
+  {
+   "index": 114,
+   "t": 798,
+   "time": "13:18",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=798",
+   "file": "frames/0114_13m18s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.347,
+   "said": ""
+  },
+  {
+   "index": 115,
+   "t": 805,
+   "time": "13:25",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=805",
+   "file": "frames/0115_13m25s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.546,
+   "said": ""
+  },
+  {
+   "index": 116,
+   "t": 812,
+   "time": "13:32",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=812",
+   "file": "frames/0116_13m32s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.464,
+   "said": ""
+  },
+  {
+   "index": 117,
+   "t": 819,
+   "time": "13:39",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=819",
+   "file": "frames/0117_13m39s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.312,
+   "said": ""
+  },
+  {
+   "index": 118,
+   "t": 826,
+   "time": "13:46",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=826",
+   "file": "frames/0118_13m46s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.108,
+   "said": ""
+  },
+  {
+   "index": 119,
+   "t": 833,
+   "time": "13:53",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=833",
+   "file": "frames/0119_13m53s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.147,
+   "said": ""
+  },
+  {
+   "index": 120,
+   "t": 840,
+   "time": "14:00",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=840",
+   "file": "frames/0120_14m00s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.176,
+   "said": ""
+  },
+  {
+   "index": 121,
+   "t": 847,
+   "time": "14:07",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=847",
+   "file": "frames/0121_14m07s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.365,
+   "said": ""
+  },
+  {
+   "index": 122,
+   "t": 854,
+   "time": "14:14",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=854",
+   "file": "frames/0122_14m14s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.312,
+   "said": ""
+  },
+  {
+   "index": 123,
+   "t": 868,
+   "time": "14:28",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=868",
+   "file": "frames/0123_14m28s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.072,
+   "said": ""
+  },
+  {
+   "index": 124,
+   "t": 875,
+   "time": "14:35",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=875",
+   "file": "frames/0124_14m35s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.032,
+   "said": ""
+  },
+  {
+   "index": 125,
+   "t": 882,
+   "time": "14:42",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=882",
+   "file": "frames/0125_14m42s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.06,
+   "said": ""
+  },
+  {
+   "index": 126,
+   "t": 889,
+   "time": "14:49",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=889",
+   "file": "frames/0126_14m49s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.028,
+   "said": ""
+  },
+  {
+   "index": 127,
+   "t": 896,
+   "time": "14:56",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=896",
+   "file": "frames/0127_14m56s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.307,
+   "said": ""
+  },
+  {
+   "index": 128,
+   "t": 903,
+   "time": "15:03",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=903",
+   "file": "frames/0128_15m03s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.302,
+   "said": ""
+  },
+  {
+   "index": 129,
+   "t": 910,
+   "time": "15:10",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=910",
+   "file": "frames/0129_15m10s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.018,
+   "said": ""
+  },
+  {
+   "index": 130,
+   "t": 917,
+   "time": "15:17",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=917",
+   "file": "frames/0130_15m17s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.313,
+   "said": ""
+  },
+  {
+   "index": 131,
+   "t": 924,
+   "time": "15:24",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=924",
+   "file": "frames/0131_15m24s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.321,
+   "said": ""
+  },
+  {
+   "index": 132,
+   "t": 931,
+   "time": "15:31",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=931",
+   "file": "frames/0132_15m31s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.315,
+   "said": ""
+  },
+  {
+   "index": 133,
+   "t": 938,
+   "time": "15:38",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=938",
+   "file": "frames/0133_15m38s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.016,
+   "said": ""
+  },
+  {
+   "index": 134,
+   "t": 945,
+   "time": "15:45",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=945",
+   "file": "frames/0134_15m45s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.261,
+   "said": ""
+  },
+  {
+   "index": 135,
+   "t": 952,
+   "time": "15:52",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=952",
+   "file": "frames/0135_15m52s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.264,
+   "said": ""
+  },
+  {
+   "index": 136,
+   "t": 959,
+   "time": "15:59",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=959",
+   "file": "frames/0136_15m59s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.188,
+   "said": ""
+  },
+  {
+   "index": 137,
+   "t": 966,
+   "time": "16:06",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=966",
+   "file": "frames/0137_16m06s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.272,
+   "said": ""
+  },
+  {
+   "index": 138,
+   "t": 980,
+   "time": "16:20",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=980",
+   "file": "frames/0138_16m20s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.017,
+   "said": ""
+  },
+  {
+   "index": 139,
+   "t": 987,
+   "time": "16:27",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=987",
+   "file": "frames/0139_16m27s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.024,
+   "said": ""
+  },
+  {
+   "index": 140,
+   "t": 994,
+   "time": "16:34",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=994",
+   "file": "frames/0140_16m34s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.025,
+   "said": ""
+  },
+  {
+   "index": 141,
+   "t": 1008,
+   "time": "16:48",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=1008",
+   "file": "frames/0141_16m48s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.03,
+   "said": ""
+  },
+  {
+   "index": 142,
+   "t": 1022,
+   "time": "17:02",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=1022",
+   "file": "frames/0142_17m02s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.152,
+   "said": ""
+  },
+  {
+   "index": 143,
+   "t": 1029,
+   "time": "17:09",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=1029",
+   "file": "frames/0143_17m09s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.271,
+   "said": ""
+  },
+  {
+   "index": 144,
+   "t": 1036,
+   "time": "17:16",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=1036",
+   "file": "frames/0144_17m16s.jpg",
+   "sheet": "sheets/sheet-09.jpg",
+   "change": 0.024,
+   "said": ""
+  }
+ ]
+}

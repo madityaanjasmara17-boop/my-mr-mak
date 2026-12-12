@@ -1,0 +1,597 @@
+{
+  "_notes": [
+    "C198 ELS: room clamps 13.8m -> 4.1m, lens 35 -> 18",
+    "C199 MS: room clamps 5.4m -> 3.8m, lens 50 -> 35",
+    "C200 MCU: room clamps 4.2m -> 3.9m, lens 65 -> 61",
+    "C201 MCU: room clamps 4.2m -> 3.7m, lens 65 -> 58",
+    "C203 MCU: room clamps 4.2m -> 3.9m, lens 65 -> 61",
+    "C204 MCU: room clamps 4.2m -> 3.7m, lens 65 -> 58",
+    "C205 LS: room clamps 8.6m -> 4.1m, lens 35 -> 18",
+    "C206 MS: room clamps 5.4m -> 3.7m, lens 50 -> 34.5",
+    "C210 ELS: room clamps 13.8m -> 4.1m, lens 35 -> 18"
+  ],
+  "scene": "tabi_e01_s05b",
+  "fps": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "room": {
+    "name": "zephyria_miller_barn",
+    "label": "a warm hay barn under Windmill No. 7, one hanging lantern, a plank bed",
+    "shape": "box",
+    "size": [
+      10,
+      10,
+      4
+    ],
+    "ceiling": false,
+    "props": [
+      {
+        "name": "hay_bale",
+        "shape": "box",
+        "size": [
+          2.4,
+          1.4,
+          1
+        ],
+        "location": [
+          1.6,
+          1.4,
+          0
+        ]
+      },
+      {
+        "name": "plank_bed",
+        "shape": "box",
+        "size": [
+          1.2,
+          2,
+          0.4
+        ],
+        "location": [
+          -2,
+          0,
+          0.2
+        ]
+      },
+      {
+        "name": "hanging_lantern",
+        "shape": "box",
+        "size": [
+          0.3,
+          0.3,
+          0.5
+        ],
+        "location": [
+          0,
+          0,
+          2.6
+        ],
+        "important": true
+      }
+    ]
+  },
+  "look": {},
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            -0.6,
+            0.4
+          ],
+          "facing": 90
+        },
+        {
+          "frame": 2088,
+          "location": [
+            -0.6,
+            0.4
+          ],
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "id": "fio",
+      "label": "フィオ (Fio)",
+      "role": "second",
+      "height": 1.52,
+      "description": "Windmill mechanic of Zephyria, a girl with brown hair in two short tails, a leather work apron.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_fio.webp",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            1.2,
+            0.2
+          ],
+          "facing": 270
+        },
+        {
+          "frame": 2088,
+          "location": [
+            1.2,
+            0.2
+          ],
+          "facing": 270
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "C198",
+      "seconds": 10,
+      "lens": 18,
+      "camera_move": "ELS eye fix",
+      "action": "The hay barn under No. 7, one lantern, the mill's new turning noise coming through the ceiling",
+      "must_see": [],
+      "path": [
+        [
+          0.4555555555555556,
+          4.1,
+          2.7
+        ],
+        [
+          0.4555555555555556,
+          4.1,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C199",
+      "seconds": 6,
+      "lens": 35,
+      "camera_move": "MS eye fix",
+      "action": "Fio kicks a hay bale flat and drops a blanket on it",
+      "must_see": [
+        "hero",
+        "fio"
+      ],
+      "path": [
+        [
+          0.7222222222222223,
+          4.1,
+          1.395
+        ],
+        [
+          0.7222222222222223,
+          4.1,
+          1.395
+        ]
+      ],
+      "target_path": [
+        [
+          0.3,
+          0.30000000000000004,
+          1.395
+        ],
+        [
+          0.3,
+          0.30000000000000004,
+          1.395
+        ]
+      ]
+    },
+    {
+      "id": "C200",
+      "seconds": 5,
+      "lens": 61,
+      "camera_move": "MCU eye fix",
+      "action": "Fio thumps the flattened hay",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.6333333333333333,
+          4.1,
+          1.368
+        ],
+        [
+          1.6333333333333333,
+          4.1,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          0.2,
+          1.368
+        ],
+        [
+          1.2,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C201",
+      "seconds": 5,
+      "lens": 58,
+      "camera_move": "MCU eye fix",
+      "action": "Elia sits on the hay and pushes her hood back",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.18888888888888883,
+          4.1,
+          1.4220000000000002
+        ],
+        [
+          -0.18888888888888883,
+          4.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.6,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.6,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C202",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Fio frozen on the ladder with one hand on the hatch, her shoulders up",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.5244778173557219,
+          3.1203003562014975,
+          1.368
+        ],
+        [
+          1.5244778173557219,
+          3.1203003562014975,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          0.2,
+          1.368
+        ],
+        [
+          1.2,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C203",
+      "seconds": 6,
+      "lens": 61,
+      "camera_move": "MCU eye fix",
+      "action": "Fio is halfway up the ladder, not turning round",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.6333333333333333,
+          4.1,
+          1.368
+        ],
+        [
+          1.6333333333333333,
+          4.1,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          0.2,
+          1.368
+        ],
+        [
+          1.2,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C204",
+      "seconds": 5,
+      "lens": 58,
+      "camera_move": "MCU eye fix",
+      "action": "Elia looks up at her",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.18888888888888883,
+          4.1,
+          1.4220000000000002
+        ],
+        [
+          -0.18888888888888883,
+          4.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.6,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.6,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C205",
+      "seconds": 5,
+      "lens": 18,
+      "camera_move": "LS eye fix",
+      "action": "Fio climbs the ladder and the hatch closes; the lantern swings",
+      "must_see": [],
+      "path": [
+        [
+          0.4555555555555556,
+          4.1,
+          2.7
+        ],
+        [
+          0.4555555555555556,
+          4.1,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C206",
+      "seconds": 6,
+      "lens": 34.5,
+      "camera_move": "MS eye fix",
+      "action": "Elia takes a small notebook from her pack and opens it on her knee",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.18888888888888883,
+          4.1,
+          1.4220000000000002
+        ],
+        [
+          -0.18888888888888883,
+          4.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.6,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.6,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C207",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU high fix",
+      "action": "Her pencil writes: ZEPHYRIA — 金 1 (Zephyria — gold 1)",
+      "must_see": [],
+      "path": [
+        [
+          0.32447781735572195,
+          2.9203003562014973,
+          2.7
+        ],
+        [
+          0.32447781735572195,
+          2.9203003562014973,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C208",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "ECU eye fix",
+      "action": "The hourglass on the hay, the gold grain burning low like a coal",
+      "must_see": [],
+      "path": [
+        [
+          0.013,
+          1.253,
+          0.25
+        ],
+        [
+          0.013,
+          1.253,
+          0.25
+        ]
+      ],
+      "target_path": [
+        [
+          -0.6,
+          0.4,
+          0.2
+        ],
+        [
+          -0.6,
+          0.4,
+          0.2
+        ]
+      ]
+    },
+    {
+      "id": "C209",
+      "seconds": 8,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Elia looks from the glass to the notebook and back",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.275522182644278,
+          3.320300356201497,
+          1.4220000000000002
+        ],
+        [
+          -0.275522182644278,
+          3.320300356201497,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.6,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.6,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C210",
+      "seconds": 8,
+      "lens": 18,
+      "camera_move": "ELS high fix",
+      "action": "The lantern dims; Elia asleep sitting against the hay, notebook open on her chest",
+      "must_see": [],
+      "path": [
+        [
+          0.4555555555555556,
+          4.1,
+          2.7
+        ],
+        [
+          0.4555555555555556,
+          4.1,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C211",
+      "seconds": 7,
+      "lens": 85,
+      "camera_move": "CU high fix",
+      "action": "The open notebook rising and falling with her breath, the pencil still in the gutter",
+      "must_see": [],
+      "path": [
+        [
+          0.32447781735572195,
+          2.9203003562014973,
+          2.7
+        ],
+        [
+          0.32447781735572195,
+          2.9203003562014973,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    }
+  ]
+}

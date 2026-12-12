@@ -1,9 +1,12 @@
 ---
 name: blender-game-animation
 description: Rig and animate supplied characters in Blender, revise motion from references, and deliver editable sources plus a verified game export.
+card-type: game, animation
 ---
 
 # Blender game animation
+
+For Blender 5.2 slotted-action bpy API and scripts see `blender-animation`; for hand-keyed walk blocking see `blender-walk-cycle`. Use this skill for multi-clip production discipline, preserving authoring sources vs runtime copies, bind-basis verification, and handoff to `game-animation-integration`.
 
 Build an editable animation project from the supplied mesh and references.
 Inspect existing work before changing it. Establish anatomy, skeleton needs,

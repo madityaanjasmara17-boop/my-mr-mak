@@ -1,0 +1,264 @@
+{
+  "series": "tabi_no_majo",
+  "title": "星詠みの旅路 ― 金と黒の砂時計 (Hoshi Yomi no Tabiji: The Hourglass of Gold and Black)",
+  "premise": "A seventeen-year-old star-reading witch walks from city to city with a cracked hourglass that records one thing only — whether the help she gave saved that city or ruined it — so every kindness she performs is judged days later by sand she cannot argue with, and she has to keep walking either way.",
+  "genre": "Fantasy / Travel Drama / Morally grey slice-of-life",
+  "novel": {
+    "title": "星詠みの旅路 (Hoshi Yomi no Tabiji)",
+    "arcs": [
+      {
+        "id": "A1",
+        "title": "第一章：風の街、黒い砂 (Dai-isshō: Kaze no Machi, Kuroi Suna)",
+        "status": "written",
+        "chapters": 8,
+        "episodes": 6,
+        "file": "novel/A1.md",
+        "summary": "Elia leaves Aethelgard Tower with the Star-Reader's Hourglass and one rule: the sand remembers what her hand did, never what she meant. In Zephyria she frees a wind spirit and earns her first gold grain; in Caelum she freezes a canal to save one child's lotus boat, sinks the city's winter flour and earns her first black grain. She flees, is refused by the boy she saved, and reaches Chronos, where an old clockmaker asks her to stop his time — and she asks a question instead of casting, which is the turn. She repairs a gear, not a life, and gains a second gold grain; the black one does not change. In Lumeria she tells a city the truth about its relic at dawn and earns one grain that is gold and black at once, and the hourglass cracks. In the Bell Valley she signs her own name under the wanted notice, and summer snow begins.",
+        "canon": [
+          "The hourglass records only results: gold when the hand was right, black when it was not, and black never turns gold.",
+          "Gold grain #1 is Zephyria's windmill (ch. 2). Elia acted before asking there.",
+          "Black grain #1 is Caelum's winter flour, sunk when her ice bridge broke a grain barge (ch. 3).",
+          "Caelum's canal guild master Olga posted a notice with Elia's face and the name 凍らせ魔女 (ch. 3).",
+          "Toto (9) refused Elia's help and will refuse it again; his family's stall was destroyed in the panic (ch. 4).",
+          "Elia left Caelum on foot at night, her hood down in the rain (ch. 4).",
+          "Albert's clock drives Chronos's sluices; Elia repaired the escapement pallet and did not stop anyone's time (ch. 5-6).",
+          "Mina (14) is Albert's apprentice in Chronos (ch. 6). Gold grain #2 is the escapement (ch. 6).",
+          "Grain #3 is gold and black together: Lumeria's Dawn Glass is a fake and Selena's furnace is lit, the festival and the guild master's engagement are broken (ch. 7).",
+          "The hourglass cracked on its left face in Lumeria and is no longer sealed (ch. 7).",
+          "Elia pins the Caelum notice to the Bell Valley tower door with her own name signed under it (ch. 8).",
+          "Black grains pulse; nobody in the bible knows why yet (ch. 4).",
+          "Summer snow begins at the Bell Valley at 18:50, one week after Lumeria, and the tower bell rings once by itself (ch. 8)."
+        ]
+      },
+      {
+        "id": "A2",
+        "title": "第二章：雪の街、声のない依頼 (Dai-nishō: Yuki no Machi, Koe no Nai Irai)",
+        "status": "written",
+        "chapters": 8,
+        "episodes": 6,
+        "file": "novel/A2.md",
+        "summary": "The summer snow leads Elia north to Nivalis, a city that lives by carving ice graves, where she learns that doing nothing can be the correct answer. She meets Noa, a mute street painter who reads results instead of words, and the grey snow that will not stop forces a choice between the city's ice houses and its ice graves. In Ignis she asks a fuel queue out loud in front of witnesses and splits coal instead of stopping a fight. In Mistral she and Noa cut a channel to save both Nivalis and the valley, lose two carpenters and the winter timber, and the hourglass records the loss. Noa comes south with her, and a grey thread of sand points toward the desert library.",
+        "canon": [
+          "Elia casts no spell in Nivalis: Karl the carver makes Ilse's sister's ice memorial instead (ch. 2).",
+          "Noa (16) is mute, writes, and paints; she judges only results because words turn into lies (ch. 3, 6).",
+          "Noa's rule is to decide when neither side can: she chose the Mistral channel (ch. 7).",
+          "The grey snow does not stop during A2 (ch. 4).",
+          "Ignis rations coal from a clerk's board; Marta's kiln is relit; the Harders give half their coal and will mention it in A3 (ch. 5).",
+          "The Mistral dam broke at 13:00 on the ninth day; two Osse carpenters died on the east slope; black grain #2 is that slope (ch. 7).",
+          "Noa travels south with Elia from ch. 8 to the southern border; Nivalis-blue coat.",
+          "The hourglass is half gold, has grains #1, #2 black plus #3 mixed, and the left-face crack has widened (ch. 8).",
+          "A grey thread of sand runs south-east toward the desert library of A3 (ch. 8).",
+          "Livia has not appeared since the Bell Valley (ch. 8)."
+        ]
+      },
+      {
+        "id": "A3",
+        "title": "第三章：灼熱の砂海と失われた図書館 (Dai-sanshō: Shakunetsu no Sakai to Ushinawareta Toshokan)",
+        "status": "planned",
+        "chapters": 8,
+        "episodes": 6,
+        "file": "novel/A3.md",
+        "summary": "South-east across the golden desert to the library buried under the sand a thousand years ago, where the hourglass was made — and where the black grains can be read, not washed out.",
+        "canon": [
+          "Planned canon, to be written in prose before the anime reaches it: the grey sand thread from A2 leads to the buried library.",
+          "Planned: the hourglass was made in that library and its crack can be read by its makers, not repaired.",
+          "Planned: Toto of Caelum appears again, aged one year, and refuses Elia's help a third time.",
+          "Planned: the Litany of the Thousand (千の街の祈り) is the library's index of every city the hourglass has recorded.",
+          "Planned: Livia's three black grains are named in this arc."
+        ]
+      }
+    ]
+  },
+  "anime": {
+    "current_arc": "A1",
+    "batch_episodes": 6,
+    "theme": "善意は、結果にしか残らない (Good intent survives only in its result)",
+    "style_refs": [
+      "Kino's Journey: each city is one idea taken seriously, and the traveller does not stay to fix it",
+      "Mushishi: quiet, patient framing; the supernatural as weather, not as a monster",
+      "Frieren: long-held wide shots and small gestures carrying the grief"
+    ],
+    "episodes": [
+      {
+        "id": "E01",
+        "title": "風の旅立ちと星詠みの砂時計 (Kaze no Tabidachi to Hoshi Yomi no Sunadokei)",
+        "arc": "A1",
+        "chapters": [
+          1,
+          2
+        ],
+        "seconds": 1260,
+        "status": "boarded",
+        "promise": "The first minute promises a girl who can do anything with magic; the last minute pays it off by handing her a grain of sand she cannot argue with — and it is gold, which makes the rule worse, not better."
+      },
+      {
+        "id": "E02",
+        "title": "水の市場と黒い粒 (Mizu no Ichiba to Kuroi Tsubu)",
+        "arc": "A1",
+        "chapters": [
+          3
+        ],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "A rescue that costs nothing in the moment; the last minute shows the bill arriving from a direction she never looked."
+      },
+      {
+        "id": "E03",
+        "title": "黒い砂 (Kuroi Suna)",
+        "arc": "A1",
+        "chapters": [
+          4
+        ],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "She tries to fix what she broke and learns that a nine-year-old understands her better than she does."
+      },
+      {
+        "id": "E04",
+        "title": "時計の街の問い (Tokei no Machi no Toi)",
+        "arc": "A1",
+        "chapters": [
+          5
+        ],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "An old man asks for a miracle; the episode's whole tension is whether she will speak before she casts."
+      },
+      {
+        "id": "E05",
+        "title": "硝子の街の夜明け (Garasu no Machi no Yoake)",
+        "arc": "A1",
+        "chapters": [
+          6,
+          7
+        ],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "Two gold grains and an unwashed black one; the city that asks for the truth gets it at dawn and pays for it by noon."
+      },
+      {
+        "id": "E06",
+        "title": "鐘の谷の名前 (Kane no Tani no Namae)",
+        "arc": "A1",
+        "chapters": [
+          8
+        ],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "She signs her worst act in public and the last image is snow falling in summer — the next arc, arriving early."
+      }
+    ],
+    "op_ed": {
+      "required_from_episode": 6,
+      "embedded": false,
+      "op": {
+        "title": "星の足跡 (Hoshi no Ashiato)",
+        "seconds": 90,
+        "prompt": "Japanese anime OP, 138 BPM, acoustic guitar and strings with a bright flute hook, clear young female vocal, hopeful with a cold undertone, verse-chorus-bridge-chorus, Japanese lyrics",
+        "lyrics": "見上げた空の蒼さに 迷い込んだ風の唄 (in the blue of the sky I looked up at, a wind song wandered in) / 誰も知らない街の扉を そっと開けてゆく (I open the doors of cities nobody knows, softly) / 流れる星の砂時計 チクタクと胸を叩く (the flowing star hourglass ticks against my chest) / さあ 行こう 終わりのない物語のその先へ (come, let's go, beyond the story that never ends)",
+        "audio": null,
+        "video": null
+      },
+      "ed": {
+        "title": "夜明けの灯火 (Yoake no Tomoshibi)",
+        "seconds": 90,
+        "prompt": "Japanese anime ED, 78 BPM acoustic ballad, celesta, cello and soft piano, warm breathy female vocal, quiet and unresolved, Japanese lyrics",
+        "lyrics": "灯火ひとつ 抱きしめて歩いた (I walked holding one small light) / 冷たい夜の 向こう側に (to the far side of the cold night) / あなたがくれた 言葉があるから (because the words you gave me are still there) / 私はまた 新しい街へ (I go on to another new city)",
+        "audio": null,
+        "video": null
+      }
+    }
+  },
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "voice": "clear, calm young female voice, speaking Japanese, thoughtful and slightly formal, warm underneath",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg"
+    },
+    {
+      "id": "livia",
+      "label": "リヴィア (Livia)",
+      "role": "supporting",
+      "height": 1.68,
+      "description": "Archmage of Aethelgard, a woman in a white-and-gold robe, long ash-blonde hair, a gold-tipped staff in one hand.",
+      "voice": "mature, low, unhurried female voice, speaking Japanese, dry and maternal at once",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_livia.webp"
+    },
+    {
+      "id": "fio",
+      "label": "フィオ (Fio)",
+      "role": "supporting",
+      "height": 1.52,
+      "description": "Windmill mechanic of Zephyria, a girl with brown hair in two short tails, a leather work apron.",
+      "voice": "bright, fast, stubborn teenage female voice, speaking Japanese, Kansai-ish bluntness",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_fio.webp"
+    },
+    {
+      "id": "toto",
+      "label": "トト (Toto)",
+      "role": "npc",
+      "height": 1.22,
+      "description": "Flower seller of Caelum, a small boy with bowl-cut black hair, a patched blue shirt, a basket of flowers on a strap.",
+      "voice": "small, clear boy's voice, speaking Japanese, hoarse from crying, very direct",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_toto.webp"
+    },
+    {
+      "id": "olga",
+      "label": "オルガ (Olga)",
+      "role": "npc",
+      "height": 1.7,
+      "description": "Canal guild master of Caelum, a woman with grey hair tied back, a heavy black oilskin coat.",
+      "voice": "hard, carrying female voice, speaking Japanese, a shout that reaches the end of a quay",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_olga.webp"
+    },
+    {
+      "id": "albert",
+      "label": "アルバート (Albert)",
+      "role": "npc",
+      "height": 1.65,
+      "description": "Clockmaker of Chronos, an old man with a white beard, a jeweller's lens pushed up on his forehead.",
+      "voice": "gentle, dry, elderly male voice, speaking Japanese, long pauses before the true sentence",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_albert.webp"
+    },
+    {
+      "id": "mina",
+      "label": "ミナ (Mina)",
+      "role": "npc",
+      "height": 1.5,
+      "description": "Clock runner of Chronos, a girl with short copper hair, carrying a lamp.",
+      "voice": "quick, breathless girl's voice, speaking Japanese, cheerful and precise about machines",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_mina.webp"
+    },
+    {
+      "id": "selena",
+      "label": "セレナ (Selena)",
+      "role": "npc",
+      "height": 1.62,
+      "description": "Blind glass weaver of Lumeria, a woman with grey hair, a lavender cloth across her eyes.",
+      "voice": "soft, even, low female voice, speaking Japanese, absolutely calm",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_selena.webp"
+    },
+    {
+      "id": "noa",
+      "label": "ノア (Noa)",
+      "role": "second",
+      "height": 1.54,
+      "description": "Mute street painter of the Nivalis road, a girl with black hair to the jaw, charcoal-stained hands.",
+      "voice": "no spoken dialogue: breath, small gasps, and the scratch of charcoal only",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_noa.webp"
+    },
+    {
+      "id": "karl",
+      "label": "カール (Karl)",
+      "role": "supporting",
+      "height": 1.72,
+      "description": "Master ice carver of Nivalis, an old man in a leather apron stiff with frost, an ice chisel in one hand.",
+      "voice": "rough, low, patient male voice, speaking Japanese, speaks in short sentences",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_karl.webp"
+    }
+  ]
+}

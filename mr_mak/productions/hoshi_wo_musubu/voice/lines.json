@@ -1,0 +1,61 @@
+{
+  "scene": "hoshi_wo_musubu",
+  "source": "mr_mak/productions/hoshi_wo_musubu/voice/stems/vocals_clean.wav",
+  "gap_cut": 3,
+  "gap_line": 1,
+  "characters": [
+    {
+      "id": "shizuku",
+      "track": "mr_mak/productions/hoshi_wo_musubu/voice/tracks/shizuku_track.wav",
+      "track_seconds": 7.06,
+      "sample": "mr_mak/productions/hoshi_wo_musubu/voice/samples/shizuku.wav",
+      "sample_seconds": 6.447,
+      "sample_source": "user (not cleaned: run it through the two UVR passes and save as mr_mak/productions/hoshi_wo_musubu/voice/samples_user/shizuku_clean.wav)",
+      "lines": 2,
+      "converted": "mr_mak/productions/hoshi_wo_musubu/voice/converted/shizuku_track_vc.wav"
+    }
+  ],
+  "lines": [
+    {
+      "id": "L001",
+      "who": "shizuku",
+      "text": "…まだ、消えないで。",
+      "en": "...Don't go out yet.",
+      "delivery": "whisper, worried",
+      "off": false,
+      "scene": "S01",
+      "cut": "C003",
+      "window": [
+        10,
+        14
+      ],
+      "start": 10.88,
+      "end": 14.16,
+      "file": "mr_mak/productions/hoshi_wo_musubu/voice/lines/shizuku/L001.wav",
+      "rms": 0.10558,
+      "track_start": 0,
+      "track_end": 3.28
+    },
+    {
+      "id": "L002",
+      "who": "shizuku",
+      "text": "おかえり。",
+      "en": "Welcome back.",
+      "delivery": "soft, warm smile",
+      "off": false,
+      "scene": "S01",
+      "cut": "C007",
+      "window": [
+        28,
+        33.5
+      ],
+      "start": 29.54,
+      "end": 30.32,
+      "file": "mr_mak/productions/hoshi_wo_musubu/voice/lines/shizuku/L002.wav",
+      "rms": 0.157077,
+      "track_start": 6.28,
+      "track_end": 7.06
+    }
+  ],
+  "unassigned": []
+}

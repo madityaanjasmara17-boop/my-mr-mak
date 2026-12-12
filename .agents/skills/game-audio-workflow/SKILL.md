@@ -1,6 +1,7 @@
 ---
 name: game-audio-workflow
 description: 'Build and review game sound banks, map chosen takes to real events, and prepare or verify runtime playback with timing, repetition and mix limits. Routes every sound: music, songs, sound effects, foley, ambience and UI cues through the ElevenLabs API; every character voice (dialogue, NPC lines, unit barks, grunts, a mascot) made by the agent on the MiniMax Audio website in the user''s AdFree Browser, never an API. Use for "suara karakter", "suara NPC", "dialog", "voice line", "voice over karakter", "clone suara", "minimax audio", unit voices, foley, impacts, UI cues and ambience.'
+card-type: game
 ---
 
 # Game audio workflow
@@ -21,7 +22,7 @@ identifier. The fixed routes, set by the user on 2026-11-12:
 | --- | --- |
 | Music, songs, sound effects, foley, impacts, ambience, UI cues, stingers | ElevenLabs, **API only** (`npm run voices -- sfx|music`, [elevenlabs-api](../elevenlabs-api/SKILL.md)) |
 | A character's voice: dialogue, NPC lines, unit barks, grunts, screams, a mascot or narrator-character | **MiniMax Audio website**, made by you live in the user's AdFree Browser, **never an API** (below) |
-| Dialogue in a film or anime made in Google Vids | **The Vids clip's own sound**, kept as generated and joined into one film — no MiniMax, no voice swap ([blender-flow-vids-director](../blender-flow-vids-director/SKILL.md)) |
+| Dialogue in a film or anime made in Google Vids | **The Vids clip's own sound while generating**, kept through every take and joined into one film — no MiniMax, no per-take swap. The **final stage** cleans the joined film's voices on Cleanvoice, separating music first only when it must stay, and converts every character with a line to its sample with Seed-VC in the Colab notebook (3 s between different cuts, one track per character), and puts every line back; the card gets the cast tab with photo and playable sample ([film-voice-cast](../film-voice-cast/SKILL.md), [blender-flow-vids-director](../blender-flow-vids-director/SKILL.md) Stage 5) |
 
 Use ElevenLabs for a character only when the user asks for it by name.
 An open-source model run by ourselves instead of a hosted service runs in Google
@@ -46,7 +47,7 @@ the user's own signed-in AdFree Browser ([adfree-live](../adfree-live/SKILL.md),
 `mrmak-adfree` tools). No MiniMax API, no API key, no voice model on this
 computer. The website steps (account check, picking or cloning a voice, the
 editor, language box, Generate, getting the mp3 from the History request) are
-the same as [mak-buddy-voice](../mak-buddy-voice/SKILL.md) sections 1, 2 and 4;
+the same as [minimax-audio](../minimax-audio/SKILL.md) sections 1, 2 and 4;
 follow them there. What differs for a game:
 
 1. **Script:** `assets/<game>/audio/voices/minimax-script.json`, one entry per
@@ -56,7 +57,7 @@ follow them there. What differs for a game:
    match the event (a bark is 1–6 words); keep the GDD's tone per character.
 2. **Markup:** one MiniMax emotion per line, sound tags such as `(gasps)`,
    `(sighs)`, `(laughs)`, `(pant)`, and `<#0.3#>` pauses where a person would
-   breathe, exactly as in mak-buddy-voice section 3.
+   breathe, exactly as in [minimax-audio](../minimax-audio/SKILL.md) section 3.
 3. **Voice per character:** the user's own voice when they name one, otherwise
    Voice Design from the character's picture, age and personality (save it under
    the character's name) or Voice Clone from a recording the user gives. Record

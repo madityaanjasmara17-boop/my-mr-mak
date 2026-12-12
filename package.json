@@ -22,6 +22,8 @@
     "test:template": "node scripts/check-template.mjs && node scripts/sync-skills.mjs --check && npm run test:assets && npm run test:colab && npm run test:elevenlabs && npm run test:tools",
     "test:assets": "node --test scripts/asset-delivery/test/*.test.mjs",
     "skills:sync": "node scripts/sync-skills.mjs",
+    "skills:list": "node scripts/skills.mjs",
+    "skills:check": "node scripts/skills.mjs --check",
     "skills:pack": "node scripts/run-python.mjs scripts/package_skills.py",
     "test:colab": "node --test scripts/test/colab-accounts.test.mjs",
     "voices": "node --env-file=.env.local scripts/elevenlabs/voices.mjs",

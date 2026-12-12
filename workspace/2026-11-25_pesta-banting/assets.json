@@ -1,0 +1,657 @@
+{
+  "card": "pesta-banting",
+  "assetDirs": [],
+  "assets": [
+    {
+      "id": "teras_awal",
+      "name": "Teras Awal",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "pagar_kaca_pantul",
+      "name": "pagar kaca pantul)",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "taman_bantal_panggung_pinata_pusat",
+      "name": "`Taman Bantal & Panggung Piñata Pusat",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "klaster_properti_rapuh_kaleng_kerupuk",
+      "name": "`Klaster properti rapuh (kaleng kerupuk",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "kaca_gula",
+      "name": "kaca gula",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "kubikel",
+      "name": "kubikel",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "meja",
+      "name": "meja",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "piring",
+      "name": "piring",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "printer",
+      "name": "printer",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "kursi",
+      "name": "kursi",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "troli",
+      "name": "troli)",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "budi_bantal_npc",
+      "name": "`Budi Bantal (NPC)",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "pak_mandor_pusing_npc",
+      "name": "`Pak Mandor Pusing (NPC)",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "kucing_karet_maskot_taman",
+      "name": "`Kucing Karet (maskot taman)",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "pinata_kaleng_raksasa_bos_acara",
+      "name": "`Piñata Kaleng Raksasa (bos acara)",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "guling_kapuk",
+      "name": "Guling Kapuk",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "sapu_ijuk_turbo",
+      "name": "Sapu Ijuk Turbo",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "raket_nyamuk",
+      "name": "Raket Nyamuk",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "ketapel_semangka",
+      "name": "Ketapel Semangka",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "gada_kentongan",
+      "name": "Gada Kentongan)",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "animasi_ayun",
+      "name": "`Animasi ayun",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "lempar",
+      "name": "lempar",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "guling_bola_pental",
+      "name": "guling Bola Pental",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "pantul_balik",
+      "name": "Pantul Balik",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "sapaan_npc",
+      "name": "sapaan NPC",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "budi_bantal",
+      "name": "Budi Bantal",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-25_pesta-banting/visuals/budi-bantal/budi-bantal-front-tpose.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-25_pesta-banting/visuals/budi-bantal/budi-bantal-front-tpose.png"
+    },
+    {
+      "id": "kucing_karet",
+      "name": "Kucing Karet",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-25_pesta-banting/visuals/kucing-karet/kucing-karet-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-25_pesta-banting/visuals/kucing-karet/kucing-karet-front.png"
+    },
+    {
+      "id": "pak_mandor",
+      "name": "Pak Mandor",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-25_pesta-banting/visuals/pak-mandor/pak-mandor-front-tpose.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-25_pesta-banting/visuals/pak-mandor/pak-mandor-front-tpose.png"
+    },
+    {
+      "id": "palu_busa",
+      "name": "Palu Busa",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-25_pesta-banting/visuals/palu-busa/palu-busa.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-25_pesta-banting/visuals/palu-busa/palu-busa.png"
+    },
+    {
+      "id": "pinata_kaleng",
+      "name": "Pinata Kaleng",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-25_pesta-banting/visuals/pinata-kaleng/pinata-kaleng.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-25_pesta-banting/visuals/pinata-kaleng/pinata-kaleng.png"
+    },
+    {
+      "id": "release",
+      "name": "Release",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-25_pesta-banting/visuals/release/pass-jetpack-bantal.png",
+          "workspace/2026-11-25_pesta-banting/visuals/release/pass-konfeti.png",
+          "workspace/2026-11-25_pesta-banting/visuals/release/release-icon.png",
+          "workspace/2026-11-25_pesta-banting/visuals/release/release-thumb-1.png",
+          "workspace/2026-11-25_pesta-banting/visuals/release/release-thumb-2.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-25_pesta-banting/visuals/release/pass-jetpack-bantal.png"
+    }
+  ],
+  "title": "Pesta Banting",
+  "folder": "2026-11-25_pesta-banting",
+  "scanned": "2026-11-25T08:06:31.620Z"
+}

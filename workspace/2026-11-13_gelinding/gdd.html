@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Gelinding · Game design document</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#22172a;margin:16px 0}
+.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.tight td,.tight th{padding:8px 10px}
+.num td:not(:first-child),.num th:not(:first-child){text-align:center}
+@media (max-width:650px){table.tight{display:block;overflow-x:auto;white-space:nowrap}.diagram svg{min-width:0}}
+</style></head>
+<body><main class="container"><div class="eyebrow">Gelinding</div><h1>Game design document</h1>
+<p class="subtitle">Game Roblox tentang bola gulali lengket. Pemain berdiri di atas bola dan berlari supaya bola menggelinding. Semua benda yang lebih kecil dari bola langsung menempel: kelereng, sandal, ayam, gerobak bakso, angkot, rumah, kapal, sampai candi. Bola terus membesar sampai setinggi gunung. Setelah itu bola ditembakkan ke langit dengan ketapel bambu raksasa dan menjadi bintang yang bisa dilihat semua orang di server.</p>
+
+<div class="stats">
+<div><strong>1 kontrol</strong><small>cukup bergerak, semuanya menempel sendiri</small></div>
+<div><strong>3 → 400 stud</strong><small>dari sebesar bola sepak sampai sebesar gunung</small></div>
+<div><strong>96 stiker</strong><small>album koleksi, 6 halaman zona + 6 spesial</small></div>
+<div><strong>16 pemain</strong><small>per server, satu pemain sudah cukup</small></div>
+</div>
+
+<section><h2>1. Pitch</h2>
+<p>Ada kesenangan yang dimengerti semua orang, umur berapa pun dan dari negara mana pun: melihat sesuatu terus membesar. <strong>Gelinding!</strong> mengubah kesenangan itu jadi game yang bisa dimainkan siapa saja dalam tiga detik. Tidak ada senjata, tidak ada kombo, dan tidak ada aturan yang perlu dihafal. Cukup lari, dan bolamu menelan dunia.</p>
+<p>Ceritanya begini. Mbah Sri, penjual gulali paling terkenal di Pulau Manis, menumpahkan sepanci gulali ajaib dan gulali itu menggumpal jadi bola yang lengket ke apa saja. Pemain melompat ke atas bola itu dan mulai berlari. Bolanya ikut menggelinding. Kelereng dan sandal menempel, lalu ayam yang lari sambil berkotek, lalu gerobak bakso beserta mangkoknya, lalu angkot berisi penumpang yang melambai riang. Pemain yang berdiri di puncak bola ikut naik makin tinggi, dan kamera ikut mundur sampai seluruh kampung kelihatan kecil di bawah.</p>
+<p>Ketika bola sudah cukup besar, ketapel bambu raksasa muncul dari tanah dan <strong>WUSSS</strong>, bola ditembakkan ke langit. Bola itu jadi bintang bernama pemainnya di langit server. Pemain mendapat <em>Bintang</em>, yaitu bonus permanen yang membuat putaran berikutnya lebih cepat, lalu mulai lagi dengan bola kecil baru.</p>
+<h3>Pilar</h3>
+<ul>
+<li><strong>Tumbuh setiap detik.</strong> Setiap sentuhan langsung terasa: ada suara "plop", angka ukuran naik, bola terlihat membesar, dan kamera mundur sedikit. Pemain tidak pernah lebih dari dua detik tanpa menelan sesuatu.</li>
+<li><strong>Dunia yang dulu menakutkan jadi kecil.</strong> Ayam yang tadi lebih besar dari bolamu, sepuluh menit kemudian ikut kamu telan bersama kandangnya. Rasa "dulu aku kecil, sekarang raksasa" adalah inti game ini.</li>
+<li><strong>Lucu, tidak kejam.</strong> Warga yang tertelan melambai dan bersorak, lalu turun dengan payung saat bola dilempar ke langit. Kalah cuma berarti bola mengecil sedikit, dan yang jatuh bisa dipungut lagi.</li>
+<li><strong>Sendiri seru, bareng lebih seru.</strong> Bermain sendiri tetap utuh. Bersama teman ada momen <em>NEMPEL!</em>: bola yang jauh lebih besar menabrak bola kecil, dan pemain kecil itu menempel tiga detik sambil berteriak sebelum terpental lagi.</li>
+<li><strong>Tempat yang hidup.</strong> Pulau tropis bergaya Indonesia yang cerah: halaman nenek, gang kampung, pasar, alun-alun, pelabuhan, dan gunung gulali dengan candi. Mudah dikenali orang Indonesia, eksotis dan berwarna bagi pemain lain.</li>
+</ul>
+</section>
+
+<section><h2>Pembeda (Differentiator)</h2>
+<p>Referensi: game bola menggelinding yang menempelkan benda (formula Katamari) dan grow simulator di Roblox. GDD ini tidak menyebut nama referensi, tetapi itulah genre yang langsung dikenali pemain. Dicek dengan skill creative-edge pada 2026-11-14.</p>
+<h3>DNA referensi</h3>
+<ul>
+<li><strong>Disukai pemainnya:</strong> melihat bola terus membesar, benda yang tadi lebih besar darimu sekarang ikut tertelan, kamera yang mundur sampai dunia terlihat kecil.</li>
+<li><strong>Sekadar kebiasaan:</strong> batas waktu per level, penilaian di akhir level, bermain sendirian, bola yang jadi bintang di langit.</li>
+</ul>
+<h3>Dipertahankan / Diubah / Pembeda</h3>
+<table class="tight"><thead><tr><th>Elemen</th><th>Referensi</th><th>Kita</th><th>Alasan</th></tr></thead><tbody>
+<tr><td>Dipertahankan (DNA)</td><td>Gelinding, telan yang lebih kecil, tumbuh</td><td>Rasio Lengket × diameter, 3 sampai 400 stud</td><td>Inti kesenangan genre ini</td></tr>
+<tr><td>Diubah</td><td>Mendorong bola dari belakang</td><td>Berdiri di puncak bola dan ikut naik setinggi gunung</td><td>Rasa "dulu aku kecil, sekarang raksasa" dialami langsung</td></tr>
+<tr><td>Diubah</td><td>Level dengan timer</td><td>Tanpa ronde dan tanpa timer; Bintang permanen, upgrade, album 96 stiker</td><td>Cocok untuk sesi Roblox 5 sampai 40 menit</td></tr>
+<tr><td>Pembeda</td><td>-</td><td>NEMPEL: bola yang jauh lebih besar bisa menelan pemain lain selama tiga detik</td><td>Referensinya game sendirian; di sini pemain lain juga "benda"</td></tr>
+</tbody></table>
+<h3>Clone distance</h3>
+<table class="tight"><thead><tr><th>Sumbu</th><th>Referensi</th><th>Kita</th><th>Beda?</th></tr></thead><tbody>
+<tr><td>Latar</td><td>Kota dan rumah bergaya Jepang</td><td>Pulau Manis bergaya Indonesia: halaman nenek, gang, pasar, alun-alun, pelabuhan, gunung gulali dan candi</td><td>ya</td></tr>
+<tr><td>Kata kerja inti</td><td>Gelindingkan bola, telan benda</td><td>Sama</td><td>tidak</td></tr>
+<tr><td>Tujuan</td><td>Bola besar dijadikan bintang di langit</td><td>Bola dilempar ketapel bambu ke langit dan jadi bintang bernama pemain</td><td>tidak</td></tr>
+<tr><td>Kondisi kalah</td><td>Waktu habis atau target ukuran gagal</td><td>Tidak ada kalah; tabrakan hanya mengecilkan bola sedikit</td><td>ya</td></tr>
+<tr><td>Progresi</td><td>Level demi level</td><td>Bintang permanen yang mempercepat putaran berikutnya, upgrade gerobak Mbah Sri, album stiker</td><td>ya</td></tr>
+<tr><td>Mekanik khas</td><td>-</td><td>NEMPEL antar-pemain dan pemain berdiri di atas bola</td><td>ya</td></tr>
+<tr><td>Gaya visual</td><td>Low-poly surealis</td><td>Pulau tropis cerah, warga yang melambai dan turun berpayung</td><td>ya</td></tr>
+<tr><td>Monetisasi</td><td>Game berbayar</td><td>Game pass dan developer product dengan regional pricing</td><td>ya</td></tr>
+</tbody></table>
+<p>Hasil: 6/8 sumbu beda, 3 di antaranya aturan inti (kondisi kalah, progresi, mekanik khas). Angkanya lolos. Tetapi dua hal yang paling pertama dilihat pemain, yaitu menggelinding dan menelan serta bola yang jadi bintang di langit, adalah milik referensi. Bagian akhir itu adalah gambar paling terkenal dari referensinya.</p>
+<h3>Pembeda</h3>
+<p>Pembeda: bola yang lebih besar bisa menelan pemain lain - temanmu sendiri bisa jadi benda yang NEMPEL di bolamu.</p>
+<p>Five Fs: Fresh 4/5 · Felt 3/5 · Fit 5/5 · Feasible 4/5 · Fun 5/5</p>
+<p>Muncul di: pilar "Sendiri seru, bareng lebih seru" · teriakan NEMPEL! · Perisai Gulali di toko · pemain kompetitif yang mengejar ukuran terbesar · warga dan pemain yang tertelan lalu turun berpayung.</p>
+<p>Tutorial mengajarkannya: belum ada. Selama tutorial pemain kebal NEMPEL, jadi NEMPEL pertama baru terjadi setelah tutorial. Itu sebabnya skor Felt hanya 3.</p>
+<div class="callout"><strong>Keputusan untuk pemilik, belum diterapkan.</strong> Dua usulan supaya Gelinding jelas berbeda dari referensinya. (1) <em>Ganti akhir "bola jadi bintang"</em> dengan <em>kembang api gulali</em>: ketapel bambu melempar bola ke atas alun-alun, bola meledak jadi kembang api berbentuk benda-benda yang ditelan, dan nama pemain tertulis di langit server. Bintang tetap jadi nama bonus permanennya. (2) <em>NEMPEL di menit pertama</em>: di tutorial langkah 6, bola anak NPC yang lebih besar menelan pemain dengan aman selama tiga detik, lalu Mbah Sri berkata "Nah, itu NEMPEL!". GDD tetap seperti sekarang sampai pemilik memilih.</div>
+<h3>Default yang dilarang</h3>
+<p>Batas waktu per level · penilaian di akhir level · main sendirian saja · kota bergaya Jepang.</p>
+<h3>Tidak dipilih (nanti)</h3>
+<p>Ide di bagian 18 tetap di sana dan tidak masuk rencana kecuali pemilik meminta.</p>
+</section>
+
+<section><h2>2. Pemain</h2>
+<p>Semua pemain Roblox. Sasaran utamanya umur 7–16 tahun, tetapi kontrolnya juga cocok untuk orang tua yang main bersama anaknya. Platform utama ponsel, lalu komputer, tablet, dan konsol. Sesi 5–40 menit: ada yang selesai tiap menit (gerbang zona terbuka, stiker baru, event), satu putaran penuh sampai Lempar ke Langit sekitar 15–55 menit, dan target berminggu-minggu (Bintang, album 96 stiker, skin bola).</p>
+<ul>
+<li><strong>Pemain santai</strong> menikmati pertumbuhan dan suaranya, tanpa perlu menang dari siapa pun.</li>
+<li><strong>Kolektor</strong> mengejar album stiker, Ayam Emas, dan skin dari setiap halaman yang selesai.</li>
+<li><strong>Pemain kompetitif</strong> mengejar ukuran terbesar di server, papan Bintang, dan momen NEMPEL.</li>
+<li><strong>Pemain sosial</strong> menonton bintang teman di langit dan menggelinding bareng.</li>
+</ul>
+<p>Teks dalam game memakai bahasa Indonesia, dan bahasa Inggris untuk locale lain. Nama tempat, nama benda di album, dan teriakan warga ("Woy, motorku!") tetap berbahasa Indonesia di semua bahasa sebagai bumbu.</p>
+</section>
+
+<section><h2>3. 10 detik pertama</h2>
+<p>Tidak ada yang perlu diklik untuk mulai. Tidak ada lobi, menu, layar judul, layar loading yang menunggu klik, pilih karakter, atau cutscene. Pemain muncul langsung berdiri di atas bolanya.</p>
+<table class="tight"><thead><tr><th>Waktu</th><th>Yang terjadi</th></tr></thead><tbody>
+<tr><td>0 dtk</td><td>Avatar pemain muncul di Halaman Mbah Sri sambil berdiri di atas bola gulali pink berdiameter 3 stud. Bola berada di jalan setapak yang sedikit menurun, dan di depannya ada jejak kelereng warna-warni yang berkilau. Kamera berada di belakang dan sedikit di atas pemain, bola dan kelereng terlihat jelas.</td></tr>
+<tr><td>1 dtk</td><td>Langkah tutorial 1 muncul di banner HUD dengan wajah Mbah Sri dan panah ke kelereng terdekat: <em>"Jalan pakai WASD, bolanya ikut menggelinding!"</em> (keyboard) atau <em>"Geser joystick, bolanya ikut menggelinding!"</em> (sentuh, joystick berdenyut).</td></tr>
+<tr><td>2 dtk</td><td>Mbah Sri melambai dari teras rumah dan berseru <em>"Lho, lho! Gulali Mbah lari! Ayo, kejar kelerengnya, Nak!"</em> (suara, ada subtitle).</td></tr>
+<tr><td>3–5 dtk</td><td>Pemain bergerak. Avatar berlari di atas bola seperti pemain sirkus, dan bola menggelinding ke arah itu. Kelereng pertama menempel dengan suara <em>plop</em>, angka <em>Ukuran</em> di HUD naik, dan muncul percikan gula kecil.</td></tr>
+<tr><td>5–8 dtk</td><td>Kelereng ke-2 sampai ke-5 menempel berturut-turut dengan nada yang makin tinggi seperti tangga nada. Bola mulai terlihat bergerigi oleh benda-benda yang menempel.</td></tr>
+<tr><td>8–10 dtk</td><td>Langkah 2 muncul: <em>"Telan 5 benda kecil!"</em>. Pemain cepat mungkin sudah menyelesaikannya, jadi langkah itu langsung lewat dan langkah 3 (lompat parit) muncul. Sandal jepit pertama tertelan sekitar detik ke-15, ayam pertama sekitar detik ke-60.</td></tr>
+</tbody></table>
+<p>Pemain lama muncul dengan cara yang sama, di atas bolanya dengan ukuran terakhir yang tersimpan, di gerbang zona tertinggi yang pernah dicapai pada putaran itu, tanpa tutorial. HUD menampilkan ukuran, Gula, Bintang, dan event berikutnya.</p>
+</section>
+
+<section><h2>4. Satu pemain sudah cukup</h2>
+<p>Game ini tidak memakai ronde, jadi tidak ada yang perlu ditunggu.</p>
+<ul>
+<li><strong>Benda per pemain.</strong> Setiap pemain punya salinan benda-benda dunia di sisi client sendiri (server menyimpan daftar yang sudah ditelan dan memvalidasi setiap telanan). Benda yang kamu telan muncul lagi <em>untukmu</em> setelah 90 detik. Pemain lain tidak pernah kehabisan benda karenamu, dan pemain sendirian tidak kehabisan dunia.</li>
+<li><strong>Event berjalan dengan timer</strong> (§6.6), sama saja dengan 1 pemain atau 16.</li>
+<li><strong>NEMPEL</strong> hanya bonus antar-pemain. Tidak ada yang wajib dilakukan bersama orang lain.</li>
+<li><strong>Bintang di langit</strong> dari pemain yang sudah keluar tetap tampil di server itu sampai server tutup, jadi langit tidak pernah kosong. Pemain sendirian melihat bintangnya sendiri.</li>
+</ul>
+</section>
+
+<section><h2>5. Core loop</h2>
+<div class="diagram"><svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Inter, sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffb3d1"/></marker></defs>
+<g font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+<rect x="20" y="40" width="150" height="70" rx="14" fill="#e85d9a"/><text x="95" y="72">GELINDING</text><text x="95" y="94" font-size="12" font-weight="400">lari di atas bola</text>
+<rect x="215" y="40" width="150" height="70" rx="14" fill="#f2994a"/><text x="290" y="72">TELAN</text><text x="290" y="94" font-size="12" font-weight="400">yang lebih kecil menempel</text>
+<rect x="410" y="40" width="150" height="70" rx="14" fill="#56b07a"/><text x="485" y="72">TUMBUH</text><text x="485" y="94" font-size="12" font-weight="400">ukuran naik, gerbang buka</text>
+<rect x="605" y="40" width="140" height="70" rx="14" fill="#5b8def"/><text x="675" y="72">LEMPAR</text><text x="675" y="94" font-size="12" font-weight="400">ke langit = Bintang</text>
+<rect x="300" y="175" width="190" height="66" rx="14" fill="#8b5cf6"/><text x="395" y="204">GULA → UPGRADE</text><text x="395" y="225" font-size="12" font-weight="400">Lengket · Lari · Magnet · Ngebut</text>
+</g>
+<g stroke="#ffb3d1" stroke-width="3" fill="none" marker-end="url(#ar)">
+<path d="M172 75 H210"/><path d="M367 75 H405"/><path d="M562 75 H600"/>
+<path d="M485 112 V150 Q485 160 470 165 L492 175" stroke-dasharray="6 5"/>
+<path d="M675 112 C675 250 120 250 95 115"/>
+<path d="M300 205 C200 205 150 160 110 116" stroke-dasharray="6 5"/>
+</g>
+<text x="380" y="262" fill="#ffd6e7" font-size="12" text-anchor="middle">Satu putaran kecil: 1–2 detik per telanan · satu zona: 2–10 menit · satu putaran sampai Lempar: 15–55 menit</text>
+</svg></div>
+<ol>
+<li><strong>Gelinding.</strong> Pemain menggerakkan avatar, dan bola menggelinding ke arah itu. Lompat dan Ngebut tersedia untuk melewati parit dan mengejar benda yang lari.</li>
+<li><strong>Telan.</strong> Benda yang ukurannya ≤ rasio Lengket × diameter bola menempel saat tersentuh. Benda yang lebih besar memantulkan bola.</li>
+<li><strong>Tumbuh.</strong> Volume bola bertambah. Diameter naik, gerbang zona berikutnya terbuka, dan benda yang tadinya terlalu besar sekarang bisa ditelan.</li>
+<li><strong>Lempar.</strong> Mulai diameter 45, pemain boleh melempar bola ke langit kapan saja. Makin besar bola, makin banyak Bintang. Bintang permanen dan mempercepat semua putaran berikutnya.</li>
+<li><strong>Gula</strong> dari setiap telanan dipakai untuk upgrade di gerobak Mbah Sri. Upgrade tidak hilang saat melempar.</li>
+</ol>
+</section>
+
+<section><h2>6. Mekanik</h2>
+<h3>6.1 Menggelinding</h3>
+<ul>
+<li>Bola adalah bola fisik (Ball part) yang dimiliki client pemain. Input gerak memberi torsi dan kecepatan ke arah kamera. Avatar berdiri di puncak bola dengan animasi lari yang kecepatannya mengikuti putaran bola.</li>
+<li><strong>Kecepatan</strong> = kecepatan dasar (dari upgrade Lari) × (1 + 0,5 × log₂(d ÷ 3)). Bola raksasa terasa berat tetapi menempuh jarak jauh, sehingga zona besar tidak terasa lambat.</li>
+<li><strong>Lompat</strong> (Spasi / tombol LOMPAT): bola melompat setinggi 0,6 × d, dengan jeda 1 detik. Dipakai untuk parit, tangga, pagar, dan menangkap benda di udara.</li>
+<li><strong>Ngebut</strong> (Shift / tombol NGEBUT): kecepatan × 1,8 selama 3–8 detik (dari upgrade), terisi lagi dalam 6 detik. Dipakai untuk mengejar ayam, kucing, dan Truk Gulali.</li>
+<li><strong>Kamera</strong> mundur otomatis: jarak = 12 + 2,2 × d stud, sudut makin tinggi saat bola membesar. Pemain tetap bisa memutar kamera.</li>
+<li><strong>Jatuh ke laut</strong>: bola mengapung, dan setelah 2 detik muncul lagi di gerbang terakhir tanpa kehilangan ukuran.</li>
+</ul>
+<h3>6.2 Menelan</h3>
+<ul>
+<li>Setiap benda punya ukuran <em>s</em> (sisi terpanjang, dalam stud). Benda tertelan bila <strong>s ≤ Lengket × d</strong>. Rasio Lengket mulai 0,45 dan bisa naik sampai 0,70.</li>
+<li><strong>Pertumbuhan:</strong> volume bola bertambah sebesar volume benda × 0,8 × bonus Bintang. Dihitung dalam satuan bola dasar: massa bola = (d ÷ 3)³, massa benda = (s ÷ 3)³. Jadi diameter baru = 3 × (massa)^(1/3). Faktor 0,8 dan kepadatan benda di tiap zona disetel lewat playtest sampai linimasa §10 tercapai.</li>
+<li><strong>Tampilan:</strong> benda yang tertelan menempel di titik sentuh dan ikut berputar bersama bola. 80 benda terakhir terlihat utuh, yang lebih lama melebur ke cangkang bola sehingga bola tampak semakin padat. Pemain lain melihat 40 benda terakhir.</li>
+<li><strong>Benda bergerak</strong> (ayam, kucing, kambing, warga, sepeda, angkot, bus, kapal) punya rute atau lari menjauh saat bola mendekat. Benda bergerak memberi Gula ×2.</li>
+<li><strong>Warga</strong> yang tertelan bersorak dan melambai dari permukaan bola. Saat Lempar ke Langit, mereka melayang turun memakai payung warna-warni.</li>
+<li>Benda yang terlalu besar membuat bola terpental sambil berbunyi "duk", dan kilau merah singkat menunjukkan bahwa benda itu belum bisa ditelan. Di atasnya muncul ukuran yang dibutuhkan, misalnya "perlu 24".</li>
+</ul>
+<h3>6.3 Tabrakan</h3>
+<ul>
+<li>Menabrak benda yang tidak bisa ditelan dengan kecepatan di atas 60% kecepatan maksimum menyebabkan <strong>"Brak!"</strong>: 3% massa terlepas sebagai 3–8 benda yang berhamburan di sekitar bola. Benda-benda itu bisa langsung dipungut lagi dan tetap menjadi milik pemain itu selama 10 detik.</li>
+<li>Setelah tabrakan ada jeda 2 detik sebelum bisa terkena tabrakan lagi, jadi pemain tidak kehilangan massa beruntun.</li>
+</ul>
+<h3>6.4 NEMPEL! (antar-pemain)</h3>
+<ul>
+<li>Bola yang ≥ 1,25 × lebih besar menabrak bola lain: 8% massa korban terlepas dan berhamburan. Siapa pun boleh memungutnya.</li>
+<li>Bola yang ≥ 3 × lebih besar: <strong>NEMPEL!</strong> Bola korban menempel di permukaan bola besar selama 3 detik, terbawa berputar sambil berteriak, lalu terpental keluar. Korban kehilangan 12% massa, yang langsung menjadi milik bola besar.</li>
+<li>Korban mendapat perisai gulali 5 detik (bola berkilau dan tidak bisa kena lagi).</li>
+<li><strong>Zona aman:</strong> Halaman Mbah Sri (zona 1) dan semua pemain yang masih di tutorial tidak bisa terkena NEMPEL atau tabrakan antar-pemain.</li>
+</ul>
+<h3>6.5 Lempar ke Langit</h3>
+<ul>
+<li>Muncul mulai d ≥ 45. Tombol <strong>LEMPAR</strong> (F / tombol sentuh) menyala emas. Saat ditekan, ketapel bambu raksasa muncul dari tanah di bawah bola, menarik karetnya (1,5 detik, avatar ikut berteriak), lalu menembakkan bola ke langit. Kamera mengikuti bola naik, menembus awan, lalu bola menyala menjadi bintang berlabel nama pemain.</li>
+<li><strong>Bintang didapat</strong> = bawah((d ÷ 45)^1,5), minimal 1. Contoh: d 45 → 1, 100 → 3, 150 → 6, 200 → 9, 300 → 17, 400 → 26. Saat event Malam Bintang, jumlahnya ×2.</li>
+<li><strong>Bonus Bintang:</strong> setiap Bintang memberi +4% pertumbuhan dan +4% Gula, berlaku permanen.</li>
+<li>Gula dari lemparan = d × 25.</li>
+<li>Pemain lalu muncul lagi di Halaman Mbah Sri dengan bola baru berdiameter 3. Gerbang zona yang pernah dibuka tetap terbuka, upgrade tetap, dan Gula tetap. Bola kecil berlari jauh lebih cepat di zona awal berkat bonus Bintang.</li>
+<li>Bintang setiap lemparan tetap tampil di langit server itu sampai server tutup. Saat malam, bintang-bintang membentuk "rasi" setiap pemain.</li>
+</ul>
+<h3>6.6 Event (timer, untuk semua pemain)</h3>
+<table class="tight"><thead><tr><th>Event</th><th>Kapan</th><th>Yang terjadi</th></tr></thead><tbody>
+<tr><td>Hujan Kelereng</td><td>tiap 6 menit, 40 detik</td><td>Kelereng warna-warni turun dari langit di semua zona, ukurannya mengikuti tiap zona. Gula ×2 untuk semua telanan selama event.</td></tr>
+<tr><td>Ayam Emas</td><td>tiap 9 menit</td><td>5 ayam emas berlari kencang di zona tempat pemain berada, dengan panah HUD. Setiap ayam: 150 Gula × nomor zona. Ayam pertama yang ditangkap memberi stiker spesial <em>Ayam Emas</em>.</td></tr>
+<tr><td>Truk Gulali</td><td>tiap 12 menit, 2 menit</td><td>Truk permen raksasa (panjang 60 stud) melaju di jalan lingkar Pasar → Alun-alun → Pelabuhan sambil menjatuhkan permen (Gula ×3). Bola ≥ 100 bisa menelan truknya: sekali per event per server, memberi stiker spesial <em>Truk Gulali</em> dan 5.000 Gula.</td></tr>
+<tr><td>Malam Bintang</td><td>tiap 20 menit, 90 detik</td><td>Langit menjadi malam, semua bintang pemain berkilau, dan lampu-lampu kota menyala. Lempar ke Langit selama event memberi Bintang ×2.</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>7. Zona dan benda</h2>
+<p>Enam zona tersusun dari selatan (kecil) ke utara (raksasa). Gerbang setiap zona terbuka otomatis saat bola mencapai ukuran yang dibutuhkan. Gerbangnya ikut "tertelan" dengan efek meriah, dan setelah sekali terbuka tetap terbuka permanen untuk pemain itu. Setiap zona punya 15 stiker. Benda zona sebelumnya tetap ada dan otomatis tertelan saat dilewati.</p>
+<table class="tight"><thead><tr><th>#</th><th>Zona</th><th>Ukuran bola</th><th>Ukuran benda (stud)</th><th>15 stiker album</th></tr></thead><tbody>
+<tr><td>1</td><td>Halaman Mbah Sri</td><td>3 → 8</td><td>0,4 – 4</td><td>Kelereng, Kancing Baju, Permen Jahe, Kerupuk, Sendok, Karet Gelang, Sandal Jepit, Kaleng Biskuit, Ember, Bola Plastik, Pot Bunga, Bantal, Ayam Kampung, Kursi Plastik, Kucing Oren</td></tr>
+<tr><td>2</td><td>Gang Kampung</td><td>8 → 20</td><td>2 – 9</td><td>Galon, Gentong, Jemuran, Sepeda Ontel, Kambing, Pohon Pisang, Tong Sampah, Gerobak Bakso, Kotak Surat, Motor Bebek, Warung Tenda, Bangku Panjang, Pos Kamling, Tiang Listrik, Warga Ronda</td></tr>
+<tr><td>3</td><td>Pasar Raya</td><td>20 → 45</td><td>6 – 20</td><td>Lapak Buah, Karung Beras, Becak, Bajaj, Sapi, Angkot, Tenda Pasar, Gerobak Es Dawet, Penjual Balon, Kandang Ayam, Mobil Pick-up, Tukang Parkir, Pohon Mangga, Menara Toa, Kios Pulsa</td></tr>
+<tr><td>4</td><td>Alun-alun Kota</td><td>45 → 100</td><td>15 – 45</td><td>Bus Kota, Truk Sayur, Ruko, Komidi Putar, Pohon Beringin, Air Mancur, Patung Kuda, Halte, Menara Jam, Masjid Kecil, Panggung Dangdut, Bianglala, Rumah Joglo, Kereta Kelinci, Tugu Kota</td></tr>
+<tr><td>5</td><td>Pelabuhan</td><td>100 → 200</td><td>35 – 110</td><td>Perahu Nelayan, Kontainer, Gudang, Kapal Feri, Crane, Mercusuar, Kapal Pinisi, Pelelangan Ikan, Tangki Minyak, Kapal Tunda, Dermaga, Pesawat Amfibi, Pabrik Es, Menara Pandang, Kapal Pesiar</td></tr>
+<tr><td>6</td><td>Gunung Gulali</td><td>200 → 400</td><td>80 – 280</td><td>Rumah Gadang, Air Terjun, Kebun Teh, Hutan Pinus, Candi Kecil, Kereta Api, Bendungan, Jembatan Gantung, Rumah Tongkonan, Candi Besar, Bukit Kapur, Desa di Lereng, Danau Kawah, Awan Gulali, Puncak Gunung</td></tr>
+</tbody></table>
+<p><strong>6 stiker spesial:</strong> Ayam Emas (event), Truk Gulali (event), Bintang Pertama (lemparan pertama), Bola 400 (mencapai ukuran maksimum), Raksasa Server (bola terbesar di server selama 60 detik), Pencinta Ayam (menelan 100 ayam).</p>
+<p>Setiap halaman zona yang lengkap memberi skin bola (§9). Di album, stiker yang belum didapat tampil sebagai siluet dengan ukuran yang dibutuhkan.</p>
+</section>
+
+<section><h2>8. Karakter</h2>
+<table class="tight"><thead><tr><th>Siapa</th><th>Peran</th><th>Di mana</th><th>Kepribadian</th></tr></thead><tbody>
+<tr><td>Mbah Sri</td><td>Pemandu tutorial, penjual upgrade, pemberi tips</td><td>Teras rumah di Halaman. Gerobak gulalinya muncul di setiap gerbang zona</td><td>Nenek mungil berkebaya ungu dengan kerudung batik, kacamata bulat, dan sendok kayu besar. Ceria, cerewet, penuh semangat, selalu memanggil "Nak!"</td></tr>
+<tr><td>Kucing Oren "Si Gembul"</td><td>Benda bergerak pertama yang sulit, maskot kecil</td><td>Halaman dan Gang</td><td>Kucing oren gendut, lari menjauh dengan ekspresi kaget, lalu duduk pasrah di permukaan bola</td></tr>
+<tr><td>Ayam Kampung &amp; Ayam Emas</td><td>Benda bergerak, event</td><td>Halaman, Gang, Pasar</td><td>Panik, berkotek, lari zig-zag</td></tr>
+<tr><td>Warga (8 variasi)</td><td>Benda bergerak, teriakan lucu</td><td>Gang, Pasar, Alun-alun</td><td>Ibu belanja, bapak ronda, tukang bakso, tukang parkir, penjual balon, anak sekolah, pak satpam, mbak ojek. Berteriak "Woy, motorku!" lalu bersorak saat tertelan</td></tr>
+<tr><td>Kambing &amp; Sapi</td><td>Benda bergerak</td><td>Gang, Pasar</td><td>Santai, mengembik, lalu kaget</td></tr>
+<tr><td>Pak Ucup</td><td>Sopir Truk Gulali (event)</td><td>Jalan lingkar</td><td>Bapak berkumis tebal bertopi pet, membunyikan klakson nada lagu, melambai dari jendela truk</td></tr>
+</tbody></table>
+<p>Karakter pemain adalah avatar Roblox masing-masing yang berdiri di atas bola. Tidak ada pilih karakter.</p>
+</section>
+
+<section><h2>9. Kemajuan dan ekonomi</h2>
+<h3>Gula masuk</h3>
+<table class="tight"><thead><tr><th>Sumber</th><th>Gula</th></tr></thead><tbody>
+<tr><td>Setiap benda tertelan</td><td>atas(s × 1,5), benda bergerak ×2</td></tr>
+<tr><td>Stiker baru pertama kali</td><td>50 × nomor zona</td></tr>
+<tr><td>Halaman album lengkap</td><td>1.000 × nomor zona + skin bola</td></tr>
+<tr><td>Lempar ke Langit</td><td>d × 25</td></tr>
+<tr><td>Event</td><td>Hujan Kelereng ×2, Ayam Emas 150 × zona, permen Truk ×3, menelan Truk 5.000</td></tr>
+<tr><td>Bonus Bintang</td><td>+4% per Bintang untuk semua sumber</td></tr>
+</tbody></table>
+<h3>Gula keluar: gerobak Mbah Sri</h3>
+<table class="tight num"><thead><tr><th>Upgrade</th><th>Lv1</th><th>Lv2</th><th>Lv3</th><th>Lv4</th><th>Lv5</th><th>Lv6</th></tr></thead><tbody>
+<tr><td>Lengket (rasio telan)</td><td>0,45</td><td>0,50</td><td>0,55</td><td>0,60</td><td>0,65</td><td>0,70</td></tr>
+<tr><td>Harga</td><td>gratis</td><td>100</td><td>800</td><td>5k</td><td>25k</td><td>100k</td></tr>
+<tr><td>Lari (kecepatan dasar, stud/dtk)</td><td>16</td><td>20</td><td>24</td><td>28</td><td>32</td><td>36</td></tr>
+<tr><td>Harga</td><td>gratis</td><td>150</td><td>1k</td><td>6k</td><td>30k</td><td>120k</td></tr>
+<tr><td>Magnet (radius tarik × d)</td><td>0</td><td>0,3</td><td>0,5</td><td>0,7</td><td>0,9</td><td>1,2</td></tr>
+<tr><td>Harga</td><td>gratis</td><td>300</td><td>2k</td><td>10k</td><td>50k</td><td>200k</td></tr>
+<tr><td>Ngebut (durasi, detik)</td><td>3</td><td>4</td><td>5</td><td>6</td><td>8</td><td>—</td></tr>
+<tr><td>Harga</td><td>gratis</td><td>200</td><td>1,5k</td><td>8k</td><td>40k</td><td>—</td></tr>
+</tbody></table>
+<p>Magnet menarik benda yang bisa ditelan dalam radius itu ke arah bola. Upgrade dibeli di gerobak Mbah Sri (prompt E / tombol BELI). Panelnya kecil, tidak menjeda game, dan menutup sendiri saat pemain menggelinding pergi.</p>
+<h3>Skin bola</h3>
+<p>Skin hanya kosmetik dan tidak memberi statistik. Gulali Pink (awal), Kelereng Bening (halaman 1), Bakso Urat (halaman 2), Semangka (halaman 3), Batik Parang (halaman 4), Jaring Nelayan (halaman 5), Lava Gulali (halaman 6), Bola Disko (album 96 lengkap). Tiga skin VIP ada di game pass Jejak Pelangi.</p>
+<h3>Linimasa sasaran (putaran pertama, tanpa beli apa pun)</h3>
+<table class="tight num"><thead><tr><th>Momen</th><th>Ukuran</th><th>Menit</th></tr></thead><tbody>
+<tr><td>Tutorial selesai, gerbang Gang terbuka</td><td>8</td><td>2–3</td></tr>
+<tr><td>Gerbang Pasar</td><td>20</td><td>5–6</td></tr>
+<tr><td>Bisa melempar, gerbang Alun-alun</td><td>45</td><td>10–12</td></tr>
+<tr><td>Gerbang Pelabuhan, bisa menelan Truk Gulali</td><td>100</td><td>20–25</td></tr>
+<tr><td>Gerbang Gunung Gulali</td><td>200</td><td>35–40</td></tr>
+<tr><td>Ukuran maksimum</td><td>400</td><td>50–60</td></tr>
+</tbody></table>
+<p>Dengan 20 Bintang (+80%) dan upgrade menengah, satu putaran sampai 400 memakan sekitar 15–20 menit. Pemain baru bisa mendapat Bintang pertamanya sekitar menit ke-12.</p>
+</section>
+
+<section><h2>10. Tutorial untuk pemain baru</h2>
+<p>Tutorial wajib ada, berlangsung di dalam game yang sesungguhnya, dan hanya untuk pemain baru. Langkah tutorial disimpan di profil DataStore pemain, bukan di perangkat, jadi bisa berlanjut di perangkat mana pun dan pemain lama tidak pernah melihatnya lagi. Satu instruksi tampil sekaligus di banner HUD bersama wajah Mbah Sri, ditambah panah atau cincin pada targetnya. Setiap langkah lewat begitu pemain melakukannya, dan langkah yang sudah dilakukan langsung lewat. Mati, keluar, atau bergabung lagi melanjutkan dari langkah tersimpan. Bila sebuah langkah tidak selesai dalam 45 detik, game memperbaiki situasinya (memunculkan lagi benda target atau ayamnya) atau pindah ke langkah berikutnya. Tidak ada tombol TOKO, ajakan membeli, atau popup toko sampai tutorial selesai. Selama tutorial pemain kebal NEMPEL dan tabrakan antar-pemain.</p>
+<table class="tight"><thead><tr><th>#</th><th>Langkah</th><th>Lewat ketika</th><th>Keyboard / mouse</th><th>Sentuh</th></tr></thead><tbody>
+<tr><td>1</td><td>Gelinding: bergerak</td><td>Bola menggelinding 10 stud</td><td>"Jalan pakai <strong>WASD</strong>, bolanya ikut menggelinding!"</td><td>"Geser <strong>joystick</strong>, bolanya ikut menggelinding!" (joystick berdenyut)</td></tr>
+<tr><td>2</td><td>Telan: 5 benda kecil (jejak kelereng)</td><td>5 benda tertelan</td><td colspan="2">"Tabrak benda yang <strong>lebih kecil</strong> dari bolamu. Plop! Nempel!" (cincin di kelereng)</td></tr>
+<tr><td>3</td><td>Lompat: menyeberangi parit kecil ke tumpukan sandal jepit</td><td>Bola mendarat di seberang parit</td><td>"Tekan <strong>Spasi</strong> untuk lompat!"</td><td>"Ketuk tombol <strong>LOMPAT</strong>!"</td></tr>
+<tr><td>4</td><td>Ngebut: menangkap ayam kampung yang lari</td><td>Ayam tertelan</td><td>"Tahan <strong>Shift</strong> untuk NGEBUT, kejar ayamnya!"</td><td>"Ketuk tombol <strong>NGEBUT</strong>, kejar ayamnya!"</td></tr>
+<tr><td>5</td><td>Terlalu besar: menabrak gentong yang belum bisa ditelan</td><td>Bola memantul dari gentong, atau 8 detik</td><td colspan="2">"Yang <strong>lebih besar</strong> belum bisa ditelan. Lihat angkanya? Besarkan dulu bolamu!" (gentong berlabel "perlu 9")</td></tr>
+<tr><td>6</td><td>Tumbuh: mencapai ukuran 8, pagar bambu ke Gang terbuka</td><td>d ≥ 8</td><td colspan="2">"Telan terus sampai ukuran <strong>8</strong>. Pagarnya akan terbuka!" (bar ukuran dengan penanda 8)</td></tr>
+<tr><td>7</td><td>Upgrade: membeli Lengket Lv2 di gerobak Mbah Sri (kalau Gula kurang dari 100, Mbah menambahkan: <em>"Ini, Mbah tambahin!"</em>)</td><td>Lengket Lv2 terbeli</td><td>Panah ke gerobak, "Tekan <strong>E</strong> di gerobak Mbah"</td><td>"Ketuk tombol <strong>BELI</strong> di gerobak Mbah"</td></tr>
+<tr><td>8</td><td>Album: melihat stiker yang sudah didapat</td><td>Album dibuka, atau 8 detik</td><td>"Tekan <strong>B</strong> untuk buka ALBUM"</td><td>"Ketuk tombol <strong>ALBUM</strong>"</td></tr>
+<tr><td>9</td><td>Menang dan kalah: tujuan Lempar ke Langit, tabrakan, NEMPEL, laut. Lalu "Kamu siap, Nak!"</td><td>Pemain masuk Gang, atau 10 detik</td><td colspan="2">"Besarkan bola sampai <strong>45</strong>, lalu <strong>LEMPAR</strong> ke langit jadi Bintang! Nabrak keras atau ditabrak bola besar bikin bolamu mengecil, tapi yang jatuh bisa dipungut lagi."</td></tr>
+</tbody></table>
+<p>Setelah langkah 9, tombol TOKO muncul dan pemain bisa terkena NEMPEL di luar zona Halaman. Selama tutorial, event tidak muncul di sekitar pemain itu agar petunjuknya tetap terbaca. Lemparan pertama (biasanya sekitar menit ke-12) mendapat perayaan khusus dari Mbah Sri dan stiker Bintang Pertama, tetapi itu bukan bagian dari tutorial. Teks gamepad memakai stik kiri, A, dan X di tempat yang sama.</p>
+</section>
+
+<section><h2>11. Kontrol</h2>
+<table class="tight"><thead><tr><th>Aksi</th><th>Keyboard / mouse</th><th>Sentuh</th><th>Gamepad</th></tr></thead><tbody>
+<tr><td>Bergerak (bola menggelinding)</td><td>WASD / panah</td><td>Joystick kiri</td><td>Stik kiri</td></tr>
+<tr><td>Lompat</td><td>Spasi</td><td>Tombol LOMPAT</td><td>A</td></tr>
+<tr><td>Ngebut</td><td>Shift (tahan)</td><td>Tombol NGEBUT</td><td>X</td></tr>
+<tr><td>Lempar ke Langit (d ≥ 45)</td><td>F</td><td>Tombol LEMPAR (emas)</td><td>Y</td></tr>
+<tr><td>Beli di gerobak</td><td>E</td><td>Tombol BELI</td><td>B</td></tr>
+<tr><td>Album</td><td>B</td><td>Tombol ALBUM</td><td>Select</td></tr>
+<tr><td>Kamera</td><td>Klik kanan + geser, scroll</td><td>Geser layar</td><td>Stik kanan</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>12. UI</h2>
+<ul>
+<li><strong>Kiri atas:</strong> Gula, Bintang.</li>
+<li><strong>Tengah atas:</strong> bar ukuran besar, angka diameter, dan penanda gerbang berikutnya ("Pasar: 20"). Di bawahnya banner event dan hitung mundurnya.</li>
+<li><strong>Kanan atas:</strong> papan ukuran server (5 bola terbesar), digabung dengan leaderstats Roblox (Ukuran, Bintang).</li>
+<li><strong>Kanan (sentuh):</strong> LOMPAT, NGEBUT dengan cincin durasi, LEMPAR (hanya saat d ≥ 45, berdenyut emas).</li>
+<li><strong>Kanan bawah:</strong> tombol kecil ALBUM dan TOKO. TOKO tersembunyi sampai tutorial selesai dan tidak pernah terbuka sendiri.</li>
+<li><strong>Di dunia:</strong> label "perlu N" pada benda yang terlalu besar, nama pemain di atas bola, panah ke Ayam Emas dan Truk Gulali saat event, gerobak Mbah Sri dengan ikon gulali.</li>
+<li><strong>Umpan balik telan:</strong> angka "+Gula" kecil yang melayang, nama stiker baru dengan kilau dan bunyi fanfare kecil, serta efek gerbang zona tertelan.</li>
+<li><strong>Panel yang dibuka pemain:</strong> Album (6 halaman + spesial, siluet untuk stiker yang belum dimiliki, pilih skin), Gerobak (upgrade), dan Toko. Tidak ada yang menjeda game.</li>
+<li><strong>Banner tutorial:</strong> potret Mbah Sri dengan satu kalimat, dan targetnya disorot di dunia.</li>
+</ul>
+<p>Arah gaya UI (lewat ui-taste saat dibangun): permen dan gulali. Bentuk bulat tebal seperti permen kenyal, outline gelap tebal, warna pink, kuning mentega, dan mint di atas langit biru, angka besar dengan font tebal yang membulat. Tanda khasnya adalah bar ukuran yang berbentuk tusuk gulali dan "meleleh" saat naik.</p>
+</section>
+
+<section><h2>13. Arah audio</h2>
+<ul>
+<li><strong>Musik (ElevenLabs API):</strong> lagu riang gaya pasar malam dengan marimba, ukulele, dan kendang ringan. Lapisannya bertambah setiap zona: zona 1 hanya marimba, zona 6 orkestra penuh dengan gamelan. Ada versi kencang untuk event, sting untuk gerbang terbuka, fanfare panjang untuk Lempar ke Langit, dan versi malam yang lembut untuk Malam Bintang.</li>
+<li><strong>Efek suara (ElevenLabs API):</strong> "plop" telan dengan nada naik berurutan (kecil = nada tinggi, besar = "BLOMP" berat), gemuruh gelinding yang ikut membesar dengan ukuran bola, "duk" untuk benda terlalu besar, "brak" untuk tabrakan, lontaran ketapel bambu "wiiing–WUSSS", denting bintang, kotek ayam, embik kambing, klakson angkot, klakson nada Truk Gulali, peluit kapal, kerumunan pasar, angin di puncak gunung, dan gemerincing Gula.</li>
+<li><strong>Suara karakter (situs MiniMax Audio):</strong> Mbah Sri (tutorial, tips, pujian gerbang, lemparan pertama), teriakan warga ("Woy, motorku!", "Aduh, belanjaanku!", lalu sorakan "Asyiik!"), Pak Ucup, dan "NEMPEL!" dengan beberapa variasi. Semua berbahasa Indonesia, pendek, dan ekspresif.</li>
+</ul>
+</section>
+
+<section><h2>14. Toko</h2>
+<p>Harga diatur dengan regional pricing aktif dan ditampilkan di game dari <code>MarketplaceService</code>, tidak pernah ditulis langsung di kode. Toko tidak pernah terbuka sendiri dan tersembunyi sampai tutorial selesai. Tidak ada barang yang mengunci konten: semua zona, stiker, dan Bintang bisa didapat gratis.</p>
+<h3>Game pass</h3>
+<table class="tight"><thead><tr><th>Pass</th><th>Memberi</th><th>Robux</th><th>Prompt ikon</th></tr></thead><tbody>
+<tr><td>2× Gula</td><td>Gula dua kali lipat dari semua sumber, selamanya</td><td>199</td><td>A heap of glossy pink and gold sugar crystals forming a bold "2×", a swirl of cotton candy on top, sparkles, stylized 3D game icon, bright pink background, no text other than 2×</td></tr>
+<tr><td>Magnet Raksasa</td><td>Radius magnet +50% di atas level upgrade</td><td>149</td><td>A giant red-and-silver horseshoe magnet pulling marbles, sandals and a tiny chicken toward it, motion lines, stylized 3D game icon, mint green background</td></tr>
+<tr><td>Ngebut Tanpa Batas</td><td>Ngebut tidak pernah habis (tetap bisa dimatikan)</td><td>179</td><td>A sticky pink candy ball rolling at high speed with flame-shaped candy trails and speed lines, stylized 3D game icon, bright orange background</td></tr>
+<tr><td>Jejak Pelangi VIP</td><td>Jejak pelangi di belakang bola, tag VIP di chat, 3 skin eksklusif (Galaksi, Emas Murni, Es Krim)</td><td>249</td><td>A shiny golden candy ball leaving a thick rainbow trail across a blue sky, a small crown on top, stylized 3D game icon, purple background</td></tr>
+<tr><td>Pendeteksi Stiker</td><td>Panah ke stiker terdekat yang belum dimiliki, dan siluet album menunjukkan zonanya</td><td>99</td><td>An open sticker album with a glowing magnifying glass over a silhouette sticker of a chicken, stylized 3D game icon, butter yellow background</td></tr>
+</tbody></table>
+<h3>Developer product</h3>
+<table class="tight"><thead><tr><th>Produk</th><th>Memberi</th><th>Robux</th><th>Prompt ikon</th></tr></thead><tbody>
+<tr><td>Sekantong Gula</td><td>1.000 Gula</td><td>49</td><td>A small cloth pouch spilling pink sugar crystals, stylized 3D game icon, pink background</td></tr>
+<tr><td>Sekarung Gula</td><td>5.500 Gula</td><td>199</td><td>A burlap sugar sack overflowing with pink and gold sugar crystals, stylized 3D game icon, pink background</td></tr>
+<tr><td>Segerobak Gula</td><td>15.000 Gula</td><td>449</td><td>A wooden Indonesian candy cart piled high with sugar crystals and cotton candy, stylized 3D game icon, pink background</td></tr>
+<tr><td>Hujan Kelereng Sekarang</td><td>Event Hujan Kelereng untuk seluruh server selama 60 detik (Gula ×2 untuk semua). Pembeli diumumkan di chat</td><td>99</td><td>Hundreds of colourful glass marbles raining from a bright sky onto rooftops, stylized 3D game icon, sky blue background</td></tr>
+<tr><td>Perisai Gulali</td><td>Kebal NEMPEL dan tabrakan antar-pemain selama 5 menit</td><td>25</td><td>A pink candy ball inside a glossy translucent bubble shield with sparkles, stylized 3D game icon, mint background</td></tr>
+<tr><td>Gulali Super</td><td>Bola langsung membesar +25% volume. Satu kali per 10 menit, dan tidak bisa dipakai dalam 30 detik setelah NEMPEL</td><td>39</td><td>A candy ball puffing up bigger with a "boing" burst of sugar, stylized 3D game icon, yellow background</td></tr>
+</tbody></table>
+<p>Pembelian diberikan di server lewat <code>ProcessReceipt</code>, dengan log receipt di profil supaya satu produk tidak pernah diberikan dua kali.</p>
+</section>
+
+<section><h2>15. Perintah admin (hanya di Studio)</h2>
+<p>Dibuat sebelum sistem pertama diuji, dari <code>projects/gelinding/studio-only/</code>, tidak pernah di <code>src/</code>. Dibuka dengan F2 atau tombol ADMIN, hanya di Studio. Server live tidak pernah memilikinya. Pemain yang tersentuh panel diberi flag <code>StudioAdminUsed</code> dan datanya tidak pernah disimpan. Setiap perintah memanggil fungsi server milik game itu sendiri.</p>
+<table class="tight"><thead><tr><th>Sistem</th><th>Perintah</th><th>Fungsi</th></tr></thead><tbody>
+<tr><td>Ukuran</td><td><code>size.set &lt;d&gt;</code>, <code>size.add &lt;d&gt;</code>, <code>size.max</code></td><td>Mengubah diameter bola lewat fungsi pertumbuhan asli</td></tr>
+<tr><td>Ekonomi</td><td><code>gula.add &lt;n&gt;</code>, <code>gula.set &lt;n&gt;</code></td><td>Mengubah Gula</td></tr>
+<tr><td>Upgrade</td><td><code>up.set lengket|lari|magnet|ngebut &lt;lv&gt;</code>, <code>up.max</code></td><td>Mengatur level upgrade</td></tr>
+<tr><td>Zona</td><td><code>zone.go &lt;1-6&gt;</code>, <code>gate.open &lt;1-6&gt;</code>, <code>gate.reset</code></td><td>Pindah zona, membuka atau menutup gerbang</td></tr>
+<tr><td>Benda</td><td><code>items.respawn</code>, <code>item.spawn &lt;id&gt; [here]</code>, <code>items.density &lt;x&gt;</code></td><td>Memunculkan lagi atau menaruh benda, mengatur kepadatan untuk penyetelan</td></tr>
+<tr><td>Tabrakan</td><td><code>crash.me</code>, <code>crash.off|on</code></td><td>Menguji kehilangan massa</td></tr>
+<tr><td>NEMPEL</td><td><code>bot.spawn &lt;d&gt;</code>, <code>bot.clear</code>, <code>nempel.test big|small</code></td><td>Bola dummy untuk menguji tabrakan dan NEMPEL tanpa pemain kedua</td></tr>
+<tr><td>Lempar</td><td><code>launch.now</code>, <code>star.set &lt;n&gt;</code>, <code>star.add &lt;n&gt;</code>, <code>sky.clear</code></td><td>Menguji ketapel, Bintang, dan langit</td></tr>
+<tr><td>Album</td><td><code>sticker.give &lt;id&gt;</code>, <code>sticker.page &lt;1-6&gt;</code>, <code>sticker.all</code>, <code>sticker.clear</code>, <code>skin.give &lt;id&gt;</code>, <code>skin.equip &lt;id&gt;</code></td><td>Mengisi atau mengosongkan album, memberi skin</td></tr>
+<tr><td>Event</td><td><code>event.marbles</code>, <code>event.chicken</code>, <code>event.truck</code>, <code>event.night</code>, <code>event.stop</code>, <code>event.timer &lt;x&gt;</code></td><td>Memaksa setiap event, mempercepat timer</td></tr>
+<tr><td>Laut</td><td><code>fall.sea</code></td><td>Menguji muncul lagi dari laut</td></tr>
+<tr><td>Tutorial</td><td><code>tutorial.reset</code>, <code>tutorial.step &lt;1-9&gt;</code>, <code>tutorial.finish</code></td><td>Mengulang atau lompat ke langkah tertentu</td></tr>
+<tr><td>Toko</td><td><code>pass.give &lt;2xgula|magnet|ngebut|vip|detektor&gt;</code>, <code>pass.remove &lt;id&gt;</code>, <code>product.grant &lt;id&gt;</code></td><td>Memanggil fungsi grant yang sama dengan pembelian sungguhan</td></tr>
+<tr><td>Data</td><td><code>data.show</code>, <code>data.reset</code></td><td>Mencetak atau mereset profil uji Studio</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>16. Catatan teknis</h2>
+<ul>
+<li><strong>Proyek:</strong> <code>projects/gelinding/</code>, Rojo, <code>src/shared</code>, <code>src/server</code>, <code>src/client</code>. Admin di <code>studio-only/</code>.</li>
+<li><strong>Bola:</strong> Part Ball dengan network ownership milik pemainnya. Client menggerakkan bola (AngularVelocity + LinearVelocity dari input). Avatar memakai PlatformStand dan dilas lewat AlignPosition ke puncak bola, dengan animasi lari dan seimbang yang dikunci tangan di Blender. Server memeriksa kecepatan terhadap batas upgrade dan mengoreksi bola yang terlalu cepat.</li>
+<li><strong>Benda per pemain:</strong> server mengirim daftar benda per zona (id, jenis, posisi, ukuran) dan client membuat salinannya sendiri. Saat menyentuh, client mengirim <code>Absorb(itemId)</code>. Server memeriksa jarak (≤ d/2 + s/2 + toleransi 2 stud), aturan ukuran, status sudah-ditelan, dan batas laju (maksimal 30 per detik), lalu menambah massa dan Gula. Benda kembali untuk pemain itu setelah 90 detik.</li>
+<li><strong>Benda bergerak:</strong> ayam, kucing, dan warga memakai AI lari-menjauh sederhana di client, dengan posisi yang diperiksa server dalam toleransi. Kendaraan mengikuti rute spline yang sama di server dan client, sehingga posisinya deterministik dari waktu server.</li>
+<li><strong>Benda menempel:</strong> 80 model terakhir dilas di client (LOD rendah). Yang lebih lama digabung ke "cangkang" (mesh bola dengan tekstur benda acak). Replikasi ke pemain lain berupa daftar ringkas (jenis + offset), 40 terakhir.</li>
+<li><strong>Tabrakan dan NEMPEL:</strong> diperiksa di server dari jarak antarbola 10× per detik. Rasio ukuran dan perisai dihitung di server.</li>
+<li><strong>Data:</strong> satu profil DataStore per pemain (Gula, Bintang, upgrade, gerbang terbuka, massa bola saat ini, ukuran terbaik, stiker, skin, skin terpasang, langkah tutorial, receipt, statistik). Disimpan saat keluar dan setiap 60 detik dengan retry. Flag admin Studio membuat penyimpanan dilewati.</li>
+<li><strong>Performa:</strong> pulau sekitar 2.400 × 2.400 stud, StreamingEnabled, model benda dari kit mesh dengan instancing per jenis, kurang dari 1.500 benda aktif di sekitar pemain, benda di bawah 1k segitiga (yang besar di bawah 5k dengan LOD). Ponsel menjadi prioritas.</li>
+<li><strong>Aset (rute dari hyper3d-blender-studio-router):</strong> Mbah Sri, Pak Ucup, warga, dan hewan (detail) lewat AI 3D di Hyper3D, lalu dicek dan diperbaiki di Blender. Bola, skin, ketapel bambu, kendaraan, dan semua benda kecil sampai sedang dibuat per bagian di Blender. Pulau, jalan, bangunan, dan gerbang zona dibangun di Roblox Studio. Semua animasi dikunci tangan di Blender. Rincian per aset ada di tab Visuals dan Execution plan.</li>
+</ul>
+</section>
+
+<section><h2>17. Halaman rilis</h2>
+<table class="tight"><tbody>
+<tr><th>Nama</th><td>Gelinding! 🍬 Roll &amp; Grow</td></tr>
+<tr><th>Deskripsi</th><td>Berdiri di atas bola gulali lengket dan GELINDINGKAN! Semua yang lebih kecil darimu langsung nempel: kelereng, ayam, angkot, rumah, kapal, sampai candi! Besarkan bolamu dari sebesar bola sepak sampai sebesar gunung, lalu LEMPAR ke langit dengan ketapel raksasa dan jadilah bintang. Kumpulkan 96 stiker, buka 6 zona, dan tabrak bola temanmu sampai NEMPEL! / Stand on a sticky candy ball and ROLL! Everything smaller than you sticks: marbles, chickens, buses, houses, ships, even temples! Grow from football-size to mountain-size, then launch your ball into the sky with a giant slingshot and become a star. Collect 96 stickers, unlock 6 zones and bump your friends until they STICK!</td></tr>
+<tr><th>Genre</th><td>Simulation</td></tr>
+<tr><th>Perangkat</th><td>Ponsel, tablet, komputer, konsol</td></tr>
+<tr><th>Pemain maks.</th><td>16</td></tr>
+<tr><th>Prompt ikon</th><td>A happy Roblox-style kid balancing on top of a giant pink sticky candy ball covered with stuck-on chickens, sandals, a bicycle and a tiny bus, rolling toward the viewer, colourful Indonesian village rooftops tiny below, bright blue sky, stylized 3D game icon, bold silhouette, square, no text</td></tr>
+<tr><th>Thumbnail 1</th><td>A colossal pink candy ball the size of a hill rolling through a colourful Indonesian town square, buses, a clock tower and a ferris wheel stuck to it, a tiny Roblox-style kid running on top with arms up, townspeople cheering from the ball, bright midday, stylized 3D Roblox-style, 16:9, no text</td></tr>
+<tr><th>Thumbnail 2</th><td>A giant bamboo slingshot launching a huge candy ball into the sky over a tropical island, the ball leaving a glittering trail and turning into a star, other stars with sparkles in a pink sunset sky, stylized 3D Roblox-style, 16:9, no text</td></tr>
+<tr><th>Thumbnail 3</th><td>Two candy balls colliding in a busy Indonesian market street, the smaller one stuck to the big one with its rider screaming comically, chickens and fruit flying, motion lines, stylized 3D Roblox-style, 16:9, no text</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>18. Tidak ada di game ini kecuali kamu minta</h2>
+<ul>
+<li>Lobi, menu utama, pilih karakter, dan cutscene pembuka.</li>
+<li>Pet atau hewan peliharaan yang ikut menggelinding.</li>
+<li>Mode ronde atau balapan dengan waktu, mode tim, atau ranked.</li>
+<li>Pulau kedua atau dunia baru setelah Gunung Gulali (misalnya dunia luar angkasa).</li>
+<li>Trading stiker atau skin antar-pemain.</li>
+<li>Hadiah harian, battle pass, quest harian.</li>
+<li>Editor bola atau skin buatan pemain.</li>
+<li>Event musiman (Lebaran, Natal, Halloween).</li>
+</ul>
+</section>
+</main></body></html>

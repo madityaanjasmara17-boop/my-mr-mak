@@ -7,7 +7,15 @@ Run it in the Blender the user has open, through the Blender MCP (execute_blende
     exec(compile(open(p, encoding="utf-8").read(), p, "exec"), g)
     result = g["RESULT"]
 
-Optional globals: RENDER (default True), SAVE_MASTER (default True).
+Optional globals: RENDER (default True), SAVE_MASTER (default True), RENDER_CHUNKS (default False:
+one mp4 per segment is 20+ extra encodes and the full cut already shows the same frames).
+
+Long single renders are what gets Blender killed: a 268 s 1080p full cut froze the UI for
+minutes and the process was closed. So work is split into short modes instead:
+  STILLS_ONLY = True   one still per cut at STILL_RES % (default 50): seconds, not minutes
+  SEGMENTS_ONLY = [n]  render only those segment mp4s, at CHUNK_RES % (default 40) and
+                       CHUNK_FPS (default 12): a dozen segments per call is still short
+RENDER with neither flag keeps the old stills + full-cut behaviour.
 
 It never touches the user's current scene: everything goes into a new scene
 "BLK_<scene>" (rebuilt on each run). It builds
@@ -287,7 +295,7 @@ def build_shot_cameras(shots, coll, sc):
     return cams
 
 
-VIDS_MAX_SECONDS = 15.0   # Google Vids Omni: the "Durasi video" slider goes up to 15 s
+VIDS_MAX_SECONDS = 10.0   # Google Vids Omni Edit: "Pilih segmen 10 detik untuk diedit" - a clip is 10 s
 CAMERA_MAX_SECONDS = 15.0  # the camera changes in under 15 s so the film never drags
 
 
@@ -598,7 +606,41 @@ def run(plan, plan_path):
 
     result = {"ok": True, "scene": sc.name, "temp_dir": temp_dir, "segments": segments, "warnings": warnings,
               "visibility_problems": problems, "renders": []}
-    if globals().get("RENDER", True) and segments:
+    segment_only = globals().get("SEGMENTS_ONLY")
+    stills_only = globals().get("STILLS_ONLY", False)
+    if segments and (stills_only or segment_only):
+        os.makedirs(temp_dir, exist_ok=True)
+        res_pct, fps = sc.render.resolution_percentage, sc.render.fps
+        if stills_only:
+            sc.render.resolution_percentage = int(globals().get("STILL_RES", 50))
+            sc.frame_set((shots_cams[0][0]["start"] + shots_cams[0][0]["end"]) // 2 if shots_cams else 1)
+            result["renders"].append(render(sc, os.path.join(temp_dir, f"layout_temp_{scene_slug}.png"), False))
+            for shot, _cam, _t in shots_cams:  # one still per shot to check every cut without freezing
+                sc.frame_set((shot["start"] + shot["end"]) // 2)
+                result["renders"].append(render(sc, os.path.join(temp_dir, f"shot_still_{scene_slug}_{shot['index']:02d}.png"), False))
+        if segment_only:
+            sc.render.resolution_percentage = int(globals().get("CHUNK_RES", 40))
+            # Skip frames, never stretch them: lowering fps over the same frame
+            # range turns the clip into slow motion, and Vids then reads a
+            # reference that runs at half speed (a 10 s segment became 20 s).
+            chunk_fps = int(globals().get("CHUNK_FPS", 12))
+            step = max(1, round(fps / chunk_fps))
+            sc.render.fps = int(round(fps / step))
+            sc.frame_step = step
+            for seg in segments:
+                if seg["index"] not in segment_only:
+                    continue
+                sc.frame_start, sc.frame_end = seg["start"], seg["end"]
+                name = f"blocking_chunk_{scene_slug}_seg{seg['index']:02d}.mp4"
+                result["renders"].append(render(sc, os.path.join(temp_dir, name), True))
+            sc.frame_step = 1
+        sc.render.resolution_percentage, sc.render.fps = res_pct, fps
+        sc.frame_start, sc.frame_end = 1, timeline["frame_end"]
+        bad = [r["path"] for r in result["renders"] if not r["bytes"]]
+        if bad:
+            result["ok"] = False
+            result["error"] = f"empty or missing render: {bad}"
+    elif globals().get("RENDER", True) and segments:
         os.makedirs(temp_dir, exist_ok=True)
         result["renders"].append(render(sc, os.path.join(temp_dir, f"layout_temp_{scene_slug}.png"), False))
         for shot, _cam, _t in shots_cams:  # one still per shot (middle frame) to check every cut
@@ -607,10 +649,13 @@ def run(plan, plan_path):
         if shots_cams:  # the whole cut, with music when there is some: watch it before any generation
             sc.frame_start, sc.frame_end = 1, timeline["frame_end"]
             result["renders"].append(render(sc, os.path.join(temp_dir, f"blocking_full_{scene_slug}.mp4"), True))
-        for seg in segments:
-            sc.frame_start, sc.frame_end = seg["start"], seg["end"]
-            name = f"blocking_chunk_{scene_slug}_seg{seg['index']:02d}.mp4"
-            result["renders"].append(render(sc, os.path.join(temp_dir, name), True))
+        # One mp4 per segment is optional: it is 20+ extra ffmpeg encodes per scene
+        # and the blocking full cut already shows the same frames in order.
+        if globals().get("RENDER_CHUNKS", False):
+            for seg in segments:
+                sc.frame_start, sc.frame_end = seg["start"], seg["end"]
+                name = f"blocking_chunk_{scene_slug}_seg{seg['index']:02d}.mp4"
+                result["renders"].append(render(sc, os.path.join(temp_dir, name), True))
         sc.frame_start, sc.frame_end = 1, timeline["frame_end"]
         bad = [r["path"] for r in result["renders"] if not r["bytes"]]
         if bad:

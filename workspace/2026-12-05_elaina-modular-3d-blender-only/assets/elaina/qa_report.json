@@ -1,0 +1,146 @@
+{
+  "qa_full_witch": {
+    "pass": true,
+    "errors": [],
+    "warning_count": 8
+  },
+  "qa_base_underwear_hair": {
+    "pass": true,
+    "errors": [],
+    "warning_count": 6
+  },
+  "glb_full": {
+    "file_mb": 2.88,
+    "meshes": 35,
+    "materials": 25,
+    "images": 25,
+    "skins": 1,
+    "joints": 104,
+    "animations": [
+      "Elaina_Facial_Demo",
+      "Elaina_Idle",
+      "Elaina_Walk_Cycle"
+    ],
+    "morph_targets": 13
+  },
+  "fbx_full_roundtrip": {
+    "file_mb": 9.33,
+    "armatures": 1,
+    "armature_scale": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "bones": 108,
+    "meshes": 35,
+    "head_shape_keys": 10,
+    "height_m": [
+      0.0,
+      1.7649
+    ],
+    "actions_found": 15
+  },
+  "modular_glb_kit": {
+    "01_Elaina_BaseBody.glb": {
+      "file_mb": 0.54,
+      "meshes": 1,
+      "materials": 1,
+      "images": 1,
+      "skins": 1,
+      "joints": 104,
+      "animations": [
+        "Elaina_Facial_Demo",
+        "Elaina_Idle",
+        "Elaina_Walk_Cycle"
+      ],
+      "morph_targets": 0
+    },
+    "02_Elaina_Underwear.glb": {
+      "file_mb": 0.18,
+      "meshes": 2,
+      "materials": 1,
+      "images": 1,
+      "skins": 1,
+      "joints": 104,
+      "animations": [],
+      "morph_targets": 0
+    },
+    "03_Elaina_Blouse_Ribbon.glb": {
+      "file_mb": 0.3,
+      "meshes": 2,
+      "materials": 2,
+      "images": 2,
+      "skins": 1,
+      "joints": 104,
+      "animations": [],
+      "morph_targets": 0
+    },
+    "04_Elaina_Skirt_Pleated.glb": {
+      "file_mb": 0.21,
+      "meshes": 1,
+      "materials": 3,
+      "images": 3,
+      "skins": 1,
+      "joints": 104,
+      "animations": [],
+      "morph_targets": 0
+    },
+    "05_Elaina_Robe_Witch.glb": {
+      "file_mb": 0.3,
+      "meshes": 1,
+      "materials": 4,
+      "images": 4,
+      "skins": 1,
+      "joints": 104,
+      "animations": [],
+      "morph_targets": 0
+    },
+    "06_Elaina_Boots.glb": {
+      "file_mb": 0.18,
+      "meshes": 2,
+      "materials": 2,
+      "images": 2,
+      "skins": 1,
+      "joints": 104,
+      "animations": [],
+      "morph_targets": 0
+    },
+    "07_Elaina_Head_Eyes_Mouth.glb": {
+      "file_mb": 0.95,
+      "meshes": 24,
+      "materials": 11,
+      "images": 11,
+      "skins": 1,
+      "joints": 104,
+      "animations": [],
+      "morph_targets": 13
+    },
+    "08_Elaina_Hair.glb": {
+      "file_mb": 0.42,
+      "meshes": 2,
+      "materials": 2,
+      "images": 2,
+      "skins": 1,
+      "joints": 104,
+      "animations": [],
+      "morph_targets": 0
+    },
+    "09_Elaina_Accessories.glb": {
+      "file_mb": 0.22,
+      "meshes": 3,
+      "materials": 4,
+      "images": 4,
+      "skins": 1,
+      "joints": 104,
+      "animations": [],
+      "morph_targets": 0
+    }
+  },
+  "renders": {
+    "turnaround_360": "D:\\Data Dari C\\1.projek\\claude projek\\mr-mak-workspace - update\\workspace\\2026-12-05_elaina-modular-3d-blender-only\\review\\elaina\\12_final_showcase\\turnaround_360.png",
+    "modular_wardrobe_layers": "D:\\Data Dari C\\1.projek\\claude projek\\mr-mak-workspace - update\\workspace\\2026-12-05_elaina-modular-3d-blender-only\\review\\elaina\\12_final_showcase\\modular_wardrobe_layers.png",
+    "wireframe_topology": "D:\\Data Dari C\\1.projek\\claude projek\\mr-mak-workspace - update\\workspace\\2026-12-05_elaina-modular-3d-blender-only\\review\\elaina\\12_final_showcase\\wireframe_topology.png",
+    "full_eln02_final_sbs": "D:\\Data Dari C\\1.projek\\claude projek\\mr-mak-workspace - update\\workspace\\2026-12-05_elaina-modular-3d-blender-only\\review\\elaina\\12_final_showcase\\full_eln02_final_sbs.png",
+    "preview": "D:\\Data Dari C\\1.projek\\claude projek\\mr-mak-workspace - update\\workspace\\2026-12-05_elaina-modular-3d-blender-only\\assets\\elaina\\preview.png"
+  }
+}

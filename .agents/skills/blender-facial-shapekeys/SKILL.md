@@ -5,6 +5,7 @@ license: MIT
 metadata:
   author: blender-agent-skills
   version: "1.2.0"
+card-type: game, animation
 ---
 
 # Facial Rig & Shape Keys

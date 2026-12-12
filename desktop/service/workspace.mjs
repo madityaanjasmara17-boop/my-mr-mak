@@ -2,11 +2,17 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { CARD_TYPE_KEYS } from './project-card.mjs';
 import { realFile, saveJson, sleep } from './util.mjs';
 
 const execute = promisify(execFile);
 export const localDay = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-const brief = ({ id, title, description, status, category, created, updated, pinned, steps, chatGroup }) => ({ id, title, description, status, category, created, updated, pinned: !!pinned, chatGroup: chatGroup || null, steps: (steps || []).map(({ name }, index) => ({ name, index })) });
+const brief = ({ id, title, description, status, category, created, updated, pinned, steps, chatGroup, cardType, places, placeGame, placeNumber, placeName }) => ({
+  id, title, description, status, category, created, updated, pinned: !!pinned, chatGroup: chatGroup || null, cardType: cardType || 'game',
+  ...(Array.isArray(places) && places.length ? { places } : {}),
+  ...(placeGame ? { placeGame, placeNumber, placeName } : {}),
+  steps: (steps || []).map(({ name, place, kind }, index) => ({ name, index, ...(place ? { place } : {}), ...(kind ? { kind } : {}) })),
+});
 const invalid = message => Object.assign(new Error(message), { status: 400 });
 // One folder name, never a path or `..`.
 const segment = value => typeof value === 'string' && /^[\w][\w.-]*$/.test(value) && !value.includes('..');
@@ -31,8 +37,8 @@ export function stripCodeBlocks(text) {
 
 // UI requests can only change card metadata, never report paths or contents.
 export function metadataPatch(value) {
-  if (!value || typeof value !== 'object' || Array.isArray(value) || !Object.keys(value).length || Object.keys(value).some(key => !['status', 'category', 'pinned', 'chatGroup'].includes(key))) {
-    throw invalid('Choose a status, category, pin or chat group change.');
+  if (!value || typeof value !== 'object' || Array.isArray(value) || !Object.keys(value).length || Object.keys(value).some(key => !['status', 'category', 'pinned', 'chatGroup', 'cardType'].includes(key))) {
+    throw invalid('Choose a status, category, pin, chat group or card type change.');
   }
   return value;
 }
@@ -46,7 +52,17 @@ export class Workspace {
   }
   async list({ query = '', date, status } = {}) {
     const { entities } = await this.registry();
-    return entities.filter(item => (!query || `${item.id} ${item.title} ${item.description}`.toLowerCase().includes(query.toLowerCase())) && (!date || item.created === date || item.updated === date) && (!status || item.status === status)).map(brief);
+    const q = query.toLowerCase();
+    return entities.filter(item => {
+      if (date && item.created !== date && item.updated !== date) return false;
+      if (status && item.status !== status) return false;
+      if (!q) return true;
+      const placeTokens = [
+        ...(Array.isArray(item.places) ? item.places.flatMap(p => [`p${p.number}`, `place ${p.number}`, p.name || '', p.role || '']) : []),
+        ...(Number.isInteger(item.placeNumber) ? [`p${item.placeNumber}`, `place ${item.placeNumber}`, item.placeName || '', item.placeGameName || ''] : []),
+      ].join(' ');
+      return `${item.id} ${item.title} ${item.description} ${placeTokens}`.toLowerCase().includes(q);
+    }).map(brief);
   }
   async read(id, step = 0) {
     const entity = (await this.registry()).entities.find(item => item.id === id);
@@ -88,14 +104,16 @@ export class Workspace {
     if (patch.status !== undefined && !['active', 'done', 'archived'].includes(patch.status)) return Promise.reject(invalid('Use active, done or archived status.'));
     if (patch.pinned !== undefined && typeof patch.pinned !== 'boolean') return Promise.reject(invalid('Pinned must be true or false.'));
     if (patch.category !== undefined && (typeof patch.category !== 'string' || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(patch.category))) return Promise.reject(invalid('Use a category with lowercase letters, numbers and hyphens.'));
+    if (patch.cardType !== undefined && !CARD_TYPE_KEYS.includes(patch.cardType)) return Promise.reject(invalid(`Use one of these card types: ${CARD_TYPE_KEYS.join(', ')}.`));
     if (patch.chatGroup !== undefined && patch.chatGroup !== null && (typeof patch.chatGroup !== 'string' || !patch.chatGroup.trim() || patch.chatGroup.length > 60)) return Promise.reject(invalid('Choose a chat group.'));
-    if (patch.status === undefined && patch.pinned === undefined && patch.category === undefined && patch.chatGroup === undefined) return Promise.reject(invalid('Choose a status, category, pin or chat group change.'));
+    if (patch.status === undefined && patch.pinned === undefined && patch.category === undefined && patch.chatGroup === undefined && patch.cardType === undefined) return Promise.reject(invalid('Choose a status, category, pin, chat group or card type change.'));
     return this.edit(registry => {
       const entity = registry.entities.find(item => item.id === id);
       if (!entity) throw Object.assign(new Error('Workspace card was not found.'), { status: 404 });
       if (patch.status !== undefined) entity.status = patch.status;
       if (patch.pinned !== undefined) entity.pinned = patch.pinned;
       if (patch.category !== undefined) entity.category = patch.category;
+      if (patch.cardType !== undefined) entity.cardType = patch.cardType;
       if (patch.chatGroup !== undefined) {
         // One group opens one card.
         const group = patch.chatGroup?.trim().replace(/\s+/g, ' ') || null;

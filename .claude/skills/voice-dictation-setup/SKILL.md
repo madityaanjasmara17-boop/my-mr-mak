@@ -1,6 +1,7 @@
 ---
 name: voice-dictation-setup
 description: Help configure optional dictation into terminals and other apps, with the Whisper speech model run in Google Colab and only a small recorder and hotkey client on this computer, plus language, hotkey and latency checks.
+card-type: any
 ---
 
 # Voice dictation setup

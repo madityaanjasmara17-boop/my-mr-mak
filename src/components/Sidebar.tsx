@@ -13,6 +13,7 @@ interface SidebarProps {
   activeId: string | null
   query: string
   onQuery: (q: string) => void
+  onQuerySubmit?: (q: string) => void
   searchRef: RefObject<HTMLInputElement | null>
   archivedCount: number
   showArchived: boolean
@@ -47,6 +48,7 @@ export default function Sidebar({
   activeId,
   query,
   onQuery,
+  onQuerySubmit,
   searchRef,
   archivedCount,
   showArchived,
@@ -88,10 +90,12 @@ export default function Sidebar({
             if (ev.key === 'Escape') {
               onQuery('')
               ev.currentTarget.blur()
+            } else if (ev.key === 'Enter' && query.trim()) {
+              onQuerySubmit?.(query)
             }
           }}
-          placeholder="Search…  ( / )"
-          aria-label="Search entities"
+          placeholder="Search or p1, p2… ( / )"
+          aria-label="Search entities or jump to p1, p2"
         />
         {query && (
           <button className="search-clear" onClick={() => onQuery('')} aria-label="Clear search">

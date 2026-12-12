@@ -1,0 +1,221 @@
+{
+ "videoId": "b5RI-tdtyE0",
+ "title": "Claude + Blender Fixed AI Video's Biggest Problem",
+ "author": "Artlist",
+ "channelId": "UCXNK0IHTX0BoktdtKjqIWoA",
+ "lengthSeconds": 1037,
+ "description": "Claude built every shot of this drift race as grey boxes in Blender, then Seedance 2.5 on Artlist turned that blocking into the final AI video. Here's the full workflow: connect Claude to Blender, block out a complex scene in plain English, and use the clay render as a video reference so your AI generation actually follows your camera moves and timing. No Blender experience needed.\n\nIf you've ever burned credits on an AI shot that never quite matches the one in your head (cars on the wrong level, the camera going the wrong way), this is the fix.\n\n🔗 LINKS\nBlender (free): https://www.blender.org/download/\nBlender MCP server + Claude extension: https://www.blender.org/lab/mcp-server/\nArtlist MCP (connect Artlist to Claude): https://artlist.io/mcp\nArtlist MCP URL: https://mcp.artlist.io/mcp\n\n⏱️ CHAPTERS\n0:00 Every shot started as grey boxes\n1:10 Setup: connect Claude to Blender and Artlist\n3:06 Describe your scene like a story\n4:06 Claude builds the grey-box scene\n6:11 Turning the blocking into an AI video\n7:28 The first generation\n8:32 Same prompt without the Blender blocking\n9:48 Fix only the sections you don't like\n12:33 The missing piece: music\n14:03 4 things that tripped me up\n15:26 What the whole scene cost\n16:46 Motion graphics brief winner\n\n🛠️ WHAT YOU'LL LEARN\n• How to connect Claude to Blender with the official Blender MCP server and the Claude desktop extension\n• How to describe a scene like a story (location, beats, time of day, feeling) so Claude can block it out for you\n• How to use a grey clay render as a Seedance 2.5 video reference to lock in camera moves and timing\n• How to keep one Claude chat for the whole project, so it writes your Artlist prompt with every shot already in context\n• How to use Artlist character tags so your reference sheets load into the prompt automatically\n• How to fix single sections with Premiere Pro Scene Edit Detection instead of regenerating the whole scene\n• How to test a section in Seedance 2.5 draft mode before you render it at 1080p\n\n📊 WHAT IT COST\nClaude's Blender work (built the streets, parking garage and roof, animated both cars, set every camera, 4 rounds of changes): about $1.26 of a Claude Max 5x plan, assuming 80% of the plan is used.\nArtlist: one 30s Seedance 2.5 generation at 1080p (about 30,000 credits) + three fixed sections, about 6s together, run twice (12,000 credits) = 42,000 credits for the whole scene.\n\n💡 TIPS FROM THIS BUILD\n1. If two things look alike in your blocking, Seedance can swap them. Give them different colours AND different shapes.\n2. Tiny moments get skipped. Make them bigger, brighter and closer to the camera.\n3. More prompt isn't better. About 12,000–13,000 characters was the sweet spot.\n4. Fewer extras in the background keeps your main characters consistent.\nIf your shot is one simple camera move on one subject, skip all this and just prompt it.\n\n❓ FAQ\nCan Claude control Blender?\nYes. With the free Blender MCP server and the Claude desktop app, Claude can build, animate and render a scene inside Blender from plain-English instructions.\n\nDo I need to know Blender?\nNo. You describe the scene; Claude builds it. Grey boxes are all you need.\n\nWhy use a Blender blocking video as a reference for AI video?\nIt gives the model exact camera paths, timing and positions to follow, so complex multi-shot scenes come out the way you planned instead of being guessed.\n\nDoes the Blender connector cost anything?\nBlender and the connector are free. The work Claude does comes out of your Claude usage.\n\nCan Claude find music on Artlist?\nYes. With the Artlist MCP connected and *.artlist.io allowed in Claude's settings, Claude can search the Artlist library. That's how it found and placed the music track in this video.\n\n#ClaudeAI #Blender #AIvideo\n\n► Subscribe to our channel: https://bit.ly/AL-YTsubscribe\n\n► Follow Artlist on:\nInstagram: https://instagram.com/artlist.io\nTikTok: https://www.tiktok.com/@artlist.io\nFacebook: https://facebook.com/Artlist.io\nX: https://twitter.com/Artlist_io\n\n► Check out our blog: https://artlist.io/blog",
+ "keywords": [
+  "claude blender",
+  "blender mcp",
+  "claude ai",
+  "ai video",
+  "ai video generation",
+  "seedance 2.5",
+  "seedance",
+  "artlist",
+  "artlist ai",
+  "artlist.io",
+  "blender ai",
+  "ai 3d animation",
+  "blender for beginners",
+  "blender camera animation",
+  "ai filmmaking",
+  "ai video workflow",
+  "claude mcp",
+  "blender tutorial",
+  "3d blocking",
+  "previs",
+  "ai camera control",
+  "consistent ai video",
+  "ai car commercial",
+  "text to video",
+  "video to video ai",
+  "artlist mcp",
+  "claude desktop",
+  "ai music for video"
+ ],
+ "publishDate": "2026-11-11T07:00:21-08:00",
+ "category": "Film & Animation",
+ "isLive": false,
+ "chapters": [
+  {
+   "start": 0,
+   "title": "Every shot started as grey boxes"
+  },
+  {
+   "start": 70,
+   "title": "Setup: connect Claude to Blender and Artlist"
+  },
+  {
+   "start": 186,
+   "title": "Describe your scene like a story"
+  },
+  {
+   "start": 246,
+   "title": "Claude builds the grey-box scene"
+  },
+  {
+   "start": 371,
+   "title": "Turning the blocking into an AI video"
+  },
+  {
+   "start": 448,
+   "title": "The first generation"
+  },
+  {
+   "start": 512,
+   "title": "Same prompt without the Blender blocking"
+  },
+  {
+   "start": 588,
+   "title": "Fix only the sections you don't like"
+  },
+  {
+   "start": 753,
+   "title": "The missing piece: music"
+  },
+  {
+   "start": 843,
+   "title": "4 things that tripped me up"
+  },
+  {
+   "start": 926,
+   "title": "What the whole scene cost"
+  },
+  {
+   "start": 1006,
+   "title": "Motion graphics brief winner"
+  }
+ ],
+ "captionTracks": [
+  {
+   "languageCode": "ar",
+   "kind": "asr",
+   "name": "Arab (dibuat otomatis)",
+   "vssId": "a.ar"
+  },
+  {
+   "languageCode": "nl",
+   "kind": "asr",
+   "name": "Belanda (dibuat otomatis)",
+   "vssId": "a.nl"
+  },
+  {
+   "languageCode": "bn",
+   "kind": "asr",
+   "name": "Bengali (dibuat otomatis)",
+   "vssId": "a.bn"
+  },
+  {
+   "languageCode": "hi",
+   "kind": "asr",
+   "name": "Hindi (dibuat otomatis)",
+   "vssId": "a.hi"
+  },
+  {
+   "languageCode": "iw",
+   "kind": "asr",
+   "name": "Ibrani (dibuat otomatis)",
+   "vssId": "a.iw"
+  },
+  {
+   "languageCode": "id",
+   "kind": "asr",
+   "name": "Indonesia (dibuat otomatis)",
+   "vssId": "a.id"
+  },
+  {
+   "languageCode": "en",
+   "kind": "asr",
+   "name": "Inggris (dibuat otomatis)",
+   "vssId": "a.en"
+  },
+  {
+   "languageCode": "it",
+   "kind": "asr",
+   "name": "Italia (dibuat otomatis)",
+   "vssId": "a.it"
+  },
+  {
+   "languageCode": "ja",
+   "kind": "asr",
+   "name": "Jepang (dibuat otomatis)",
+   "vssId": "a.ja"
+  },
+  {
+   "languageCode": "de",
+   "kind": "asr",
+   "name": "Jerman (dibuat otomatis)",
+   "vssId": "a.de"
+  },
+  {
+   "languageCode": "ko",
+   "kind": "asr",
+   "name": "Korea (dibuat otomatis)",
+   "vssId": "a.ko"
+  },
+  {
+   "languageCode": "ml",
+   "kind": "asr",
+   "name": "Malayalam (dibuat otomatis)",
+   "vssId": "a.ml"
+  },
+  {
+   "languageCode": "pl",
+   "kind": "asr",
+   "name": "Polski (dibuat otomatis)",
+   "vssId": "a.pl"
+  },
+  {
+   "languageCode": "pt",
+   "kind": "asr",
+   "name": "Portugis (dibuat otomatis)",
+   "vssId": "a.pt"
+  },
+  {
+   "languageCode": "fr",
+   "kind": "asr",
+   "name": "Prancis (dibuat otomatis)",
+   "vssId": "a.fr"
+  },
+  {
+   "languageCode": "pa",
+   "kind": "asr",
+   "name": "Punjabi (dibuat otomatis)",
+   "vssId": "a.pa"
+  },
+  {
+   "languageCode": "ru",
+   "kind": "asr",
+   "name": "Rusia (dibuat otomatis)",
+   "vssId": "a.ru"
+  },
+  {
+   "languageCode": "es",
+   "kind": "asr",
+   "name": "Spanyol (dibuat otomatis)",
+   "vssId": "a.es"
+  },
+  {
+   "languageCode": "ta",
+   "kind": "asr",
+   "name": "Tamil (dibuat otomatis)",
+   "vssId": "a.ta"
+  },
+  {
+   "languageCode": "te",
+   "kind": "asr",
+   "name": "Telugu (dibuat otomatis)",
+   "vssId": "a.te"
+  },
+  {
+   "languageCode": "uk",
+   "kind": "asr",
+   "name": "Ukraina (dibuat otomatis)",
+   "vssId": "a.uk"
+  }
+ ],
+ "url": "https://www.youtube.com/watch?v=b5RI-tdtyE0",
+ "watchedAt": "2026-11-14T08:47:24.421Z"
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Bongkar Pasang · Dokumen desain game</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#14180f;margin:16px 0}
+.diagram svg{display:block;width:100%;min-width:680px;height:auto}
+.tight td,.tight th{padding:8px 10px}
+.tight th{white-space:normal}
+.num td:not(:first-child),.num th:not(:first-child){text-align:center}
+.lamp{border-left:3px solid #f0c060;padding:10px 16px;background:#f0c06008;border-radius:0 8px 8px 0}
+.mono{font-variant-numeric:tabular-nums}
+@media (max-width:650px){table.tight{display:block;overflow-x:auto;white-space:nowrap}}
+</style></head>
+<body><main class="container"><div class="eyebrow">Bongkar Pasang · Tycoon</div><h1>Dokumen desain game</h1>
+<p class="subtitle">Pemain memimpin pasar malam keliling: seluruh pasar muat di satu truk, setiap malam ia memilih apa yang dibawa, membangunnya di kampung baru, dan hanya barang yang ikut serta dan orang yang ingat padanya yang berkembang.</p>
+
+<section><h2>1. Identitas game</h2>
+<table class="tight"><tbody>
+<tr><th>Judul kerja</th><td>Bongkar Pasang</td></tr>
+<tr><th>Genre</th><td>Tycoon / simulasi</td></tr>
+<tr><th>Platform</th><td>Roblox — HP, tablet, desktop</td></tr>
+<tr><th>Mode</th><td>8 pemain per server, 8 lapak; satu pemain cukup untuk menjalankan semua sistem</td></tr>
+<tr><th>Durasi satu sesi</th><td>5 menit per kota; 60 menit untuk satu rute 12 kota</td></tr>
+<tr><th>Target pemain</th><td>9–16 tahun, pemain tycoon dan job simulator</td></tr>
+<tr><th>Rating usia</th><td>Semua umur; tanpa darah, tanpa horor, hanya kelucuan pasar</td></tr>
+<tr><th>Gaya visual</th><td>Low-poly, lampu tungsten, langit biru gelap, terpal, aspal basah, batik pada tenda</td></tr>
+<tr><th>Bahasa game</th><td>Indonesia untuk semua teks utama; Inggris untuk locale lain. Nama warung, lapak, dan bark tetap Indonesia di semua locale.</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>2. Pitch</h2>
+<p>Pemain memulai sebagai pemilik pasar malam keliling di bak truk pikap biru yang sudah penyok. Di Kampung Melati, malam pertama, ada tiga peti terikat dan satu petak tanah kosong. Dua peti berisi gerobak gorengan dan es teh; peti ketiga berisi papan nama pasar yang belum ditulisi. Truk itu rumah, gudang, dan satu-satunya barang yang tidak bisa hilang.</p>
+<p>Setiap malam pemain memilih apa yang muat: 6 slot di pikap, 400 kg, dan delapan lapak yang harus ditinggalkan salah satunya. Ia membangun pasar di kota berikutnya, menjual sampai subuh, lalu mengemas semuanya sebelum truk berangkat. Tanahnya sewaan semalam; gerobak, kompor, dan panggung karaokenya milik sendiri.</p>
+<p>Yang membuatnya berbeda dari tycoon lain: pembeli tetap ikut pindah. Bu Tini membeli gorengan tanpa gula setiap malam, Jaka akhirnya ikut jadi kru, dan Si Bulat tidur di amplifier karaoke. Mereka mencatat stempel di Buku Tamu, bukan di bilah level. Kota bisa ditinggalkan; orang tidak.</p>
+</section>
+
+<section><h2>3. Pembeda</h2>
+<p>Referensi: tycoon Roblox teratas yang sudah dimainkan target pemain — <em>Retail Tycoon 2</em>, <em>Restaurant Tycoon 2</em>, <em>Theme Park Tycoon 2</em> — dan tycoon dropper-conveyor di halaman depan. Diukur dengan creative-edge, 17 November 2026.</p>
+<h3>DNA referensi</h3>
+<ul>
+<li><strong>Yang dicari pemainnya:</strong> petak yang terlihat penuh oleh barang yang dibeli, pembeli yang datang dan membayar, upgrade berikutnya selalu sedikit di luar jangkauan, dan angka yang naik sambil ditonton.</li>
+<li><strong>Kebiasaan yang tidak perlu:</strong> baseplate datar dengan pad <em>Beli</em>, dropper atau conveyor yang mencetak uang sendiri, rebirth untuk multiplier, game pass "2x uang", dan tema yang ditempel di atas loop yang sama.</li>
+</ul>
+<h3>Dipertahankan / diubah / pembeda</h3>
+<table class="tight"><thead><tr><th>Elemen</th><th>Referensi</th><th>Kita</th><th>Alasan</th></tr></thead><tbody>
+<tr><td>Dipertahankan (DNA)</td><td>Petak terisi lapak yang dibeli</td><td>Bak truk dan lapak malam itu terisi lapak pemain</td><td>Kesenangan tycoon tetap utuh</td></tr>
+<tr><td>Dipertahankan (DNA)</td><td>Pembeli datang dengan permintaan lalu membayar</td><td>Regular bernama dengan pesanan, kebiasaan, dan Buku Tamu</td><td>Orang lebih diingat daripada koin</td></tr>
+<tr><td>Diubah</td><td>Memiliki tanah, membangun selamanya</td><td>Menyewa tanah satu malam; memiliki truk dan lapak</td><td>Kepindahan menjadi lapisan strategi</td></tr>
+<tr><td>Diubah</td><td>Upgrade pad, rebirth, multiplier</td><td>Tingkat truk, modul, tingkat lapak, dan rute 12 kota</td><td>Progresi tanpa tombol reset</td></tr>
+<tr><td>Pembeda</td><td>—</td><td>Truk dengan batas berat yang harus dimuat, dikemudikan, dan dibangun ulang tiap malam, sementara regular mengikuti pasar antarkota</td><td>Satu keputusan — apa yang muat — menentukan seluruh malam</td></tr>
+</tbody></table>
+
+<h3>Jarak dari referensi</h3>
+<table class="tight"><thead><tr><th>Sumbu</th><th>Referensi</th><th>Kita</th><th>Beda?</th></tr></thead><tbody>
+<tr><td>Latar</td><td>Mal, restoran, taman hiburan, petak pabrik</td><td>Pasar malam keliling di jalan lingkar kampung Indonesia</td><td>ya</td></tr>
+<tr><td>Kata kerja inti</td><td>Beli di pad, tonton uang masuk</td><td>Pilih yang muat, kemas, bangun, layani, kemas lagi</td><td>ya — inti</td></tr>
+<tr><td>Tujuan</td><td>Penuhi satu petak, lalu rebirth</td><td>Bawa pengikut melalui 12 kota ke Pasar Akbar</td><td>ya — inti</td></tr>
+<tr><td>Kondisi kalah</td><td>Tidak ada yang hilang; progres hanya naik</td><td>Ketinggalan truk: stok malam itu hilang dan satu regular kehilangan kepercayaan; utang jika bahan bakar tidak dibayar</td><td>ya — inti</td></tr>
+<tr><td>Progresi</td><td>Tingkat petak dan multiplier rebirth</td><td>Kapasitas truk, tingkat lapak, dan 24 stempel Buku Tamu</td><td>ya — inti</td></tr>
+<tr><td>Mekanik khas</td><td>Dropper dan conveyor</td><td>Memuat dengan batas berat dan pasar yang benar-benar pindah</td><td>ya — inti</td></tr>
+<tr><td>Gaya visual</td><td>Plastik neon, warna primer terang</td><td>Lampu tungsten hangat, biru senja, terpal, aspal basah, tenda batik</td><td>ya</td></tr>
+<tr><td>Monetisasi</td><td>VIP, 2x uang, paket koin</td><td>Truk kedua, Buku Tamu Emas, terpal, bensin, peti kosmetik</td><td>tidak — bentuknya sama</td></tr>
+</tbody></table>
+<p>Hasil: <strong>7 dari 8 sumbu berbeda, 5 di antaranya aturan inti</strong> (kata kerja inti, tujuan, kondisi kalah, progresi, mekanik khas). Lulus. Monetisasi sengaja dibuat dekat dengan genre: toko harus terasa familiar dan adil.</p>
+
+<h3>Pembeda</h3>
+<p class="lamp"><strong>Pembeda:</strong> "Tycoon ini seperti tycoon biasa, tapi seluruh pasar muat di satu truk: setiap malam pemain memilih apa yang dibawa, membangunnya di kampung baru, dan hanya yang ikut serta dan orang yang ingat padanya yang berkembang."</p>
+<p>Lima F: Fresh 5/5 · Felt 5/5 · Fit 5/5 · Feasible 4/5 · Fun 5/5 = <strong>24/25</strong></p>
+<p>Muncul di: nama (bongkar = buka, pasang = bangun) · alur inti 5 menit · 10 detik pertama (berdiri di bak truk) · tutorial langkah 1 (angkat peti) dan langkah 6 (kemas sebelum truk berangkat) · bilah muatan berbentuk truk di HUD · kartu Papan Nama · toko (Truk Kedua, Terpal Biru, Bensin Penuh) · thumbnail (pasar di bak truk) · suara tanda tangan (kunci ratchet).</p>
+<p>Tutorial mengajarkannya lewat: langkah 1, pemain mengangkat peti pertama dan lapak terbuka dari peti itu; langkah 6, peti yang sama masuk kembali sebelum truk berangkat. Dua sisi kata kerja itu selesai dipelajari di malam pertama.</p>
+
+<h3>Default yang dilarang</h3>
+<p>Baseplate datar dengan pad <em>Beli</em> bercahaya · dropper atau conveyor yang mencetak uang · "2x uang" sebagai game pass utama · rebirth sebagai satu-satunya tujuan jangka panjang · petak yang tidak pernah pindah · tema statis yang ditempel di atas loop pabrik · musik menu ukulele tropis.</p>
+
+<h3>Ide yang belum dipakai</h3>
+<p>Hujan yang mengubah jalan dan memaksa memutar · pasar kedua di kota yang sama milik pemain lain · malam ketika truk mogok dan harus diperbaiki · bertukar resep lapak antar pemain · Pasar Akbar yang dikunjungi pasar pemain lain. Tidak satu pun masuk plan kecuali pemilik memintanya.</p>
+</section>
+
+<section><h2>4. Pemain dan pengalaman</h2>
+<p>Pemain berusia 9–16 tahun yang sudah bermain tycoon dan job simulator, kebanyakan di HP, sebagian di komputer. Satu kota 5 menit; satu rute 60 menit. Pemain bisa berhenti di subuh mana pun tanpa kehilangan truk.</p>
+<p>Ada tiga hal yang harus pemain rasakan, dan masing-masing punya aturan yang membuktikannya:</p>
+<ul>
+<li><strong>"Aku memilih, bukan mengumpulkan."</strong> Batas 400 kg dan 6 slot di pikap memaksa meninggalkan lapak. Barang yang ditinggal menunggu di gudang kota dan bisa diambil dua kota kemudian dengan biaya 100 koin.</li>
+<li><strong>"Aku dikenal."</strong> Regular memesan barang tertentu, dan pesanan yang tepat di jendela hijau menambah stempel. Tiga stempel membuka keunggulan; tiga malam berturut-turut diabaikan mencabut halaman Buku Tamu.</li>
+<li><strong>"Aku tidak bisa kehilangan semuanya."</strong> Truk, lapak, dan Buku Tamu tidak pernah hilang. Malam terburuk hanya mengurangi stok, uang, dan satu stempel.</li>
+</ul>
+<h3>Satu pemain cukup</h3>
+<p>Delapan lapak berbagi satu kota, satu per pemain, tapi tidak ada yang menunggu pemain kedua. Server solo menjalankan seluruh siklus: jam kota berjalan, kerumunan NPC memenuhi jalan, dan tujuh lapak lain kosong. Pemain yang join di tengah malam langsung mendapat truk terparkir dan waktu Pasang 1:20; kalau malam tersisa kurang dari 40 detik, ia ikut mengemas lalu mendapat malam penuh di kota berikutnya. Tidak ada ready check, tidak ada voting, tidak ada uang bersama.</p>
+<p>Pemain boleh masuk ke pasar pemain lain, membeli satu barang untuk buff kecepatan 10%, dan meninggalkan satu stempel di Buku Tamu pemilik (sekali per malam). Ini bonus, bukan syarat. Keluar dari server menyimpan truk, lapak, dan Buku Tamu apa adanya.</p>
+</section>
+
+<section><h2>5. Sepuluh detik pertama</h2>
+<p>Tidak ada lobi, menu, layar judul, gerbang loading, atau cutscene. Pemain sudah berdiri di bak truknya sendiri sebelum layar selesai muncul.</p>
+<table class="tight"><thead><tr><th>Detik</th><th>Yang terjadi</th></tr></thead><tbody>
+<tr><td>0</td><td>Join. Karakter berdiri di bak pikap biru di antara tiga peti terikat. Cahaya senja, tanah lapang, kubah masjid di belakang rumah. Diesel truk sudah berbunyi.</td></tr>
+<tr><td>0–1</td><td>Kontrol aktif. Pemain bisa jalan, lompat, dan melihat sekeliling. Kamera mulai rendah di bak, lalu naik ke tampilan orang ketiga.</td></tr>
+<tr><td>1–2</td><td>HUD muncul: <em>Uang 350 · Nama 0 · Pasang 2 lapak · 1:20</em>. Satu peti menyala. Baris tutorial pertama: <em>"Angkat peti — E / TAP"</em>.</td></tr>
+<tr><td>2–4</td><td>Pemain mengangkat peti; peti menempel di atas kepala. Lingkaran kedua menyala di hookup delapan stud di depan, di petak tanah.</td></tr>
+<tr><td>4–7</td><td><em>Pasang — E / TAP.</em> Peti turun, terbuka, dan gerobak gorengan berdiri dengan bunyi ratchet serta satu lampu kuning. Lapak itu nyata, bukan hologram.</td></tr>
+<tr><td>7–10</td><td>Bu Tini sudah berjalan mendekat dengan balon pikiran: gorengan, es teh, tanpa gula. <em>Jual — E / TAP.</em> Koin pertama keluar dari gerobak dan antrean pertama terbentuk.</td></tr>
+</tbody></table>
+<p>Pemain lama mendapat detik yang sama tanpa teks tutorial, dengan muatan truk yang tersimpan dan kerumunan kota yang sudah bergerak.</p>
+<p><strong>Cek di Studio:</strong> tekan Play dan jangan sentuh apa pun. Karakter harus berdiri di bak truk, bisa bergerak, peti pertama menyala, dan Bu Tini sudah berjalan. Diamkan 10 detik lagi: adegan harus tetap bisa dimainkan, bukan menunggu klik.</p>
+</section>
+
+<section><h2>6. Alur permainan</h2>
+<div class="diagram"><svg viewBox="0 0 940 300" role="img" aria-label="Alur inti: bongkar, jalan, pasang, jualan, tutup, lalu ke kota berikutnya." font-family="Inter,Segoe UI,sans-serif">
+<defs><marker id="bp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#d8c48a"/></marker></defs>
+<g fill="#1a1d14" stroke="#d8c48a" stroke-width="1.4">
+<rect x="18" y="86" width="150" height="62" rx="9"/>
+<rect x="206" y="86" width="130" height="62" rx="9"/>
+<rect x="374" y="86" width="150" height="62" rx="9"/>
+<rect x="562" y="86" width="150" height="62" rx="9"/>
+<rect x="750" y="86" width="160" height="62" rx="9" stroke="#8fcbb2"/>
+<rect x="374" y="205" width="150" height="58" rx="9" stroke="#8fcbb2"/>
+</g>
+<g fill="#f1ead8" font-size="14.5" text-anchor="middle" font-weight="600">
+<text x="93" y="111">Bongkar</text><text x="271" y="111">Jalan</text><text x="449" y="111">Pasang</text><text x="637" y="111">Jualan</text><text x="830" y="111">Tutup</text><text x="449" y="228">Hitung &amp; simpan</text>
+</g>
+<g fill="#a8a48d" font-size="11.5" text-anchor="middle">
+<text x="93" y="131">pilih peti, 0:50</text><text x="271" y="131">truk pindah, 0:10</text><text x="449" y="131">taruh lapak, 1:20</text><text x="637" y="131">layani, 2:30</text><text x="830" y="131">uang + nama, 0:10</text><text x="449" y="248">ke kota berikutnya</text>
+</g>
+<g stroke="#d8c48a" stroke-width="1.5" fill="none" marker-end="url(#bp-arrow)">
+<path d="M168 117h34"/><path d="M336 117h34"/><path d="M524 117h34"/><path d="M712 117h34"/>
+<path d="M830 148v54H524v-3"/><path d="M374 234H93V152"/>
+</g>
+<text x="470" y="44" fill="#a8a48d" font-size="11.5" text-anchor="middle">satu kota = 5:00 · truk menyimpan semuanya · tanah tidak menyimpan apa pun</text>
+<text x="470" y="62" fill="#8fcbb2" font-size="11.5" text-anchor="middle">batas berat menentukan apa yang ikut</text>
+</svg></div>
+<table class="tight"><thead><tr><th>Fase</th><th>Durasi</th><th>Aksi pemain</th><th>Yang mengakhiri</th></tr></thead><tbody>
+<tr><td><strong>Bongkar</strong></td><td>0:50</td><td>Datangi tiap lapak, tekan <em>Bungkus</em>; lapak terlipat jadi peti. Buka panel truk, seret peti ke slot, periksa bilah berat. Barang yang tidak muat tetap di tanah dan masuk gudang kota.</td><td>Timer, atau <em>Berangkat</em> setelah semua yang diinginkan masuk.</td></tr>
+<tr><td><strong>Jalan</strong></td><td>0:10</td><td>Duduk di bak atau kabin. Kartu kota berikutnya muncul: jumlah kerumunan, selera, bahaya malam ini. Pemain bisa mengubah satu harga dalam perjalanan.</td><td>Sampai di kota.</td></tr>
+<tr><td><strong>Pasang</strong></td><td>1:20</td><td>Angkat peti satu per satu, taruh di hookup bernomor (kering, air, listrik), sambungkan genset, pilih janji di Papan Nama, beli stok dari Koh Ahong.</td><td>Pembeli pertama masuk, atau timer habis.</td></tr>
+<tr><td><strong>Jualan</strong></td><td>2:30</td><td>Layani regular berbintang dengan tangan, jaga antrean tetap pendek, tanggapi event malam, atur harga untuk kota berikutnya, beri makan Si Bulat, baca Buku Tamu.</td><td>Bulan sabit penuh; klakson subuh.</td></tr>
+<tr><td><strong>Tutup</strong></td><td>0:10</td><td>Melihat pemasukan, Nama, regular yang datang atau pergi, dan satu baris gosip kota. Lalu Bongkar berikutnya.</td><td>Otomatis.</td></tr>
+</tbody></table>
+<p>Satu putaran penuh 5 menit; rute 12 kota sekitar 60 menit. Fase Jualan bukan clicker: setiap lapak punya antrean, stok, dan waktu layan. Lapak tanpa pelayan membentuk antrean, lalu pembeli kehabisan sabar dan pergi.</p>
+</section>
+
+<section><h2>7. Mekanik inti</h2>
+<h3>7.1 Muat dan bongkar</h3>
+<table class="tight"><thead><tr><th>Aksi</th><th>Input</th><th>Aturan</th><th>Hasil</th><th>Gagal</th></tr></thead><tbody>
+<tr><td>Angkat peti</td><td>E / TAP</td><td>0,8 detik; kecepatan jalan 60%; tidak bisa lompat</td><td>Peti menempel di atas kepala</td><td>Tangan penuh: peti tetap di tanah</td></tr>
+<tr><td>Masukkan ke truk</td><td>E di bak</td><td>Slot 6–20; berat 400–2.600 kg; satu peti satu slot</td><td>Peti terkunci, ratchet berbunyi, bilah berat naik</td><td>Slot atau berat penuh: peti tetap di tanah dan masuk gudang kota</td></tr>
+<tr><td>Bongkar lapak</td><td>E saat fase Bongkar</td><td>0,8 detik per lapak; stok yang tersisa ikut di dalam peti</td><td>Lapak jadi peti, siap dimuat</td><td>Truk berangkat sebelum selesai: lapak tertinggal, kembali 2 kota kemudian dengan biaya 100 koin</td></tr>
+</tbody></table>
+<p>Batas berat yang membuat pilihan terasa: karaoke 90 kg dan kasur 80 kg tidak bisa dibawa bersama dua lapak besar lain di pikap 400 kg.</p>
+
+<h3>7.2 Pasang lapak</h3>
+<table class="tight"><thead><tr><th>Aksi</th><th>Input</th><th>Aturan</th><th>Hasil</th><th>Gagal</th></tr></thead><tbody>
+<tr><td>Taruh peti</td><td>E di hookup</td><td>Grid 4 stud; jenis hookup harus sama; 1 peti per hookup</td><td>Pratinjau hijau, lapak berdiri dalam 1,2 detik</td><td>Hookup salah jenis atau sudah terisi: pratinjau merah, tidak ada biaya</td></tr>
+<tr><td>Sambung daya/air</td><td>Otomatis</td><td>Genset memberi daya 4 hookup dalam 40 stud; tandon air mempercepat 30%</td><td>Lapak listrik/air menyala</td><td>Tanpa genset hanya 1 hookup listrik yang hidup</td></tr>
+<tr><td>Pilih janji</td><td>P / ikon papan</td><td>1 dari 4: Murah, Cepat, Lengkap, Hangat</td><td>Janji tercatat sampai Tutup</td><td>Tidak memilih: janji terakhir dipakai</td></tr>
+</tbody></table>
+<p>Hookup premium dekat pintu masuk terbuka di Nama 100; hookup itu menambah ruang antrean 2 × 2 stud dan menjadi tempat terbaik untuk lapak termahal.</p>
+
+<h3>7.3 Jualan</h3>
+<table class="tight"><thead><tr><th>Aksi</th><th>Input</th><th>Aturan</th><th>Hasil</th><th>Gagal</th></tr></thead><tbody>
+<tr><td>Layani pembeli</td><td>Tahan Space / JUAL 0,8 detik, lepas di zona hijau</td><td>Zona hijau 0,15 detik; satu pembeli satu transaksi</td><td>Bayar penuh; regular dapat 1 stempel</td><td>Terlalu cepat/lambat: pembeli tetap bayar, stempel tidak dapat, sabar antrean turun 1</td></tr>
+<tr><td>Atur harga</td><td>P / panah</td><td>2–12 koin; +1 harga menurunkan kedatangan 8%, menaikkan nilai transaksi 1</td><td>Harga tersimpan per lapak</td><td>Harga di bawah 2 tidak bisa</td></tr>
+<tr><td>Stok</td><td>Beli di Koh Ahong</td><td>Stok per porsi; biaya 40% harga jual; sisa stok ikut pindah</td><td>Lapak buka sampai stok habis</td><td>Stok 0: lapak tutup, −2 Nama per pembeli yang pergi</td></tr>
+<tr><td>Bersihkan</td><td>E di tempat sampah</td><td>1 kali per malam, 3 detik</td><td>+1 Nama</td><td>Tempat sampah penuh: −1 Nama saat Tutup</td></tr>
+</tbody></table>
+<p>Satu pembeli membawa dua sampai tiga porsi — satu porsi utama, satu minuman, kadang camilan — dengan transaksi rata-rata 10–14 koin. Harga tinggi menipiskan antrean; selera kota menentukan seberapa besar penurunannya.</p>
+
+<h3>7.4 Regular dan Buku Tamu</h3>
+<table class="tight"><thead><tr><th>Aturan</th><th>Angka</th><th>Akibat</th></tr></thead><tbody>
+<tr><td>Pesanan tepat</td><td>Barang yang dipesan + jendela hijau</td><td>+1 stempel di halaman regular itu</td></tr>
+<tr><td>Stempel penuh</td><td>3 stempel</td><td>Keunggulan regular aktif permanen</td></tr>
+<tr><td>Diabaikan</td><td>3 malam berturut-turut tidak dilayani</td><td>Halaman dicabut, keunggulan hilang sampai 3 kali dilayani lagi</td></tr>
+<tr><td>Jalur regular</td><td>1 jalur khusus di tengah</td><td>Tidak pernah masuk pool NPC biasa; selalu sampai ke lapak</td></tr>
+</tbody></table>
+<p>Delapan regular: Bu Tini (gorengan + es teh tanpa gula), Jaka (sate, kecap lebih), Pak Haji Rohim (teh setelah tutup), Rara (apa saja yang fotogenik, cepat), Koh Ahong (penjual stok), Bu Lastri (pesaing), Si Bulat (satu ikan goreng), Pak Darto (parkir 5%).</p>
+
+<h3>7.5 Event malam</h3>
+<table class="tight"><thead><tr><th>Event</th><th>Tanda 10 detik sebelumnya</th><th>Efek</th><th>Cara lawan</th></tr></thead><tbody>
+<tr><td>Hujan</td><td>Awan gelap dan tetesan</td><td>Lapak tanpa atap kehilangan 40% kerumunan; genangan memperlambat jalan</td><td>Terpal, tenda, pindah ke balai</td></tr>
+<tr><td>Mati lampu</td><td>Lampu berkedip dua kali</td><td>Lapak listrik mati; kerumunan turun 30%</td><td>Genset, lilin (laris), lampu ponsel</td></tr>
+<tr><td>Pasar tandingan</td><td>Truk Bu Lastri datang</td><td>Lapaknya mengambil 25% antrean pemain</td><td>Turunkan harga 1 atau layani lebih cepat</td></tr>
+<tr><td>Vlogger</td><td>Ring light Rara di kerumunan</td><td>Layani cepat: kerumunan ×2 selama 30 detik</td><td>Bersihkan jalan, pastikan lapak fotogenik menyala</td></tr>
+<tr><td>Anak hilang</td><td>Ibu berteriak dekat masjid</td><td>Antar anak: +25 Nama, penjualan hilang 20 detik</td><td>Pilih; dua-duanya sah</td></tr>
+<tr><td>Angin</td><td>Tenda terangkat</td><td>Stok lepas tertiup</td><td>Ikat terpal (tahan 2 detik) atau beri pemberat</td></tr>
+<tr><td>Banjir kecil</td><td>Air naik di sisi rendah</td><td>Hookup sisi rendah tidak bisa dipakai</td><td>Pasang lapak di sisi tinggi</td></tr>
+<tr><td>Ronda</td><td>Peluit Pak Darto</td><td>Lapak tanpa izin didenda 150</td><td>Bayar izin lebih awal atau kemas lapak itu</td></tr>
+</tbody></table>
+<p>Satu event per malam, dipilih dari daftar kota, tidak pernah dua kali berturut-turut. Pasar Akbar menjalankan tiga event berurutan sebagai finale.</p>
+
+<h3>7.6 Janji di Papan Nama</h3>
+<table class="tight"><thead><tr><th>Janji</th><th>Syarat terpenuhi saat Tutup</th><th>Hadiah</th></tr></thead><tbody>
+<tr><td>Murah</td><td>70% lapak berharga ≤ rata-rata kota</td><td>+10 Nama, +2% kerumunan malam berikutnya</td></tr>
+<tr><td>Cepat</td><td>Rata-rata antrean &lt; 4 pembeli</td><td>+10 Nama, +2% kerumunan</td></tr>
+<tr><td>Lengkap</td><td>≥ 5 lapak buka saat puncak</td><td>+10 Nama, +2% kerumunan</td></tr>
+<tr><td>Hangat</td><td>≥ 3 regular dilayani tepat</td><td>+10 Nama, +2% kerumunan</td></tr>
+</tbody></table>
+<p>Janji yang gagal −5 Nama. Janji adalah alasan pemain mengubah susunan lapak, bukan hanya menambah lapak.</p>
+</section>
+
+<section><h2>8. Tutorial pemain baru</h2>
+<p>Tutorial adalah malam pertama itu sendiri. Data tersimpan per pemain di server, bukan di perangkat; pemain lama tidak pernah melihatnya lagi. Satu instruksi pada satu waktu, panah dan cahaya pada objek nyata, langkah berikutnya muncul setelah pemain benar-benar melakukannya. Langkah yang sudah selesai langsung lolos, jadi pemain cepat tidak tertahan. Penjualan mati sampai langkah 5 selesai.</p>
+<table class="tight"><thead><tr><th>#</th><th>Yang dilakukan pemain</th><th>Keyboard</th><th>Sentuh</th><th>Lulus kalau</th></tr></thead><tbody>
+<tr><td>1</td><td>Angkat peti pertama dari truk</td><td><em>E</em> dekat peti</td><td><em>ANGKAT</em></td><td>Peti menempel di atas kepala</td></tr>
+<tr><td>2</td><td>Taruh di hookup kering yang menyala</td><td><em>E</em> di petak</td><td><em>PASANG</em></td><td>Gerobak gorengan berdiri</td></tr>
+<tr><td>3</td><td>Taruh peti es teh di hookup air</td><td><em>E</em> dua kali</td><td><em>ANGKAT</em>, lalu <em>PASANG</em></td><td>Lapak kedua berdiri</td></tr>
+<tr><td>4</td><td>Beli stok dan pasang harga</td><td><em>E</em> di lapak, panah</td><td>Tap lapak, <em>+</em></td><td>Stok 10+ dan harga tersimpan</td></tr>
+<tr><td>5</td><td>Layani Bu Tini di jendela hijau</td><td>Tahan <em>Space</em>, lepas di hijau</td><td>Tahan <em>JUAL</em></td><td>Ia membayar dan dapat 1 stempel</td></tr>
+<tr><td>6</td><td>Kemas dua lapak sebelum truk berangkat</td><td><em>E</em> di tiap lapak</td><td><em>BUNGKUS</em></td><td>Dua peti masuk bak saat subuh</td></tr>
+<tr><td>7</td><td>Baca pemasukan lalu tekan <em>Berangkat</em></td><td><em>E</em></td><td><em>BERANGKAT</em></td><td>Truk sampai di kota 2</td></tr>
+</tbody></table>
+<p><strong>Tidak ada jalan buntu:</strong> mati, keluar, atau join ulang melanjutkan langkah yang sama. Kalau langkah tidak mungkin dikerjakan — truk penuh, peti hilang — tutorial melanjutkan dan menjelaskan lain kali. Seluruh alur inti tercakup: jalan, angkat, taruh, stok, harga, layani, kemas, berangkat. Pemain yang menyelesaikannya bisa bermain sendiri.</p>
+<p><strong>Cek di Studio:</strong> akun baru, tekan Play, kerjakan semua langkah dengan keyboard; ulangi dengan emulator sentuh; join ulang dan pastikan tutorial tidak muncul lagi. Lalu taruh lapak sebelum prompt langkah 2 muncul dan pastikan langkah 2 lolos otomatis.</p>
+</section>
+
+<section><h2>9. Progresi</h2>
+<table class="tight"><thead><tr><th>Tahap</th><th>Syarat</th><th>Yang terbuka</th><th>Waktu yang dibutuhkan</th></tr></thead><tbody>
+<tr><td>Pikap</td><td>Awal</td><td>6 slot, 400 kg, gorengan, es teh</td><td>Malam 1</td></tr>
+<tr><td>Angkot</td><td>900 koin</td><td>9 slot, 700 kg, sate</td><td>Malam 6–9</td></tr>
+<tr><td>Boks</td><td>3.500 koin + Nama 60</td><td>12 slot, 1.100 kg, indomie, terpal</td><td>Malam 10–14</td></tr>
+<tr><td>Tronton</td><td>9.000 koin + Nama 180</td><td>16 slot, 1.700 kg, kembang api, mainan</td><td>Rute 2</td></tr>
+<tr><td>Truk Akbar</td><td>22.000 koin + Nama 400</td><td>20 slot, 2.600 kg, kasur, karaoke, kursi kru</td><td>Rute 2–3</td></tr>
+</tbody></table>
+<p>Nama juga membuka lapak di 30 / 60 / 90 / 120 / 180 / 240, hookup premium di 100, dan pintu Pasar Akbar di 400. Nama tidak bisa dibeli. Pemain yang hanya mengejar uang akan tertahan di kota 6 dan harus kembali melayani orang — itulah pelajaran yang dibangun game ini.</p>
+<p>Setelah Pasar Akbar, rute berulang sebagai <em>Rute Baru</em> dengan truk yang sama, kerumunan lebih besar, dua event per malam, dan garis emas di truk. Tidak ada reset stat, tidak ada layar rebirth.</p>
+<p><strong>Debt:</strong> kalau bahan bakar tidak bisa dibayar, Pak Haji menalangi dan mengambil 20% pemasukan sampai lunas. Tidak ada game over. Truk tidak pernah disita; malam terburuk hanya malam dengan lebih sedikit.</p>
+</section>
+
+<section><h2>10. Ekonomi</h2>
+<table class="tight"><thead><tr><th>Sumber</th><th>Jumlah</th><th>Pengeluaran</th><th>Jumlah</th></tr></thead><tbody>
+<tr><td>Penjualan lapak</td><td>2–12 koin per porsi</td><td>Stok</td><td>40% harga jual</td></tr>
+<tr><td>Pesanan regular tepat</td><td>+3 koin, +1 stempel</td><td>Bahan bakar</td><td>40 koin + 5 per kota</td></tr>
+<tr><td>Janji terpenuhi</td><td>+10 Nama, +2% kerumunan</td><td>Izin</td><td>30 koin per kota (gratis dengan Haji)</td></tr>
+<tr><td>Anak hilang diantar</td><td>+25 Nama</td><td>Tingkat truk</td><td>900–22.000</td></tr>
+<tr><td>Pesaing dikalahkan</td><td>+15 Nama, antreannya pindah</td><td>Modul</td><td>300–1.600</td></tr>
+<tr><td>Rute selesai</td><td>+200 Nama, kosmetik</td><td>Upgrade lapak</td><td>250 × tingkat</td></tr>
+</tbody></table>
+<p><strong>Hitungan malam 1:</strong> 24 pembeli × 12 koin = 288 koin kotor; stok 115; bahan bakar 40; izin 30; sisa <strong>103 koin</strong>. Dengan satu janji terpenuhi dan satu regular, sisa naik ke sekitar 120. Angkot 900 koin tercapai di malam 8–9 tanpa upgrade lain, lebih cepat kalau pemain menghemat stok.</p>
+<p><strong>Hitungan malam 12:</strong> 80 pembeli × 16 koin = 1.280 kotor; stok 512; bahan bakar 95; izin 80; dua kru 120; sisa <strong>473 koin</strong>. Truk Akbar 22.000 koin adalah target dua sampai tiga rute, bukan satu malam.</p>
+<p>Stok yang tidak terjual ikut pindah dan tidak hangus, jadi kesalahan membeli stok menghukum pelan, bukan memusnahkan modal. Harga di layar selalu dihitung dari <em>MarketplaceService</em>, bukan angka tetap di UI.</p>
+</section>
+
+<section><h2>11. Kontrol</h2>
+<table class="tight"><thead><tr><th>Aksi</th><th>Keyboard</th><th>Gamepad</th><th>Sentuh</th></tr></thead><tbody>
+<tr><td>Jalan / lihat</td><td>WASD + mouse</td><td>Stik kiri + stik kanan</td><td>Stik kiri + geser layar</td></tr>
+<tr><td>Aksi kontekstual (angkat, taruh, jual, kemas)</td><td><em>E</em></td><td><em>X</em></td><td>Satu tombol besar, label berubah</td></tr>
+<tr><td>Layani (tahan, lepas di hijau)</td><td><em>Space</em></td><td><em>A</em></td><td>Tahan tombol yang sama</td></tr>
+<tr><td>Buku Tamu</td><td><em>B</em></td><td><em>Y</em></td><td>Ikon buku</td></tr>
+<tr><td>Papan Nama / harga</td><td><em>P</em></td><td><em>LB</em></td><td>Ikon papan</td></tr>
+<tr><td>Zoom kamera</td><td>Roda mouse</td><td>Trigger</td><td>Cubit</td></tr>
+</tbody></table>
+<p>Dua aksi berbeda tidak pernah memakai tombol yang sama berturut-turut: tombol kontekstual selalu mengganti label dan ikon bersamaan. Di HP tombol duduk di kanan bawah, di atas jempol, dan tidak pernah menutupi antrean.</p>
+</section>
+
+<section><h2>12. UI dan HUD</h2>
+<p>HUD berupa strip di tepi layar, bukan panel di atas pasar. Isinya empat bagian:</p>
+<ul>
+<li><strong>Uang</strong> kiri atas: koin yang melompat dan jatuh ke kaleng saat diperoleh; tanpa animasi koma, hanya hitungan rapi.</li>
+<li><strong>Bulan sabit</strong> tengah atas: terisi selama malam; nama kota di bawahnya dengan huruf kecil. Tidak ada timer angka.</li>
+<li><strong>Nama</strong> kanan atas: stempel, bukan bilah. Berdenyut sekali saat naik.</li>
+<li><strong>Muatan truk</strong> tepi kiri: siluet truk yang terisi ikon peti. Ini elemen tanda tangan. Saat penuh, slot terakhir berdenyut merah dan angka berat berubah kuning.</li>
+</ul>
+<p>Satu tombol kontekstual di tengah bawah dengan satu kata kerja: <em>ANGKAT · PASANG · JUAL · BUNGKUS · BERANGKAT</em>. Posisi dan ukuran sama, kata berubah — pemain belajar satu tombol, bukan enam.</p>
+<p><strong>Papan Nama</strong> adalah kartu kecil yang naik saat Pasang, bukan modal: pilih satu janji — <em>Murah</em>, <em>Cepat</em>, <em>Lengkap</em>, <em>Hangat</em> — dan atur harga dengan dua panah. Kartu bisa ditutup tanpa memilih; default-nya janji terakhir.</p>
+<p><strong>Buku Tamu</strong> adalah bentangan dua halaman dengan delapan potret dan tiga slot stempel. Stempel karet mendarat dengan bunyi tumpah dan halaman berdesir. Keadaan kosong menyebut siapa yang belum ditemui, bukan "tidak ada data".</p>
+<p>Tidak ada layar jeda, layar pengaturan, layar karakter, atau popup yang menutup permainan saat join. Tombol toko kecil di kanan bawah membuka panel toko tanpa menghentikan waktu kota.</p>
+</section>
+
+<section><h2>13. Arah audio</h2>
+<table class="tight"><thead><tr><th>Momen</th><th>Suara</th><th>Pemicu</th></tr></thead><tbody>
+<tr><td>Sepanjang malam</td><td>Jengkerik, kereta jauh, genset berdengung, hujan di terpal</td><td>Ambience kota; genset makin keras di dekat truk</td></tr>
+<tr><td>Tutup / jeda antarkota</td><td>Gamelan dan bass lambat, satu varian per arketipe</td><td>Fase Tutup dan Jalan</td></tr>
+<tr><td>Antrean panjang</td><td>Lapisan kendang masuk</td><td>Antrean &gt; 6 pembeli; keluar saat antrean turun</td></tr>
+<tr><td>Peti terkunci</td><td>Klik ratchet</td><td>Setiap peti masuk slot; ini suara konfirmasi game</td></tr>
+<tr><td>Lapak berdiri</td><td>Hidup lampu tungsten, gerobak berderit</td><td>Lapak selesai dipasang</td></tr>
+<tr><td>Gorengan</td><td>Desis minyak, makin keras saat antrean tumbuh</td><td>Lapak gorengan buka</td></tr>
+<tr><td>Stempel</td><td>Tumpah karet dan halaman berdesir</td><td>Stempel baru di Buku Tamu</td></tr>
+<tr><td>Truk berangkat</td><td>Diesel naik, klakson pendek</td><td>Fase Jalan mulai</td></tr>
+<tr><td>Bark regular</td><td>Suara Indonesia: "Tanpa gula, ya", "Bang, tambah kecap", peluit Pak Darto</td><td>Regular sampai di antrean; satu take per karakter, dipotong per baris</td></tr>
+</tbody></table>
+<p>Musik dan SFX lewat ElevenLabs API; suara karakter di MiniMax Audio. Tidak ada ukulele tropis dan tidak ada perkusi "pasar" generik.</p>
+</section>
+
+<section><h2>14. Monetisasi</h2>
+<p>Toko menjual kenyamanan dan ekspresi, bukan Nama atau kerumunan. Semua harga di layar dibaca dari <em>MarketplaceService</em>, jadi pembeli melihat harga regionalnya.</p>
+<table class="tight"><thead><tr><th>Nama</th><th>Jenis</th><th>Isi</th><th>Harga (Robux)</th><th>Ikon (prompt)</th></tr></thead><tbody>
+<tr><td><strong>Truk Kedua</strong></td><td>Game pass</td><td>Truk kedua di gudang; dua muatan tersimpan untuk berganti antarkota</td><td>199</td><td>ikon truk kedua, pikap biru, kunci. latar putih.</td></tr>
+<tr><td><strong>Buku Tamu Emas</strong></td><td>Game pass</td><td>Regular menunjukkan pesanan satu malam lebih awal; +1 stempel per malam</td><td>149</td><td>ikon buku tamu emas, stempel karet. latar putih.</td></tr>
+<tr><td><strong>Terpal Biru</strong></td><td>Game pass</td><td>Hujan tidak merusak stok; tenda tidak selepas biasanya</td><td>99</td><td>ikon terpal biru, tali. latar putih.</td></tr>
+<tr><td><strong>Bensin Penuh</strong></td><td>Developer product</td><td>Melewati biaya bahan bakar satu malam</td><td>25</td><td>ikon jeriken bensin, tetes. latar putih.</td></tr>
+<tr><td><strong>Kotak Bungkus</strong></td><td>Developer product</td><td>Satu bungkus peti kosmetik, acak dari enam</td><td>49</td><td>ikon peti kayu dengan pita. latar putih.</td></tr>
+<tr><td><strong>Uang Receh</strong></td><td>Developer product</td><td>2.500 koin</td><td>75</td><td>ikon koin tembaga bertumpuk. latar putih.</td></tr>
+<tr><td><strong>Sewa Lapak</strong></td><td>Developer product</td><td>Satu hookup tambahan di kota ini, malam ini saja</td><td>35</td><td>ikon lapak tenda kecil, papan. latar putih.</td></tr>
+</tbody></table>
+<p><strong>Tidak dijual:</strong> Nama, regular, stempel, halaman Buku Tamu, akses Pasar Akbar, atau kekuatan yang membuat pasar pemain bayar lebih baik di kota yang sama.</p>
+</section>
+
+<section><h2>15. Catatan teknis</h2>
+<ul>
+<li><strong>Satu place, tanpa teleport.</strong> 12 petak kota di jalan lingkar berjarak 600 stud; truk berkendara 10 detik. Tanpa lobi, tanpa place kedua, tanpa layar loading.</li>
+<li><strong>Server berwenang.</strong> Uang, Nama, stok, harga, dan stempel hidup di server. Klien meminta; server memeriksa jarak, fase, stok, dan cooldown, lalu menjawab. Tidak ada uang di klien.</li>
+<li><strong>Data:</strong> satu profil per pemain berisi tingkat truk, modul, tingkat lapak, lapak yang dimiliki, uang, Nama, 24 stempel, keadaan regular, langkah tutorial, malam rute, dan kosmetik. Save terkunci sesi, autosave di setiap Tutup dan saat keluar.</li>
+<li><strong>Siklus kota:</strong> satu state machine server (Bongkar → Jalan → Pasang → Jualan → Tutup) dengan satu jam. Pemain yang join telat mulai di fase berjalan dengan izin Pasang 1:20; kalau sisa malam kurang dari 40 detik, ia ikut ke kota berikutnya.</li>
+<li><strong>Penempatan:</strong> grid 4 stud, raycast di petak, satu lapak per hookup, jenis hookup harus cocok. Pratinjau merah di sel yang salah. Peti berupa atribut data, bukan tool fisik, jadi duplikasi tidak mungkin.</li>
+<li><strong>Kerumunan:</strong> NPC pool, 90 aktif per kota, jalur waypoint tanpa pathfinding per NPC. Regular punya pool sendiri dengan jalur tengah dan balon pikiran.</li>
+<li><strong>Streaming:</strong> <em>StreamingEnabled</em>, satu kota aktif plus kota berikutnya dalam detail rendah. Target 25.000 part per petak, 8 petak, 60 fps di HP menengah.</li>
+<li><strong>Join ulang:</strong> truk terparkir di kota berjalan dengan muatan malam terakhir yang sudah dikemas; tidak ada yang hilang. Pemain yang keluar di tengah Jualan menyimpan pemasukan sampai detik itu.</li>
+<li><strong>Lokalisasi:</strong> string UI Indonesia dan Inggris; papan lapak, nama, dan bark tetap Indonesia.</li>
+</ul>
+<h3>15.1 Panel admin (hanya Studio)</h3>
+<p>Satu perintah per sistem, masing-masing memanggil fungsi server yang asli sehingga menguji kode rilis. Panel dibangun sebelum sistem pertama diuji dan dipasang ulang setelah setiap publish; panel tidak ikut rilis.</p>
+<table class="tight"><thead><tr><th>Perintah</th><th>Yang dilakukan</th></tr></thead><tbody>
+<tr><td><em>cash &lt;n&gt;</em></td><td>Memberi koin lewat fungsi wallet asli</td></tr>
+<tr><td><em>nama &lt;n&gt;</em></td><td>Memberi Nama dan memeriksa ulang unlock</td></tr>
+<tr><td><em>truck &lt;tier&gt;</em></td><td>Mengatur tingkat truk dan membangun ulang slot</td></tr>
+<tr><td><em>stall &lt;id&gt; &lt;tier&gt;</em></td><td>Memberi atau menaikkan satu lapak</td></tr>
+<tr><td><em>module &lt;id&gt;</em></td><td>Menambah modul dan menerapkan efeknya</td></tr>
+<tr><td><em>stock &lt;id&gt; &lt;n&gt;</em></td><td>Mengisi stok satu lapak</td></tr>
+<tr><td><em>regular &lt;id&gt;</em></td><td>Memunculkan regular dengan pesanan tepatnya</td></tr>
+<tr><td><em>stamp &lt;id&gt;</em></td><td>Menambah satu stempel dan memicu keunggulan</td></tr>
+<tr><td><em>event &lt;id&gt;</em></td><td>Menjalankan satu event malam</td></tr>
+<tr><td><em>phase &lt;nama&gt;</em></td><td>Lompat ke Bongkar/Jalan/Pasang/Jualan/Tutup</td></tr>
+<tr><td><em>town &lt;n&gt;</em></td><td>Berkendara ke kota n dan memuat profilnya</td></tr>
+<tr><td><em>dawn</em></td><td>Mengakhiri malam dan membayar hasil</td></tr>
+<tr><td><em>tutorial reset / step &lt;n&gt;</em></td><td>Mengulang atau melompat tutorial</td></tr>
+<tr><td><em>pass &lt;id&gt;</em> / <em>product &lt;id&gt;</em></td><td>Memberi lewat fungsi yang sama dengan pembelian asli</td></tr>
+<tr><td><em>save / wipe</em></td><td>Menulis atau menghapus profil uji pemain ini</td></tr>
+</tbody></table>
+<p>Tiga lapis menjaga panel tetap di luar game: tidak ada di source (<code>projects/bongkar-pasang/studio-only/</code>), gerbang rilis menghapusnya sebelum publish dan melaporkan 0 sisa, dan setiap script memeriksa <code>IsStudio()</code> lalu menghapus dirinya sendiri di server live.</p>
+</section>
+
+<section><h2>16. Halaman rilis</h2>
+<table class="tight"><tbody>
+<tr><th>Nama</th><td>BONGKAR PASANG</td></tr>
+<tr><th>Tagline</th><td>Pasar kamu. Satu truk. Kota baru tiap malam.</td></tr>
+<tr><th>Genre</th><td>Tycoon / Simulasi</td></tr>
+<tr><th>Perangkat</th><td>HP, tablet, desktop</td></tr>
+<tr><th>Maksimal pemain</th><td>8</td></tr>
+<tr><th>Rating usia</th><td>Semua umur; tanpa darah, tanpa horor; bahaya kartun (kucing, anak hilang, petugas izin)</td></tr>
+</tbody></table>
+<p><strong>Deskripsi:</strong> "Kemas seluruh pasar malammu ke dalam satu truk dan bangun ulang di kampung baru setiap lima menit. Beli lapak, pilih yang muat, layani regular yang mengikutimu, dan tepati janji sebelum truk berangkat saat subuh. Dua belas kota, satu rute, satu pikap biru."</p>
+<p><strong>Prompt ikon:</strong> ikon game, truk pikap dengan tenda pasar, bulan. latar biru tua.<br/>
+<strong>Prompt thumbnail 1:</strong> thumbnail, pasar malam di bak truk, kerumunan. malam.<br/>
+<strong>Prompt thumbnail 2:</strong> thumbnail, nenek membeli gorengan, lampu kuning, truk di belakang. malam.<br/>
+<strong>Prompt thumbnail 3:</strong> thumbnail, truk biru di jalan kampung, tenda pasar di belakang. senja.</p>
+</section>
+
+<section><h2>17. Tidak ada di game ini kecuali kamu minta</h2>
+<p>Hewan peliharaan selain Si Bulat · PvP atau mencuri · bertukar lapak atau resep · papan peringkat global · season dan battle pass · voice chat · guild · rumah pemain · lobi, layar judul, atau pilih karakter · mata uang kedua untuk uang asli · misi dari papan misi · hadiah login harian · lelang · battle pass untuk kucing. Semua ini ide, bukan plan.</p>
+</section>
+
+</main></body></html>

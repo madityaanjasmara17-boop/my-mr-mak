@@ -1,0 +1,454 @@
+{
+  "scene": "malam_menara_s01",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "room": {
+    "name": "balkon_menara",
+    "label": "the circular open stone balcony at the top of a tall white fantasy tower at night",
+    "shape": "cylinder",
+    "size": [
+      6,
+      6,
+      1.05
+    ],
+    "ceiling": false,
+    "wall_color": "#8c939b",
+    "floor_color": "#5c4f45",
+    "env_master": "mr_mak/productions/malam_menara_s01/environments/balkon_menara_env_master.jpg",
+    "props": [
+      {
+        "name": "tower_body",
+        "shape": "cylinder",
+        "size": [
+          3.4,
+          3.4,
+          12
+        ],
+        "location": [
+          0,
+          0,
+          -12
+        ],
+        "color": "#6f6a64"
+      },
+      {
+        "name": "balcony_slab",
+        "shape": "cylinder",
+        "size": [
+          6.2,
+          6.2,
+          0.35
+        ],
+        "location": [
+          0,
+          0,
+          -0.36
+        ],
+        "color": "#6f6a64"
+      },
+      {
+        "name": "upper_tower",
+        "shape": "cylinder",
+        "size": [
+          2.2,
+          2.2,
+          5
+        ],
+        "location": [
+          0,
+          1.9
+        ],
+        "color": "#7d7770"
+      },
+      {
+        "name": "door",
+        "shape": "box",
+        "size": [
+          1,
+          0.15,
+          2.2
+        ],
+        "location": [
+          0,
+          0.78
+        ],
+        "color": "#5a4a3e"
+      },
+      {
+        "name": "table",
+        "shape": "cylinder",
+        "size": [
+          0.7,
+          0.7,
+          0.75
+        ],
+        "location": [
+          1.6,
+          0.6
+        ],
+        "color": "#4d5260"
+      },
+      {
+        "name": "lantern",
+        "shape": "cylinder",
+        "size": [
+          0.15,
+          0.15,
+          0.3
+        ],
+        "location": [
+          1.45,
+          0.75,
+          0.75
+        ],
+        "color": "#6b6250"
+      },
+      {
+        "name": "teacup",
+        "shape": "cylinder",
+        "size": [
+          0.12,
+          0.12,
+          0.1
+        ],
+        "location": [
+          1.72,
+          0.5,
+          0.75
+        ],
+        "important": true
+      }
+    ]
+  },
+  "look": {
+    "style": "hand-drawn 2D anime feature film look, clean delicate line art, soft cel shading, painterly watercolor backgrounds, gentle film grain",
+    "architecture": "the circular open balcony at the top of a tall slender white-stone fantasy tower; a waist-high carved stone balustrade runs all around; a slimmer upper tower rises at the back of the balcony with an arched wooden door in its front, warm light glowing through the door's small window",
+    "wall_material": "pale cream carved stone with thin gold filigree inlay along the top rail",
+    "floor_material": "worn pale stone tiles laid in a circular pattern",
+    "key_props": "a small round wrought-iron table on the right side of the balcony with a small brass lantern and a white porcelain teacup on it",
+    "key_light": "cool silver-blue moonlight from high camera left, soft and even",
+    "fill_light": "warm golden glow from the lantern on the table and from the door window, faint starlight everywhere",
+    "time_of_day": "late night, clear sky packed with stars and a faint milky way, thin crescent moon high left, far below a misty valley with tiny warm village lights and dark mountain silhouettes",
+    "color_grade": "deep indigo and violet sky, silver-blue highlights, warm gold accents, soft bloom on lights and gold, calm and dreamy",
+    "lens_mm": 35,
+    "aspect": "16:9"
+  },
+  "environment_lock": "MASTER ENVIRONMENT & LIGHTING LOCK - copy verbatim, never change. Location: the circular open stone balcony at the top of a tall white fantasy tower at night, the circular open balcony at the top of a tall slender white-stone fantasy tower; a waist-high carved stone balustrade runs all around; a slimmer upper tower rises at the back of the balcony with an arched wooden door in its front, warm light glowing through the door's small window. Walls: pale cream carved stone with thin gold filigree inlay along the top rail. Floor: worn pale stone tiles laid in a circular pattern. Fixed props in fixed places: a small round wrought-iron table on the right side of the balcony with a small brass lantern and a white porcelain teacup on it. Key light: cool silver-blue moonlight from high camera left, soft and even. Fill and ambient light: warm golden glow from the lantern on the table and from the door window, faint starlight everywhere. Time of day: late night, clear sky packed with stars and a faint milky way, thin crescent moon high left, far below a misty valley with tiny warm village lights and dark mountain silhouettes. Colour grading: deep indigo and violet sky, silver-blue highlights, warm gold accents, soft bloom on lights and gold, calm and dreamy. Lens: 35 mm (full-frame equivalent), 16:9. Style: hand-drawn 2D anime feature film look, clean delicate line art, soft cel shading, painterly watercolor backgrounds, gentle film grain. The room, every prop, the light direction and colour, the grading and the lens stay identical in every shot; nothing is added, removed or moved except the characters.",
+  "characters": [
+    {
+      "id": "seren",
+      "label": "Seren",
+      "role": "main",
+      "height": 1.62,
+      "width": 0.42,
+      "description": "young anime woman, long flowing dark brown hair with soft side bangs falling over the face, gentle violet eyes, a gold eight-pointed star hair ornament with a blue-violet crystal on the right side of her head with thin gold chains hanging from it, long gold earrings with diamond-shaped blue crystals, a high sheer dark collar covered in gold vine filigree, off-shoulder white lace bodice with gold embroidery, long sheer dark brown detached sleeves with ornate gold leaf-shaped armor pieces and small crystals on the shoulders and forearms, a long layered skirt in white and dark brown with gold embroidery at the hem, dark low-heeled boots",
+      "sheet": "mr_mak/productions/malam_menara_s01/characters/seren_character_sheet.jpg",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0,
+            -2.5
+          ],
+          "facing": 0
+        },
+        {
+          "frame": 300,
+          "location": [
+            0,
+            -2.5
+          ],
+          "facing": 0
+        },
+        {
+          "frame": 345,
+          "location": [
+            0,
+            -2.5
+          ],
+          "facing": 25
+        },
+        {
+          "frame": 380,
+          "location": [
+            0,
+            -2.45
+          ],
+          "facing": 154
+        },
+        {
+          "frame": 500,
+          "location": [
+            1.3,
+            0.15
+          ],
+          "facing": 154
+        },
+        {
+          "frame": 520,
+          "location": [
+            1.3,
+            0.15
+          ],
+          "facing": 146
+        },
+        {
+          "frame": 560,
+          "location": [
+            1.3,
+            0.15
+          ],
+          "facing": 12
+        },
+        {
+          "frame": 660,
+          "location": [
+            1.66,
+            -2.03
+          ],
+          "facing": 12
+        },
+        {
+          "frame": 690,
+          "location": [
+            1.66,
+            -2.03
+          ],
+          "facing": 53
+        },
+        {
+          "frame": 1441,
+          "location": [
+            1.66,
+            -2.03
+          ],
+          "facing": 53
+        }
+      ]
+    }
+  ],
+  "camera": {
+    "lens": 35,
+    "path": [
+      [
+        0,
+        -6.6,
+        0.35
+      ],
+      [
+        0.6,
+        -5.2,
+        1.5
+      ],
+      [
+        2.8,
+        -4,
+        1.55
+      ],
+      [
+        4.2,
+        -1.2,
+        1.5
+      ],
+      [
+        3.9,
+        -3.6,
+        1.5
+      ],
+      [
+        3.6,
+        -3.9,
+        1.3
+      ],
+      [
+        2.45,
+        -2.75,
+        1.5
+      ],
+      [
+        2.33,
+        -2.63,
+        1.5
+      ],
+      [
+        9,
+        -12,
+        5
+      ]
+    ],
+    "target_path": [
+      [
+        0,
+        -2.5,
+        1.55
+      ],
+      [
+        0,
+        -2.5,
+        1.45
+      ],
+      [
+        0.3,
+        -2.2,
+        1.4
+      ],
+      [
+        1.3,
+        0.2,
+        1.2
+      ],
+      [
+        1.66,
+        -2.03,
+        1.45
+      ],
+      [
+        4.5,
+        -8,
+        8
+      ],
+      [
+        1.66,
+        -2.03,
+        1.47
+      ],
+      [
+        1.66,
+        -2.03,
+        1.45
+      ],
+      [
+        0,
+        0,
+        1.8
+      ]
+    ],
+    "rail_keys": [
+      [
+        1,
+        0
+      ],
+      [
+        181,
+        0.0771
+      ],
+      [
+        361,
+        0.1787
+      ],
+      [
+        541,
+        0.3163
+      ],
+      [
+        721,
+        0.4255
+      ],
+      [
+        901,
+        0.4455
+      ],
+      [
+        1081,
+        0.5137
+      ],
+      [
+        1261,
+        0.5211
+      ],
+      [
+        1441,
+        1
+      ]
+    ],
+    "target_keys": [
+      [
+        1,
+        0
+      ],
+      [
+        181,
+        0.0035
+      ],
+      [
+        361,
+        0.0185
+      ],
+      [
+        541,
+        0.1146
+      ],
+      [
+        721,
+        0.1992
+      ],
+      [
+        901,
+        0.5606
+      ],
+      [
+        1081,
+        0.9102
+      ],
+      [
+        1261,
+        0.9109
+      ],
+      [
+        1441,
+        1
+      ]
+    ]
+  },
+  "segments": [
+    {
+      "seconds": 7.5,
+      "camera": "slow crane up from below the balustrade, rising past the carved stone rail to eye level in front of her",
+      "action": "Seren leans with both forearms on the stone balustrade, gazing up at the starry sky; the night wind lifts her long hair and the gold chains of her star ornament sway. No dialogue."
+    },
+    {
+      "seconds": 7.5,
+      "camera": "slow arc to the right around her into a three-quarter profile medium shot",
+      "action": "Seren closes her eyes and breathes in the cool night air, then opens them and says softly in Indonesian, with a calm small smile: \"Malam ini... tenang sekali.\" Her hair keeps drifting in the wind."
+    },
+    {
+      "seconds": 7.5,
+      "camera": "the camera keeps moving right outside the balustrade, tracking alongside her",
+      "action": "Seren straightens up, turns away from the rail and walks slowly across the balcony to the small round table, then reaches for the white porcelain teacup. No dialogue."
+    },
+    {
+      "seconds": 7.5,
+      "camera": "slow follow as she returns, settling into a medium shot from outside the balustrade",
+      "action": "Seren holds the teacup in both hands, walks back to the balustrade and leans lightly against it, steam curling from the cup, and says quietly in Indonesian, a little wistful: \"Dulu kita selalu menunggu bintang jatuh di sini... berdua.\""
+    },
+    {
+      "seconds": 7.5,
+      "camera": "slow tilt up away from her into the open night sky",
+      "action": "the sky fills the frame: stars, a faint milky way, and a bright shooting star streaks diagonally from upper left to lower right leaving a glowing trail. No dialogue."
+    },
+    {
+      "seconds": 7.5,
+      "camera": "slow tilt back down from the sky to a close-up of her face",
+      "action": "Seren's eyes widen with the shooting star's light reflected in them, then soften into a gentle smile; a faint golden halo ring of light glows softly behind her head and fades. No dialogue."
+    },
+    {
+      "seconds": 7.5,
+      "camera": "almost still close-up with a very slow push in",
+      "action": "Seren lowers the teacup onto the balustrade, raises her right hand to rest her fingers lightly under her chin, and says softly in Indonesian with a small hopeful smile: \"Kalau begitu... aku akan menunggu sedikit lebih lama.\""
+    },
+    {
+      "seconds": 7.5,
+      "camera": "slow pull back and up, away from the tower into a wide shot of the whole tower under the starry sky",
+      "action": "Seren turns her face toward the camera with a soft smile, then looks back at the sky; the tower becomes small against the stars and the misty valley lights below; final frame holds still. No dialogue."
+    }
+  ],
+  "audio": {
+    "vids": "Google Vids generates each segment WITH sound: Seren speaks her line on screen so lip movement and timing come from Vids",
+    "voice": "Every line is then re-recorded on the MiniMax Audio website (AdFree Browser) in ONE fixed Indonesian female voice, soft and calm, one take cut into the 3 lines (segments 2, 4, 7); in Klip Studio the Vids voice is muted/replaced and each MiniMax line is aligned to the lip movement, so the voice is the same in every segment",
+    "music": "ElevenLabs API: 60 s gentle anime night theme, piano + soft strings + music box, calm and nostalgic, swell at the shooting star (30-37 s), fade out at the end",
+    "sfx": "ElevenLabs API: night wind on a high tower, porcelain cup clink, shooting star shimmer"
+  }
+}

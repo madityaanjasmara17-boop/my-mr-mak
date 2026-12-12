@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Gothic Vampire Lolita 3D · Game design document</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Gothic Vampire Lolita 3D</div><h1>Character Specification &amp; Game Design Document</h1>
+<p class="subtitle">1:1 precision 3D character build in Blender from user-supplied orthographic turnaround sheets (Front, Side, Back), built with separated modular parts (Base Body, Head &amp; Face, Hair Clumps, Garments, and Accessories) and assembled with Mixamo-compatible rigging and procedural toon shaders.</p>
+
+<section>
+  <h2>1. Character Overview &amp; Aesthetic Direction</h2>
+  <p><strong>Character Name:</strong> Carmilla (Gothic Vampire Lolita Heroine)<br/>
+  <strong>Height:</strong> 1.550 m (sole to crown; 967 px in 1024×1024 Front turnaround at 1.6029 mm/px)<br/>
+  <strong>Art Style:</strong> High-contrast Cel-Shaded Anime Gothic Lolita with crisp inverted-hull outlines, charcoal-black &amp; crimson-red two-tone hair, porcelain skin with soft peach blush, layered white lace ruffles, and metallic gold/silver hardware.</p>
+</section>
+
+<section>
+  <h2>2. Modular Part Architecture (Built 1-by-1 Before Final Assembly)</h2>
+  <table>
+    <thead>
+      <tr><th>Collection</th><th>Object Names</th><th>Construction Method</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>BODY</code></td><td><code>Body_Base</code></td><td>Connected quad mesh via skin-skeleton + <code>fit_to_skeleton</code> anatomical superellipse cross-sections (neck, torso, off-shoulder collarbones, arms, 5-finger hands, pelvis, thighs, knees, calves, ankles, feet).</td></tr>
+      <tr><td><code>HEAD</code></td><td><code>Head_Base</code>, <code>Ear_L/R</code>, <code>Eye_Sclera_L/R</code>, <code>Eye_Iris_L/R</code>, <code>Lash_Upper_L/R</code>, <code>Lash_Lower_L/R</code>, <code>Brow_L/R</code>, <code>Mouth_Line</code>, <code>Nose_Highlight</code></td><td>Superellipse lofted head dome + projected facial decal patches with procedural crimson anime iris shader and specular highlights.</td></tr>
+      <tr><td><code>HAIR</code></td><td><code>Hair_Scalp</code>, <code>Hair_Bangs_*</code>, <code>Hair_SideLock_L/R</code>, <code>Hair_BackCurtain_*</code>, <code>Hair_Twintail_Main_L/R</code>, <code>Hair_Twintail_Curl_*</code></td><td>Scalp cap + individual tapered lens-section hair clumps with black-to-crimson gradient and inner crimson highlight streaks.</td></tr>
+      <tr><td><code>CLOTHES</code></td><td><code>Collar_Stand_White</code>, <code>Chest_Bib_White</code>, <code>Chest_Bib_Ruffle</code>, <code>Blouse_Bodice</code>, <code>Sleeve_Puff_L/R</code>, <code>Cuff_Ruffle_L/R</code>, <code>Skirt_Pleated_Black</code>, <code>Skirt_Accent_Red_L/R</code>, <code>Skirt_Hem_Ruffle_Upper</code>, <code>Skirt_Hem_Ruffle_Lower</code>, <code>Sock_Striped_L/R</code>, <code>Boot_Upper_L/R</code>, <code>Boot_Tongue_L/R</code>, <code>Boot_Sole_Platform_L/R</code></td><td>Separate fitted garments: off-shoulder bodice, 19-ring billowing bell sleeves, sawtooth pleated skirt with red inner pleats, double-layered white petticoat ruffles, slouchy striped knit legwarmers, and high-platform gothic boots.</td></tr>
+      <tr><td><code>ACCESSORIES</code></td><td><code>HairClip_Bat_L</code>, <code>Choker_Band_Black</code>, <code>Choker_Studs</code>, <code>Choker_Bat_Charm</code>, <code>Bat_Emblem_Chest</code>, <code>Bow_Chest_Red</code>, <code>Bow_Twintail_L/R</code>, <code>Bow_Shoulder_L/R</code>, <code>Bow_Wrist_L/R</code>, <code>Ribbon_Wrist_Tail_L/R</code>, <code>Belt_Waist_Black</code>, <code>Strap_Skirt_Red_R</code>, <code>Buckle_Gold_Skirt_R</code>, <code>Ribbon_Hang_Red_L/R</code>, <code>Strap_Skirt_Black_L</code>, <code>Buckle_Silver_Skirt_L</code>, <code>Strap_Loop_Black_L/R</code>, <code>Ring_Heart_Silver_L/R</code>, <code>Boot_Strap_Upper_L/R</code>, <code>Boot_Strap_Lower_L/R</code>, <code>Boot_Buckle_Upper_L/R</code>, <code>Boot_Buckle_Lower_L/R</code></td><td>Every ribbon, bow, gold end-cap, bat wing clip, choker stud, bat charm, belt, hanging strap, gold/silver buckle, and heart D-ring modeled individually 1-by-1 and placed onto target surfaces.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>3. Technical &amp; Engine Targets</h2>
+  <ul>
+    <li><strong>Coordinate Contract:</strong> Blender metres, +Z up, character faces -Y (Front view), character's left is +X.</li>
+    <li><strong>Shading:</strong> Procedural sRGB-calibrated Eevee toon shader (<code>toon_material</code>) with <code>BaseColor</code> reroute hooks for Cycles 1-sample texture atlas baking and inverted-hull <code>Outline</code> modifier.</li>
+    <li><strong>Rigging &amp; Assembly:</strong> Mixamo-compatible humanoid rig (<code>mixamorig:Hips</code>, spine, limbs, 5 fingers per hand) plus dedicated hair/skirt/ribbon chains and modular collection hierarchy + combined game export.</li>
+  </ul>
+</section>
+</main></body></html>

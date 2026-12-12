@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Nusa Food · Product Requirements Document (PRD)</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+:root {
+  --mak-accent: #E07A5F;
+  --mak-font: 'Plus Jakarta Sans', Inter, -apple-system, sans-serif;
+}
+.hero-banner {
+  background: linear-gradient(135deg, rgba(224,122,95,0.15) 0%, rgba(61,64,91,0.2) 100%);
+  border: 1px solid rgba(224,122,95,0.3);
+  border-radius: 16px;
+  padding: 32px 28px;
+  margin-bottom: 32px;
+}
+.badge-gold {
+  display: inline-block;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #1e1b18;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.kpi-box {
+  background: #181920;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.kpi-box strong {
+  display: block;
+  font-size: 20px;
+  color: #f3ede2;
+  margin-bottom: 4px;
+}
+.kpi-box span {
+  font-size: 12px;
+  color: #a49ba8;
+}
+.diagram-box {
+  background: #0f1015;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  overflow-x: auto;
+}
+.tag-chip {
+  display: inline-block;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin: 2px 4px 2px 0;
+}
+.callout-gold {
+  border-left: 4px solid #E07A5F;
+  background: rgba(224,122,95,0.08);
+  padding: 16px 20px;
+  border-radius: 0 10px 10px 0;
+  margin: 20px 0;
+}
+.feature-card {
+  background: #16171d;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.feature-card h3 {
+  margin-top: 0;
+  color: #E07A5F;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+</style>
+</head>
+<body><main class="container">
+<div class="eyebrow">Mr. Mak Workspace · Mobile App PRD</div>
+
+<div class="hero-banner">
+  <div class="badge-gold">Bintang 5 · Standar Industri</div>
+  <h1 style="margin:0 0 10px;font-size:36px;color:#fff;">NUSA FOOD — Jelajah Rasa Nusantara</h1>
+  <p class="subtitle" style="margin:0;font-size:16px;color:#d8d1dd;max-width:800px;">
+    Dokumen Spesifikasi Produk (PRD) Lengkap untuk Aplikasi Mobile Informasi Kuliner Tradisional Indonesia berbasis <strong>Flutter & Dart</strong>. Mengadopsi arsitektur <em>Clean Architecture</em>, autentikasi lokal terenkripsi (tanpa Firebase), sistem penyimpanan offline reaktif, dan visual UI/UX bertaraf restoran bintang lima.
+  </p>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi-box">
+    <strong>Flutter 3.x + Dart</strong>
+    <span>Framework & Bahasa Utama</span>
+  </div>
+  <div class="kpi-box">
+    <strong>100% Autentikasi Lokal</strong>
+    <span>SQLite / Hive + SHA-256 (Tanpa Firebase)</span>
+  </div>
+  <div class="kpi-box">
+    <strong>35+ Kuliner Asli</strong>
+    <span>Lengkap dengan Sejarah, Resep & Bahan</span>
+  </div>
+  <div class="kpi-box">
+    <strong>Bintang 5 UX</strong>
+    <span>Fluid Hero Motion, Debounce Search, Offline Favorite</span>
+  </div>
+</div>
+
+<section>
+  <h2>1. Ringkasan Eksekutif & Latar Belakang</h2>
+  <p>
+    Indonesia memiliki lebih dari ribuan ragam kuliner tradisional dengan sejarah mendalam dan rempah khas dari Sabang sampai Merauke. Namun, masyarakat modern dan generasi muda seringkali hanya mengenal nama makanan tanpa memahami akar sejarah, filosofi, dan bumbu aslinya.
+  </p>
+  <p>
+    <strong>Nusa Food</strong> dirancang sebagai ensiklopedia digital kuliner Nusantara yang interaktif, mewah, dan intuitif. Setiap hidangan disajikan layaknya menu kurasi di restoran Michelin-star Indonesia—dilengkapi foto resolusi tinggi, asal daerah, narasi sejarah, profil cita rasa, serta daftar bahan pokok.
+  </p>
+
+  <div class="callout-gold">
+    <strong>Hukum Mutlak Spesifikasi:</strong>
+    <ul style="margin:8px 0 0;padding-left:20px;">
+      <li><strong>Autentikasi 100% Lokal:</strong> Dilarang menggunakan Firebase Authentication. Akun pengguna didaftarkan dan divalidasi langsung di database lokal perangkat (Hive / SQLite / SharedPreferences) dengan hashing SHA-256 + Salt.</li>
+      <li><strong>Anti-AI Slop:</strong> Dilarang menggunakan template generik bawaan Flutter Scaffold default yang kaku. Seluruh token visual (warna, tipografi, elevasi, micro-animations) dirancang khusus bertema Nusantara Modern.</li>
+      <li><strong>Fitur Mandatori:</strong> Splash Screen, Onboarding, Login & Register Lokal, Beranda (Banner Rekomendasi, Filter Pulau, Grid Makanan), Detail Makanan (Hero Image Parallax, Sejarah, Karakteristik, Bahan), Pencarian Real-Time (Debounce), Sistem Favorit Terikat Akun, dan Manajemen Profil.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>2. Arsitektur Teknis & Database Lokal</h2>
+
+  <div class="feature-card">
+    <h3>🏗️ 2.1 Stack Teknologi</h3>
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>Teknologi Terpilih</th><th>Justifikasi Teknis</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Framework</strong></td><td>Flutter 3.x (Null Safety)</td><td>Menghasilkan 60-120 FPS performa native pada Android & iOS</td></tr>
+        <tr><td><strong>Bahasa</strong></td><td>Dart 3.x</td><td>Type-safe, pattern matching, asynchronous streams</td></tr>
+        <tr><td><strong>State Management</strong></td><td>Provider / Riverpod</td><td>Manajemen state terdesentralisasi, reaktif, dan mudah diuji</td></tr>
+        <tr><td><strong>Local Database</strong></td><td>Hive / SQLite (sqflite)</td><td>Penyimpanan key-value NoSQL secepat kilat untuk akun pengguna & bookmark favorit</td></tr>
+        <tr><td><strong>Session Storage</strong></td><td>SharedPreferences</td><td>Penyimpanan status login, token sesi lokal, dan preferensi tema</td></tr>
+        <tr><td><strong>Enkripsi</strong></td><td>Crypto (SHA-256 + Salt)</td><td>Password pengguna di-hash sebelum disimpan ke storage lokal</td></tr>
+        <tr><td><strong>Tipografi</strong></td><td>Google Fonts (Plus Jakarta Sans & Playfair)</td><td>Kombinasi modern sans-serif dan serif mewah berkelas</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="feature-card">
+    <h3>📁 2.2 Struktur Modular Proyek (Clean Architecture)</h3>
+    <pre class="flow"><code>lib/
+├── core/
+│   ├── constants/          # Palet warna, asset paths, keys
+│   ├── theme/              # Light & Dark theme data bertema Nusantara
+│   ├── utils/              # Hash helper (SHA-256), debouncer, validators
+│   └── widgets/            # Custom button, custom textfield, shimmer loader
+├── data/
+│   ├── datasources/
+│   │   ├── local_auth_source.dart   # Operasi CRUD akun ke Hive/SQLite
+│   │   ├── local_food_source.dart   # Parser JSON 35+ kuliner nusantara
+│   │   └── local_favorite_source.dart # CRUD relasi user & food favorit
+│   └── models/
+│       ├── user_model.dart          # Entity User (id, nama, email, passwordHash)
+│       └── food_model.dart          # Entity Makanan lengkap
+├── logic/
+│   ├── auth_provider.dart           # State login, register, session check, logout
+│   ├── food_provider.dart           # State daftar makanan, filter pulau, recommendation
+│   ├── favorite_provider.dart       # State toggle & sinkronisasi favorit per user
+│   └── search_provider.dart         # Debounce query filter
+└── presentation/
+    ├── screens/
+    │   ├── splash/                  # Animasi logo & transisi rute
+    │   ├── onboarding/              # 3-slide visual onboarding
+    │   ├── auth/                    # Halaman Login & Buat Akun mewah
+    │   ├── home/                    # Beranda (Banner, Filter Pulau, Food Cards)
+    │   ├── detail/                  # Detail kuliner (Parallax, Sejarah, Resep)
+    │   ├── search/                  # Pencarian cerdas & suggestion tags
+    │   ├── favorite/                # Koleksi makanan favorit pengguna
+    │   └── profile/                 # Info user, statistik, logout dialog
+    └── navigation/
+        └── main_navigation_bar.dart # Floating blur bottom navigation</code></pre>
+  </div>
+</section>
+
+<section>
+  <h2>3. Spesifikasi Fungsional Fitur</h2>
+
+  <div class="feature-card">
+    <h3>🔐 3.1 Autentikasi Lokal (Tanpa Firebase)</h3>
+    <p>Autentikasi sepenuhnya berjalan secara offline pada sistem penyimpanan perangkat (Hive/SQLite):</p>
+    <ul>
+      <li><strong>Halaman Registrasi (Buat Akun):</strong>
+        <ul>
+          <li>Input: Nama Lengkap (min 3 huruf), Alamat Email (validasi regex RFC 5322), Kata Sandi (min 6 karakter, kombinasi huruf & angka), Konfirmasi Kata Sandi.</li>
+          <li>Validasi Unik: Sistem memeriksa apakah email sudah pernah didaftarkan pada database lokal. Jika sudah, tampilkan pesan peringatan interaktif <em>"Email ini telah terdaftar di perangkat ini"</em>.</li>
+          <li>Enkripsi: Kata sandi di-hash menggunakan <code>sha256(password + app_salt)</code> sebelum disimpan ke tabel lokal.</li>
+        </ul>
+      </li>
+      <li><strong>Halaman Login:</strong>
+        <ul>
+          <li>Input: Email & Password dengan visual toggle <em>show/hide password</em>.</li>
+          <li>Verifikasi: Hash input password dibandingkan dengan hash tersimpan di database lokal.</li>
+          <li>Sesi: Bila valid, simpan <code>isLoggedIn = true</code>, <code>currentUserId = user.id</code>, dan <code>userName = user.name</code> ke <code>SharedPreferences</code>.</li>
+        </ul>
+      </li>
+      <li><strong>Sesi Otomatis & Logout:</strong>
+        <ul>
+          <li>Saat app dibuka, Splash Screen memeriksa status <code>isLoggedIn</code>. Bila masih aktif, user langsung diarahkan ke Beranda tanpa perlu login berulang.</li>
+          <li>Tombol Logout di Halaman Profil menampilkan dialog konfirmasi estetik: <em>"Keluar dari Nusa Food?"</em>. Saat dikonfirmasi, session dihapus dan user dikembalikan ke halaman login.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="feature-card">
+    <h3>🏠 3.2 Beranda (Home Dashboard)</h3>
+    <p>Pusat eksplorasi visual kuliner dengan tata letak mewah:</p>
+    <ul>
+      <li><strong>Header Pengguna:</strong> Salam hangat personal berdasarkan waktu (<em>"Selamat Pagi / Siang / Malam, [Nama User]"</em>) dengan avatar bergradien.</li>
+      <li><strong>Quick Search Bar:</strong> Search bar interaktif dengan placeholder dinamis. Mengetuknya memicu transisi halus ke halaman pencarian.</li>
+      <li><strong>Carousel Rekomendasi (Curated Carousel):</strong> Menampilkan 3-5 hidangan spesial Nusantara dengan gambar sinematik, tag provinsi, dan badge rating. Mendukung auto-scroll mulus dan swipe gesture.</li>
+      <li><strong>Filter Kategori Pulau (Horizontal Chips):</strong>
+        <div style="margin: 8px 0;">
+          <span class="tag-chip">Semua</span>
+          <span class="tag-chip">Sumatera</span>
+          <span class="tag-chip">Jawa</span>
+          <span class="tag-chip">Kalimantan</span>
+          <span class="tag-chip">Sulawesi</span>
+          <span class="tag-chip">Bali & Nusa Tenggara</span>
+          <span class="tag-chip">Maluku & Papua</span>
+        </div>
+        Filter bekerja instan tanpa reload, dengan animasi transisi layout.
+      </li>
+      <li><strong>Grid Makanan Nusantara (Staggered 2-Column):</strong>
+        Menampilkan kartu makanan elegan:
+        <ul>
+          <li>Thumbnail foto masakan berasio 4:3 dengan efek bayangan halus (soft drop-shadow).</li>
+          <li>Badge kategori kuliner (Makanan Berat, Kue, Minuman, Jajanan Pasar).</li>
+          <li>Nama hidangan (Poppins Bold 16sp).</li>
+          <li>Lokasi & Asal Daerah dengan ikon pin merah.</li>
+          <li>Tombol Favorit mengambang (Love Icon) di sudut kartu dengan animasi detak jantung saat ditekan.</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="feature-card">
+    <h3>📖 3.3 Halaman Detail Makanan (Michelin Presentation)</h3>
+    <p>Ketika kartu makanan ditekan, aplikasi melakukan transisi <code>Hero Animation</code> mulus ke halaman detail:</p>
+    <ul>
+      <li><strong>SliverAppBar Parallax:</strong> Foto hidangan beresolusi tinggi menutupi 45% bagian atas layar dengan gradient shadow untuk keterbacaan tombol back & tombol favorit.</li>
+      <li><strong>Informasi Inti:</strong>
+        <ul>
+          <li>Nama makanan besar berkelas.</li>
+          <li>Asal daerah (Kota & Provinsi) dengan chip pulau.</li>
+          <li>Rating kuliner legendaris (★★★★★) & estimasi popularitas.</li>
+        </ul>
+      </li>
+      <li><strong>Section Sejarah & Filosofi:</strong> Narasi lengkap mengenai asal-usul masakan, pengaruh budaya masa lampau (kerajaan Nusantara, perdagangan rempah Tiongkok/India/Arab).</li>
+      <li><strong>Section Karakteristik & Sensasi Rasa:</strong> Deskripsi mendalam mengenai tekstur makanan, keunikan aroma kuah, rasa pedas/manis/gurih, serta tata cara penyajian otentik.</li>
+      <li><strong>Section Bahan Pokok & Bumbu Tradisional:</strong> Daftar bahan utama disajikan dalam bentuk bulleted tags interaktif (misal: Ikan Tenggiri, Daging Sapi Pilihan, Santan Segar, Cabai Merah Keriting, Daun Jeruk).</li>
+      <li><strong>Kartu Fakta Menarik (Fun Fact Box):</strong> Kotak kutipan berdesain antik berisi fakta unik yang jarang diketahui publik mengenai makanan tersebut.</li>
+    </ul>
+  </div>
+
+  <div class="feature-card">
+    <h3>🔍 3.4 Pencarian Real-Time (Smart Search)</h3>
+    <ul>
+      <li><strong>Debounce Algorithm:</strong> Menunggu 300ms setelah user berhenti mengetik sebelum memfilter data, menjaga performa tetap 60 FPS tanpa lag.</li>
+      <li><strong>Pencarian Multi-Parameter:</strong> Mencocokkan input pengguna ke: Nama Makanan, Asal Kota, Nama Provinsi, Pulau, atau Bahan Makanan.</li>
+      <li><strong>State Kosong Elegan:</strong> Jika kata kunci tidak ditemukan, tampilkan ilustrasi estetik mangkuk kosong dan saran pencarian populer (Rendang, Pempek, Rawon, Gudeg, Coto Makassar).</li>
+    </ul>
+  </div>
+
+  <div class="feature-card">
+    <h3>❤️ 3.5 Sistem Favorit Terikat User (Local Bookmarks)</h3>
+    <ul>
+      <li><strong>Terisolasi per Akun:</strong> Data favorit disimpan dengan relasi <code>userId -> list of foodIds</code>. Jika User A menyukai Rendang, saat User B login di perangkat yang sama, favorit User B kosong dan tidak tercampur.</li>
+      <li><strong>Micro-Animation:</strong> Menekan tombol cinta memicu animasi scale bounce (1.0 -> 1.35 -> 1.0) dengan transisi warna dari abu-abu menjadi merah terakota (<code>#E07A5F</code>).</li>
+      <li><strong>Halaman Koleksi Favorit:</strong> Tab khusus di navigation bar yang menampilkan semua kuliner yang disukai user dalam tata letak kartu grid. Dilengkapi opsi hapus instan dengan konfirmasi swipe.</li>
+    </ul>
+  </div>
+
+  <div class="feature-card">
+    <h3>👤 3.6 Halaman Profil & Pengaturan</h3>
+    <ul>
+      <li>Informasi profil: Avatar pilihan, Nama Pengguna, Email Terdaftar, dan Tanggal Bergabung.</li>
+      <li>Ringkasan Statistik: Total makanan yang difavoritkan, total daerah kuliner yang telah dijelajahi.</li>
+      <li>Pengaturan Tampilan: Saklar Dark Mode / Light Mode.</li>
+      <li>Tentang Aplikasi: Versi 1.0.0, lisensi materi, dan tim pengembang.</li>
+      <li>Tombol Logout dengan modal dialog konfirmasi bertema merah elegan.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>4. Database 35 Kuliner Nusantara</h2>
+  <p>Seluruh 35 sajian makanan yang bersumber dari materi kurasi proyek telah dipetakan secara lengkap:</p>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Nama Makanan</th><th>Asal Daerah</th><th>Provinsi</th><th>Wilayah</th><th>Kategori</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Mie Aceh</td><td>Banda Aceh</td><td>Aceh</td><td>Sumatera</td><td>Makanan Berat</td></tr>
+      <tr><td>2</td><td>Bika Ambon</td><td>Medan</td><td>Sumatera Utara</td><td>Sumatera</td><td>Kue Tradisional</td></tr>
+      <tr><td>3</td><td>Rendang Daging</td><td>Padang</td><td>Sumatera Barat</td><td>Sumatera</td><td>Makanan Berat</td></tr>
+      <tr><td>4</td><td>Pempek Palembang</td><td>Palembang</td><td>Sumatera Selatan</td><td>Sumatera</td><td>Jajanan Khas</td></tr>
+      <tr><td>5</td><td>Siput Gonggong</td><td>Tanjung Pinang</td><td>Kepulauan Riau</td><td>Sumatera</td><td>Seafood</td></tr>
+      <tr><td>6</td><td>Ikan Salai Asap</td><td>Pekanbaru</td><td>Riau</td><td>Sumatera</td><td>Makanan Berat</td></tr>
+      <tr><td>7</td><td>Pepes Ikan Tempoyak</td><td>Bandar Lampung</td><td>Lampung</td><td>Sumatera</td><td>Makanan Berat</td></tr>
+      <tr><td>8</td><td>Kolak Pisang Kepok</td><td>Bengkulu</td><td>Bengkulu</td><td>Sumatera</td><td>Kudapan Manis</td></tr>
+      <tr><td>9</td><td>Lepat Bugis Daun Pisang</td><td>Jambi</td><td>Jambi</td><td>Sumatera</td><td>Kue Tradisional</td></tr>
+      <tr><td>10</td><td>Pindang Patin Kuah Asam</td><td>Palembang</td><td>Sumatera Selatan</td><td>Sumatera</td><td>Makanan Berat</td></tr>
+      <tr><td>11</td><td>Martabak HAR Kari</td><td>Pangkal Pinang</td><td>Bangka Belitung</td><td>Sumatera</td><td>Jajanan Khas</td></tr>
+      <tr><td>12</td><td>Serabi Kinca Solo</td><td>Surakarta</td><td>Jawa Tengah</td><td>Jawa</td><td>Kue Tradisional</td></tr>
+      <tr><td>13</td><td>Lumpia Goreng Semarang</td><td>Semarang</td><td>Jawa Tengah</td><td>Jawa</td><td>Jajanan Khas</td></tr>
+      <tr><td>14</td><td>Rawon Daging Kluwek</td><td>Surabaya</td><td>Jawa Timur</td><td>Jawa</td><td>Makanan Berat</td></tr>
+      <tr><td>15</td><td>Gudeg Komplit Jogja</td><td>Yogyakarta</td><td>DI Yogyakarta</td><td>Jawa</td><td>Makanan Berat</td></tr>
+      <tr><td>16</td><td>Ayam Betutu Khas Gianyar</td><td>Gianyar</td><td>Bali</td><td>Bali & NT</td><td>Makanan Berat</td></tr>
+      <tr><td>17</td><td>Ayam Taliwang Pedas</td><td>Mataram</td><td>Nusa Tenggara Barat</td><td>Bali & NT</td><td>Makanan Berat</td></tr>
+      <tr><td>18</td><td>Se'i Sapi Asap Timor</td><td>Kupang</td><td>Nusa Tenggara Timur</td><td>Bali & NT</td><td>Makanan Berat</td></tr>
+      <tr><td>19</td><td>Pempek Lenggang Panggang</td><td>Palembang</td><td>Sumatera Selatan</td><td>Sumatera</td><td>Jajanan Khas</td></tr>
+      <tr><td>20</td><td>Soto Banjar Limau Kuit</td><td>Banjarmasin</td><td>Kalimantan Selatan</td><td>Kalimantan</td><td>Makanan Berat</td></tr>
+      <tr><td>21</td><td>Ayam Panggang Bumbu Pontianak</td><td>Pontianak</td><td>Kalimantan Barat</td><td>Kalimantan</td><td>Makanan Berat</td></tr>
+      <tr><td>22</td><td>Sayur Asam Ikan Baung Banjar</td><td>Banjarmasin</td><td>Kalimantan Selatan</td><td>Kalimantan</td><td>Makanan Berat</td></tr>
+      <tr><td>23</td><td>Kepiting Saus Padang Makassar</td><td>Makassar</td><td>Sulawesi Selatan</td><td>Sulawesi</td><td>Seafood</td></tr>
+      <tr><td>24</td><td>Bubur Tinutuan Manado</td><td>Manado</td><td>Sulawesi Utara</td><td>Sulawesi</td><td>Makanan Berat</td></tr>
+      <tr><td>25</td><td>Binte Biluhuta (Sup Jagung)</td><td>Gorontalo</td><td>Gorontalo</td><td>Sulawesi</td><td>Makanan Tradisional</td></tr>
+      <tr><td>26</td><td>Lawar Sayur & Daging Bali</td><td>Denpasar</td><td>Bali</td><td>Bali & NT</td><td>Makanan Tradisional</td></tr>
+      <tr><td>27</td><td>Sop Konro Bakar Iga</td><td>Makassar</td><td>Sulawesi Selatan</td><td>Sulawesi</td><td>Makanan Berat</td></tr>
+      <tr><td>28</td><td>Coto Makassar Daging Sapi</td><td>Makassar</td><td>Sulawesi Selatan</td><td>Sulawesi</td><td>Makanan Berat</td></tr>
+      <tr><td>29</td><td>Papeda & Ikan Kuah Kuning</td><td>Ambon</td><td>Maluku</td><td>Maluku & Papua</td><td>Makanan Tradisional</td></tr>
+      <tr><td>30</td><td>Ikan Tongkol Bakar Manokwari</td><td>Manokwari</td><td>Papua Barat</td><td>Maluku & Papua</td><td>Seafood</td></tr>
+      <tr><td>31</td><td>Kue Lontar Susu Kenari</td><td>Jayapura</td><td>Papua</td><td>Maluku & Papua</td><td>Kue Tradisional</td></tr>
+      <tr><td>32</td><td>Kepiting Soka Asap Tarakan</td><td>Tarakan</td><td>Kalimantan Utara</td><td>Kalimantan</td><td>Seafood</td></tr>
+      <tr><td>33</td><td>Nagasari Pisang Wangi</td><td>Solo</td><td>Jawa Tengah</td><td>Jawa</td><td>Kue Tradisional</td></tr>
+      <tr><td>34</td><td>Sayur Batang Talas (Lompong)</td><td>Sleman</td><td>DI Yogyakarta</td><td>Jawa</td><td>Makanan Tradisional</td></tr>
+      <tr><td>35</td><td>Ikan Kuah Kuning Pala Ternate</td><td>Ternate</td><td>Maluku Utara</td><td>Maluku & Papua</td><td>Makanan Berat</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>5. Panduan Desain Visual & Pengalaman Pengguna (Design Tokens)</h2>
+
+  <div class="feature-card">
+    <h3>🎨 Palet Warna "Warm Nusantara"</h3>
+    <p>Terinspirasi dari rempah-rempah eksotis Indonesia (kayu manis, kunyit, terakota batu bata candi, dan daun pisang segar):</p>
+    <table>
+      <thead><tr><th>Nama Token</th><th>Kode Hex</th><th>Penggunaan</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Primary Terracotta</strong></td><td><code>#E07A5F</code></td><td>Tombol aksi utama, aksen tombol aktif, icon love aktif</td></tr>
+        <tr><td><strong>Deep Navy Slate</strong></td><td><code>#3D405B</code></td><td>Header kartu, teks judul kontras, latar nav bar gelap</td></tr>
+        <tr><td><strong>Forest Emerald</strong></td><td><code>#81B29A</code></td><td>Badge makanan segar, indikator sukses, aksen kategori</td></tr>
+        <tr><td><strong>Warm Sand Canvas</strong></td><td><code>#F4F1DE</code></td><td>Latar belakang mode terang bernuansa kertas kuno hangat</td></tr>
+        <tr><td><strong>Dark Charcoal OLED</strong></td><td><code>#121318</code></td><td>Latar belakang mode gelap ramah baterai & elegan</td></tr>
+        <tr><td><strong>Card Obsidian</strong></td><td><code>#1A1B22</code></td><td>Latar kartu makanan, modal dialog, text field container</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="feature-card">
+    <h3>✨ Standar Interaktivitas & Anti-Template</h3>
+    <ul>
+      <li><strong>Haptic & Scale Feedback:</strong> Setiap tombol yang ditekan merespon dengan pengurangan skala sebesar 0.96x dan getaran haptic halus (jika didukung perangkat).</li>
+      <li><strong>Shimmer Skeletal Loading:</strong> Saat memuat data atau gambar, animasi shimmering bernuansa emas tembaga ditampilkan menggantikan spinner loading lingkaran bawaan.</li>
+      <li><strong>Curved Glassmorphism:</strong> Bottom navigation bar menggunakan efek blur <code>BackdropFilter</code> dengan transparansi 85% dan border tipis putih 8%.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>6. Kriteria Penerimaan & Verifikasi (Quality Assurance)</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Kriteria Pengujian</th><th>Hasil yang Diharapkan</th></tr></thead>
+    <tbody>
+      <tr><td>QA-01</td><td>Registrasi Pengguna Baru</td><td>Akun tersimpan di Hive/SQLite dengan password ter-hash; duplikasi email dicegah secara otomatis.</td></tr>
+      <tr><td>QA-02</td><td>Login Kredensial Valid</td><td>Validasi cocok, session tersimpan di SharedPreferences, pindah ke Beranda secara mulus.</td></tr>
+      <tr><td>QA-03</td><td>Penyaringan Kategori Pulau</td><td>Menekan chip 'Sumatera' hanya menampilkan kuliner pulau Sumatera dalam waktu &lt; 50ms.</td></tr>
+      <tr><td>QA-04</td><td>Pencarian Makanan</td><td>Ketik "Rawon" memunculkan kartu Rawon seketika dengan debounce 300ms.</td></tr>
+      <tr><td>QA-05</td><td>Isolasi Favorit per Akun</td><td>User A menandai Rendang -> Logout -> Login User B -> Favorit User B kosong -> Login User A -> Rendang tetap ada.</td></tr>
+      <tr><td>QA-06</td><td>Detail Makanan & Parallax</td><td>Scroll halaman detail menggeser foto header dengan efek parallax; seluruh sejarah & bahan terbaca rapi.</td></tr>
+      <tr><td>QA-07</td><td>Offline First</td><td>Aplikasi dapat dijalankan 100% tanpa koneksi internet; tidak ada panggilan API eksternal yang gagal.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main></body></html>

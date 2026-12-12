@@ -38,6 +38,17 @@ def open_in_users_adfree(url, *args, **kwargs):
 
 webbrowser.open = webbrowser.open_new = webbrowser.open_new_tab = open_in_users_adfree
 
+
+def _ensure_log_dir():
+    # colab-mcp logs to %TEMP%\colab-mcp-logs and does not create it; without
+    # the folder the server exits 1 before it can start.
+    argv = sys.argv
+    directory = Path(argv[argv.index("--log") + 1]) if "--log" in argv and argv.index("--log") + 1 < len(argv) else LOG.parent / "colab-mcp-logs"
+    directory.mkdir(parents=True, exist_ok=True)
+
+
+_ensure_log_dir()
+
 from colab_mcp import main  # noqa: E402  (after the patch on purpose)
 
 if __name__ == "__main__":

@@ -1,0 +1,509 @@
+{
+  "card": "layangan-putus",
+  "assetDirs": [],
+  "assets": [
+    {
+      "id": "kak_rara",
+      "name": "Kak Rara",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "ucok",
+      "name": "Ucok",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "dewi",
+      "name": "Dewi",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "gilang_gilung",
+      "name": "Gilang Gilung",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "bang_jago",
+      "name": "Bang Jago",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "pak_darto",
+      "name": "Pak Darto",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "bocah_pengejar",
+      "name": "Bocah Pengejar",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "kite_koran",
+      "name": "Kite Koran",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "kite_bulan_purnama",
+      "name": "Kite Bulan Purnama",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "gulungan_kaleng",
+      "name": "Gulungan Kaleng",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "gulungan_emas",
+      "name": "Gulungan Emas",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "galah",
+      "name": "Galah",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "sepeda_ontel",
+      "name": "Sepeda Ontel",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "roof_spot",
+      "name": "Roof Spot",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "house_small",
+      "name": "House Small",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "house_two_storey",
+      "name": "House Two Storey",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "toko_dewi",
+      "name": "Toko Dewi",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "warung",
+      "name": "Warung",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "menara_air",
+      "name": "Menara Air",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "pos_ronda",
+      "name": "Pos Ronda",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "jembatan_bambu",
+      "name": "Jembatan Bambu",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "beringin",
+      "name": "Beringin",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "pisang",
+      "name": "Pisang",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "jemuran",
+      "name": "Jemuran",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "antena_tv",
+      "name": "Antena Tv",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    }
+  ],
+  "title": "Layangan Putus",
+  "folder": "2026-11-12_layangan-putus",
+  "scanned": "2026-11-25T08:06:31.797Z"
+}

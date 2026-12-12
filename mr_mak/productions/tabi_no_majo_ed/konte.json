@@ -1,0 +1,399 @@
+{
+  "film": "tabi_no_majo_ed",
+  "title": "星詠みの旅路 (Tabi no Majo) — ED 夜明けの灯火 (Yoake no Tomoshibi)",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "logline": "Ending theme for Tabi no Majo: a quiet evening by the campfire and sketches of the journey.",
+  "theme": "Reflecting on the memories of people met along the road",
+  "style_refs": [
+    "Sousou no Frieren ED: quiet contemplative art",
+    "Miyazaki: warmth of small everyday moments"
+  ],
+  "look": {
+    "style": "2D Japanese anime ending, soft pastel watercolor texture, serene evening campfire glow"
+  },
+  "environment_lock": "",
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア (Elia)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old wandering witch",
+      "sheet": null,
+      "voice": null
+    },
+    {
+      "id": "noa",
+      "label": "ノア (Noa)",
+      "role": "second",
+      "height": 1.54,
+      "description": "16-year-old mute painter girl",
+      "sheet": null,
+      "voice": null
+    }
+  ],
+  "rooms": {
+    "campsite": {
+      "name": "campsite_evening",
+      "label": "quiet grassy campsite beside a calm forest lake under twilight sky",
+      "shape": "box",
+      "size": [
+        14,
+        14,
+        6
+      ],
+      "props": [
+        {
+          "name": "campfire",
+          "shape": "cylinder",
+          "size": [
+            0.8,
+            0.8,
+            0.4
+          ],
+          "location": [
+            0,
+            0,
+            0.2
+          ],
+          "important": true
+        },
+        {
+          "name": "log_bench",
+          "shape": "box",
+          "size": [
+            3,
+            0.6,
+            0.5
+          ],
+          "location": [
+            0,
+            -1.5,
+            0.25
+          ],
+          "important": true
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "Ending Theme: Yoake no Tomoshibi",
+      "room": "campsite",
+      "purpose": "ED sequence: quiet reflection at the campfire, showing Noa sketchbook of everyone they met",
+      "emotion": "nostalgia, peace and warmth",
+      "axis": [
+        "hero",
+        "noa"
+      ],
+      "side": "left",
+      "staging": {
+        "hero": {
+          "location": [
+            -0.8,
+            -1.5
+          ],
+          "facing": 0
+        },
+        "noa": {
+          "location": [
+            0.8,
+            -1.5
+          ],
+          "facing": 0
+        }
+      },
+      "cuts": [
+        {
+          "id": "C001",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "ELS",
+          "angle": "low",
+          "subject": "room",
+          "move": "tilt_down",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "quiet lake reflecting the twilight sky and first evening stars",
+          "action": "Deep purple twilight over calm lake water with ripples catching starlight",
+          "sfx": "distant night bird and water lapping"
+        },
+        {
+          "id": "C002",
+          "seconds": 4,
+          "beat": "jo",
+          "size": "FS",
+          "angle": "eye",
+          "view": "front",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "Elia and Noa sitting together by the small campfire",
+          "action": "The campfire crackles gently between them, warming their faces in amber light",
+          "sfx": "crackling fire embers"
+        },
+        {
+          "id": "C003",
+          "seconds": 4,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "profile",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "Elia sipping warm herbal tea from a wooden mug",
+          "action": "Elia cradles the steaming mug in both hands, taking a slow sip with relaxed shoulders",
+          "sfx": "gentle acoustic guitar and cello"
+        },
+        {
+          "id": "C004",
+          "seconds": 3,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "low",
+          "view": "front",
+          "subject": "noa",
+          "move": "fix",
+          "devices": [
+            "eye_shine"
+          ],
+          "purpose": "Noa turning the page of her sketchbook",
+          "action": "Noa dips her wooden brush into water and paints a soft wash of watercolor",
+          "sfx": "soft brush strokes"
+        },
+        {
+          "id": "C005",
+          "seconds": 4,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "insert",
+            "postcard"
+          ],
+          "purpose": "illustration of Fio smiling covered in engine grease",
+          "action": "The page shows a vivid watercolor painting of Fio laughing beside windmill gears",
+          "sfx": "warm piano arpeggio"
+        },
+        {
+          "id": "C006",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "noa",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "illustration of the blue lotus boat on Caelum canal",
+          "action": "The page turns to show the boy in Caelum holding his blue water lotus flower",
+          "sfx": "cello phrase"
+        },
+        {
+          "id": "C007",
+          "seconds": 4,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "insert",
+            "postcard"
+          ],
+          "purpose": "illustration of Albert holding his watchmaker tweezers",
+          "action": "Watercolor illustration of grandfather Albert smiling in the warm clock tower",
+          "sfx": "gentle celesta notes"
+        },
+        {
+          "id": "C008",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MLS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "noa",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "illustration of Selena weaving colored light at her terrace",
+          "action": "Watercolor illustration of Selena holding the singing glass chimes at dawn",
+          "sfx": "soft acoustic strum"
+        },
+        {
+          "id": "C009",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "front",
+          "subject": "hero",
+          "move": "dolly_in",
+          "devices": [],
+          "purpose": "Elia smiling warmly as she looks at the memories",
+          "action": "Elia leans her head against Noa shoulder, looking at all the portraits with gratitude",
+          "sfx": "strings swell gently"
+        },
+        {
+          "id": "C010",
+          "seconds": 4,
+          "beat": "ha",
+          "size": "FS",
+          "angle": "low",
+          "view": "two",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "the two girls sharing a quiet moment of companionship",
+          "action": "Noa giggles silently and points to a doodle of Elia sleeping with her witch hat tilted",
+          "sfx": "warm melody phrase"
+        },
+        {
+          "id": "C011",
+          "seconds": 3,
+          "beat": "kyu",
+          "size": "MCU",
+          "angle": "low",
+          "view": "front",
+          "subject": "hero",
+          "move": "tu",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "close up of the stardust hourglass glowing beside the fire",
+          "action": "The stardust hourglass pulses with a soft golden-violet heartbeat glow",
+          "sfx": "crystalline chime"
+        },
+        {
+          "id": "C012",
+          "seconds": 7,
+          "beat": "kyu",
+          "size": "FS",
+          "angle": "low",
+          "view": "front",
+          "subject": "hero",
+          "move": "crane_up",
+          "devices": [],
+          "purpose": "rising above the campsite as the starry night expands",
+          "action": "The camera rises above the trees, revealing the vast starlit sky reflected in the lake",
+          "sfx": "full string ensemble resolve"
+        },
+        {
+          "id": "C013",
+          "seconds": 4,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "eye",
+          "view": "front",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "eye_shine"
+          ],
+          "purpose": "Elia looking up at the sky with peaceful resolve",
+          "action": "Elia whispers a silent thank you to the stars above",
+          "sfx": "vocal breath release"
+        },
+        {
+          "id": "C014",
+          "seconds": 4,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "eye",
+          "view": "front",
+          "subject": "noa",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "Noa closing her sketchbook and closing her eyes peacefully",
+          "action": "Noa closes the sketchbook with a content smile and snuggles into her wool scarf",
+          "sfx": "piano resolving notes"
+        },
+        {
+          "id": "C015",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "FS",
+          "angle": "eye",
+          "view": "two",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the fire embers floating upward into the dark blue sky",
+          "action": "A few bright embers drift up toward the Milky Way as the campsite grows quiet",
+          "sfx": "soft breeze and crackling ember"
+        },
+        {
+          "id": "C016",
+          "seconds": 7,
+          "beat": "kyu",
+          "size": "FS",
+          "angle": "low",
+          "view": "front",
+          "subject": "hero",
+          "move": "tb",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "the two resting peacefully by the dying fire",
+          "action": "Elia and Noa asleep under a shared warm blanket, the lantern glowing softly between them",
+          "sfx": "final celesta chords"
+        },
+        {
+          "id": "C017",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "low",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "wide view of the peaceful lake under the moon",
+          "action": "Moonlight paints a silver path across the calm water as night deepens",
+          "sfx": "deep stillness"
+        },
+        {
+          "id": "C018",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "low",
+          "view": "front",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "last frame holds on the stardust hourglass gently glowing",
+          "action": "The stardust hourglass pulses once more in the quiet night, holding its warm light until the end",
+          "sfx": "last bell fades into silence"
+        }
+      ]
+    }
+  ]
+}

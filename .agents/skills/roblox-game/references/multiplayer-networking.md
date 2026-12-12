@@ -988,6 +988,8 @@ end)
 
 ### ReservedServer for Private Matches
 
+> **Mandatory for Lobby + Play Area games:** Follow [../../roblox-lobby-private-server/SKILL.md](../../roblox-lobby-private-server/SKILL.md) (Start Place = public Lobby; Play Area = Sub-Place in a Reserved Private Server only, never swapped). On current Roblox APIs, assign `teleportOptions.ReservedServerId = HttpService:GenerateGUID(false)` with `TeleportAsync()` rather than deprecated `ReserveServer`/`ReserveServerAccessCode` or `ShouldReserveServer`.
+
 Reserved servers are free, programmatically-created private servers. They are essential for matchmaking.
 
 ```luau

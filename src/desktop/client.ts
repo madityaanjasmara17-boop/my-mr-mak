@@ -70,6 +70,20 @@ export async function uploadFile(file: File, folder: string): Promise<{ path: st
   if (!response.ok) throw new Error(value.error || 'File could not be copied')
   return value
 }
+export async function importZipProject(file: File, options: { title?: string; group?: string } = {}): Promise<{ entity: import('../types').WorkspaceEntity; duration: string; counts: { totalFiles: number; places: number; visuals: number; audio: number } }> {
+  const query = new URLSearchParams({ name: file.name })
+  if (options.title) query.set('title', options.title)
+  if (options.group) query.set('group', options.group)
+  const response = await fetch(`/api/workspace/import-zip?${query.toString()}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/zip' },
+    body: file,
+  })
+  const value = await response.json()
+  if (!response.ok) throw new Error(value.error || 'ZIP project could not be imported')
+  window.dispatchEvent(new Event('mrmak-workspace-changed'))
+  return value
+}
 export function sendEvent(value: unknown) {
   if (socket?.readyState !== WebSocket.OPEN) return false
   socket.send(JSON.stringify(value)); return true
@@ -123,6 +137,7 @@ function connect() {
       }
     }
     if (event.type === 'workspace-changed') window.dispatchEvent(new Event('mrmak-workspace-changed'))
+    if (event.type === 'workspace-file-changed') window.dispatchEvent(new CustomEvent('mrmak-workspace-file-changed', { detail: { path: event.path || '' } }))
     events.forEach(listener => listener(event))
   }
   socket.onclose = () => {

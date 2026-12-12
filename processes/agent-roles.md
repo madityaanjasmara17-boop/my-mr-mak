@@ -11,25 +11,34 @@ back a report, not when it is blocked, not to ask for fixes.
 **Claude (Claude Code, terminal or IDE chat)** — planner, maker, reviewer,
 finisher.
 
-- Plans the project: the five documents, the asset list and the clip list
-  ([asset-pipeline.md](asset-pipeline.md) step 1).
+- Plans the project: every document of the card's type (game, animation or
+  other, [mandatory-workflow.md](mandatory-workflow.md) §1), the asset list and
+  the clip list ([asset-pipeline.md](asset-pipeline.md) step 1).
 - Writes every image prompt and makes the images itself in Google Flow, live in
   the user's own AdFree Browser ([adfree-live.md](adfree-live.md),
   [asset-pipeline.md](asset-pipeline.md) step 2); character voices on the
   MiniMax Audio website the same way; songs, music and sound effects through
   the ElevenLabs API ([elevenlabs-api](../.agents/skills/elevenlabs-api/SKILL.md)).
+  For a finished film, the final voice cast cleans the joined audio on
+  Cleanvoice, changes each character with Seed-VC in the Colab notebook
+  through `colab-mcp`, then writes the cast tab
+  ([film-voice-cast](../.agents/skills/film-voice-cast/SKILL.md)).
 - Checks every result (opens the files) and regenerates exactly what failed.
-- Picks each asset's tool ([asset-pipeline.md](asset-pipeline.md), "Which
-  route", and [hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md)):
-  detailed → AI 3D (Claude makes it in Hyper3D through the hyper3d MCP), simple
-  or hard for AI 3D → Blender, the Roblox world (maps, buildings, rooms) →
-  Roblox Studio.
-- Every detailed model in Hyper3D, every simple 3D model in Blender, part by
-  part ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)),
-  maps and buildings in Roblox Studio, the check and fixes of every AI 3D model
-  in Blender, rigging, hand-keyed animation
-  ([animation-pipeline.md](animation-pipeline.md)), scripts, testing, the final
-  quality pass.
+- Picks the route per target ([asset-pipeline.md](asset-pipeline.md)):
+  - **Roblox games ([roblox-npc-only](../.agents/skills/roblox-npc-only/SKILL.md),
+    [roblox-npc-map-design](../.agents/skills/roblox-npc-map-design/SKILL.md)):**
+    EVERYTHING (NPCs, characters, animations, props, weapons, vehicles,
+    buildings, maps) is built **100% inside Roblox Studio ONLY** — ZERO Blender
+    and ZERO external AI 3D (Hyper3D/Rodin, etc.). NPCs match the reference
+    image or use default Roblox R6/R15.
+  - **Non-Roblox & `animation` projects:** models are built in the open
+    Blender one part at a time
+    ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)),
+    with non-Roblox animations keyed by hand
+    ([animation-pipeline.md](animation-pipeline.md)).
+- Builds Roblox NPCs, maps, scripts, animations, and tests inside the open Roblox
+  Studio; builds non-Roblox Blender models, hand-keyed animations, and final
+  quality passes for non-Roblox targets.
 - Makes more Flow images itself whenever a part's reference is unclear, and
   talks to the user about real design decisions.
 - **Only Claude reports the final result to the user and ends the work.**
@@ -37,9 +46,9 @@ finisher.
 **Any other agent (Gemini, Codex, OpenCode, Command Code, Kimi, …)** — works
 only on a task the user switched to it.
 
-- Does that task as its brief says, with the same rules (Flow, Hunyuan 3D only
-  when the user names it, MiniMax Audio in AdFree Browser, ElevenLabs through
-  the API, batches, `BLOCKED:` on a blocker).
+- Does that task as its brief says, with the same rules (Flow, MiniMax Audio in
+  AdFree Browser, ElevenLabs through the API, batches, no web 3D generation,
+  `BLOCKED:` on a blocker).
 - When the task is done, writes its report to the file its brief names, tells
   the user in one line where the report is, and waits. It does not switch back
   to Claude unless the user tells it to, and it never says the whole project is
@@ -94,9 +103,6 @@ not take it). Mr. Mak opens at most 8 switched chats per 10 minutes.
 
 ```
 Claude: plan + prompts ──▶ Claude: Flow images in AdFree Browser ──▶ check ── not good ──▶ regenerate those items
-                                                                       └── good ─┬─ detailed ──▶ Hyper3D (hyper3d MCP) ──▶ check + fix in Blender ──┐
-                                                                                 ├─ world (map, building) ──▶ Roblox Studio, piece by piece ──────────┤
-                                                                                 └─ simple ──▶ Blender, part by part ──▶ unclear image? ──▶ Flow ─────┤
-                                                                                                                                                       ▼
-                                                                                         rig / hand-keyed animation / Roblox ──▶ final report to the user
+                                                                       └── good ─┬─ Roblox game ──▶ Roblox Studio ONLY (NPCs, animations, props, world) ──▶ verify & ship
+                                                                                 └─ Non-Roblox / animation ──▶ Blender, part by part ──▶ hand-keyed anim ──▶ export
 ```

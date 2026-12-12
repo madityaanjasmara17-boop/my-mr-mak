@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Bongkar Pasang · Visual: NPC, model, dan properti</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:18px 0 8px}
+.vcard{background:#171910;border:1px solid #ffffff12;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.vcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0d0f0b}
+.vcard .body{padding:11px 13px 13px}
+.vcard h3{margin:0 0 3px;font-size:14.5px;color:#f1ead8}
+.vcard .role{font-size:11.5px;color:#8f8a72;margin:0 0 8px;line-height:1.5}
+.vcard .prompt{font-size:11px;color:#b9b39a;line-height:1.5;margin:0 0 7px}
+.vcard .route{font-size:10.5px;color:#8fcbb2;line-height:1.5;margin:0}
+.tag{display:inline-block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#0f1210;background:#d8c48a;border-radius:4px;padding:2px 6px;margin-bottom:7px}
+.tag.ai{background:#8fcbb2}.tag.bl{background:#e0b07f}.tag.st{background:#9fb8d8}.tag.flow{background:#f0c060}
+.note{border-left:3px solid #d8c48a;padding:8px 14px;background:#d8c48a08;border-radius:0 8px 8px 0}
+</style></head>
+<body><main class="container"><div class="eyebrow">Bongkar Pasang · Referensi visual</div><h1>Visual: NPC, model, dan properti</h1>
+<p class="subtitle">Setiap karakter, lapak, properti truk, dan lokasi penting di GDD, dibuat di Google Flow sebagai gambar konsep bergaya Roblox dengan prompt yang benar-benar dipakai: proporsi blok, material sederhana, dan siluet yang bisa dibangun dari Parts. Gambar ini referensi detail dan proporsi, bukan render final; tiap gambar adalah pembanding yang dipakai saat model dibangun di Roblox Studio.</p>
+
+<div class="stats">
+<div><strong>28</strong><small>gambar: 8 karakter, 8 lapak, 5 properti truk, 4 kota, peta + materi rilis</small></div>
+<div><strong>2</strong><small>jalur: Roblox Studio untuk semua aset, Flow hanya untuk gambar konsep</small></div>
+<div><strong>12</strong><small>petak dunia sudah berdiri di Roblox Studio</small></div>
+</div>
+
+<p class="note">Semua NPC dan lokasi memakai gaya Roblox (avatar blok, wajah sederhana, bangunan dari blok) supaya yang dibangun di Studio tidak melebar dari referensi. Seluruh aset sekarang dibangun langsung di Roblox Studio dari Parts, Union, dan SurfaceGui: karakter R6 blok, lapak, truk, properti kota, peta, dan terrain. Flow hanya dipakai untuk gambar konsep dan materi rilis; tidak ada alat 3D luar yang dipakai. Gambar ikon masih 16:9 untuk dokumen dan akan dibuat ulang persegi (512 × 512) saat rilis.</p>
+
+<section><h2>1. Karakter dan NPC</h2>
+<div class="vgrid">
+
+<figure class="vcard"><img alt="Bu Tini" src="visuals/01-bu-tini.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Bu Tini</h3><p class="role">Regular pertama. Gorengan dan es teh tanpa gula. Mengikuti truk dari Kampung Melati.</p><p class="prompt">avatar Roblox nenek Jawa, kebaya coklat, sanggul, keranjang anyaman. depan lurus, seluruh badan, latar putih.</p><p class="route">Studio (Parts): rig, jalan + diam melayani, 3 bark. File: assets/bongkar-pasang/bu-tini/</p></div></figure>
+
+<figure class="vcard"><img alt="Jaka" src="visuals/02-jaka.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Jaka</h3><p class="role">Remaja kurus berjaket merah. Mulai sebagai pembeli, jadi pelayan pertama yang dipekerjakan.</p><p class="prompt">avatar Roblox pemuda kurus, jaket merah, celana pendek, sandal jepit. depan lurus, seluruh badan, latar putih.</p><p class="route">Studio (Parts): rig, angkat + layani berulang. File: assets/bongkar-pasang/jaka/</p></div></figure>
+
+<figure class="vcard"><img alt="Pak Haji Rohim" src="visuals/03-pak-haji-rohim.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Pak Haji Rohim</h3><p class="role">Petugas izin. Teh setelah tutup, dan pinjaman saat uang bensin habis.</p><p class="prompt">avatar Roblox bapak tua, peci hitam, kemeja putih, sarung, memegang papan. depan lurus, seluruh badan, latar putih.</p><p class="route">Studio (Parts): rig, periksa + tulis berulang. File: assets/bongkar-pasang/pak-haji/</p></div></figure>
+
+<figure class="vcard"><img alt="Bu Lastri" src="visuals/04-bu-lastri.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Bu Lastri</h3><p class="role">Pesaing. Gerobaknya buka di seberang jalan saat malam pesaing dan mengambil seperempat antreanmu.</p><p class="prompt">avatar Roblox ibu gemuk, celemek hijau, rambut pendek, tangan di pinggang. depan lurus, seluruh badan, latar putih.</p><p class="route">Studio (Parts): rig, diam tangan terlipat, mengejek. File: assets/bongkar-pasang/bu-lastri/</p></div></figure>
+
+<figure class="vcard"><img alt="Rara" src="visuals/05-rara.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Rara</h3><p class="role">Vlogger makanan. Layani dengan cepat dan seluruh kota melihat pasarmu.</p><p class="prompt">avatar Roblox gadis muda, hoodie kuning, ring light kecil, ponsel. depan lurus, seluruh badan, latar putih.</p><p class="route">Studio (Parts): rig, merekam + makan berulang. File: assets/bongkar-pasang/rara/</p></div></figure>
+
+<figure class="vcard"><img alt="Koh Ahong" src="visuals/06-koh-ahong.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Koh Ahong</h3><p class="role">Pemasok. Menjual stok dari truknya seharga 40% harga jual, tidak pernah membeli.</p><p class="prompt">avatar Roblox pria Tionghoa tua, celemek biru, kalkulator, kardus. depan lurus, seluruh badan, latar putih.</p><p class="route">Studio (Parts): rig, diam menghitung dengan kalkulator. File: assets/bongkar-pasang/koh-ahong/</p></div></figure>
+
+<figure class="vcard"><img alt="Si Bulat" src="visuals/07-si-bulat.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Si Bulat</h3><p class="role">Kucing truk. Tidur di lapak paling hangat; satu ikan goreng mengubah malam buruk jadi baik, sekali per rute.</p><p class="prompt">kucing Roblox blok, oranye gemuk, mata kuning, duduk. latar putih.</p><p class="route">Studio (Parts): rig kecil, tidur + meregang + jalan. File: assets/bongkar-pasang/si-bulat/</p></div></figure>
+
+<figure class="vcard"><img alt="Pak Darto" src="visuals/08-pak-darto.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Pak Darto</h3><p class="role">Parkir dan peringatan. Mengambil 5%, meniup peluit 20 detik sebelum razia.</p><p class="prompt">avatar Roblox bapak kurus, topi jerami, rompi oranye, peluit. depan lurus, seluruh badan, latar putih.</p><p class="route">Studio (Parts): rig, meniup peluit + melambai. File: assets/bongkar-pasang/pak-darto/</p></div></figure>
+
+</div></section>
+
+<section><h2>2. Lapak</h2>
+<div class="vgrid">
+
+<figure class="vcard"><img alt="Lapak gorengan" src="visuals/09-stall-gorengan.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Gorengan</h3><p class="role">Lapak pembuka. 45 kg, hookup kering, stok 12, harga 5, layan 2,0 detik.</p><p class="prompt">roblox prop gerobak gorengan, wajan, tempe, lampu kuning. latar putih.</p><p class="route">Studio Parts → diperiksa di Studio. File: assets/bongkar-pasang/stall-gorengan/</p></div></figure>
+
+<figure class="vcard"><img alt="Lapak es teh" src="visuals/10-stall-es-teh.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Es teh</h3><p class="role">35 kg, hookup air, stok 20, harga 4, layan 1,5 detik — paling cepat di game.</p><p class="prompt">roblox prop gerobak es teh, dua teko kaca, gelas plastik. latar putih.</p><p class="route">Studio Parts → diperiksa di Studio. File: assets/bongkar-pasang/stall-es-teh/</p></div></figure>
+
+<figure class="vcard"><img alt="Lapak sate" src="visuals/11-stall-sate.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Sate</h3><p class="role">60 kg, hookup listrik, stok 10, harga 6, layan 2,5 detik. Asapnya menarik kerumunan dan mengganggu tetangga.</p><p class="prompt">roblox prop gerobak sate, panggangan arang, tusuk sate, asap. latar putih.</p><p class="route">Studio Parts → diperiksa di Studio. File: assets/bongkar-pasang/stall-sate/</p></div></figure>
+
+<figure class="vcard"><img alt="Lapak indomie" src="visuals/12-stall-indomie.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Indomie</h3><p class="role">55 kg, air + listrik, stok 15, harga 5, layan 2,2 detik. Lapak tengah malam.</p><p class="prompt">roblox prop warung indomie, kompor gas, panci, mie instan. latar putih.</p><p class="route">Studio Parts → diperiksa di Studio. File: assets/bongkar-pasang/stall-indomie/</p></div></figure>
+
+<figure class="vcard"><img alt="Lapak kembang api" src="visuals/13-stall-kembang-api.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Kembang api</h3><p class="role">30 kg, kering, stok 8, harga 7, layan 1,8 detik. Anak-anak menyeret orang tua; percikan membuat Si Bulat kabur.</p><p class="prompt">roblox prop lapak kembang api, petasan batang, korek api, meja kayu. latar putih, tanpa tulisan.</p><p class="route">Studio Parts → diperiksa di Studio. File: assets/bongkar-pasang/stall-kembang-api/</p></div></figure>
+
+<figure class="vcard"><img alt="Lapak mainan" src="visuals/14-stall-mainan.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Mainan anak</h3><p class="role">25 kg, kering, stok 6, harga 5, layan 2,8 detik. Ringan dan murah, pertama ditinggal saat truk penuh.</p><p class="prompt">roblox prop lapak mainan, karpet, bola plastik, mobil-mobilan. latar putih.</p><p class="route">Studio Parts → diperiksa di Studio. File: assets/bongkar-pasang/stall-mainan/</p></div></figure>
+
+<figure class="vcard"><img alt="Lapak kasur" src="visuals/15-stall-kasur.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Kasur busa</h3><p class="role">80 kg, kering, stok 3, harga 12, layan 3,5 detik. Berat dan lambat, tapi nilai terbesar di pasar.</p><p class="prompt">roblox prop lapak kasur busa, tumpukan kasur warna, sprei gulung. latar putih, tanpa tulisan.</p><p class="route">Studio Parts → diperiksa di Studio. File: assets/bongkar-pasang/stall-kasur/</p></div></figure>
+
+<figure class="vcard"><img alt="Panggung karaoke" src="visuals/16-stall-karaoke.webp"/>
+<div class="body"><span class="tag studio">Studio - Parts</span><h3>Karaoke</h3><p class="role">90 kg, listrik, stok 4, harga 8, layan 3,0 detik. Lapak terberat; seluruh gang mendengarnya.</p><p class="prompt">roblox prop panggung karaoke, televisi kecil, dua mikrofon, lampu warna. latar putih.</p><p class="route">Studio Parts → diperiksa di Studio. File: assets/bongkar-pasang/stall-karaoke/</p></div></figure>
+
+</div></section>
+
+<section><h2>3. Truk dan properti</h2>
+<div class="vgrid">
+
+<figure class="vcard"><img alt="Pikap" src="visuals/17-truk-pikap.webp"/>
+<div class="body"><span class="tag st">Studio</span><h3>Pikap</h3><p class="role">Titik awal, file simpanan, bilah muatan. Tingkat 1: 6 slot, 400 kg.</p><p class="prompt">roblox prop truk pikap terbuka, bak penuh peti kayu, cat biru pudar. tampak samping, latar putih.</p><p class="route">Studio, satu bagian demi satu bagian: bodi → bak → roda → kaca → lampu → spion → peti. File: assets/bongkar-pasang/truck/</p></div></figure>
+
+<figure class="vcard"><img alt="Peti" src="visuals/18-peti.webp"/>
+<div class="body"><span class="tag st">Studio</span><h3>Peti</h3><p class="role">Satu lapak, terlipat. Diangkat di atas kepala, diikat di bak; bunyi ratchet adalah suara konfirmasi game.</p><p class="prompt">roblox prop peti kayu, tali ratchet, label pasar. latar putih.</p><p class="route">Studio Parts + Union, satu model 14 × 10 × 8, 3 keadaan tutup. File: ServerStorage/Crates/</p></div></figure>
+
+<figure class="vcard"><img alt="Papan Nama" src="visuals/19-papan-nama.webp"/>
+<div class="body"><span class="tag st">Studio</span><h3>Papan Nama</h3><p class="role">Papan janji. Satu dari Murah / Cepat / Lengkap / Hangat, dipilih saat Pasang.</p><p class="prompt">roblox prop papan nama pasar, kayu, lampu bohlam, papan kosong. latar putih.</p><p class="route">Studio Parts + SurfaceGui; empat papan nama yang bisa diganti. File: Workspace/Templates/PapanNama</p></div></figure>
+
+<figure class="vcard"><img alt="Genset" src="visuals/20-genset.webp"/>
+<div class="body"><span class="tag st">Studio</span><h3>Genset</h3><p class="role">Memberi daya empat hookup; tanpa itu, mati lampu membunuh malam.</p><p class="prompt">roblox prop genset kecil, roda, kabel, cat merah. latar putih.</p><p class="route">Studio: rangka → mesin → roda → pegangan → kabel. File: assets/bongkar-pasang/genset/</p></div></figure>
+
+<figure class="vcard"><img alt="Buku Tamu" src="visuals/21-buku-tamu.webp"/>
+<div class="body"><span class="tag st">Studio</span><h3>Buku Tamu</h3><p class="role">Delapan halaman, tiga stempel masing-masing. Satu-satunya layar progresi.</p><p class="prompt">roblox prop buku tamu, sampul kulit, stempel karet. latar putih.</p><p class="route">Studio: sampul → halaman → punggung → stempel; UI-nya halaman SurfaceGui. File: assets/bongkar-pasang/buku-tamu/</p></div></figure>
+
+</div></section>
+
+<section><h2>4. Kota</h2>
+<div class="vgrid">
+
+<figure class="vcard"><img alt="Kampung Melati" src="visuals/22-town-kampung-melati.webp"/>
+<div class="body"><span class="tag st">Studio</span><h3>Kampung Melati</h3><p class="role">Malam 1. Gang basah, rumah kayu, masjid kecil, 24 pembeli.</p><p class="prompt">map Roblox gang kampung sempit, rumah kayu blok, warung, masjid kecil. malam, hujan.</p><p class="route">Studio: gang, 6 rumah, masjid, warung, 4 tiang lampu; petak 220 × 220. File: Workspace/Towns/KampungMelati</p></div></figure>
+
+<figure class="vcard"><img alt="Pasar Lama" src="visuals/23-town-pasar-lama.webp"/>
+<div class="body"><span class="tag st">Studio</span><h3>Pasar Lama</h3><p class="role">Malam 2. Bangunan pasar tua, sungai, jembatan, dan mati lampu.</p><p class="prompt">roblox scene pasar lama, bangunan pasar blok, sungai, jembatan. malam, tanpa tulisan.</p><p class="route">Studio: cangkang bangunan, atap, 12 lapak kosong, sungai + jembatan; petak 240 × 200. File: Workspace/Towns/PasarLama</p></div></figure>
+
+<figure class="vcard"><img alt="Terminal" src="visuals/24-town-terminal.webp"/>
+<div class="body"><span class="tag st">Studio</span><h3>Terminal</h3><p class="role">Malam 3. Jalur bus, tiga angkot, jembatan penyeberangan, 52 pembeli cepat.</p><p class="prompt">map Roblox terminal bus, angkot blok, jalan beton, lampu jalan. malam.</p><p class="route">Studio: lantai beton, 4 jalur, 3 angkot, jembatan; petak 260 × 220. File: Workspace/Towns/Terminal</p></div></figure>
+
+<figure class="vcard"><img alt="Pantai" src="visuals/25-town-pantai.webp"/>
+<div class="body"><span class="tag st">Studio</span><h3>Pantai</h3><p class="role">Malam 4. Dermaga, mercusuar, perahu nelayan, angin dan pasir.</p><p class="prompt">roblox scene pantai, dermaga, mercusuar, tenda pasar. malam, tanpa tulisan.</p><p class="route">Studio: lantai pasir, bidang air, dermaga, mercusuar, perahu; petak 240 × 240. File: Workspace/Towns/Pantai</p></div></figure>
+
+</div></section>
+
+<section><h2>5. Peta dan materi rilis</h2>
+<div class="vgrid">
+
+<figure class="vcard"><img alt="Pasar malam tampak atas" src="visuals/26-pasar-tampak-atas.webp"/>
+<div class="body"><span class="tag flow">Flow saja</span><h3>Pasar malam, tampak atas</h3><p class="role">Rupa satu petak penuh: tenda, bohlam, kepadatan kerumunan, kekacauan di antara lapak.</p><p class="prompt">map Roblox pasar malam kecil, tenda, lampu, kerumunan. tampak atas.</p><p class="route">Referensi untuk pembangunan di Studio; denah terukur ada di blueprint peta. File: visuals/26-pasar-tampak-atas.webp</p></div></figure>
+
+<figure class="vcard"><img alt="Ikon game" src="visuals/27-icon.webp"/>
+<div class="body"><span class="tag flow">Flow saja</span><h3>Ikon (konsep)</h3><p class="role">Truk, terpal, bulan. Hal pertama yang dibaca di thumbnail.</p><p class="prompt">ikon game Roblox, truk pikap dengan tenda pasar, bulan. latar biru tua.</p><p class="route">Materi rilis; buat ulang persegi 512 × 512 sebelum terbit. File: visuals/27-icon.webp</p></div></figure>
+
+<figure class="vcard"><img alt="Thumbnail" src="visuals/28-thumbnail.webp"/>
+<div class="body"><span class="tag flow">Flow saja</span><h3>Thumbnail (konsep)</h3><p class="role">Pasarnya ada di bak truk, kerumunannya sudah menunggu.</p><p class="prompt">thumbnail Roblox, pasar malam di bak truk, kerumunan. malam.</p><p class="route">Materi rilis; tiga varian direncanakan di GDD. File: visuals/28-thumbnail.webp</p></div></figure>
+
+</div></section>
+
+<section><h2>6. Jalur aset</h2>
+<table><thead><tr><th>Aset</th><th>Jalur</th><th>Alasan</th><th>File</th></tr></thead><tbody>
+<tr><td>8 NPC + 14 warga</td><td>Studio Parts, R6 blok</td><td>Siluet Roblox, terbaca 10–30 stud, animasi R6 bawaan, tanpa mesh luar</td><td><code>Workspace/BongkarPasang/NPCs</code></td></tr>
+<tr><td>8 lapak</td><td>Studio Parts</td><td>Kanopi, rak, papan nama, bohlam, barang dagangan; semua part dan SurfaceGui</td><td><code>Workspace/BongkarPasang/Lots</code></td></tr>
+<tr><td>Truk</td><td>Studio Parts</td><td>Bodi, bak, roda, kaca, lampu, spion, terpal, peti; 59 bagian di place</td><td><code>Workspace/.../Truck_Pikap</code></td></tr>
+<tr><td>Genset, Buku Tamu</td><td>Studio Parts</td><td>Bentuk mekanis sederhana; Buku Tamu memakai SurfaceGui untuk halamannya</td><td><code>Workspace/BongkarPasang/Lots</code></td></tr>
+<tr><td>Peti, Papan Nama</td><td>Studio Parts</td><td>Sederhana, dianimasikan lewat ukuran dan keadaan tutup; lebih murah di place</td><td><code>Workspace/Templates/</code></td></tr>
+<tr><td>4 kota (12 petak)</td><td>Studio</td><td>Bangunan, terrain, jalan, air terrain</td><td><code>Workspace/Towns/</code></td></tr>
+<tr><td>Ikon, thumbnail</td><td>Flow</td><td>Hanya pemasaran, tidak masuk game</td><td><code>visuals/</code></td></tr>
+</tbody></table>
+</section>
+</main></body></html>

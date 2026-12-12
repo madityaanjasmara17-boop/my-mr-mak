@@ -1,6 +1,7 @@
 ---
 name: colab-gpu-rotation
 description: Mandatory whenever Google Colab reports a GPU usage limit ("Cannot connect to GPU backend", "You cannot currently connect to a GPU due to usage limits", "Tidak dapat terhubung ke backend GPU", "batas penggunaan") or too many sessions, when a GPU runtime cannot be had, and before choosing which Google account opens Colab, even when the user does not mention it. Switches the work to the next free Google account in the user's rotation by itself, skipping accounts in use right now (another agent's colab-mcp tab, or a notebook with a running runtime, such as the user's own work) so a running session is never disturbed, writes the limited account and the moment in a limit log, and removes it from the log - usable again - once 24 hours have passed in real time (internet clock, not the laptop's uptime or clock) with scripts/colab-accounts.mjs. Also use for "ganti akun colab", "akun colab kena limit", "akun sedang dipakai", "tambah akun colab", "catatan limit gpu", "akun mana yang kena limit".
+card-type: any
 ---
 
 # Switch Colab accounts when the GPU limit is hit

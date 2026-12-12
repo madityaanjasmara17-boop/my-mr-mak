@@ -1,0 +1,7 @@
+Image edit for a 3D modeling reference sheet. Attached: char_front.jpg, char_side.jpg, char_back.jpg. Keep each picture identical (character, outfit, pose, camera, art style, white background) and change only the footwear area: the boots are taken off and the legs continue down to simple plain feet resting flat on the ground, same skin colour as the legs, drawn simply like a mannequin base model.
+
+Image 1: Edit of char_front.jpg as described.
+
+Image 2: Edit of char_side.jpg as described.
+
+Image 3: Edit of char_back.jpg as described.

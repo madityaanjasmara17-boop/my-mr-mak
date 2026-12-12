@@ -1,0 +1,289 @@
+{
+ "videoId": "b5RI-tdtyE0",
+ "from": 0,
+ "to": 14,
+ "step": 0.5,
+ "dedupe": 0.004,
+ "frames": [
+  {
+   "index": 1,
+   "t": 0,
+   "time": "00:00",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=0",
+   "file": "frames-00m00s-00m14s/0001_00m00s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 1,
+   "said": ""
+  },
+  {
+   "index": 2,
+   "t": 0.5,
+   "time": "00:00",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=0",
+   "file": "frames-00m00s-00m14s/0002_00m00s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.008,
+   "said": ""
+  },
+  {
+   "index": 3,
+   "t": 1,
+   "time": "00:01",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=1",
+   "file": "frames-00m00s-00m14s/0003_00m01s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.068,
+   "said": ""
+  },
+  {
+   "index": 4,
+   "t": 1.5,
+   "time": "00:01",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=1",
+   "file": "frames-00m00s-00m14s/0004_00m01s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.163,
+   "said": ""
+  },
+  {
+   "index": 5,
+   "t": 2,
+   "time": "00:02",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=2",
+   "file": "frames-00m00s-00m14s/0005_00m02s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.055,
+   "said": ""
+  },
+  {
+   "index": 6,
+   "t": 2.5,
+   "time": "00:02",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=2",
+   "file": "frames-00m00s-00m14s/0006_00m02s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.138,
+   "said": ""
+  },
+  {
+   "index": 7,
+   "t": 3,
+   "time": "00:03",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=3",
+   "file": "frames-00m00s-00m14s/0007_00m03s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.125,
+   "said": ""
+  },
+  {
+   "index": 8,
+   "t": 3.5,
+   "time": "00:03",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=3",
+   "file": "frames-00m00s-00m14s/0008_00m03s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.174,
+   "said": ""
+  },
+  {
+   "index": 9,
+   "t": 4,
+   "time": "00:04",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=4",
+   "file": "frames-00m00s-00m14s/0009_00m04s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.233,
+   "said": ""
+  },
+  {
+   "index": 10,
+   "t": 4.5,
+   "time": "00:04",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=4",
+   "file": "frames-00m00s-00m14s/0010_00m04s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.171,
+   "said": ""
+  },
+  {
+   "index": 11,
+   "t": 5,
+   "time": "00:05",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=5",
+   "file": "frames-00m00s-00m14s/0011_00m05s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.179,
+   "said": "[music]"
+  },
+  {
+   "index": 12,
+   "t": 5.5,
+   "time": "00:05",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=5",
+   "file": "frames-00m00s-00m14s/0012_00m05s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.185,
+   "said": "[music]"
+  },
+  {
+   "index": 13,
+   "t": 6,
+   "time": "00:06",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=6",
+   "file": "frames-00m00s-00m14s/0013_00m06s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.282,
+   "said": "[music]"
+  },
+  {
+   "index": 14,
+   "t": 6.5,
+   "time": "00:06",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=6",
+   "file": "frames-00m00s-00m14s/0014_00m06s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.243,
+   "said": "[music]"
+  },
+  {
+   "index": 15,
+   "t": 7,
+   "time": "00:07",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=7",
+   "file": "frames-00m00s-00m14s/0015_00m07s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.194,
+   "said": "[music]"
+  },
+  {
+   "index": 16,
+   "t": 7.5,
+   "time": "00:07",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=7",
+   "file": "frames-00m00s-00m14s/0016_00m07s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-01.jpg",
+   "change": 0.091,
+   "said": "[music]"
+  },
+  {
+   "index": 17,
+   "t": 8,
+   "time": "00:08",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=8",
+   "file": "frames-00m00s-00m14s/0017_00m08s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.126,
+   "said": ""
+  },
+  {
+   "index": 18,
+   "t": 8.5,
+   "time": "00:08",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=8",
+   "file": "frames-00m00s-00m14s/0018_00m08s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.14,
+   "said": ""
+  },
+  {
+   "index": 19,
+   "t": 9,
+   "time": "00:09",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=9",
+   "file": "frames-00m00s-00m14s/0019_00m09s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.172,
+   "said": ""
+  },
+  {
+   "index": 20,
+   "t": 9.5,
+   "time": "00:09",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=9",
+   "file": "frames-00m00s-00m14s/0020_00m09s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.137,
+   "said": ""
+  },
+  {
+   "index": 21,
+   "t": 10,
+   "time": "00:10",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=10",
+   "file": "frames-00m00s-00m14s/0021_00m10s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.163,
+   "said": ""
+  },
+  {
+   "index": 22,
+   "t": 10.5,
+   "time": "00:10",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=10",
+   "file": "frames-00m00s-00m14s/0022_00m10s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.22,
+   "said": "[music]"
+  },
+  {
+   "index": 23,
+   "t": 11,
+   "time": "00:11",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=11",
+   "file": "frames-00m00s-00m14s/0023_00m11s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.153,
+   "said": "[music]"
+  },
+  {
+   "index": 24,
+   "t": 11.5,
+   "time": "00:11",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=11",
+   "file": "frames-00m00s-00m14s/0024_00m11s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.103,
+   "said": "[music]"
+  },
+  {
+   "index": 25,
+   "t": 12,
+   "time": "00:12",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=12",
+   "file": "frames-00m00s-00m14s/0025_00m12s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.173,
+   "said": "[music]"
+  },
+  {
+   "index": 26,
+   "t": 12.5,
+   "time": "00:12",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=12",
+   "file": "frames-00m00s-00m14s/0026_00m12s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.111,
+   "said": "[music]"
+  },
+  {
+   "index": 27,
+   "t": 13,
+   "time": "00:13",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=13",
+   "file": "frames-00m00s-00m14s/0027_00m13s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.234,
+   "said": ""
+  },
+  {
+   "index": 28,
+   "t": 13.5,
+   "time": "00:13",
+   "link": "https://youtu.be/b5RI-tdtyE0?t=13",
+   "file": "frames-00m00s-00m14s/0028_00m13s.jpg",
+   "sheet": "sheets-00m00s-00m14s/sheet-02.jpg",
+   "change": 0.116,
+   "said": ""
+  }
+ ]
+}

@@ -1,9 +1,12 @@
 ---
 name: higgsfield-workflow
 description: Use the official Higgsfield CLI or its Blender integration to discover models, generate requested assets and resume recorded jobs.
+card-type: any
 ---
 
 # Higgsfield operations
+
+**Mr. Mak:** optional provider — use only when the user explicitly asks for Higgsfield (`processes/mandatory-workflow.md`).
 
 Install the official CLI and vendor skills from their maintained sources. Use
 the recipient's own account. The CLI and a Blender-native integration have

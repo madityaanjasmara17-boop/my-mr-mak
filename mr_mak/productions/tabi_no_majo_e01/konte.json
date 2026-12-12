@@ -1,0 +1,4093 @@
+{
+  "film": "tabi_no_majo_e01",
+  "title": "風の旅立ちと星詠みの砂時計 (Kaze no Tabidachi to Hoshi Yomi no Sunadokei)",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "logline": "A girl leaves the tower with a lantern that remembers only what her hands did, and earns her first grain of sand by helping someone who never asked.",
+  "theme": "善意は、結果にしか残らない (Good intent survives only in its result)",
+  "style_refs": [
+    "Kino's Journey: a city is one idea, and the traveller leaves it as it is",
+    "Mushishi: patient wide framing, the supernatural as weather",
+    "Frieren: long holds and small gestures carrying the grief"
+  ],
+  "look": {
+    "style": "2D Japanese anime, cel shading, clean line art, hand-painted background, muted palette with one warm accent per scene",
+    "architecture": "Aethelgard Tower: a round library under a crystal dome, marble and dark oak; Zephyria: white limestone terraces, wooden windmills with white canvas sails",
+    "key_light": "Aethelgard: low dawn sun through stained glass from camera left, coloured patches on marble. Zephyria: hard high sun, bleached white stone, short shadows",
+    "fill_light": "Aethelgard: cool blue bounce from the shelves. Zephyria: warm bounce off the limestone",
+    "time_of_day": "dawn inside the tower, then high afternoon in the windmill city",
+    "color_grade": "cool silver-blue interiors, warm bleached exteriors, one gold accent in the hourglass sand",
+    "aspect": "16:9"
+  },
+  "environment_lock": "Approved reference masters in workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/ : char_elias_mc.jpg (Elia — the user's own design, used as-is), char_livia.webp (Livia), char_fio.webp (Fio), char_toto.webp (Toto), char_olga.webp (Olga), char_albert.webp (Albert), char_mina.webp (Mina), char_selena.webp (Selena), char_noa.webp (Noa), char_karl.webp (Karl), char_crowd.webp (townsfolk), flow04_prop_hourglass.webp (the hourglass, with gold and black grains). Each segment's environment master is named in its own [Input Assets] line. Look: 2D Japanese anime, cel shading, clean line art, hand-painted backgrounds, muted palette with one warm accent.",
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg",
+      "voice": "clear, calm young female voice, speaking Japanese, thoughtful and slightly formal, warm underneath"
+    },
+    {
+      "id": "livia",
+      "label": "リヴィア (Livia)",
+      "role": "second",
+      "height": 1.68,
+      "description": "Archmage of Aethelgard, a woman in a white-and-gold robe, long ash-blonde hair, a gold-tipped staff in one hand.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_livia.webp",
+      "voice": "mature, low, unhurried female voice, speaking Japanese, dry and maternal at once"
+    },
+    {
+      "id": "fio",
+      "label": "フィオ (Fio)",
+      "role": "supporting",
+      "height": 1.52,
+      "description": "Windmill mechanic of Zephyria, a girl with brown hair in two short tails, a leather work apron.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_fio.webp",
+      "voice": "bright, fast, stubborn teenage female voice, speaking Japanese, blunt"
+    }
+  ],
+  "rooms": {
+    "library": {
+      "name": "aethelgard_round_library",
+      "label": "round library under a crystal dome at the top of Aethelgard Tower",
+      "shape": "cylinder",
+      "size": [
+        12,
+        12,
+        7
+      ],
+      "props": [
+        {
+          "name": "round_marble_table",
+          "shape": "cylinder",
+          "size": [
+            2.2,
+            2.2,
+            0.9
+          ],
+          "location": [
+            0,
+            0,
+            0.45
+          ],
+          "important": true
+        },
+        {
+          "name": "arched_window",
+          "shape": "box",
+          "size": [
+            3,
+            0.3,
+            4.5
+          ],
+          "location": [
+            0,
+            5.6,
+            2.4
+          ]
+        },
+        {
+          "name": "book_shelves",
+          "shape": "box",
+          "size": [
+            10,
+            0.6,
+            3.2
+          ],
+          "location": [
+            0,
+            -5,
+            1.6
+          ]
+        },
+        {
+          "name": "tall_door",
+          "shape": "box",
+          "size": [
+            1.8,
+            0.3,
+            3
+          ],
+          "location": [
+            5.4,
+            0,
+            1.5
+          ],
+          "important": true
+        }
+      ]
+    },
+    "gate": {
+      "name": "aethelgard_tower_gate",
+      "label": "the tower's base yard and iron gate at morning",
+      "shape": "box",
+      "size": [
+        14,
+        10,
+        8
+      ],
+      "props": [
+        {
+          "name": "iron_gate",
+          "shape": "box",
+          "size": [
+            5,
+            0.4,
+            4
+          ],
+          "location": [
+            0,
+            4.6,
+            2
+          ],
+          "important": true
+        },
+        {
+          "name": "tower_wall",
+          "shape": "box",
+          "size": [
+            14,
+            0.8,
+            8
+          ],
+          "location": [
+            0,
+            -4.6,
+            4
+          ]
+        }
+      ]
+    },
+    "road": {
+      "name": "windswept_highway",
+      "label": "a grass highway on the ridge, the plains opening north",
+      "shape": "box",
+      "size": [
+        30,
+        30,
+        12
+      ],
+      "props": [
+        {
+          "name": "milepost",
+          "shape": "box",
+          "size": [
+            0.4,
+            0.4,
+            1.2
+          ],
+          "location": [
+            2,
+            1,
+            0.6
+          ],
+          "important": true
+        }
+      ]
+    },
+    "valley": {
+      "name": "zephyria_windmill_valley",
+      "label": "white limestone terraces of Zephyria under dozens of canvas windmills",
+      "shape": "box",
+      "size": [
+        34,
+        34,
+        14
+      ],
+      "props": [
+        {
+          "name": "stone_path",
+          "shape": "box",
+          "size": [
+            3,
+            34,
+            0.2
+          ],
+          "location": [
+            0,
+            0,
+            0.1
+          ]
+        },
+        {
+          "name": "windmill_tower_7",
+          "shape": "cylinder",
+          "size": [
+            2.4,
+            2.4,
+            12
+          ],
+          "location": [
+            6,
+            4,
+            6
+          ],
+          "important": true
+        }
+      ]
+    },
+    "milltop": {
+      "name": "windmill_no7_platform",
+      "label": "the wooden top platform of Windmill No. 7 beside the jammed drive axle",
+      "shape": "box",
+      "size": [
+        8,
+        8,
+        5
+      ],
+      "props": [
+        {
+          "name": "gear_axle",
+          "shape": "cylinder",
+          "size": [
+            0.8,
+            0.8,
+            3.4
+          ],
+          "location": [
+            0,
+            1.2,
+            1.7
+          ],
+          "important": true
+        },
+        {
+          "name": "sail_frame",
+          "shape": "box",
+          "size": [
+            6,
+            0.3,
+            0.3
+          ],
+          "location": [
+            0,
+            -2.5,
+            2.6
+          ]
+        },
+        {
+          "name": "platform_rail",
+          "shape": "box",
+          "size": [
+            8,
+            0.2,
+            0.9
+          ],
+          "location": [
+            0,
+            3.6,
+            0.45
+          ]
+        }
+      ]
+    },
+    "cell": {
+      "name": "aethelgard_dormitory_cell",
+      "label": "Elia's small dormitory room at the top of the tower, one arched window",
+      "shape": "box",
+      "size": [
+        5,
+        5,
+        3.2
+      ],
+      "props": [
+        {
+          "name": "bed",
+          "shape": "box",
+          "size": [
+            1.2,
+            2.2,
+            0.5
+          ],
+          "location": [
+            -1.6,
+            -1,
+            0.25
+          ]
+        },
+        {
+          "name": "desk",
+          "shape": "box",
+          "size": [
+            1.6,
+            0.7,
+            0.8
+          ],
+          "location": [
+            1.4,
+            0.6,
+            0.4
+          ],
+          "important": true
+        },
+        {
+          "name": "open_window",
+          "shape": "box",
+          "size": [
+            1.4,
+            0.3,
+            2.2
+          ],
+          "location": [
+            0,
+            2.4,
+            1.6
+          ]
+        },
+        {
+          "name": "travel_pack",
+          "shape": "box",
+          "size": [
+            0.7,
+            0.5,
+            0.6
+          ],
+          "location": [
+            1.2,
+            0.2,
+            1.2
+          ],
+          "important": true
+        }
+      ]
+    },
+    "camp": {
+      "name": "roadside_camp_north",
+      "label": "a flat stone shelf beside the road at night, a small fire, the plains below",
+      "shape": "box",
+      "size": [
+        12,
+        12,
+        8
+      ],
+      "props": [
+        {
+          "name": "campfire",
+          "shape": "cylinder",
+          "size": [
+            0.8,
+            0.8,
+            0.5
+          ],
+          "location": [
+            0,
+            0,
+            0.3
+          ],
+          "important": true
+        },
+        {
+          "name": "pack_on_ground",
+          "shape": "box",
+          "size": [
+            0.7,
+            0.5,
+            0.6
+          ],
+          "location": [
+            1.4,
+            0.4,
+            0.3
+          ]
+        },
+        {
+          "name": "flat_stone",
+          "shape": "box",
+          "size": [
+            8,
+            6,
+            0.3
+          ],
+          "location": [
+            0,
+            0,
+            0.15
+          ]
+        }
+      ]
+    },
+    "channel": {
+      "name": "zephyria_water_channel",
+      "label": "a dry stone water channel between two mill terraces, a public well, waiting buckets",
+      "shape": "box",
+      "size": [
+        22,
+        16,
+        8
+      ],
+      "props": [
+        {
+          "name": "dry_channel",
+          "shape": "box",
+          "size": [
+            22,
+            1.6,
+            0.8
+          ],
+          "location": [
+            0,
+            0,
+            -0.4
+          ],
+          "important": true
+        },
+        {
+          "name": "public_well",
+          "shape": "cylinder",
+          "size": [
+            1.2,
+            1.2,
+            1
+          ],
+          "location": [
+            4,
+            4,
+            0.5
+          ]
+        },
+        {
+          "name": "bucket_row",
+          "shape": "box",
+          "size": [
+            0.4,
+            2.6,
+            0.4
+          ],
+          "location": [
+            5.6,
+            4.2,
+            0.2
+          ]
+        }
+      ]
+    },
+    "barn": {
+      "name": "zephyria_miller_barn",
+      "label": "a warm hay barn under Windmill No. 7, one hanging lantern, a plank bed",
+      "shape": "box",
+      "size": [
+        10,
+        10,
+        4
+      ],
+      "props": [
+        {
+          "name": "hay_bale",
+          "shape": "box",
+          "size": [
+            2.4,
+            1.4,
+            1
+          ],
+          "location": [
+            1.6,
+            1.4,
+            0
+          ]
+        },
+        {
+          "name": "plank_bed",
+          "shape": "box",
+          "size": [
+            1.2,
+            2,
+            0.4
+          ],
+          "location": [
+            -2,
+            0,
+            0.2
+          ]
+        },
+        {
+          "name": "hanging_lantern",
+          "shape": "box",
+          "size": [
+            0.3,
+            0.3,
+            0.5
+          ],
+          "location": [
+            0,
+            0,
+            2.6
+          ],
+          "important": true
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "この砂時計は、何に見える (What does this hourglass look like?)",
+      "room": "library",
+      "purpose": "Give Elia the hourglass and its rule; end her life as a student without sentimentality",
+      "emotion": "reverence -> cold understanding",
+      "axis": [
+        "livia",
+        "hero"
+      ],
+      "side": "left",
+      "staging": {
+        "livia": {
+          "location": [
+            -1.6,
+            3.2
+          ],
+          "facing": 180
+        },
+        "hero": {
+          "location": [
+            1.2,
+            -1.4
+          ],
+          "facing": 270
+        }
+      },
+      "cuts": [
+        {
+          "id": "C001",
+          "seconds": 8,
+          "beat": "jo",
+          "size": "ELS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "place and hour: the dome at dawn, dust in the coloured light",
+          "action": "Dawn light through the stained-glass dome; dust turning slowly in the beams; the round library asleep",
+          "sfx": "very quiet room tone, a bell rope creaking far below"
+        },
+        {
+          "id": "C002",
+          "seconds": 7,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "high",
+          "subject": "room",
+          "move": "crane_down",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "show the whole room and the two people in it",
+          "action": "From the dome down to the marble table: two women standing, one at the window, one at the table",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C003",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "view": "back",
+          "subject": "livia",
+          "move": "fix",
+          "purpose": "Livia's back to the room: she never turns to teach",
+          "action": "Livia at the arched window, hands folded behind her white-and-gold robe; the morning makes her a silhouette",
+          "sfx": "cloth, a distant bell"
+        },
+        {
+          "id": "C004",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "Elia in her new robe, not yet a traveller",
+          "action": "Elia at the marble table, hood pushed back on her shoulders, beside the silver graduation scroll; she is trying not to look pleased",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C005",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "ECU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the object the episode is about",
+          "action": "The eight-sided glass hourglass on brass feet, alone inside the protective circle, half full of silver sand",
+          "sfx": "a faint glass hum"
+        },
+        {
+          "id": "C006",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "dialogue": [
+            {
+              "who": "livia",
+              "ja": "この砂時計は、何に見える?",
+              "en": "What does this hourglass look like to you?",
+              "delivery": "calm, testing"
+            }
+          ],
+          "purpose": "the question that opens the episode",
+          "action": "Livia speaks without turning from the window",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C007",
+          "seconds": 4,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "reaction: she is being examined",
+          "action": "Elia's eyes come up from the glass",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C008",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "古い魔道具、です",
+              "en": "An old magical tool, Master.",
+              "delivery": "careful, polite"
+            }
+          ],
+          "purpose": "the safe answer",
+          "action": "Elia answers the way a student answers",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C009",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "でも、星の鼓動みたいに、温かい",
+              "en": "But it is warm, like the heartbeat of a star.",
+              "delivery": "quieter, honest"
+            }
+          ],
+          "purpose": "the true answer, which is why she was chosen",
+          "action": "She touches the air above the lantern without touching it",
+          "sfx": "a low glass tone"
+        },
+        {
+          "id": "C010",
+          "seconds": 8,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the master's silence weighs the answer",
+          "action": "Livia's reflection in the window glass; she does not move",
+          "sfx": "wind outside"
+        },
+        {
+          "id": "C011",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "dialogue": [
+            {
+              "who": "livia",
+              "ja": "お前の手がしたことだけを、覚える",
+              "en": "It remembers only what your hand did.",
+              "delivery": "flat, final"
+            }
+          ],
+          "purpose": "the rule, first half",
+          "action": "Livia turns her head a few degrees",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C012",
+          "seconds": 4,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the cost lands before the second half",
+          "action": "Elia's fingers tighten on the edge of the table",
+          "sfx": "a small wooden creak"
+        },
+        {
+          "id": "C013",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "dialogue": [
+            {
+              "who": "livia",
+              "ja": "何を思ったかは、覚えない",
+              "en": "It does not remember what you meant.",
+              "delivery": "flat, final"
+            }
+          ],
+          "purpose": "the rule, second half: intent is not recorded",
+          "action": "Livia folds one hand over the other behind her back",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C014",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "……私が、間違えたら?",
+              "en": "...And if I make a mistake?",
+              "delivery": "quiet, dry throat"
+            }
+          ],
+          "purpose": "the question the whole series asks",
+          "action": "Elia asks it to the back of Livia's head",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C015",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "dialogue": [
+            {
+              "who": "livia",
+              "ja": "砂は黒くなる。金には戻らない",
+              "en": "The sand turns black. It never turns gold again.",
+              "delivery": "no comfort in it"
+            }
+          ],
+          "purpose": "the sentence that the arc will test",
+          "action": "Livia's hand closes on nothing",
+          "sfx": "one distant bell strike"
+        },
+        {
+          "id": "C016",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "she understands, and does not yet believe it",
+          "action": "The star glint in Elia's eyes goes still",
+          "sfx": "room tone, no music"
+        },
+        {
+          "id": "C017",
+          "seconds": 8,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "low",
+          "subject": "room",
+          "move": "tilt_up",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "the tower itself answers, not the master",
+          "action": "The bell rope in the stairwell; above it, the dome brightening",
+          "sfx": "the tower bell, low and long"
+        },
+        {
+          "id": "C018",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "physical detail of the moment",
+          "action": "A little dust jumps off the edge of a shelf with the bell",
+          "sfx": "bell tail"
+        },
+        {
+          "id": "C019",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "先生は、間違えたことが?",
+              "en": "Have you ever made a mistake, Master?",
+              "delivery": "careful, and a little cruel"
+            }
+          ],
+          "purpose": "she turns the rule back on the teacher",
+          "action": "Elia holds her ground",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C020",
+          "seconds": 11,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "the master has to decide whether to answer",
+          "action": "Livia at the window, absolutely still",
+          "sfx": "wind, a bird far off"
+        },
+        {
+          "id": "C021",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "dialogue": [
+            {
+              "who": "livia",
+              "ja": "三つ、黒い粒が残っている",
+              "en": "Three black grains remain.",
+              "delivery": "very quiet"
+            }
+          ],
+          "purpose": "the master is not innocent; the rule is lived",
+          "action": "Livia's eyes lower for the first time",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C022",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "reaction: she did not expect that",
+          "action": "Elia's mouth opens and closes",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C023",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "dialogue": [
+            {
+              "who": "livia",
+              "ja": "街の名前を、今も言える",
+              "en": "I can still name the cities.",
+              "delivery": "even, terrible"
+            }
+          ],
+          "purpose": "the black grains are not abstract",
+          "action": "Livia's reflection looks back at Elia from the window",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C024",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "じゃあ、私は聞きます",
+              "en": "Then I will ask.",
+              "delivery": "firm, young"
+            }
+          ],
+          "purpose": "her answer: ask first",
+          "action": "Elia steps forward into the light patch",
+          "sfx": "footstep on marble"
+        },
+        {
+          "id": "C025",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "dialogue": [
+            {
+              "who": "livia",
+              "ja": "聞いても、答えは変わる",
+              "en": "Even when you ask, the answer changes.",
+              "delivery": "dry, not unkind"
+            }
+          ],
+          "purpose": "the master undercuts the plan without dismissing it",
+          "action": "Livia turns from the window",
+          "sfx": "robe"
+        },
+        {
+          "id": "C026",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "それでも、聞きます",
+              "en": "I will ask anyway.",
+              "delivery": "quiet, stubborn"
+            }
+          ],
+          "purpose": "the promise of the series, made before she knows the price",
+          "action": "Elia meets her eyes",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C027",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "eye",
+          "view": "two",
+          "subject": [
+            "hero",
+            "livia"
+          ],
+          "move": "fix",
+          "purpose": "the two of them, the lantern between: one composition for the whole rule",
+          "action": "Livia at the window, Elia at the table, the hourglass in the middle of the frame",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C028",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "move": "fix",
+          "purpose": "the teacher lets her go",
+          "action": "Livia looks at her for a long moment",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C029",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "dialogue": [
+            {
+              "who": "livia",
+              "ja": "行け、エリア。千の街へ",
+              "en": "Go, Elia. To a thousand cities.",
+              "delivery": "warm for one second, then gone"
+            }
+          ],
+          "purpose": "the order that ends her childhood",
+          "action": "Livia's chin lifts toward the door",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C030",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the bow: a student's last gesture",
+          "action": "Elia bows, hood pushed back, hourglass hanging from her hand",
+          "sfx": "cloth, a held breath"
+        },
+        {
+          "id": "C031",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "she waits to be embraced; she is not",
+          "action": "Elia stays bowed a beat too long",
+          "sfx": "the room, very quiet"
+        },
+        {
+          "id": "C032",
+          "seconds": 8,
+          "beat": "kyu",
+          "size": "LS",
+          "angle": "low",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "light_rays"
+          ],
+          "purpose": "the dome goes white: the day starts without her",
+          "action": "The stained glass flares as the sun clears the ridge; the room fills with colour",
+          "sfx": "the bell strikes six, bright"
+        },
+        {
+          "id": "C033",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "livia",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "the master is left behind, and knows it",
+          "action": "Livia's gold eyes, tired; she looks at the empty window",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C034",
+          "seconds": 5,
+          "beat": "kyu",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "行ってきます、先生",
+              "en": "I am going, Master.",
+              "delivery": "bright, too bright"
+            }
+          ],
+          "purpose": "the last thing said inside the tower",
+          "action": "Elia smiles; her eyes are wet",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C035",
+          "seconds": 7,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [],
+          "purpose": "the world is bigger than the room",
+          "action": "The tower from outside, one window lit, green plains to the horizon",
+          "sfx": "wind, larks"
+        },
+        {
+          "id": "C036",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "track_r",
+          "purpose": "the corridor as the last length of her old life",
+          "action": "Elia walks the long corridor past the shelves, small in it",
+          "sfx": "footsteps, robe"
+        },
+        {
+          "id": "C037",
+          "seconds": 4,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "feet"
+          ],
+          "purpose": "the new boots on the old floor",
+          "action": "Her boots on marble, the embroidered hem swinging",
+          "sfx": "footsteps"
+        },
+        {
+          "id": "C038",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the last door",
+          "action": "Elia stops at the tall door, hand raised",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C039",
+          "seconds": 5,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "detail of leaving",
+          "action": "Her hand closes on the iron ring; the ring is cold",
+          "sfx": "iron"
+        },
+        {
+          "id": "C040",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "low",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "low angle on the hourglass: it is already heavier than it looks",
+          "action": "The hourglass at her belt, silver sand chiming as she moves",
+          "sfx": "glass chime"
+        },
+        {
+          "id": "C041",
+          "seconds": 8,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "scale: she is one girl in a tower sized for centuries",
+          "action": "The corridor in perspective; Elia tiny at the far end",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C042",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the door decides for her",
+          "action": "The door swings shut behind her, slow, without a hand",
+          "sfx": "heavy door, a click"
+        },
+        {
+          "id": "C043",
+          "seconds": 13,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the room after: nothing changed and everything did",
+          "action": "The empty library; dust settles; the chair is still pushed back",
+          "sfx": "room tone, one creak"
+        },
+        {
+          "id": "C044",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the graduation scroll left behind: she is not coming back for it",
+          "action": "The silver scroll alone on the marble, its ribbon lifting in the draught",
+          "sfx": "paper"
+        }
+      ]
+    },
+    {
+      "id": "S01B",
+      "title": "持っていくもの (What I take)",
+      "room": "cell",
+      "purpose": "One private minute before she is a traveller: she chooses what to carry and what to leave. She is alone in the room, so there is no listener to cut to: by design the reaction is her own hands and the objects, not a face.",
+      "emotion": "practical -> quietly bereft",
+      "axis": [
+        "hero",
+        "livia"
+      ],
+      "side": "left",
+      "staging": {
+        "hero": {
+          "location": [
+            0,
+            0
+          ],
+          "facing": 0
+        }
+      },
+      "cuts": [
+        {
+          "id": "C045",
+          "seconds": 7,
+          "beat": "jo",
+          "size": "ELS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "her room, which is already not hers",
+          "action": "A small cell at dawn: made bed, one window, a pack open on the desk",
+          "sfx": "morning birds, a distant bell"
+        },
+        {
+          "id": "C046",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "view": "back",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she is already dressed for outside",
+          "action": "Elia stands at the desk in her travelling coat, hood down at her back",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C047",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the things a student owns",
+          "action": "On the desk: seven years of notebooks, a dried flower, a brass compass",
+          "sfx": "paper"
+        },
+        {
+          "id": "C048",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she chooses like a soldier, not a girl",
+          "action": "Elia picks up the compass, weighs it, puts it back",
+          "sfx": "brass click"
+        },
+        {
+          "id": "C049",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the only sentimental object",
+          "action": "The dried flower from the tower garden, pressed flat, stem broken",
+          "sfx": "paper, dry petal"
+        },
+        {
+          "id": "C050",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "she takes it, then does not",
+          "action": "Her fingers close on it; she sets it down again, carefully",
+          "sfx": "a small dry sound"
+        },
+        {
+          "id": "C051",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "持っていくのは、これだけ",
+              "en": "This is all I'm taking.",
+              "delivery": "even, decided"
+            }
+          ],
+          "purpose": "she says the rule out loud to make it true",
+          "action": "She closes the pack on the compass and the notebooks only",
+          "sfx": "buckle, canvas"
+        },
+        {
+          "id": "C052",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the room after the choice: emptier than it should be",
+          "action": "The bed, still made; the flower on the desk; the empty chair where the pack was",
+          "sfx": "room tone"
+        },
+        {
+          "id": "C053",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the hood is the last ceremony",
+          "action": "Elia draws the hood up over her hair and settles it with both hands",
+          "sfx": "silk, a pin"
+        },
+        {
+          "id": "C054",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the hourglass is not packed; it is worn",
+          "action": "She hangs the hourglass at her belt and lets it settle",
+          "sfx": "glass chime"
+        },
+        {
+          "id": "C055",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the door, again",
+          "action": "She shoulders the pack and looks at the room once",
+          "sfx": "canvas, floorboard"
+        },
+        {
+          "id": "C056",
+          "seconds": 9,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the empty room holds the frame a beat too long",
+          "action": "The door closes; the dried flower on the desk; the window light moving",
+          "sfx": "door latch, birds"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "塔の下、門の外 (Below the tower, outside the gate)",
+      "room": "gate",
+      "purpose": "Get her out of the building and onto the road; show that the world does not notice her leaving. Solo stretch: the only listener is the tower she is talking to, so the reaction cuts are of what she looks at, not of a face.",
+      "emotion": "ceremony -> exposure",
+      "axis": [
+        "hero",
+        "livia"
+      ],
+      "side": "right",
+      "staging": {
+        "hero": {
+          "location": [
+            0,
+            -1.4
+          ],
+          "facing": 0
+        }
+      },
+      "cuts": [
+        {
+          "id": "C057",
+          "seconds": 7,
+          "beat": "jo",
+          "size": "ELS",
+          "angle": "low",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "the tower base: the outside of her whole life",
+          "action": "The tower's base in morning sun, the iron gate, swallows crossing",
+          "sfx": "wind, swallows"
+        },
+        {
+          "id": "C058",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the world is busy and does not look at her",
+          "action": "Scholars and servants crossing the yard with boxes and ledgers",
+          "sfx": "voices far off, cart wheels"
+        },
+        {
+          "id": "C059",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MLS",
+          "angle": "eye",
+          "view": "profile",
+          "subject": "hero",
+          "move": "track_r",
+          "purpose": "she is a body among bodies now",
+          "action": "Elia walks through the yard, hood up, hourglass at her belt",
+          "sfx": "footsteps, yard tone"
+        },
+        {
+          "id": "C060",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "low",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the last look back",
+          "action": "Elia stops and looks up at the tower",
+          "sfx": "wind"
+        },
+        {
+          "id": "C061",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "low",
+          "subject": "room",
+          "move": "tilt_up",
+          "purpose": "the tower as a thing she cannot re-enter",
+          "action": "Up the tower face to the dome, no window open",
+          "sfx": "wind rising"
+        },
+        {
+          "id": "C062",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the wind takes her hair; her season starts",
+          "action": "Wind lifts her hair across her face; she does not fix it",
+          "sfx": "strong wind"
+        },
+        {
+          "id": "C063",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "エリア・ヴェスペラ。行きます",
+              "en": "Elia Vespera. I am going.",
+              "delivery": "clear, as if signing a document"
+            }
+          ],
+          "purpose": "she names herself out loud for the first time",
+          "action": "Elia says it to the tower, not to anyone",
+          "sfx": "wind"
+        },
+        {
+          "id": "C064",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the gate is heavy: leaving is physical work",
+          "action": "Her two hands on the iron bar; the gate moves an inch",
+          "sfx": "iron groan"
+        },
+        {
+          "id": "C065",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the gate opens on the whole plains",
+          "action": "The gate swings; beyond it, green and sky with nothing in it",
+          "sfx": "iron, wind pouring through"
+        },
+        {
+          "id": "C066",
+          "seconds": 8,
+          "beat": "jo",
+          "size": "ELS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "the road is the only object in the frame",
+          "action": "A grass road running north to the horizon, wind moving the grass in long waves",
+          "sfx": "wind over grass"
+        },
+        {
+          "id": "C067",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "eye",
+          "view": "back",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "crossing the threshold",
+          "action": "Elia steps out onto the grass, robe lifting",
+          "sfx": "grass, wind"
+        },
+        {
+          "id": "C068",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "feet"
+          ],
+          "purpose": "the first step that is not on marble",
+          "action": "Her boots on grass; a beetle gets out of the way",
+          "sfx": "grass"
+        },
+        {
+          "id": "C069",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MLS",
+          "angle": "eye",
+          "view": "profile",
+          "subject": "hero",
+          "move": "track_l",
+          "purpose": "travel as a physical rhythm",
+          "action": "She walks along the ridge, staff over her shoulder",
+          "sfx": "footsteps, wind"
+        },
+        {
+          "id": "C070",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "back",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the tower shrinks behind her",
+          "action": "Seen from behind, walking away; the tower small at the frame edge",
+          "sfx": "wind"
+        },
+        {
+          "id": "C071",
+          "seconds": 11,
+          "beat": "ha",
+          "size": "ELS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "loneliness as scale",
+          "action": "The plain, the road, one small figure, the tower behind",
+          "sfx": "wind, one lark"
+        },
+        {
+          "id": "C072",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "pan_r",
+          "purpose": "the world keeps moving without her",
+          "action": "Cloud shadow crossing the hills faster than she walks",
+          "sfx": "wind"
+        },
+        {
+          "id": "C073",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "ELS",
+          "angle": "low",
+          "subject": "room",
+          "move": "fix",
+          "devices": [],
+          "purpose": "weather as time passing",
+          "action": "High clouds streaming over the ridge at noon",
+          "sfx": "wind"
+        },
+        {
+          "id": "C074",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she checks the record: the habit starts now",
+          "action": "Elia lifts the hourglass against the sun",
+          "sfx": "glass chime"
+        },
+        {
+          "id": "C075",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "ECU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "all silver: nothing has happened yet",
+          "action": "Silver sand, no gold, no black; a hairline nothing at the top",
+          "sfx": "faint glass tone"
+        },
+        {
+          "id": "C076",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "eye",
+          "view": "profile",
+          "subject": "hero",
+          "move": "pan_r",
+          "purpose": "the road opens into a new climate",
+          "action": "She comes over the ridge and the wind changes; her robe snaps",
+          "sfx": "wind change"
+        },
+        {
+          "id": "C077",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "ECU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the destination is written, not narrated",
+          "action": "A milestone: ZEPHYRIA 12, carved, capped with dust",
+          "sfx": "wind"
+        },
+        {
+          "id": "C078",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "風車の街、ゼフィリア",
+              "en": "Zephyria, the city of windmills.",
+              "delivery": "reading it aloud, pleased"
+            }
+          ],
+          "purpose": "the first city gets named by her",
+          "action": "She reads the stone with one finger",
+          "sfx": "wind"
+        },
+        {
+          "id": "C079",
+          "seconds": 8,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "high",
+          "subject": "room",
+          "move": "tilt_down",
+          "purpose": "the reveal of the city from the ridge",
+          "action": "Down the slope: white terraces, dozens of turning sails",
+          "sfx": "wind, distant mill creak"
+        },
+        {
+          "id": "C080",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "the one unguarded expression of the episode",
+          "action": "Elia's eyes widen; she almost smiles",
+          "sfx": "wind"
+        },
+        {
+          "id": "C081",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "ELS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [],
+          "purpose": "how big the place is before she enters it",
+          "action": "The whole valley of mills, white limestone, sails turning in waves",
+          "sfx": "wind, many creaks"
+        },
+        {
+          "id": "C082",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MLS",
+          "angle": "eye",
+          "view": "profile",
+          "subject": "hero",
+          "move": "follow",
+          "purpose": "entering the city on foot, not flying",
+          "action": "She walks down into the mill streets; flour dust in the sun",
+          "sfx": "footsteps, market noise rising"
+        },
+        {
+          "id": "C083",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the wind is a character here",
+          "action": "A gust hits; she plants the staff and leans into it",
+          "sfx": "hard gust"
+        },
+        {
+          "id": "C084",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "costume detail in motion",
+          "action": "The embroidered hem snapping; dust on her boots",
+          "sfx": "cloth in wind"
+        },
+        {
+          "id": "C085",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "pan_r",
+          "purpose": "one thing is wrong in a working city",
+          "action": "Mills turning left to right; one, high on the seventh terrace, stands still",
+          "sfx": "wind, a rhythmic creak that stops"
+        },
+        {
+          "id": "C086",
+          "seconds": 8,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "the problem stated as an image",
+          "action": "The city below; every sail moving except one, still as a dead thing",
+          "sfx": "wind, and the silence of one mill"
+        },
+        {
+          "id": "C087",
+          "seconds": 7,
+          "beat": "kyu",
+          "size": "LS",
+          "angle": "low",
+          "subject": "room",
+          "move": "fix",
+          "devices": [],
+          "purpose": "closer: the still sails, and the silence around them",
+          "action": "Low angle up the dead sails; the canvas hangs slack instead of snapping",
+          "sfx": "wind, slack canvas"
+        }
+      ]
+    },
+    {
+      "id": "S02C",
+      "title": "最初の夜 (The first night)",
+      "room": "camp",
+      "purpose": "Freedom turns into fear in the dark; the thousand cities become a number she has to sleep with. Solo night: no second person exists, so the listener is the fire and the dark, and the silent cuts carry the reaction.",
+      "emotion": "excitement -> smallness",
+      "axis": [
+        "hero",
+        "livia"
+      ],
+      "side": "left",
+      "staging": {
+        "hero": {
+          "location": [
+            0.4,
+            0.6
+          ],
+          "facing": 200
+        }
+      },
+      "cuts": [
+        {
+          "id": "C088",
+          "seconds": 8,
+          "beat": "jo",
+          "size": "ELS",
+          "angle": "low",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "night on the road, one small fire in a large world",
+          "action": "A stone shelf above the dark plains, a small fire, stars thick overhead",
+          "sfx": "crickets, fire crackle, far wind"
+        },
+        {
+          "id": "C089",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "view": "profile",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she eats her first meal as a traveller",
+          "action": "Elia sits cross-legged by the fire with bread and hard cheese on a cloth",
+          "sfx": "fire"
+        },
+        {
+          "id": "C090",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the practical reality of leaving: one knife, one cloth",
+          "action": "Bread torn by hand; the knife resting on the cloth",
+          "sfx": "crust, fire"
+        },
+        {
+          "id": "C091",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "her first unguarded face of the night",
+          "action": "She chews, looking at nothing, and lets herself smile",
+          "sfx": "fire, crickets"
+        },
+        {
+          "id": "C092",
+          "seconds": 7,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "low",
+          "subject": "room",
+          "move": "tilt_up",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "the sky as the only company",
+          "action": "Up from the fire to the whole star field; a satellite moves across it",
+          "sfx": "crickets, wind"
+        },
+        {
+          "id": "C093",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she looks for her constellation",
+          "action": "Elia's eyes moving across the sky, mouthing a name",
+          "sfx": "fire"
+        },
+        {
+          "id": "C094",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "千の街。……多いな",
+              "en": "A thousand cities. ...That's a lot.",
+              "delivery": "half a laugh, then not"
+            }
+          ],
+          "purpose": "the number becomes real for the first time",
+          "action": "She says it to the fire, then rubs her face",
+          "sfx": "fire"
+        },
+        {
+          "id": "C095",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "ECU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the record she has to fill",
+          "action": "The hourglass in the firelight: silver sand, and nothing else",
+          "sfx": "faint glass hum"
+        },
+        {
+          "id": "C096",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "she hears something that is not an animal",
+          "action": "Elia lifts her head; her hand stops over the bread",
+          "sfx": "a branch breaking, far off"
+        },
+        {
+          "id": "C097",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "pan_r",
+          "purpose": "the dark is full of ordinary things she now has to check",
+          "action": "The fire's light edge: grass moving, then nothing",
+          "sfx": "wind, crickets hold their breath"
+        },
+        {
+          "id": "C098",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she chooses to be calm",
+          "action": "Elia exhales, sets the bread down, and puts the staff across her knees",
+          "sfx": "fire, wood"
+        },
+        {
+          "id": "C099",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the first night sets the tone of the whole series: she is alone and choosing it",
+          "action": "She sits with the staff and the small fire, awake, until the frame fades",
+          "sfx": "fire, a night bird"
+        },
+        {
+          "id": "C100",
+          "seconds": 8,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "dawn; the plain is enormous and she is in it",
+          "action": "The same shelf at dawn, the fire in white ash, Elia asleep sitting up",
+          "sfx": "dawn birds, wind"
+        },
+        {
+          "id": "C101",
+          "seconds": 7,
+          "beat": "kyu",
+          "size": "MS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [],
+          "purpose": "the sleeper seen from above: she has no roof",
+          "action": "Elia asleep sitting up, the white ash of the fire beside her boot",
+          "sfx": "dawn birds, wind"
+        },
+        {
+          "id": "C102",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "MS",
+          "angle": "eye",
+          "view": "profile",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she wakes and gets up: the only skill she needs",
+          "action": "She stretches, packs the cloth, kicks out the ash",
+          "sfx": "canvas, boots, ash"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "七番の風車 (Windmill No. 7)",
+      "room": "valley",
+      "purpose": "Climb to the problem and find a person in it: Fio, working alone",
+      "emotion": "curiosity -> concern",
+      "axis": [
+        "hero",
+        "fio"
+      ],
+      "side": "left",
+      "staging": {
+        "hero": {
+          "location": [
+            0,
+            0
+          ],
+          "facing": 0
+        },
+        "fio": {
+          "location": [
+            0,
+            4
+          ],
+          "facing": 180
+        }
+      },
+      "cuts": [
+        {
+          "id": "C103",
+          "seconds": 7,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "low",
+          "subject": "room",
+          "move": "tilt_up",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "the dead mill from below: it is a tall thing to climb",
+          "action": "The still sails of No. 7 against white sky; a rope ladder moving in the wind",
+          "sfx": "wind, canvas slack"
+        },
+        {
+          "id": "C104",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the local custom: everyone works, nobody stops",
+          "action": "Millers carrying sacks past her, not looking up at No. 7",
+          "sfx": "sacks, boots, mill wheels"
+        },
+        {
+          "id": "C105",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she notices what the locals have stopped noticing",
+          "action": "Elia watches the crowd's eyes slide off the dead mill",
+          "sfx": "market tone"
+        },
+        {
+          "id": "C106",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the mechanism: sluice channels and mill wheels",
+          "action": "Water channels running between terraces; the channel under No. 7 dry",
+          "sfx": "water, wheels"
+        },
+        {
+          "id": "C107",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she decides to climb",
+          "action": "Elia pulls her hood straight and takes the rope ladder",
+          "sfx": "rope creak"
+        },
+        {
+          "id": "C108",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "low",
+          "view": "back",
+          "subject": "hero",
+          "move": "tilt_up",
+          "purpose": "the climb as the act break",
+          "action": "She climbs the tower's outside; the ladder sways",
+          "sfx": "wind, rope, canvas flapping"
+        },
+        {
+          "id": "C109",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "hands doing work",
+          "action": "Her hands on the rope, knuckles white, embroidery cuff dirty",
+          "sfx": "rope"
+        },
+        {
+          "id": "C110",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "move": "fix",
+          "purpose": "first sight of Fio: a kid doing an adult's job",
+          "action": "Fio straddling the jammed axle, wrench in hand, boots swinging over nothing",
+          "sfx": "wind, metal tick"
+        },
+        {
+          "id": "C111",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "move": "fix",
+          "purpose": "she is covered in grease and unbothered",
+          "action": "Grease on her cheek; she wipes it with her wrist, making it worse",
+          "sfx": "cloth"
+        },
+        {
+          "id": "C112",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "Elia arrives at the top and sees the danger",
+          "action": "Elia's head comes over the platform edge behind Fio",
+          "sfx": "wind"
+        },
+        {
+          "id": "C113",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "うわっ、魔女!? 危ない、降りて!",
+              "en": "Wha— a witch!? It's dangerous, get down!",
+              "delivery": "shouting over wind"
+            }
+          ],
+          "purpose": "she is more worried about a stranger than herself",
+          "action": "Fio points the wrench at Elia and nearly loses her balance",
+          "sfx": "wind, a rattle of tools"
+        },
+        {
+          "id": "C114",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "危ないのは、そっち",
+              "en": "You're the one in danger.",
+              "delivery": "level, not unkind"
+            }
+          ],
+          "purpose": "her first act is to correct, not to rescue",
+          "action": "Elia steps onto the platform, steady",
+          "sfx": "wood, wind"
+        },
+        {
+          "id": "C115",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the real danger is invisible from up here",
+          "action": "The beam bracket, half out of its bolts, holding a fifteen-metre drop",
+          "sfx": "metal creak"
+        },
+        {
+          "id": "C116",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the specific fault, in one image",
+          "action": "A bolt’s shadow moving in its hole as the beam settles",
+          "sfx": "metal tick"
+        },
+        {
+          "id": "C117",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "止まったら、街の水が全部止まるんだ!",
+              "en": "If it stops, the whole city's water stops!",
+              "delivery": "fast, cracking"
+            }
+          ],
+          "purpose": "stakes, from the person who carries them",
+          "action": "Fio slams the wrench against the axle housing",
+          "sfx": "metal clang"
+        },
+        {
+          "id": "C118",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "父さんは病院で、私しかいない!",
+              "en": "Dad's in hospital. There's only me!",
+              "delivery": "furious, at the machine"
+            }
+          ],
+          "purpose": "why this child is on this beam",
+          "action": "She does not look at Elia while she says it",
+          "sfx": "wind"
+        },
+        {
+          "id": "C119",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "Elia listens instead of acting",
+          "action": "Elia crouches to Fio's eye level; her hand hovers, then drops",
+          "sfx": "wind"
+        },
+        {
+          "id": "C120",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the sound the whole episode hinges on",
+          "action": "The axle housing; a thin trapped whistling comes out of the seam",
+          "sfx": "thin trapped whistling under the creak"
+        },
+        {
+          "id": "C121",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "風の精が、軸に絡んでる",
+              "en": "A wind spirit is tangled in the axle.",
+              "delivery": "quiet, certain"
+            }
+          ],
+          "purpose": "her diagnosis",
+          "action": "Elia puts her ear close to the metal",
+          "sfx": "whistling"
+        },
+        {
+          "id": "C122",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "精? 錆びた歯車にしか見えない",
+              "en": "A spirit? All I see is a rusted gear.",
+              "delivery": "flat, tired"
+            }
+          ],
+          "purpose": "the local, practical world view",
+          "action": "Fio kicks the housing, gently, like a tired horse",
+          "sfx": "hollow metal"
+        },
+        {
+          "id": "C123",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "見えなくても、いる",
+              "en": "You don't have to see it for it to be there.",
+              "delivery": "soft, almost to herself"
+            }
+          ],
+          "purpose": "the series' attitude to the invisible, in one line",
+          "action": "Elia looks at the seam, not at Fio",
+          "sfx": "wind"
+        },
+        {
+          "id": "C124",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "two",
+          "subject": [
+            "hero",
+            "fio"
+          ],
+          "move": "fix",
+          "purpose": "two people on a beam, one idea apart",
+          "action": "Both of them crouched at the axle, Fio's wrench between them",
+          "sfx": "wind, whistling"
+        },
+        {
+          "id": "C125",
+          "seconds": 5,
+          "beat": "kyu",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "手を離して。私がやる",
+              "en": "Let go. I'll do it.",
+              "delivery": "steady"
+            }
+          ],
+          "purpose": "the order she will regret: she did not ask",
+          "action": "Elia holds out her hand for the wrench",
+          "sfx": "wind"
+        },
+        {
+          "id": "C126",
+          "seconds": 8,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the beat where Fio decides to trust her",
+          "action": "Fio looks at the hand, then at the city below, then gives the wrench",
+          "sfx": "wind"
+        }
+      ]
+    },
+    {
+      "id": "S03B",
+      "title": "水の来ない道 (The channel with no water)",
+      "room": "channel",
+      "purpose": "Show what a stopped mill means to ordinary people before she fixes it, so the fix has a price",
+      "emotion": "curiosity -> shame at how easy it will be",
+      "axis": [
+        "hero",
+        "fio"
+      ],
+      "side": "right",
+      "staging": {
+        "hero": {
+          "location": [
+            -1,
+            0.4
+          ],
+          "facing": 0
+        },
+        "fio": {
+          "location": [
+            1.4,
+            0.2
+          ],
+          "facing": 270
+        }
+      },
+      "cuts": [
+        {
+          "id": "C127",
+          "seconds": 7,
+          "beat": "jo",
+          "size": "ELS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "the dry channel as a wound in a working city",
+          "action": "A stone channel between terraces, dry, with white mineral lines marking where water used to be",
+          "sfx": "wind, a hollow echo"
+        },
+        {
+          "id": "C128",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "pan_l",
+          "purpose": "the queue is the human cost",
+          "action": "A line of women and children at the public well with buckets, not talking",
+          "sfx": "buckets, a rope creak"
+        },
+        {
+          "id": "C129",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "Elia reads the queue correctly",
+          "action": "Elia counts the buckets with her eyes, then the people",
+          "sfx": "well rope"
+        },
+        {
+          "id": "C130",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "a child's bucket, too big for her",
+          "action": "A girl of six holding a bucket nearly her height; the handle cuts into her palm",
+          "sfx": "bucket rim on stone"
+        },
+        {
+          "id": "C131",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "view": "two",
+          "subject": [
+            "hero",
+            "fio"
+          ],
+          "move": "fix",
+          "purpose": "Fio appears where Elia least expects a child",
+          "action": "Fio comes down the steps with a wrench over her shoulder, sees Elia, stops",
+          "sfx": "boots"
+        },
+        {
+          "id": "C132",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "何、見てるの",
+              "en": "What are you looking at?",
+              "delivery": "defensive"
+            }
+          ],
+          "purpose": "she mistakes pity for inspection",
+          "action": "Fio shifts the wrench to her other shoulder",
+          "sfx": "metal",
+          "carry": false
+        },
+        {
+          "id": "C133",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "水の来ない道。……この街の人が、待ってる",
+              "en": "A channel with no water. ...And the city is waiting in line.",
+              "delivery": "quiet, not accusing"
+            }
+          ],
+          "purpose": "she names the thing without blame",
+          "action": "Elia looks at the channel, then back at Fio",
+          "sfx": "wind",
+          "carry": false
+        },
+        {
+          "id": "C134",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "Fio's guard comes down a little",
+          "action": "Fio looks away, jaw tight; she has been alone with this for weeks",
+          "sfx": "buckets, wind"
+        },
+        {
+          "id": "C135",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "七番が止まってから、ずっとこう",
+              "en": "It's been like this since No. 7 stopped.",
+              "delivery": "flat, factual"
+            }
+          ],
+          "purpose": "the causal chain, stated plainly",
+          "action": "Fio jerks her chin at the dry channel",
+          "sfx": "wind",
+          "carry": false
+        },
+        {
+          "id": "C136",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "Elia decides, still without asking permission",
+          "action": "Elia looks up at the dead sails above them",
+          "sfx": "wind, a slack canvas flap"
+        },
+        {
+          "id": "C137",
+          "seconds": 7,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "low",
+          "subject": "room",
+          "move": "tilt_up",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "the climb waits in one image",
+          "action": "From the dry channel up the tower to the still sails and the tiny platform",
+          "sfx": "wind"
+        }
+      ]
+    },
+    {
+      "id": "S04A",
+      "title": "一度目 (The first attempt)",
+      "room": "milltop",
+      "purpose": "The spell fails and she tries again without asking: the worst instinct in the episode",
+      "emotion": "confidence -> strain -> the wrong lesson",
+      "axis": [
+        "hero",
+        "fio"
+      ],
+      "side": "left",
+      "staging": {
+        "hero": {
+          "location": [
+            -0.8,
+            0.4
+          ],
+          "facing": 90
+        },
+        "fio": {
+          "location": [
+            0.9,
+            0.2
+          ],
+          "facing": 270
+        }
+      },
+      "cuts": [
+        {
+          "id": "C138",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "eye",
+          "view": "two",
+          "subject": [
+            "hero",
+            "fio"
+          ],
+          "move": "fix",
+          "purpose": "establish the platform and the drop before the failed spell",
+          "action": "Elia with both palms on the axle housing; Fio behind her with her arms folded",
+          "sfx": "wind"
+        },
+        {
+          "id": "C139",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "星よ、風の結び目を解いて",
+              "en": "Stars, untie the knot of wind.",
+              "delivery": "steady, practised"
+            }
+          ],
+          "purpose": "the same words as the success, spoken too early",
+          "action": "Elia's eyes close; silver light runs under the paint of the housing",
+          "sfx": "rising glass tone"
+        },
+        {
+          "id": "C140",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "ECU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the light does not get in",
+          "action": "The silver light hits the seam and skids off along the metal",
+          "sfx": "tone bends, sour"
+        },
+        {
+          "id": "C141",
+          "seconds": 2,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "surprise: this has never happened",
+          "action": "Elia's eyes open; her hands lift off the metal",
+          "sfx": "wind returns"
+        },
+        {
+          "id": "C142",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "おい、できてないぞ",
+              "en": "Hey. It's not working.",
+              "delivery": "flat, worried"
+            }
+          ],
+          "purpose": "the local says the obvious thing",
+          "action": "Fio leans in, hands on her knees",
+          "sfx": "wind"
+        },
+        {
+          "id": "C143",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the sting: she is not as good as she was told",
+          "action": "Elia looks at her own palms as if they belonged to someone else",
+          "sfx": "wind"
+        },
+        {
+          "id": "C144",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the spirit is not a lock; it is a creature that does not trust her",
+          "action": "Through the seam: a thin whistling that rises when her hand comes near",
+          "sfx": "sharp whistling, like a bird warning"
+        },
+        {
+          "id": "C145",
+          "seconds": 10,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "……もう一度",
+              "en": "...Once more.",
+              "delivery": "low, jaw set"
+            }
+          ],
+          "purpose": "she does not ask; she doubles down",
+          "action": "Elia plants both hands flat and leans her weight in",
+          "sfx": "metal tick, wind"
+        },
+        {
+          "id": "C146",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "low",
+          "subject": "room",
+          "move": "dolly_in",
+          "purpose": "the second attempt is bigger and uglier",
+          "action": "Silver light floods out of her hands and wraps the whole housing; the platform shakes",
+          "sfx": "tone rising, wood groaning"
+        },
+        {
+          "id": "C147",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "strain, not grace",
+          "action": "Elia's face tight: teeth, sweat at her temple, hair lifting",
+          "sfx": "tone, wind"
+        },
+        {
+          "id": "C148",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "やめろ! 梁が鳴ってる!",
+              "en": "Stop! The beam's screaming!",
+              "delivery": "shouting, scared"
+            }
+          ],
+          "purpose": "someone else names the danger she is ignoring",
+          "action": "Fio grabs the back of Elia's robe with both hands",
+          "sfx": "wood cracking, wind"
+        },
+        {
+          "id": "C149",
+          "seconds": 5,
+          "beat": "kyu",
+          "size": "ECU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "impact_frame"
+          ],
+          "purpose": "the failed spell snaps back",
+          "action": "The light collapses into the seam with a hard white flash; a bolt jumps out",
+          "sfx": "sharp crack, metal ping"
+        },
+        {
+          "id": "C150",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "MS",
+          "angle": "eye",
+          "view": "two",
+          "subject": [
+            "hero",
+            "fio"
+          ],
+          "move": "handheld",
+          "purpose": "both of them on the planks, alive and shaken",
+          "action": "Fio pulls Elia back; they both sit down hard; dust falls",
+          "sfx": "boards, dust, wind"
+        },
+        {
+          "id": "C151",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the silence where the spell should have worked",
+          "action": "Elia on the planks, breathing hard, staring at the housing",
+          "sfx": "wind, her breath"
+        },
+        {
+          "id": "C152",
+          "seconds": 5,
+          "beat": "kyu",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "move": "fix",
+          "purpose": "Fio does not comfort her; she measures her",
+          "action": "Fio looks at Elia sideways, then at the loose bolt in her own hand",
+          "sfx": "wind"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "星よ、結び目を解いて (Stars, untie the knot)",
+      "room": "milltop",
+      "purpose": "The spell, the release, and the first gold grain — which is the worst thing that could happen to her rule",
+      "emotion": "tension -> triumph -> a cold note underneath",
+      "axis": [
+        "hero",
+        "fio"
+      ],
+      "side": "left",
+      "staging": {
+        "hero": {
+          "location": [
+            -0.8,
+            0.4
+          ],
+          "facing": 90
+        },
+        "fio": {
+          "location": [
+            0.9,
+            0.2
+          ],
+          "facing": 270
+        }
+      },
+      "cuts": [
+        {
+          "id": "C153",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "the workplace of the whole scene, in one frame",
+          "action": "The platform: axle housing, tool box, coil of rope, sky on three sides",
+          "sfx": "wind"
+        },
+        {
+          "id": "C154",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "view": "two",
+          "subject": [
+            "hero",
+            "fio"
+          ],
+          "move": "fix",
+          "purpose": "blocking: Elia at the axle, Fio two steps back",
+          "action": "Elia kneels at the housing; Fio stands behind her, arms folded",
+          "sfx": "wind"
+        },
+        {
+          "id": "C155",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "high",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the tool: staff laid across her knees",
+          "action": "Elia lays the starwood staff across her knees and puts both palms on the housing",
+          "sfx": "wood on wood"
+        },
+        {
+          "id": "C156",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the spell needs the object, not the air",
+          "action": "Her palms on cold iron; the seam hums under them",
+          "sfx": "rising hum"
+        },
+        {
+          "id": "C157",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "move": "fix",
+          "purpose": "reaction: the local hears it too",
+          "action": "Fio's arms come unfolded; she hears the hum",
+          "sfx": "hum"
+        },
+        {
+          "id": "C158",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the words of the spell, spoken low",
+          "action": "Elia closes her eyes; the wind drops around the platform",
+          "sfx": "wind falling away"
+        },
+        {
+          "id": "C159",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "low",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "星よ、風の結び目を解いて",
+              "en": "Stars, untie the knot of wind.",
+              "delivery": "low, formal, unhurried"
+            }
+          ],
+          "purpose": "the incantation, first half",
+          "action": "Light gathers at the seam of the axle, thin and silver",
+          "sfx": "a rising glass tone"
+        },
+        {
+          "id": "C160",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "ステラ・シルフィード",
+              "en": "Stella Sylphid.",
+              "delivery": "quiet, final"
+            }
+          ],
+          "purpose": "the name of the spell",
+          "action": "Her eyes open; they are full of small stars",
+          "sfx": "glass tone peaks"
+        },
+        {
+          "id": "C161",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "ECU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "impact_frame"
+          ],
+          "purpose": "the release, as an impact",
+          "action": "The seam splits with gold light; a thread of wind shoots out and up",
+          "sfx": "crack, then a clear high whistle"
+        },
+        {
+          "id": "C162",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "low",
+          "subject": "room",
+          "move": "tilt_up",
+          "devices": [
+            "speed_lines"
+          ],
+          "purpose": "the spirit leaving is the spectacle of the episode",
+          "action": "The released wind spirit spirals up past the sails, visible as a ribbon of light in dust",
+          "sfx": "rushing air, canvas snapping"
+        },
+        {
+          "id": "C163",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "move": "fix",
+          "purpose": "reaction shot: wonder, then fear of hope",
+          "action": "Fio's mouth open; her hair blown straight up",
+          "sfx": "wind"
+        },
+        {
+          "id": "C164",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the machine responds",
+          "action": "The gear teeth catch, shiver, and mesh",
+          "sfx": "metal clunk"
+        },
+        {
+          "id": "C165",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "low",
+          "subject": "room",
+          "move": "crane_up",
+          "purpose": "the mill starts: the whole frame moves",
+          "action": "The four sails sweep past the camera and the platform shudders",
+          "sfx": "huge canvas whoomp, wood groan"
+        },
+        {
+          "id": "C166",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "two",
+          "subject": [
+            "hero",
+            "fio"
+          ],
+          "move": "handheld",
+          "purpose": "the two of them holding on, laughing",
+          "action": "Elia and Fio both grab the rail as the platform shakes; Fio is shouting something",
+          "sfx": "wind, shouting"
+        },
+        {
+          "id": "C167",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "回った! 回ってる!",
+              "en": "It's turning! It's turning!",
+              "delivery": "screaming, delighted"
+            }
+          ],
+          "purpose": "the win, in the mouth of the person who needed it",
+          "action": "Fio leans over the rail, shouting down at the city",
+          "sfx": "wind, a hand bell below"
+        },
+        {
+          "id": "C168",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the water arrives: consequence at city scale",
+          "action": "Below, sluice gates bang open one after another; white water runs down the channels",
+          "sfx": "water, gates, cheering"
+        },
+        {
+          "id": "C169",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MLS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "pan_l",
+          "purpose": "the city's answer is noise",
+          "action": "People running along the terraces, pointing up at No. 7",
+          "sfx": "cheering, bells"
+        },
+        {
+          "id": "C170",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "Elia does not celebrate; she is already listening for the catch",
+          "action": "Elia watches the crowd, not the sails",
+          "sfx": "cheering, distant"
+        },
+        {
+          "id": "C171",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "ありがとう! ねえ、あんた、名前は?",
+              "en": "Thank you! Hey — what's your name?",
+              "delivery": "loud, happy, no ceremony"
+            }
+          ],
+          "purpose": "the first person outside the tower to want her name",
+          "action": "Fio grabs Elia's sleeve with a greasy hand",
+          "sfx": "wind"
+        },
+        {
+          "id": "C172",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "エリア",
+              "en": "Elia.",
+              "delivery": "simple"
+            }
+          ],
+          "purpose": "she gives it, as she promised herself she would",
+          "action": "Elia smiles for the first time since the tower",
+          "sfx": "wind"
+        },
+        {
+          "id": "C173",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "high",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "……助けて、よかった?",
+              "en": "...Was it right that I helped?",
+              "delivery": "light, almost a joke"
+            }
+          ],
+          "purpose": "from above: she is being watched by her own record",
+          "action": "Elia asks it while looking down at the crowd",
+          "sfx": "cheering, much quieter now"
+        },
+        {
+          "id": "C174",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "はあ? 回ってるんだから、いいに決まってる",
+              "en": "Huh? It's turning, so of course it was right.",
+              "delivery": "incredulous, laughing"
+            }
+          ],
+          "purpose": "the answer that the hourglass will contradict in two episodes",
+          "action": "Fio thumps the rail as if the answer were obvious",
+          "sfx": "metal thump, wind"
+        },
+        {
+          "id": "C175",
+          "seconds": 5,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "Elia accepts an answer she has not earned",
+          "action": "Elia nods, slowly, and looks away",
+          "sfx": "wind"
+        },
+        {
+          "id": "C176",
+          "seconds": 9,
+          "beat": "kyu",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the pause before the verdict",
+          "action": "The two of them on the platform, the sails turning behind them, the city loud below",
+          "sfx": "wind, distant celebration"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "金の粒 (The gold grain)",
+      "room": "valley",
+      "purpose": "The grain turns gold and it is worse than a punishment: it proves the rule works and that she cannot control it",
+      "emotion": "warmth -> unease",
+      "axis": [
+        "hero",
+        "fio"
+      ],
+      "side": "left",
+      "staging": {
+        "hero": {
+          "location": [
+            -0.9,
+            0.6
+          ],
+          "facing": 90
+        },
+        "fio": {
+          "location": [
+            0.9,
+            0.4
+          ],
+          "facing": 270
+        }
+      },
+      "cuts": [
+        {
+          "id": "C177",
+          "seconds": 7,
+          "beat": "jo",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "evening in a working city: the reward for the spell",
+          "action": "The mill street at dusk, water in every channel, sails turning gold",
+          "sfx": "water, mill creak, evening voices"
+        },
+        {
+          "id": "C178",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "view": "two",
+          "subject": [
+            "hero",
+            "fio"
+          ],
+          "move": "follow",
+          "purpose": "Fio now walks with her: the city has accepted her through one person",
+          "action": "Fio leads Elia along the terrace, talking with both hands",
+          "sfx": "footsteps, water"
+        },
+        {
+          "id": "C179",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "父さんが戻ったら、全部話す。魔女が来たって",
+              "en": "When Dad's back I'll tell him everything. That a witch came.",
+              "delivery": "bright, proud"
+            }
+          ],
+          "purpose": "she is already turning Elia into a story",
+          "action": "Fio mimes the spell badly, arms wide",
+          "sfx": "water"
+        },
+        {
+          "id": "C180",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "Elia's discomfort at being a story",
+          "action": "Elia's smile does not reach her eyes",
+          "sfx": "water"
+        },
+        {
+          "id": "C181",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the object calls for attention at the worst moment",
+          "action": "The hourglass at her belt: the bottom of the sand has begun to shine",
+          "sfx": "faint chime, unnaturally clear"
+        },
+        {
+          "id": "C182",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she notices and stops walking",
+          "action": "Elia stops mid-step; Fio keeps talking, two paces on",
+          "sfx": "water, Fio's voice fading"
+        },
+        {
+          "id": "C183",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "ECU",
+          "angle": "high",
+          "subject": "room",
+          "move": "dolly_in",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the verdict: one grain has turned gold",
+          "action": "Inside the glass: one grain glowing gold like a coal among silver",
+          "sfx": "the chime, close"
+        },
+        {
+          "id": "C184",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "the reaction the whole episode has been waiting for",
+          "action": "Elia's face, lit from below by the gold, and not happy",
+          "sfx": "wind dropping"
+        },
+        {
+          "id": "C185",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "どうした? 手、止まってる",
+              "en": "What's wrong? Your hand's stopped.",
+              "delivery": "noticing, concerned"
+            }
+          ],
+          "purpose": "the ordinary person notices the witch's fear before the witch explains it",
+          "action": "Fio comes back a step, bread in one hand",
+          "sfx": "water"
+        },
+        {
+          "id": "C186",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "ううん。……金になった",
+              "en": "Nothing. ...It turned gold.",
+              "delivery": "quiet, wrong"
+            }
+          ],
+          "purpose": "she says it out loud to a person who cannot understand why it is bad",
+          "action": "Elia covers the glass with her palm",
+          "sfx": "water"
+        },
+        {
+          "id": "C187",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "金? いいことじゃないの",
+              "en": "Gold? Isn't that good?",
+              "delivery": "honestly puzzled"
+            }
+          ],
+          "purpose": "the question the audience is asking too",
+          "action": "Fio looks at the covered lantern, then at Elia's face",
+          "sfx": "water"
+        },
+        {
+          "id": "C188",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "the answer she cannot give",
+          "action": "Elia looks at her; her mouth opens; nothing comes",
+          "sfx": "water, a bell"
+        },
+        {
+          "id": "C189",
+          "seconds": 7,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "the city does not care about her rule",
+          "action": "The street behind them: people carrying flour sacks, children running, the mills turning",
+          "sfx": "street tone, laughter"
+        },
+        {
+          "id": "C190",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the thank-you offering: bread, the simplest human exchange",
+          "action": "Fio pushes a warm flatbread into Elia's free hand",
+          "sfx": "paper, bread crust"
+        },
+        {
+          "id": "C191",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "食べなよ。あんた、顔が白い",
+              "en": "Eat. You've gone white.",
+              "delivery": "gruff, kind"
+            }
+          ],
+          "purpose": "care without understanding",
+          "action": "Fio pushes it again when Elia hesitates",
+          "sfx": "street tone"
+        },
+        {
+          "id": "C192",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "MS",
+          "angle": "eye",
+          "view": "two",
+          "subject": [
+            "hero",
+            "fio"
+          ],
+          "move": "fix",
+          "purpose": "two people, one of them holding a verdict",
+          "action": "They stand at the channel rail, Fio eating, Elia holding bread and not eating",
+          "sfx": "water, evening"
+        },
+        {
+          "id": "C193",
+          "seconds": 5,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the first crack in her confidence",
+          "action": "Elia's thumb finds the gold through the glass; she presses it, once",
+          "sfx": "glass click"
+        },
+        {
+          "id": "C194",
+          "seconds": 8,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "the city at dusk: beautiful, functioning, and now partly her responsibility",
+          "action": "The whole valley, sails turning red in the last light, one gold glint on a terrace",
+          "sfx": "evening wind, closing bell"
+        },
+        {
+          "id": "C195",
+          "seconds": 7,
+          "beat": "kyu",
+          "size": "LS",
+          "angle": "eye",
+          "view": "back",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "the episode ends with her walking on, not staying",
+          "action": "Elia walks out of the mill street alone, hourglass in her hand",
+          "sfx": "footsteps, wind"
+        },
+        {
+          "id": "C196",
+          "seconds": 6,
+          "beat": "kyu",
+          "size": "ECU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "final image: one gold grain, and everything still silver above it",
+          "action": "The gold grain at the bottom of the glass, the silver sand waiting above it",
+          "sfx": "one glass chime, then wind"
+        },
+        {
+          "id": "C197",
+          "seconds": 11,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "the road out of Zephyria: the next city is not visible yet",
+          "action": "The ridge road in blue dusk, dust, one figure walking south-east",
+          "sfx": "wind, a distant mill, end"
+        }
+      ]
+    },
+    {
+      "id": "S05B",
+      "title": "風車の下で (Under the windmill)",
+      "room": "barn",
+      "purpose": "The night after the win: the record, the bread, the promise, and the moment the gold grain is written down",
+      "emotion": "relief -> a private, cold accounting",
+      "axis": [
+        "hero",
+        "fio"
+      ],
+      "side": "left",
+      "staging": {
+        "hero": {
+          "location": [
+            -0.6,
+            0.4
+          ],
+          "facing": 90
+        },
+        "fio": {
+          "location": [
+            1.2,
+            0.2
+          ],
+          "facing": 270
+        }
+      },
+      "cuts": [
+        {
+          "id": "C198",
+          "seconds": 10,
+          "beat": "jo",
+          "size": "ELS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "a warm barn after a cold platform",
+          "action": "The hay barn under No. 7, one lantern, the mill's new turning noise coming through the ceiling",
+          "sfx": "hay, mill creak above, wind"
+        },
+        {
+          "id": "C199",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "MS",
+          "angle": "eye",
+          "view": "two",
+          "subject": [
+            "hero",
+            "fio"
+          ],
+          "move": "fix",
+          "purpose": "Fio makes her a bed out of hay",
+          "action": "Fio kicks a hay bale flat and drops a blanket on it",
+          "sfx": "hay, cloth"
+        },
+        {
+          "id": "C200",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "泊まれよ。床なら、ある",
+              "en": "Stay. There's a floor.",
+              "delivery": "gruff, not looking at her"
+            }
+          ],
+          "purpose": "the north's hospitality has no ceremony",
+          "action": "Fio thumps the flattened hay",
+          "sfx": "hay"
+        },
+        {
+          "id": "C201",
+          "seconds": 5,
+          "beat": "jo",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "……ありがとう",
+              "en": "...Thank you.",
+              "delivery": "small, tired"
+            }
+          ],
+          "purpose": "she accepts help, badly",
+          "action": "Elia sits on the hay and pushes her hood back",
+          "sfx": "hay"
+        },
+        {
+          "id": "C202",
+          "seconds": 6,
+          "beat": "jo",
+          "size": "CU",
+          "angle": "eye",
+          "subject": "fio",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "reaction: she hears the promise and does not turn round, so nobody sees her face",
+          "action": "Fio frozen on the ladder with one hand on the hatch, her shoulders up",
+          "sfx": "cloth",
+          "view": "single"
+        },
+        {
+          "id": "C203",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "fio",
+          "dialogue": [
+            {
+              "who": "fio",
+              "ja": "名前、忘れないでよ",
+              "en": "Don't forget my name.",
+              "delivery": "quick, embarrassed"
+            }
+          ],
+          "purpose": "she is already preparing to be left",
+          "action": "Fio is halfway up the ladder, not turning round",
+          "sfx": "ladder, hay"
+        },
+        {
+          "id": "C204",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "dialogue": [
+            {
+              "who": "hero",
+              "ja": "忘れない",
+              "en": "I won't.",
+              "delivery": "clear, formal"
+            }
+          ],
+          "purpose": "a promise she will keep, unlike most",
+          "action": "Elia looks up at her",
+          "sfx": "wind"
+        },
+        {
+          "id": "C205",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "LS",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "purpose": "Fio leaves; Elia is alone with the record",
+          "action": "Fio climbs the ladder and the hatch closes; the lantern swings",
+          "sfx": "hatch thump, wind"
+        },
+        {
+          "id": "C206",
+          "seconds": 6,
+          "beat": "ha",
+          "size": "MS",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "purpose": "she does the accounting she was told to do",
+          "action": "Elia takes a small notebook from her pack and opens it on her knee",
+          "sfx": "paper, pencil"
+        },
+        {
+          "id": "C207",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the writing is the series' other record",
+          "action": "Her pencil writes: ZEPHYRIA — 金 1 (Zephyria — gold 1)",
+          "sfx": "pencil"
+        },
+        {
+          "id": "C208",
+          "seconds": 5,
+          "beat": "ha",
+          "size": "ECU",
+          "angle": "eye",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the gold grain, seen as a thing she owns and does not understand",
+          "action": "The hourglass on the hay, the gold grain burning low like a coal",
+          "sfx": "glass hum"
+        },
+        {
+          "id": "C209",
+          "seconds": 8,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "eye",
+          "view": "single",
+          "subject": "hero",
+          "move": "fix",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "the question she cannot answer yet",
+          "action": "Elia looks from the glass to the notebook and back",
+          "sfx": "wind, mill creak"
+        },
+        {
+          "id": "C210",
+          "seconds": 8,
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "release: a girl asleep in a barn with a lantern that keeps score",
+          "action": "The lantern dims; Elia asleep sitting against the hay, notebook open on her chest",
+          "sfx": "wind, mill, a far bell"
+        },
+        {
+          "id": "C211",
+          "seconds": 7,
+          "beat": "kyu",
+          "size": "CU",
+          "angle": "high",
+          "subject": "room",
+          "move": "fix",
+          "devices": [],
+          "purpose": "the record on her chest: the only thing that stayed awake",
+          "action": "The open notebook rising and falling with her breath, the pencil still in the gutter",
+          "sfx": "wind, mill, a far bell"
+        }
+      ]
+    }
+  ],
+  "room_env": {
+    "library": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/flow01_env_aethelgard_library.webp",
+    "cell": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/env_cell.webp",
+    "gate": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/env_gate.webp",
+    "camp": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/env_camp.webp",
+    "valley": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/env_valley.webp",
+    "channel": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/env_channel.webp",
+    "milltop": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/env_milltop.webp",
+    "barn": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/env_barn.webp",
+    "road": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/env_highway.webp"
+  },
+  "costume_lock": "Costume lock: Elia wears exactly what char_elias_mc.jpg shows - long straight silver-white hair to the waist, red eyes, a red-and-black ribbon tied on the left of her head, long black hooded coat with red lining and gold trim, white ribbed turtleneck with a black ribbon bow, red pleated skirt with white trim, black-and-red ankle boots with small wings. She has NO hat: never a pointed hat, never a wide-brimmed hat, never a witch hat, nothing on her head but the ribbon. The hood belongs to the coat and stays down unless the shot says it is up. Livia wears the white-and-gold robe and carries the gold-tipped staff. The hourglass is the eight-sided glass lantern on brass feet from flow04_prop_hourglass.",
+  "costume_prompt": "Costume exactly as the sheets: Elia in the black hooded coat, white turtleneck, red pleated skirt and winged boots, no hat on her head; Livia in the white-and-gold robe with her staff."
+}

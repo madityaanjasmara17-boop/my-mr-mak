@@ -1,0 +1,13 @@
+{
+  "kind": "sfx",
+  "text": "gentle acoustic guitar and cello, calm night campfire breeze",
+  "modelId": "eleven_text_to_sound_v3",
+  "durationSeconds": 10,
+  "loop": false,
+  "requestId": null,
+  "apiKey": "…1439",
+  "bytes": 160957,
+  "sha256": "97980b560efd6579bf0d3af5726d80aca355f24a3794a009e0b3abfc9d50e277",
+  "state": "candidate",
+  "renderedAt": "2026-11-15T15:47:12.208Z"
+}

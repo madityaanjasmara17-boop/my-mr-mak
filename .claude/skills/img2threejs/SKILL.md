@@ -4,6 +4,7 @@ description: Turn an object or character reference image into a quality-gated, a
 license: Apache-2.0
 metadata:
   upstream-version: 2.0.0
+card-type: game, animation
 ---
 
 # img2threejs — Image to procedural Three.js

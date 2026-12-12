@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Tech Startup Empire · Dokumen desain game</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#101a14;margin:16px 0}
+.diagram svg{display:block;width:100%;min-width:680px;height:auto}
+.tight td,.tight th{padding:8px 10px}
+.tight th{white-space:normal}
+.num td:not(:first-child),.num th:not(:first-child){text-align:center}
+.lamp{border-left:3px solid #f0c060;padding:10px 16px;background:#f0c06008;border-radius:0 8px 8px 0}
+.mono{font-variant-numeric:tabular-nums}
+@media (max-width:650px){table.tight{display:block;overflow-x:auto;white-space:nowrap}}
+</style></head>
+<body><main class="container"><div class="eyebrow">Tech Startup Empire · Tycoon</div><h1>Dokumen desain game</h1>
+<p class="subtitle">Pemain memulai dari garasi dengan satu dropper, mengubah Code menjadi Cash, lalu membangun kampus teknologi. Uang besar datang dari jendela rilis tiga menit: tahan kode untuk produk yang lebih besar, atau rilis sekarang sebelum kodenya basi.</p>
+
+<div class="stats">
+<div><strong>12 plot</strong><small>satu server, satu pemain per plot</small></div>
+<div><strong>3 menit</strong><small>satu jendela rilis</small></div>
+<div><strong>45–60 menit</strong><small>dari garasi ke IPO</small></div>
+</div>
+
+<section><h2>1. Identitas game</h2>
+<table class="tight"><thead><tr><th>Item</th><th>Keputusan</th></tr></thead><tbody>
+<tr><td>Judul kerja</td><td><strong>Tech Startup Empire</strong>, tagline <em>Ship it.</em></td></tr>
+<tr><td>Genre</td><td>Tycoon, simulator progresi</td></tr>
+<tr><td>Platform</td><td>Roblox: komputer, ponsel, tablet, konsol</td></tr>
+<tr><td>Mode</td><td>Satu pemain per plot; 12 plot per server; tidak ada co-op wajib</td></tr>
+<tr><td>Durasi satu sesi</td><td>12–25 menit; satu putaran penuh ke IPO 45–60 menit</td></tr>
+<tr><td>Target pemain</td><td>Usia 9–16 tahun, pemain tycoon Roblox</td></tr>
+<tr><td>Rating usia</td><td>9+; kartun, tanpa darah, tanpa judi, pembelian jelas</td></tr>
+<tr><td>Gaya visual</td><td>Low-poly hyper-saturated; karakter R15 dengan proporsi Roblox; peta dari Parts dan Terrain Roblox</td></tr>
+<tr><td>Bahasa game</td><td>Inggris sederhana untuk UI; dokumen ini bahasa Indonesia</td></tr>
+<tr><td>Mata uang</td><td>Cash, bukan Robux. Code adalah part yang bergerak di conveyor</td></tr>
+<tr><td>Progresi</td><td>Garasi → Studio → Kampus → Menara → IPO → District 2</td></tr>
+</tbody></table>
+
+<h3>Gaya visual</h3>
+<p>Lima aturan yang membuat game ini dikenali dari satu tangkapan layar:</p>
+<ul>
+<li><strong>R15, proporsi Roblox.</strong> Semua karakter memakai rig R15 bawaan, bukan proporsi manusia realistis. NPC memakai pakaian kerja yang sederhana: hoodie, kacamata, mug, headphone.</li>
+<li><strong>Flat-shaded low-poly.</strong> Bentuk kotak, silinder, dan bidang datar dengan warna bersih. Tidak ada tekstur PBR realistis, tidak ada noise foto.</li>
+<li><strong>Neon hanya untuk hal yang bisa disentuh.</strong> Hijau untuk Code, kuning limau untuk tombol beli, amber untuk terminal rilis, merah untuk tombol yang belum mampu. Dinding dan lantai memakai warna matte.</li>
+<li><strong>Garasi asli tidak dihapus.</strong> Saat plot tumbuh, garasi pertama tetap ada di dalam gedung, di balik kaca, sebagai museum perusahaan. Pemain bisa melihat meja CRT pertama mereka dari ruang masuk menara.</li>
+<li><strong>Warna per tier.</strong> Dropper Tier 1 abu, Tier 2 biru, Tier 3 ungu, Tier 4 oranye, Tier 5 emas, Tier 6 cyan. Pemain membaca kekuatan dropper dari warna sebelum membaca angka.</li>
+</ul>
+</section>
+<section><h2>2. Pitch</h2>
+<p>Pemain adalah founder sebuah startup di garasi 20 × 20 stud. Satu meja kayu, satu monitor CRT, satu dropper logam. Pemain menekan tombol CODE, kubus hijau menyala keluar, bergerak di conveyor pendek, dan masuk ke collector berupa menara CPU. Setiap kubus menambah Cash dan satu Release Charge.</p>
+<p>Cash membeli dropper baru, conveyor yang lebih cepat, upgrader, NPC developer, dan perluasan plot. Setiap pembelian mengubah tempat secara fisik: dinding garasi terbuka, lantai kaca muncul, kampus bertingkat, lalu menara. Garasi pertama tidak dihapus; ia tetap ada di dalam menara, di balik kaca, sebagai titik awal yang bisa dilihat pemain.</p>
+<p>Uang besar tidak datang dari conveyor. Setiap tiga menit, jendela rilis menutup. Pemain memilih: rilis sekarang dengan bonus kecil, atau tahan kode untuk produk yang lebih besar tetapi nilai rilisan turun karena kode menjadi basi. Setelah $1.000.000 lifetime cash, pemain melakukan IPO, mengulang dari garasi dengan bonus permanen, dan membuka District 2.</p>
+</section>
+
+<section><h2>3. Pembeda</h2>
+<p>Referensi: <strong>Theme Park Tycoon 2</strong>, <strong>Restaurant Tycoon 3</strong>, dan <strong>Lumber Tycoon 2</strong>. Ketiganya tycoon Roblox dengan plot yang tumbuh dan pembelian yang terlihat. Pemeriksaan memakai creative-edge pada 25 November 2026.</p>
+<h3>DNA referensi</h3>
+<ul>
+<li><strong>Yang dicari pemain:</strong> plot yang berubah secara fisik, deretan tombol beli, dropper → conveyor → collector, pendapatan yang terus mengalir, dan papan peringkat.</li>
+<li><strong>Kebiasaan genre:</strong> cash pad neon di mana-mana, papan "2x" raksasa, mulai dari garasi lalu melupakan garasi itu, peti hadiah harian, dan altar rebirth sebagai satu-satunya tujuan jangka panjang.</li>
+</ul>
+<h3>Dipertahankan, diubah, pembeda</h3>
+<table class="tight"><thead><tr><th>Elemen</th><th>Referensi</th><th>Game ini</th><th>Kenapa</th></tr></thead><tbody>
+<tr><td>Dipertahankan (DNA)</td><td>Dropper → conveyor → collector → Cash</td><td>Sama, dengan Code sebagai part dan CPU tower sebagai collector</td><td>Loop tycoon yang sudah terbukti tetap utuh</td></tr>
+<tr><td>Dipertahankan (DNA)</td><td>Tombol beli di dinding plot</td><td>Dinding tombol yang sama, dengan panel harga dan efek</td><td>Pemain langsung tahu cara berkembang</td></tr>
+<tr><td>Dipertahankan (DNA)</td><td>Plot tumbuh dan rebirth</td><td>Garasi → studio → kampus → menara; IPO mengulang dengan bonus</td><td>Progresi visual dan tujuan jangka panjang</td></tr>
+<tr><td>Diubah</td><td>Tema taman, restoran, atau kamp kayu</td><td>Startup teknologi: Code, developer, server, rilis produk</td><td>Tema yang belum dipakai tycoon Roblox populer</td></tr>
+<tr><td>Diubah</td><td>Garasi hilang saat plot berkembang</td><td>Garasi pertama tetap di dalam menara, di balik kaca</td><td>Sejarah perusahaan menjadi bagian dari bangunan</td></tr>
+<tr><td>Diubah</td><td>Upgrade linear tanpa keputusan</td><td>Jendela rilis tiga menit dengan freshness dan risiko kode basi</td><td>Pemain mengambil keputusan, bukan hanya menunggu</td></tr>
+<tr><td>Pembeda</td><td>—</td><td>Uang besar datang dari rilis, bukan dari conveyor: tahan kode untuk produk besar atau rilis cepat sebelum basi</td><td>Satu keputusan yang terasa setiap tiga menit</td></tr>
+</tbody></table>
+<h3>Jarak dari referensi</h3>
+<table class="tight"><thead><tr><th>Axis</th><th>Referensi</th><th>Game ini</th><th>Beda?</th></tr></thead><tbody>
+<tr><td>Latar</td><td>Taman hiburan, restoran, kamp kayu</td><td>Kampus startup teknologi dari garasi sampai menara</td><td>Ya</td></tr>
+<tr><td>Kata kerja inti</td><td>Bangun wahana, layani pelanggan, tebang pohon</td><td>Jatuhkan Code, atur conveyor, pilih waktu rilis</td><td>Ya</td></tr>
+<tr><td>Tujuan</td><td>Taman atau restoran terbaik</td><td>IPO dengan katalog produk dan menara perusahaan</td><td>Ya</td></tr>
+<tr><td>Kondisi kalah</td><td>Tidak ada kegagalan; kebangkrutan jarang</td><td>Kode basi dan rilis buruk memperlambat, tetapi tidak menghapus progres</td><td>Ya</td></tr>
+<tr><td>Progresi</td><td>Upgrade linear dan level</td><td>Garasi → studio → kampus → menara, ditambah satu lantai per produk</td><td>Ya</td></tr>
+<tr><td>Mekanik khas</td><td>Upgrade conveyor dan dropper</td><td>Jendela rilis tiga menit dengan freshness dan bonus permanen</td><td>Ya</td></tr>
+<tr><td>Gaya visual</td><td>Taman realistis atau restoran kartun</td><td>Flat-shaded low-poly, neon hanya di elemen interaktif</td><td>Ya</td></tr>
+<tr><td>Monetisasi</td><td>2x cash, VIP, paket awal</td><td>2x Cash, Auto-Collect, Founder Kit, Booster</td><td>Tidak</td></tr>
+</tbody></table>
+<p>Hasil: 7 dari 8 axis berbeda, 5 di antaranya aturan inti (kata kerja inti, tujuan, kondisi kalah, progresi, mekanik khas). Monetisasi sengaja mengikuti kebiasaan genre supaya pembelian mudah dipahami.</p>
+<h3>Pembeda</h3>
+<p>Pembeda: seperti tycoon biasa, tetapi uang besarnya datang dari jendela rilis tiga menit: tahan kode lebih lama untuk produk yang lebih mahal, atau rilis sekarang sebelum kodenya basi.</p>
+<p>Five Fs: Fresh 4/5 · Felt 4/5 · Fit 5/5 · Feasible 5/5 · Fun 4/5</p>
+<p>Muncul di: meter rilis di HUD · tutorial langkah 6 dan 7 · terminal rilis dan tombol SHIP IT · setiap lantai produk yang muncul di gedung · tagline "Ship it." · thumbnail · toast saat rilis.</p>
+<p>Tutorial mengajarkannya di langkah 6–7, saat meter mencapai 100 dan pemain menekan SHIP IT untuk pertama kali.</p>
+<h3>Default yang dilarang</h3>
+<p>Garasi yang hilang saat plot tumbuh · cash pad neon di seluruh peta · "2x Cash" sebagai satu-satunya isi toko · popup hadiah harian · altar rebirth sebagai satu-satunya tujuan · map kit atau aset dari game lain · conveyor tanpa keputusan · toko yang menjual auto-ship.</p>
+<h3>Tidak dipilih (nanti)</h3>
+<p>Stock market ticker · co-founder multiplayer · investor term sheet · produk dari kombinasi fitur · skin musiman · voice acting · district server kedua. Semua tetap di luar plan sampai pemilik memintanya.</p>
+</section>
+<section><h2>4. Pemain dan pengalaman</h2>
+<p>Pemain berusia 9–16 tahun yang sudah mengenal tycoon Roblox, kebanyakan di ponsel. Satu sesi 12–25 menit cukup untuk naik dari garasi ke kampus; IPO adalah tujuan beberapa sesi. Pemain harus merasa memiliki tempat ini: setiap pembelian mengubah benda yang bisa dilihat dan disentuh, bukan hanya angka di HUD.</p>
+<p>Pengalaman yang dijanjikan punya empat aturan yang bisa diuji. Pembelian pertama terjadi dalam 10 detik pertama karena pemain memegang pre-seed $100. Rilis pertama terjadi sebelum menit ketiga. Setiap tahap mengubah plot secara fisik. Pemain tidak pernah menunggu pemain lain untuk maju.</p>
+<h3>Satu pemain cukup</h3>
+<p>Server menampung 12 plot. Saat join, server memberi plot kosong dengan indeks terendah, dan pemain langsung berdiri di depan garasinya. Tidak ada ready check, tidak ada vote, tidak ada cash bersama, dan tidak ada syarat jumlah pemain. Pemain lain hanya terlihat di plot sebelah dan di hub; mereka tidak mengubah dropper, conveyor, atau rilis pemain ini.</p>
+<p>Kalau server hanya berisi satu pemain, permainan berjalan persis sama. Plot yang ditinggalkan pemain bebas setelah 20 detik, dan pemain yang kembali mengambil plot yang sama bila masih kosong. Pemain bisa keluar kapan saja; Cash, upgrade, produk, dan progres tutorial tersimpan.</p>
+</section>
+
+<section><h2>5. Sepuluh detik pertama</h2>
+<p>Tidak ada yang diklik untuk mulai. Tidak ada lobi, menu utama, layar judul, atau cutscene. Pemain langsung berdiri di plotnya, dan dropper sudah menyala.</p>
+<table class="tight"><thead><tr><th>Detik</th><th>Yang terjadi</th></tr></thead><tbody>
+<tr><td>0</td><td>Join. Karakter berdiri di depan pintu garasi, menghadap dropper. Kamera sudah di belakang punggung. Pemain bisa bergerak.</td></tr>
+<tr><td>0–1</td><td>HUD muncul: <em>Cash $100</em>, <em>+$0/s</em>, meter rilis <em>3:00</em> dan <em>0/100</em>. Pre-seed $100 adalah modal awal dari investor.</td></tr>
+<tr><td>1–2</td><td>Panah tutorial menunjuk tombol CODE di dropper. Teks: <em>Press CODE to write your first line.</em></td></tr>
+<tr><td>2–4</td><td>Kubus Code hijau keluar, jatuh ke conveyor, bergerak menuju collector. Pemain mengikuti kubus itu.</td></tr>
+<tr><td>4–6</td><td>Kubus masuk ke CPU tower. <em>+$2</em> melayang, meter rilis naik menjadi 1/100. Suara kasir kecil berbunyi.</td></tr>
+<tr><td>6–8</td><td>Panah berpindah ke tombol <em>Dropper Tier 2 — $100</em>. Tombol berwarna hijau karena pre-seed cukup.</td></tr>
+<tr><td>8–10</td><td>Pemain menekan tombol. Dropper kedua muncul, conveyor bercabang, dan pendapatan naik menjadi $4,90/s. Timer rilis tetap berjalan di atas layar.</td></tr>
+</tbody></table>
+<p>Pembeda sudah terlihat di detik nol: meter rilis dan timer tiga menit ada di HUD sejak join, sebelum pemain membeli apa pun. Pemain tahu ada keputusan lain selain menunggu conveyor.</p>
+<p><strong>Cek di Studio:</strong> mulai Play dan jangan sentuh apa pun. Karakter harus berada di plot, bisa bergerak, langkah tutorial pertama terlihat, dan dropper sudah menghasilkan Code. Kalau karakter tidak langsung bisa bergerak, game gagal.</p>
+<p>Pemain lama mendapat detik yang sama tanpa teks tutorial, dengan plot dan Cash yang sudah tersimpan.</p>
+</section>
+
+<section><h2>6. Alur permainan</h2>
+<div class="diagram"><svg viewBox="0 0 900 260" role="img" aria-label="Alur: Code jatuh, conveyor, collector, Cash dan Release Charge, beli atau rilis, plot tumbuh, lalu ulang." font-family="Inter,Segoe UI,sans-serif">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#8fd6a8"/></marker></defs>
+<g fill="#16231a" stroke="#8fd6a8" stroke-width="1.5">
+<rect x="20" y="70" width="130" height="56" rx="8"/><rect x="190" y="70" width="130" height="56" rx="8"/><rect x="360" y="70" width="130" height="56" rx="8"/><rect x="530" y="70" width="150" height="56" rx="8"/><rect x="720" y="70" width="160" height="56" rx="8"/><rect x="360" y="180" width="150" height="56" rx="8" stroke="#f0c060"/><rect x="720" y="180" width="160" height="56" rx="8" stroke="#f0c060"/>
+</g>
+<g fill="#e6f3ea" font-size="14" text-anchor="middle" font-weight="600">
+<text x="85" y="94">Code</text><text x="255" y="94">Conveyor</text><text x="425" y="94">Collector</text><text x="605" y="94">Cash + Charge</text><text x="800" y="94">Beli / Rilis</text><text x="435" y="204">Jendela rilis</text><text x="800" y="204">Plot tumbuh</text>
+</g>
+<g fill="#8aa896" font-size="11.5" text-anchor="middle">
+<text x="85" y="113">dropper tiap 0,8–1,5 s</text><text x="255" y="113">8–24 stud</text><text x="425" y="113">+$2 sampai +$180</text><text x="605" y="113">+1 charge per part</text><text x="800" y="113">upgrade atau SHIP IT</text><text x="435" y="223">tutup tiap 180 s</text><text x="800" y="223">lantai produk baru</text>
+</g>
+<g stroke="#8fd6a8" stroke-width="1.6" fill="none" marker-end="url(#a1)">
+<path d="M150 98h36"/><path d="M320 98h36"/><path d="M490 98h36"/><path d="M680 98h36"/><path d="M800 126v50"/><path d="M720 208H510"/><path d="M360 208H85V128"/>
+</g>
+<text x="450" y="34" fill="#8aa896" font-size="11.5" text-anchor="middle">satu putaran rilis: 3 menit</text>
+<text x="285" y="158" fill="#8aa896" font-size="11.5" text-anchor="middle">kembali ke dropper</text>
+<text x="615" y="158" fill="#f0c060" font-size="11.5" text-anchor="middle">keputusan pemain</text>
+</svg></div>
+<p>Satu putaran rilis berlangsung 180 detik. Satu putaran penuh dari garasi ke IPO berlangsung 45–60 menit dan bisa dipotong di beberapa sesi.</p>
+<table class="tight"><thead><tr><th>Fase</th><th>Durasi</th><th>Aksi pemain</th><th>Yang mengakhiri fase</th></tr></thead><tbody>
+<tr><td>Garasi</td><td>0–3 menit</td><td>Tekan CODE, ikuti kubus, beli Dropper Tier 2, isi meter rilis</td><td>Produk pertama dikirim</td></tr>
+<tr><td>Studio</td><td>3–10 menit</td><td>Beli conveyor, upgrader, NPC pertama; rilis 2–3</td><td>Total pendapatan $10.000</td></tr>
+<tr><td>Kampus</td><td>10–25 menit</td><td>Perluas plot, beli server rack dan Tier 4; rilis 4–6</td><td>Total pendapatan $100.000</td></tr>
+<tr><td>Menara</td><td>25–45 menit</td><td>Tier 5, NPC tambahan, rilis 7–10; jaga freshness</td><td>Lifetime cash $1.000.000</td></tr>
+<tr><td>IPO</td><td>45–60 menit</td><td>Sentuh altar IPO, konfirmasi, pilih District 2</td><td>Rebirth selesai, putaran baru</td></tr>
+</tbody></table>
+</section>
+<section><h2>7. Mekanik inti</h2>
+<p>Setiap mekanik punya input, aturan, hasil, dan gagal. Semua angka dihitung di server; klien hanya menampilkan.</p>
+<h3>Dropper</h3>
+<p>Dropper adalah sumber Code. Setiap dropper punya tombol CODE yang bisa ditekan manual, dan spawn otomatis sesuai interval. Tekan manual memberi satu part tambahan dengan cooldown 0,5 detik; spawn otomatis tetap berjalan.</p>
+<table class="tight num"><thead><tr><th>Tier</th><th>Biaya</th><th>Interval</th><th>Nilai per part</th><th>Pendapatan dasar</th><th>Unlock</th></tr></thead><tbody>
+<tr><td>Tier 1</td><td>Gratis</td><td>1,5 s</td><td>$2</td><td>$1,33/s</td><td>Join</td></tr>
+<tr><td>Tier 2</td><td>$100</td><td>1,4 s</td><td>$5</td><td>$3,57/s</td><td>Tombol pertama</td></tr>
+<tr><td>Tier 3</td><td>$2.500</td><td>1,2 s</td><td>$12</td><td>$10,00/s</td><td>Setelah NPC #1</td></tr>
+<tr><td>Tier 4</td><td>$12.000</td><td>1,0 s</td><td>$30</td><td>$30,00/s</td><td>Kampus</td></tr>
+<tr><td>Tier 5</td><td>$60.000</td><td>0,9 s</td><td>$75</td><td>$83,33/s</td><td>Menara</td></tr>
+<tr><td>Tier 6</td><td>$250.000</td><td>0,8 s</td><td>$180</td><td>$225,00/s</td><td>District 2</td></tr>
+</tbody></table>
+<p>Pendapatan dasar di tabel belum termasuk upgrader, collector, bonus produk, rebirth, dan game pass. Setiap tier punya warna: abu, biru, ungu, oranye, emas, cyan. Kalau conveyor penuh, dropper berhenti dan HUD menampilkan <em>BELT FULL</em>; tidak ada part yang hilang.</p>
+<h3>Conveyor</h3>
+<p>Conveyor membawa part dari dropper ke collector. Kecepatan dasar 8 stud/detik, panjang 24 stud, waktu tempuh 3 detik. Kapasitas 20 part. Collector memproses 2 part/detik; kalau dropper lebih cepat, part mengantre di belt.</p>
+<table class="tight num"><thead><tr><th>Upgrade</th><th>Biaya</th><th>Kecepatan</th><th>Waktu tempuh</th><th>Efek</th></tr></thead><tbody>
+<tr><td>Conveyor dasar</td><td>Gratis</td><td>8 stud/s</td><td>3,0 s</td><td>Kapasitas 20 part</td></tr>
+<tr><td>Speed I</td><td>$250</td><td>9,6 stud/s</td><td>2,5 s</td><td>+20% throughput</td></tr>
+<tr><td>Speed II</td><td>$2.000</td><td>11,5 stud/s</td><td>2,1 s</td><td>+20% lagi, cap 12 stud/s</td></tr>
+</tbody></table>
+<p>Conveyor bergerak di server dengan CFrame 20 Hz; klien melakukan interpolasi. Part tidak memakai fisika, jadi 40 part per plot tetap ringan di ponsel.</p>
+<h3>Collector</h3>
+<p>Collector adalah CPU tower di ujung belt. Setiap part yang masuk memberi Cash sesuai nilainya dan +1 Release Charge. Collector tidak pernah penuh; ia memproses part selama ada ruang di antrean 10 part.</p>
+<table class="tight num"><thead><tr><th>Collector</th><th>Biaya</th><th>Proses</th><th>Cash per part</th><th>Unlock</th></tr></thead><tbody>
+<tr><td>CPU Tower</td><td>Gratis</td><td>2 part/s</td><td>×1</td><td>Join</td></tr>
+<tr><td>Server Rack</td><td>$10.000</td><td>4 part/s</td><td>×1,25</td><td>Kampus</td></tr>
+</tbody></table>
+<p>Kalau antrean collector penuh, part berhenti di belt dan tidak memberi Cash sampai ada ruang. HUD menampilkan ikon collector merah saat antrean penuh.</p>
+<h3>Upgrader</h3>
+<p>Upgrader adalah bank monitor yang membuat part lebih bernilai saat lewat. Part berubah warna dari hijau menjadi emas, dan angka nilainya melayang di atas belt.</p>
+<table class="tight num"><thead><tr><th>Upgrader</th><th>Biaya</th><th>Efek</th><th>Slot</th><th>Unlock</th></tr></thead><tbody>
+<tr><td>x2</td><td>$500</td><td>Nilai part ×2</td><td>1 slot di belt</td><td>Studio</td></tr>
+<tr><td>x5</td><td>$8.000</td><td>Nilai part ×5</td><td>1 slot di belt</td><td>Kampus</td></tr>
+</tbody></table>
+<p>Part memakai satu upgrader. Membeli x5 menggantikan x2 di slot yang sama; part tidak pernah memakai dua upgrader. Plot Expansion menambah slot dropper dan NPC, bukan upgrader. Tidak ada daya, amunisi, atau perawatan; upgrader tidak bisa rusak.</p>
+<h3>Jendela rilis</h3>
+<p>Ini mekanik yang membedakan game dari tycoon lain. Collector mengisi Release Charge, dan pemain memutuskan kapan mengirim produk. Rilis kecil aman; rilis besar memberi bonus lebih tinggi tetapi freshness turun selama kode menunggu.</p>
+<table class="tight"><thead><tr><th>Aturan</th><th>Angka</th><th>Efek</th></tr></thead><tbody>
+<tr><td>Release Charge</td><td>+1 per part yang masuk collector</td><td>Meter 0–300</td></tr>
+<tr><td>SHIP IT</td><td>Aktif mulai 100 charge</td><td>Tombol amber menyala di terminal</td></tr>
+<tr><td>Freshness</td><td>100% sampai 150 charge; setelah itu −0,5% per detik; minimum 40%</td><td>Nilai rilis turun saat kode menunggu</td></tr>
+<tr><td>Bonus produk</td><td>+5% pendapatan permanen per 100 charge × freshness</td><td>100 charge segar = +5%; 200 charge 75% = +7,5%; 300 charge 40% = +6%</td></tr>
+<tr><td>Bonus tunai</td><td>60 detik pendapatan saat ini × freshness</td><td>Rilis terasa langsung di Cash</td></tr>
+<tr><td>Jendela</td><td>180 detik</td><td>Di akhir jendela, produk rilis otomatis dengan bonus ×0,5</td></tr>
+<tr><td>Kode dibuang</td><td>Charge di bawah 100 saat jendela tutup</td><td>Charge kembali 0; tidak ada lantai produk</td></tr>
+<tr><td>Batas bonus</td><td>+100%</td><td>Setelah batas, rilis tetap menambah lantai dan bonus tunai</td></tr>
+<tr><td>Lantai produk</td><td>1 lantai per rilis</td><td>100 charge = ruang kecil; 200 = lab; 300 = lantai besar</td></tr>
+<tr><td>Flop</td><td>Freshness di bawah 60% saat rilis</td><td>Bonus tetap masuk, lantai gelap, toast <em>Flop. Ship earlier next time.</em></td></tr>
+</tbody></table>
+<p>Contoh keputusan: pada awal game, produksi 1 part/detik. Rilis di 100 charge (detik 100) memberi +5% dengan freshness 100%. Menunggu sampai 150 charge (detik 150) masih 100% freshness dan memberi +7,5%, lebih baik daripada rilis di 100. Membiarkan jendela tutup di detik 180 memberi 180 charge dengan freshness 85%, tetapi bonus otomatis dipotong setengah menjadi +3,8%, jadi menunda tanpa mengirim kalah dari rilis manual. Pada akhir game, produksi 4 part/detik membuat 300 charge tercapai di detik 75; freshness masih 81% dan bonus menjadi +12,2%, jauh di atas rilis 100 charge. Pemain membaca kecepatan produksinya sendiri, bukan menghafal satu angka.</p>
+<p>Kalau pemain mengabaikan jendela dengan charge 100 atau lebih, produk tetap rilis otomatis, tetapi bonusnya dipotong setengah dan lantainya gelap. Kalau charge masih di bawah 100, kode dibuang dan meter kembali 0; tidak ada lantai yang hilang karena belum ada produk. Rilis manual di bawah 60% freshness tetap tercatat, dengan bonus lebih kecil dan lantai gelap. Tidak ada Cash, upgrade, atau progres yang dihapus karena rilis buruk.</p>
+<h3>Tombol beli</h3>
+<p>Tombol beli tersusun di dinding barat plot. Setiap tombol adalah panel fisik; menyentuhnya membuka panel dunia dengan nama, biaya, efek, dan tombol BUY. Hijau berarti mampu, merah berarti belum, abu-abu berarti sudah dimiliki. Pembelian di atas $10.000 memakai tahan 1,5 detik untuk mencegah salah tekan.</p>
+<table class="tight num"><thead><tr><th>No.</th><th>Tombol</th><th>Biaya</th><th>Efek</th><th>Unlock</th></tr></thead><tbody>
+<tr><td>1</td><td>Dropper Tier 2</td><td>$100</td><td>Aliran kedua, nilai $5 per part</td><td>Join</td></tr>
+<tr><td>2</td><td>Conveyor Speed I</td><td>$250</td><td>+20% kecepatan belt</td><td>Setelah No. 1</td></tr>
+<tr><td>3</td><td>Upgrader x2</td><td>$500</td><td>Nilai part ×2</td><td>Setelah No. 2</td></tr>
+<tr><td>4</td><td>NPC #1</td><td>$1.000</td><td>+10% jumlah part di dropper yang ditugaskan</td><td>Setelah No. 3</td></tr>
+<tr><td>5</td><td>Dropper Tier 3</td><td>$2.500</td><td>Nilai $12 per part</td><td>Setelah No. 4</td></tr>
+<tr><td>6</td><td>Plot Expansion I</td><td>$5.000</td><td>+2 slot dropper, +2 slot NPC</td><td>Kampus</td></tr>
+<tr><td>7</td><td>Upgrader x5</td><td>$8.000</td><td>Nilai part ×5</td><td>Setelah No. 6</td></tr>
+<tr><td>8</td><td>Server Rack</td><td>$10.000</td><td>Collector 4 part/s, +25% Cash</td><td>Kampus</td></tr>
+<tr><td>9</td><td>Dropper Tier 4</td><td>$12.000</td><td>Nilai $30 per part</td><td>Kampus</td></tr>
+<tr><td>10</td><td>Dropper Tier 5</td><td>$60.000</td><td>Nilai $75 per part</td><td>Menara</td></tr>
+<tr><td>11</td><td>IPO</td><td>$1.000.000 lifetime</td><td>Rebirth dan District 2</td><td>Menara</td></tr>
+</tbody></table>
+<table class="tight num"><thead><tr><th>Tombol samping</th><th>Biaya</th><th>Efek</th><th>Unlock</th></tr></thead><tbody>
+<tr><td>NPC #2</td><td>$3.000</td><td>+10% jumlah part di dropper yang ditugaskan</td><td>Setelah NPC #1</td></tr>
+<tr><td>NPC #3</td><td>$8.000</td><td>+10% jumlah part di dropper yang ditugaskan</td><td>Kampus</td></tr>
+<tr><td>Conveyor Speed II</td><td>$2.000</td><td>+20% kecepatan belt</td><td>Kampus</td></tr>
+<tr><td>Plot Expansion II</td><td>$25.000</td><td>+3 slot dropper, +2 slot NPC</td><td>Menara</td></tr>
+<tr><td>Senior Dev</td><td>$15.000</td><td>+25% jumlah part dan +10% nilai di satu dropper</td><td>Kampus</td></tr>
+<tr><td>QA Tester</td><td>$20.000</td><td>Freshness turun 50% lebih lambat</td><td>Kampus</td></tr>
+<tr><td>Dropper Tier 6</td><td>$250.000</td><td>Nilai $180 per part</td><td>District 2</td></tr>
+</tbody></table>
+<p>Kalau Cash kurang, panel menampilkan <em>Need $X more</em>. Kalau sudah dimiliki, tombol menjadi <em>Owned</em>. Kalau syarat belum terpenuhi, panel menampilkan <em>Requires …</em>. Tidak ada pembelian yang bisa dipicu dari klien.</p>
+<h3>NPC developer</h3>
+<p>NPC adalah karakter R15 sederhana yang bekerja di plot. Pemain menyentuh NPC, lalu menyentuh dropper untuk menugaskan. NPC berjalan ke dropper itu dan menambah produksi. Kalau jalur terhalang, NPC berhenti dan HUD menampilkan <em>NPC blocked</em>; pemain bisa memindahkan penghalang atau menugaskan ulang.</p>
+<table class="tight num"><thead><tr><th>Peran</th><th>Biaya</th><th>Efek</th><th>Batas</th><th>Unlock</th></tr></thead><tbody>
+<tr><td>Junior Dev</td><td>$1.000 / $3.000 / $8.000</td><td>+10% jumlah part di dropper yang ditugaskan</td><td>2 per dropper</td><td>Tombol NPC</td></tr>
+<tr><td>Senior Dev</td><td>$15.000</td><td>+25% jumlah part dan +10% nilai di dropper yang ditugaskan</td><td>1 per dropper</td><td>Kampus</td></tr>
+<tr><td>QA Tester</td><td>$20.000</td><td>Freshness turun 50% lebih lambat</td><td>1 global</td><td>Kampus</td></tr>
+</tbody></table>
+<p>NPC bisa dipecat dari panelnya; 50% biaya hire kembali. NPC tidak memakai suara; mereka menampilkan teks pendek di atas kepala: <em>Shipping!</em>, <em>Compiling…</em>, <em>Bug found!</em>.</p>
+<h3>Klaim plot</h3>
+<p>Server punya 12 plot berukuran 50 × 50 stud yang tersusun melingkar di sekitar hub. Saat join, server memberi plot kosong dengan indeks terendah dan menempatkan pemain di depan pintu garasi. Nama plot menampilkan nama tampilan pemain dan kata <em>Labs</em>. Plot yang ditinggalkan bebas setelah 20 detik; pemain yang kembali mengambil plot yang sama bila masih kosong. Kalau server penuh, Roblox menempatkan pemain di server lain; tidak ada antrean.</p>
+<h3>Peti harian</h3>
+<p>Peti di hub bisa dibuka sekali per 20 jam. Isinya $500 × (1 + 0,1 × Rebirth Point) dan boost +25% Cash selama 10 menit. Pemain menyentuh peti; tidak ada popup, tidak ada streak, tidak ada pembelian Robux. Peti berkilau saat siap, dan ikon kecil di HUD menunjukkan waktu berikutnya.</p>
+<h3>Papan peringkat</h3>
+<p>Papan di hub menampilkan 10 pemain global dengan lifetime cash tertinggi, diperbarui setiap 60 detik dari OrderedDataStore. Papan server menampilkan 3 pemain dengan pendapatan per detik tertinggi, diperbarui setiap 10 detik. Peringkat pemain sendiri muncul di bagian bawah. Tidak ada hadiah yang mengubah kekuatan; 10 besar global mendapat badge kosmetik.</p>
+<h3>IPO dan rebirth</h3>
+<p>IPO membuka putaran baru. Syaratnya $1.000.000 lifetime cash. Altar di hub menyala; pemain menahan tombol konfirmasi 2 detik. Sesudahnya, Cash kembali ke $100, semua upgrade plot, NPC, produk, bonus produk, dan lantai produk direset. Yang tetap: Rebirth Point, tutorial selesai, timer peti harian, skin kosmetik, dan badge peringkat.</p>
+<table class="tight"><thead><tr><th>Hasil IPO</th><th>Nilai</th></tr></thead><tbody>
+<tr><td>Rebirth Point</td><td>+1, maksimal 10</td></tr>
+<tr><td>Bonus permanen</td><td>+10% Cash per point</td></tr>
+<tr><td>District 2</td><td>Skin skyline baru, Dropper Tier 6, +1 slot NPC</td></tr>
+<tr><td>Syarat berikutnya</td><td>×4: $4.000.000, $16.000.000, $64.000.000, …</td></tr>
+</tbody></table>
+<p>Kalau lifetime cash belum cukup, altar menampilkan progres dan tidak mereset apa pun. Kalau pemain keluar saat konfirmasi, tidak ada reset. Pemain boleh tetap di District 1 setelah IPO; District 2 adalah pilihan, bukan kewajiban.</p>
+</section>
+<section><h2>8. Tutorial pemain baru</h2>
+<p>Tutorial berlangsung di dalam game, di plot pemain, sambil dropper tetap berjalan. Tidak ada layar terpisah, tidak ada peta tutorial, dan tidak ada klik untuk mulai. Satu instruksi pendek muncul di HUD dengan panah atau highlight pada target. Langkah berikutnya muncul setelah pemain benar-benar melakukannya; langkah yang sudah selesai langsung dilewati.</p>
+<table class="tight"><thead><tr><th>Langkah</th><th>Yang dilakukan pemain</th><th>Lulus kalau</th><th>Keyboard</th><th>Sentuh</th></tr></thead><tbody>
+<tr><td>1. Menuju dropper</td><td>Berjalan ke tombol CODE yang menyala</td><td>Dalam 6 stud dari dropper</td><td>WASD</td><td>Joystick kiri</td></tr>
+<tr><td>2. Menulis kode</td><td>Menekan tombol CODE</td><td>Kubus Code pertama muncul</td><td>E</td><td>TAP</td></tr>
+<tr><td>3. Mengikuti kubus</td><td>Mengikuti kubus sampai collector</td><td>Cash pertama bertambah</td><td>WASD</td><td>Joystick kiri</td></tr>
+<tr><td>4. Membuka dinding beli</td><td>Menyentuh tombol beli yang berkilau</td><td>Panel pembelian terbuka</td><td>E</td><td>TAP</td></tr>
+<tr><td>5. Membeli Tier 2</td><td>Membeli Dropper Tier 2 dengan pre-seed $100</td><td>Dropper kedua muncul</td><td>E di tombol BUY</td><td>TAP BUY</td></tr>
+<tr><td>6. Mengisi meter rilis</td><td>Menunggu kubus mengisi meter sampai 100</td><td>Meter mencapai 100/100</td><td>Tidak ada</td><td>Tidak ada</td></tr>
+<tr><td>7. Rilis pertama</td><td>Menekan SHIP IT di terminal rilis</td><td>Produk pertama muncul, bonus +5%</td><td>R</td><td>Tombol SHIP IT</td></tr>
+<tr><td>8. Tujuan</td><td>Membaca tujuan: IPO di $1.000.000, rilis tiap 3 menit, jangan biarkan freshness di bawah 60%</td><td>Teks tampil 6 detik, tutorial selesai</td><td>Tidak ada</td><td>Tidak ada</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Hanya pemain baru.</strong> Progres tutorial disimpan per pemain di data game setelah setiap langkah. Pemain lama tidak melihatnya lagi.</li>
+<li><strong>Tidak menjual.</strong> Tombol Store baru muncul setelah langkah 7 selesai. Tidak ada tawaran pembelian selama tutorial.</li>
+<li><strong>Tidak ada jalan buntu.</strong> Keluar dan masuk kembali melanjutkan langkah yang sama. Langkah yang tidak selesai dalam 120 detik dilewati otomatis. Langkah 5 dijamin karena pemain memegang pre-seed $100.</li>
+<li><strong>Tidak menghentikan game.</strong> Dropper, conveyor, dan timer rilis tetap berjalan selama tutorial. Pemain bisa berhenti membaca dan tetap menghasilkan Cash.</li>
+<li><strong>Kontrol perangkat.</strong> Keyboard memakai E dan R; sentuh memakai tombol TAP dan SHIP IT yang muncul di kanan bawah. Gamepad memakai X dan Y.</li>
+</ul>
+<p><strong>Cek di Studio:</strong> mulai Play dan jangan sentuh apa pun. Karakter harus di plot, bisa bergerak, langkah 1 terlihat, dan dropper menghasilkan Code. Selesaikan semua langkah dengan keyboard, ulangi dengan emulator sentuh, lalu rejoin sebagai pemain lama dan pastikan tutorial tidak muncul lagi.</p>
+<h3>Petunjuk setelah tutorial</h3>
+<table class="tight"><thead><tr><th>Kapan</th><th>Petunjuk</th></tr></thead><tbody>
+<tr><td>Belt penuh pertama</td><td><em>Belt full. Upgrade conveyor or collector.</em></td></tr>
+<tr><td>Freshness di bawah 60%</td><td><em>Code is getting stale. Ship now or lose value.</em></td></tr>
+<tr><td>Jendela tersisa 30 detik</td><td><em>Auto-ship in 30s halves the bonus. Press SHIP IT.</em></td></tr>
+<tr><td>NPC terhalang</td><td><em>Your dev cannot reach the dropper. Clear the path.</em></td></tr>
+<tr><td>IPO tersedia</td><td><em>IPO ready. Visit the shrine in the hub.</em></td></tr>
+<tr><td>Rilis pertama yang flop</td><td><em>Flop. Next time ship before 60% freshness.</em></td></tr>
+</tbody></table>
+</section>
+
+<section><h2>9. Progresi</h2>
+<p>Progresi punya dua lapisan: tahap bangunan yang terlihat, dan produk yang menambah lantai. Keduanya memakai angka yang sama dengan ekonomi di bagian 10.</p>
+<table class="tight"><thead><tr><th>Tahap</th><th>Syarat</th><th>Yang terbuka</th><th>Waktu</th></tr></thead><tbody>
+<tr><td>Garasi</td><td>Join</td><td>Dropper Tier 1, dinding beli, terminal rilis</td><td>0 menit</td></tr>
+<tr><td>Studio</td><td>Rilis pertama dan Dropper Tier 2</td><td>Conveyor Speed I, Upgrader x2, NPC #1</td><td>3–10 menit</td></tr>
+<tr><td>Kampus</td><td>Total pendapatan $10.000</td><td>Plot Expansion I, Upgrader x5, Server Rack, Tier 4, Senior Dev, QA Tester</td><td>10–25 menit</td></tr>
+<tr><td>Menara</td><td>Total pendapatan $100.000</td><td>Tier 5, +2 slot NPC, skin menara</td><td>25–45 menit</td></tr>
+<tr><td>IPO</td><td>Lifetime cash $1.000.000</td><td>Rebirth, District 2, Tier 6</td><td>45–60 menit</td></tr>
+<tr><td>Rebirth 2+</td><td>$4.000.000, $16.000.000, $64.000.000, …</td><td>+1 Rebirth Point per IPO, maksimal 10; skin menara baru</td><td>Beberapa sesi</td></tr>
+</tbody></table>
+<p>Setiap tahap mengubah plot secara fisik. Garasi membuka dinding dan menambah lantai kaca; studio menambah ruang rapat; kampus menambah gedung kedua; menara menarik garis langit sendiri. Setiap produk yang dirilis menambah satu lantai atau ruang baru, sehingga pemain melihat katalog produknya sebagai bangunan.</p>
+<p>Garasi pertama tetap ada di dalam menara, di balik kaca, sebagai <em>Origin Garage</em>. Meja CRT, kursi lipat, dan dropper pertama bisa dilihat dari lobi. Ini pengingat visual dari titik awal, bukan ruangan yang bisa dipakai lagi.</p>
+<h3>Yang tidak pernah direset</h3>
+<p>Rebirth Point, tutorial selesai, timer peti harian, badge peringkat, dan skin kosmetik. <strong>Yang direset saat IPO:</strong> Cash, semua upgrade plot, NPC, produk, bonus produk, dan lantai produk. Pemain memilih sendiri kapan IPO; tidak ada paksaan.</p>
+</section>
+
+<section><h2>10. Ekonomi</h2>
+<p>Cash adalah satu-satunya mata uang. Tidak ada gem, token, atau energi. Robux hanya membeli game pass dan developer product di bagian 14; tidak ada Cash yang bisa ditukar menjadi Robux.</p>
+<h3>Sumber Cash</h3>
+<table class="tight num"><thead><tr><th>Sumber</th><th>Nilai</th><th>Catatan</th></tr></thead><tbody>
+<tr><td>Code Tier 1–6</td><td>$2 / $5 / $12 / $30 / $75 / $180 per part</td><td>Nilai dasar sebelum pengali</td></tr>
+<tr><td>Upgrader x2 dan x5</td><td>×2 atau ×5</td><td>Tidak menumpuk; x5 menggantikan x2</td></tr>
+<tr><td>Server Rack</td><td>×1,25 per part</td><td>Collector II</td></tr>
+<tr><td>Bonus produk</td><td>+5% per 100 charge × freshness</td><td>Maksimal +100%</td></tr>
+<tr><td>Rebirth Point</td><td>+10% per point</td><td>Maksimal +100%</td></tr>
+<tr><td>2x Cash</td><td>×2</td><td>Game pass, permanen</td></tr>
+<tr><td>Cash Booster</td><td>×1,5</td><td>60 menit, developer product</td></tr>
+<tr><td>Peti harian</td><td>$500 × (1 + 0,1 × Rebirth Point)</td><td>Sekali per 20 jam, plus +25% selama 10 menit</td></tr>
+</tbody></table>
+<h3>Pengeluaran</h3>
+<table class="tight num"><thead><tr><th>Pengeluaran</th><th>Rentang harga</th><th>Catatan</th></tr></thead><tbody>
+<tr><td>Dropper Tier 2–6</td><td>$100–$250.000</td><td>Sekali beli per tier</td></tr>
+<tr><td>Conveyor Speed I–II</td><td>$250–$2.000</td><td>Sekali beli per tingkat</td></tr>
+<tr><td>Upgrader x2 dan x5</td><td>$500–$8.000</td><td>Sekali beli per upgrader</td></tr>
+<tr><td>NPC Junior, Senior, QA</td><td>$1.000–$20.000</td><td>Hire; 50% kembali saat dipecat</td></tr>
+<tr><td>Plot Expansion I–II</td><td>$5.000–$25.000</td><td>Menambah slot, bukan angka</td></tr>
+<tr><td>Server Rack</td><td>$10.000</td><td>Collector II</td></tr>
+<tr><td>IPO</td><td>$1.000.000 lifetime</td><td>Bukan pengeluaran Cash; syarat, bukan biaya</td></tr>
+</tbody></table>
+<h3>Hitungan satu putaran</h3>
+<p><strong>Awal:</strong> pre-seed $100, Tier 1 menghasilkan $1,33/s. Pemain membeli Tier 2 seketika, lalu pendapatan menjadi $4,90/s. <strong>10 menit:</strong> Conveyor Speed I (70 detik), Upgrader x2 (112 detik), NPC #1 (112 detik), Tier 3 (180 detik), Plot Expansion I (200 detik). Pendapatan sekitar $25–40/s dengan satu rilis +5–7,5%. <strong>25 menit:</strong> Server Rack, Tier 4, dua NPC, dan empat rilis menghasilkan sekitar $150–450/s, tergantung upgrader yang sudah dibeli. <strong>45 menit:</strong> Tier 5, empat NPC, dan delapan rilis menghasilkan sekitar $1.200–1.600/s. IPO $1.000.000 tercapai dalam 45–60 menit kalau rilis tepat waktu, atau 70+ menit kalau pemain sering menahan kode sampai basi.</p>
+<p>Harga pertama $100 setara 75 detik pendapatan Tier 1; pre-seed membuat pembelian pertama terasa langsung, bukan menunggu. NPC $1.000 setara sekitar 3,5 menit pendapatan Tier 1 + Tier 2, jadi terasa seperti hire sungguhan. IPO setara 10–15 menit pendapatan akhir game, jadi menjadi tujuan satu sesi, bukan grind tanpa ujung.</p>
+<p>Pemain tanpa pembelian Robux tetap bisa mencapai IPO. Game pass hanya memotong 30–50% waktu dan memberi kenyamanan; tidak ada dropper eksklusif yang lebih kuat dari dropper yang bisa dibeli dengan Cash.</p>
+<h3>Target keseimbangan</h3>
+<ul>
+<li>Pembelian pertama: di bawah 10 detik.</li>
+<li>Rilis pertama: di bawah 3 menit.</li>
+<li>Total pendapatan $10.000: di bawah 10 menit.</li>
+<li>IPO pertama: 45–60 menit, dengan 70% pemain baru merilis minimal 3 produk di sesi pertama.</li>
+<li>Rasio pemain yang melakukan rebirth kedua: 25–35% dalam 7 hari, diukur di playtest beta.</li>
+</ul>
+</section>
+<section><h2>11. Kontrol</h2>
+<p>Kontrol memakai standar Roblox supaya pemain tidak perlu mempelajari skema baru. Tidak ada keybind khusus; suara dan sensitivitas memakai menu Esc bawaan Roblox.</p>
+<table class="tight"><thead><tr><th>Aksi</th><th>Keyboard</th><th>Gamepad</th><th>Sentuh</th></tr></thead><tbody>
+<tr><td>Bergerak</td><td>WASD</td><td>Stick kiri</td><td>Joystick kiri</td></tr>
+<tr><td>Melihat sekitar</td><td>Mouse</td><td>Stick kanan</td><td>Geser layar</td></tr>
+<tr><td>Interaksi: tekan CODE, buka tombol, temui NPC</td><td>E</td><td>X</td><td>TAP</td></tr>
+<tr><td>Membeli di panel</td><td>E atau klik BUY</td><td>X</td><td>TAP BUY</td></tr>
+<tr><td>Rilis produk</td><td>R</td><td>Y</td><td>Tombol SHIP IT</td></tr>
+<tr><td>Membuka toko</td><td>B</td><td>LB</td><td>Ikon tas</td></tr>
+<tr><td>Membuka katalog produk</td><td>P</td><td>RB</td><td>Ikon kotak</td></tr>
+<tr><td>Membuka milestone</td><td>M</td><td>D-pad atas</td><td>Ikon piala</td></tr>
+<tr><td>Pengaturan</td><td>Esc</td><td>Start</td><td>Ikon gear</td></tr>
+<tr><td>Menugaskan NPC</td><td>E pada NPC, lalu E pada dropper</td><td>X dua kali</td><td>TAP NPC, TAP dropper</td></tr>
+<tr><td>Zoom kamera</td><td>Scroll</td><td>Trigger</td><td>Cubit</td></tr>
+</tbody></table>
+<p>Target sentuh minimal 56 × 56 piksel dan berada di zona jempol kanan. Di layar ponsel, maksimal empat tombol tampil sekaligus: TAP, SHIP IT, toko, dan katalog. Tombol lain muncul sebagai ikon kecil di kanan atas.</p>
+</section>
+
+<section><h2>12. UI dan HUD</h2>
+<p>HUD selalu terlihat, tidak pernah menutup permainan, dan tidak pernah terbuka sendiri. Semua panel samping berhenti di tepi layar; pemain tetap bisa bergerak dan melihat conveyor di belakangnya.</p>
+<ul>
+<li><strong>Kiri atas:</strong> Cash dengan ikon koin, dan pendapatan per detik (<em>+$125/s</em>). Angka memakai tabular agar tidak bergeser.</li>
+<li><strong>Tengah atas:</strong> meter rilis setinggi 8 piksel, timer <em>2:41</em>, freshness <em>82%</em>, dan tombol <em>SHIP IT</em> saat charge mencapai 100. Warna berubah hijau → kuning → merah saat kode menua.</li>
+<li><strong>Kanan atas:</strong> empat ikon kecil: Shop, Products, Milestones, Settings. Tidak ada yang terbuka otomatis.</li>
+<li><strong>Bawah tengah:</strong> progres IPO (<em>$0 / $1.000.000</em>) dan jumlah rebirth.</li>
+<li><strong>Kiri bawah:</strong> satu baris tutorial atau petunjuk, maksimal 12 kata.</li>
+<li><strong>Kanan bawah:</strong> tombol konteks TAP, tombol SHIP IT di ponsel, dan toast.</li>
+</ul>
+<h3>Panel</h3>
+<table class="tight"><thead><tr><th>Panel</th><th>Isi</th><th>Perilaku</th></tr></thead><tbody>
+<tr><td>Panel beli</td><td>Nama upgrade, biaya, efek, tombol BUY</td><td>Muncul di dunia saat tombol disentuh; menutup saat pemain menjauh</td></tr>
+<tr><td>Terminal rilis</td><td>Charge, freshness, waktu tersisa, proyeksi bonus, peringatan auto-release ×0,5, tombol SHIP IT</td><td>Panel dunia di samping garasi; tidak menutup layar</td></tr>
+<tr><td>Products</td><td>Katalog produk: versi, bonus, lantai, waktu rilis</td><td>Panel samping kanan; game tetap berjalan</td></tr>
+<tr><td>Milestones</td><td>Rilis pertama, 5 rilis, 10 rilis, $10.000, $100.000, IPO, 5 rebirth</td><td>Panel samping; badge kosmetik, tanpa bonus kekuatan</td></tr>
+<tr><td>Shop</td><td>Game pass dan developer product</td><td>Panel samping; tombol Store muncul setelah tutorial langkah 7</td></tr>
+<tr><td>Settings</td><td>Musik, SFX, getar, bahasa</td><td>Panel kecil; tidak pernah menutup permainan</td></tr>
+</tbody></table>
+<p>Tidak ada inventory karena tidak ada item yang dibawa. Tidak ada layar achievement terpisah; milestone memakai panel yang sama. Tidak ada popup hadiah harian; peti ada di dunia. Tidak ada lobi, menu utama, atau layar judul.</p>
+<p><strong>Warna dan huruf:</strong> panel gelap <code>#101A14</code>, hijau limau <code>#B6F36B</code> untuk uang, cyan <code>#67E8F9</code> untuk Code, amber <code>#F0C060</code> untuk rilis, merah <code>#FF6B6B</code> untuk basi. Dua huruf saja: Fredoka One untuk judul dan Inter untuk angka. Ikon selalu disertai teks, jadi warna bukan satu-satunya penanda.</p>
+<p><strong>Ponsel:</strong> HUD mengecil ke 70% pada layar 720p, meter rilis memakai lebar penuh di atas, tombol konteks 56 piksel, dan safe area menghindari notch. Tidak ada teks di bawah 14 piksel. Animasi tidak berkedip lebih dari 3 Hz.</p>
+</section>
+
+<section><h2>13. Arah audio</h2>
+<p>Audio membawa informasi, bukan hanya hiasan. Pemain harus tahu kapan rilis siap, kapan kode basi, dan kapan collector penuh tanpa melihat HUD.</p>
+<table class="tight"><thead><tr><th>Momen</th><th>Suara</th><th>Pemicu</th></tr></thead><tbody>
+<tr><td>Dropper menghasilkan Code</td><td>Thunk logam pendek + chirp digital</td><td>Setiap spawn otomatis atau manual</td></tr>
+<tr><td>Conveyor berjalan</td><td>Hum rendah, volume naik saat part banyak</td><td>Loop selama ada part</td></tr>
+<tr><td>Part masuk collector</td><td>Kasir <em>ka-ching</em> kecil; chime lebih dalam setiap 10 part</td><td>Setiap part</td></tr>
+<tr><td>Pembelian</td><td>Klik UI + kasir</td><td>Tombol BUY berhasil</td></tr>
+<tr><td>Rilis siap</td><td>Ping synth naik, satu kali</td><td>Charge mencapai 100</td></tr>
+<tr><td>Rilis dikirim</td><td>Whoosh + sorak kecil + gemuruh lantai</td><td>SHIP IT berhasil</td></tr>
+<tr><td>Rilis flop</td><td>Trombon sedih + buzz error</td><td>Freshness di bawah 60% saat rilis</td></tr>
+<tr><td>IPO</td><td>Boom rendah + reverse cymbal + chord skyline</td><td>Konfirmasi IPO</td></tr>
+<tr><td>Ambience</td><td>Kipas garasi, keyboard kantor, angin kampus, drone menara</td><td>Crossfade saat tahap berubah</td></tr>
+</tbody></table>
+<p><strong>Musik:</strong> satu loop synthwave orisinal dengan empat lapisan: bass, arp, pad, drum. Lapisan bertambah saat tahap naik; garasi hanya bass dan pad, menara memakai empat lapisan. Ada sting 30 detik saat rilis besar. Tidak ada musik berlisensi.</p>
+<p><strong>NPC:</strong> tanpa voice acting. Mereka memakai teks pendek di atas kepala dan SFX keyboard, mug, serta kursi. Tidak ada voice chat requirement.</p>
+<p><strong>Mix:</strong> musik −18 LUFS, SFX −12 LUFS, ping rilis −9 LUFS. Musik turun 6 dB selama 2 detik saat rilis. Semua audio dibuat orisinal lewat ElevenLabs API pada tahap aset, bukan sekarang.</p>
+</section>
+<section><h2>14. Monetisasi</h2>
+<p>Toko adalah panel samping kecil, bukan layar penuh. Tombol Store muncul setelah tutorial langkah 7, tidak pernah terbuka sendiri, dan tidak pernah muncul selama tutorial. Harga di layar berasal dari <code>MarketplaceService</code>, bukan angka tetap, supaya harga regional tampil benar.</p>
+<table class="tight"><thead><tr><th>Item</th><th>Jenis</th><th>Isi</th><th>Harga (Robux)</th><th>Ikon</th></tr></thead><tbody>
+<tr><td>2x Cash</td><td>Game pass</td><td>Semua Cash ×2, permanen</td><td>199</td><td>Koin emas dengan kurung kode hijau</td></tr>
+<tr><td>Auto-Collect</td><td>Game pass</td><td>Collector mengumpulkan otomatis tanpa disentuh; tidak menambah Cash</td><td>149</td><td>CPU tower dengan panah hijau berputar</td></tr>
+<tr><td>Founder Kit</td><td>Developer product</td><td>$10.000 Cash + skin emas untuk Dropper Tier 2, bukan dropper baru</td><td>49</td><td>Dropper emas dengan kubus Code hijau</td></tr>
+<tr><td>Cash Booster</td><td>Developer product</td><td>+50% Cash selama 60 menit</td><td>25</td><td>Petir hijau di atas koin emas</td></tr>
+</tbody></table>
+<p><strong>Yang tidak dijual:</strong> auto-ship (menghapus keputusan rilis), dropper eksklusif yang lebih kuat dari dropper Cash, rebirth berbayar, loot box, gacha, Cash yang bisa ditukar menjadi Robux, penawaran waktu terbatas, dan iklan.</p>
+<ul>
+<li><strong>2x Cash</strong> menumpuk dengan Cash Booster menjadi ×3, tetapi tidak menumpuk dengan pass 2x Cash lain di akun yang sama.</li>
+<li><strong>Auto-Collect</strong> hanya menghilangkan sentuhan; pemain tetap memilih kapan SHIP IT.</li>
+<li><strong>Founder Kit</strong> sekali per akun. Kalau sudah dimiliki, tombol menampilkan <em>Owned</em>.</li>
+<li><strong>ProcessReceipt</strong> idempoten: grant dulu, lalu <code>PurchaseGranted</code>. Kalau gagal, coba lagi tanpa menggandakan item.</li>
+<li><strong>Harga regional</strong> aktif untuk keempat item dan dibaca kembali dari Roblox sebelum rilis.</li>
+</ul>
+<p>Ikon memakai caption pendek di bawah 25 kata, tanpa kata gaya, kualitas, atau cahaya. Gambar dibuat di Flow pada tahap aset, bukan sekarang.</p>
+</section>
+
+<section><h2>15. Catatan teknis dan panel admin</h2>
+<h3>Arsitektur</h3>
+<ul>
+<li><strong>Engine:</strong> Roblox, rig R15, Parts dan Terrain, <code>StreamingEnabled</code> aktif. Tidak ada mesh dari game lain.</li>
+<li><strong>Server-authoritative:</strong> Cash, part, pembelian, rilis, rebirth, dan peti diputuskan di server. Klien hanya menampilkan.</li>
+<li><strong>Remote hanya untuk niat:</strong> interaksi memakai sentuhan atau <code>ProximityPrompt</code>; panel memakai remote yang mengirim permintaan beli atau rilis. Server memeriksa biaya, jarak, dan prasyarat sebelum mengubah data. Tidak ada remote yang memberi Cash, item, atau upgrade langsung.</li>
+<li><strong>DataStore:</strong> satu profil per pemain berisi Cash, lifetime cash, upgrade, bonus produk, produk yang sudah rilis, Rebirth Point, langkah tutorial, timer peti, District 2, dan skin. Autosave 60 detik, simpan saat keluar, <code>BindToClose</code>, <code>pcall</code> dengan retry, dan session lock. Kalau simpan gagal, pemain tetap bermain dan melihat peringatan; data tidak dihapus.</li>
+<li><strong>Plot:</strong> 12 plot, indeks terendah yang kosong, bebas setelah 20 detik, rejoin memulihkan plot yang sama bila masih kosong.</li>
+<li><strong>Part:</strong> maksimal 40 part per plot, 480 di seluruh server. Part anchored, bergerak dengan CFrame 20 Hz di server, interpolasi di klien, tanpa fisika. Belt penuh menghentikan dropper.</li>
+<li><strong>Performa:</strong> target 60 FPS di ponsel, minimum 30 FPS. Tidak ada dynamic light di luar 60 stud, particle dibatasi, satu skybox, plot di-stream pada jarak 150 stud.</li>
+<li><strong>Anti-exploit:</strong> jarak interaksi maksimal 12 stud, rate limit 10 interaksi/detik, server memeriksa biaya dan prasyarat. Percobaan curang ditolak tanpa pesan.</li>
+</ul>
+<h3>Panel admin</h3>
+<div class="callout"><strong>Panel hanya ada di Roblox Studio dan tidak ikut rilis.</strong> Lokasinya <code>projects/tech-startup-empire/studio-only/</code>, di luar source game. Setiap instance diberi tag <code>StudioOnly</code>, setiap script diawali penanda <code>STUDIO_ONLY_ADMIN_PANEL</code>. F2 atau tombol ADMIN membukanya saat Play. Server live tidak punya panel, remote, atau jalan masuk.</div>
+<p>Setiap perintah memanggil fungsi server yang sama dengan game asli, jadi panel menguji kode nyata. Pemain yang memakai panel ditandai <code>StudioAdminUsed</code> dan tidak disimpan, sehingga pengujian tidak menyentuh data live.</p>
+<table class="tight"><thead><tr><th>Grup</th><th>Perintah</th><th>Efek</th></tr></thead><tbody>
+<tr><td>Cash</td><td><code>cash.give &lt;n&gt;</code>, <code>cash.set &lt;n&gt;</code>, <code>cash.show</code></td><td>Menambah, mengatur, atau mencetak Cash</td></tr>
+<tr><td>Dropper</td><td><code>dropper.spawn &lt;tier&gt;</code>, <code>dropper.clear</code>, <code>conveyor.speed &lt;n&gt;</code></td><td>Membuat dropper, menghapus, mengatur kecepatan belt</td></tr>
+<tr><td>Upgrade</td><td><code>upgrade.give &lt;id&gt;</code>, <code>upgrade.clear</code></td><td>Memberi atau menghapus upgrade</td></tr>
+<tr><td>NPC</td><td><code>npc.hire &lt;role&gt;</code>, <code>npc.fire &lt;id&gt;</code>, <code>npc.assign &lt;id&gt; &lt;dropper&gt;</code></td><td>Hire, fire, dan menugaskan NPC</td></tr>
+<tr><td>Rilis</td><td><code>release.setcharge &lt;n&gt;</code>, <code>release.force</code>, <code>release.reset</code></td><td>Mengatur charge, memaksa rilis, mereset jendela</td></tr>
+<tr><td>IPO</td><td><code>rebirth.force</code>, <code>rebirth.setpoints &lt;n&gt;</code>, <code>plot.reset</code></td><td>Memaksa IPO, mengatur point, mereset plot</td></tr>
+<tr><td>Tutorial</td><td><code>tutorial.restart</code>, <code>tutorial.step &lt;n&gt;</code>, <code>tutorial.finish</code></td><td>Mengulang, melompat, atau menyelesaikan tutorial</td></tr>
+<tr><td>Toko</td><td><code>pass.grant &lt;id&gt;</code>, <code>product.grant &lt;id&gt;</code></td><td>Memanggil fungsi grant yang sama dengan pembelian asli</td></tr>
+<tr><td>Debug</td><td><code>leaderboard.refresh</code>, <code>debug.stats</code>, <code>debug.belt</code></td><td>Menyegarkan papan, menampilkan statistik, menggambar belt</td></tr>
+</tbody></table>
+<p><strong>Alat:</strong> Roblox Studio MCP untuk dunia dan script; Blender untuk prop lengkung yang tidak bisa dibuat Parts; Hyper3D hanya kalau ada prop detail yang butuh mesh; Flow untuk gambar; ElevenLabs untuk audio. Tidak ada aset, logo, peta, atau musik dari game lain.</p>
+<p><strong>Uji:</strong> Studio Play dengan keyboard dan emulator sentuh, rejoin sebagai pemain lama, DataStore mock, dan stress test 12 pemain. Metrik yang dibaca: waktu pembelian pertama, waktu rilis pertama, jumlah rilis per sesi, waktu IPO, rasio rebirth, konversi pass, dan retensi D1/D7.</p>
+</section>
+
+<section><h2>16. Halaman rilis</h2>
+<table class="tight"><tbody>
+<tr><th>Nama</th><td>Tech Startup Empire</td></tr>
+<tr><th>Tagline</th><td>Ship it.</td></tr>
+<tr><th>Deskripsi</th><td>Start in a garage with one dropper. Turn code into cash, hire devs, and ship a new product every three minutes. Hold too long and your code goes stale. Build from garage to skyscraper, then IPO and rebirth into a new district. Play solo or beside other founders.</td></tr>
+<tr><th>Genre</th><td>Tycoon, simulator</td></tr>
+<tr><th>Perangkat</th><td>Komputer, ponsel, tablet, konsol</td></tr>
+<tr><th>Maksimal pemain</th><td>12, satu pemain per plot</td></tr>
+<tr><th>Private server</th><td>Nonaktif</td></tr>
+<tr><th>Rating</th><td>9+; kartun, pembelian ada, tanpa darah, tanpa judi</td></tr>
+<tr><th>Ikon</th><td>512 × 512. Caption: <em>glowing green code cube on a garage workbench, gold coin, centered, no text</em></td></tr>
+<tr><th>Thumbnail 1</th><td>1920 × 1080. Caption: <em>garage startup, CRT monitor, green code cubes, conveyor, founder</em></td></tr>
+<tr><th>Thumbnail 2</th><td>1920 × 1080. Caption: <em>tech campus, glass tower, drone, release button, skyline</em></td></tr>
+<tr><th>Thumbnail 3</th><td>1920 × 1080. Caption: <em>IPO celebration, confetti, rooftop, skyline, founder</em></td></tr>
+</tbody></table>
+<p>Semua gambar, ikon pass, dan ikon produk dibuat di Flow pada tahap aset. Daftar lengkap ada di <code>visuals.html</code>; tidak ada gambar yang dibuat pada 25 November 2026.</p>
+</section>
+
+<section><h2>17. Tidak ada di game ini kecuali diminta</h2>
+<ul>
+<li>Lobi, menu utama, layar judul, dan cutscene pembuka.</li>
+<li>Co-op, trading, perusahaan bersama, atau investor multiplayer.</li>
+<li>Stock market, term sheet, pinjaman, atau pajak.</li>
+<li>Pets, inventory, topi kosmetik di luar item yang tertulis, atau character select.</li>
+<li>Auto-ship yang menghapus keputusan rilis.</li>
+<li>Dropper eksklusif berbayar yang lebih kuat dari dropper Cash.</li>
+<li>Loot box, gacha, battle pass, event musiman, atau penawaran waktu terbatas.</li>
+<li>Voice acting, voice chat requirement, atau emote kustom.</li>
+<li>Kampanye cerita, villain bernama, atau misi harian.</li>
+<li>Peta, seni, logo, musik, atau item dari game lain.</li>
+<li>Trading antar-server atau ekonomi lintas-server.</li>
+<li>Lebih dari 12 plot per server; District 2 adalah skin plot dan tier dropper, bukan peta baru.</li>
+<li>Iklan, sponsor, atau mata uang kedua.</li>
+</ul>
+</section>
+</main></body></html>

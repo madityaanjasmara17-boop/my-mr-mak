@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Elaina Modular 3D (Blender Only) · Scene Layout, Sockets &amp; Coordinates</title>
+  <link href="../_shared/report.css" rel="stylesheet"/>
+  <link href="../_shared/examples.css" rel="stylesheet"/>
+  <script defer="" src="../_shared/report.js"></script>
+</head>
+<body>
+<main class="container">
+  <div class="eyebrow">Elaina Modular 3D (Blender Only) · Spatial &amp; Scene Blueprint</div>
+  <h1>Blender Scene Layout, Coordinate Contract &amp; Modular Sockets</h1>
+  <p class="subtitle">Exact Metric coordinate contract (Z-up, facing <code>-Y</code>, character Left = <code>+X</code>, origin grounded at <code>(0, 0, 0)</code> between soles), studio lighting/camera rig, modular collection hierarchy, and runtime bone attachment sockets for engine integration.</p>
+
+  <section class="section">
+    <h2>1. Scene Collection &amp; Coordinate Contract</h2>
+    <table>
+      <thead>
+        <tr><th>Collection</th><th>Purpose</th><th>World Z Bounds (m)</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>REF</code></td><td>Calibrated blueprint image empties (<code>ELN-02</code>, <code>ELN-03</code>, <code>ELN-04</code>)</td><td>0.000 – 1.755</td><td>Aligned at <code>cx = 452 px</code> → <code>X = 0.000</code>, behind &amp; beside character (hidden at render)</td></tr>
+        <tr><td><code>REVIEW</code></td><td>Ortho turnaround cameras + 3-point studio lights (<code>Studio_Sun_Key</code>, <code>Studio_Fill</code>, <code>Studio_Rim</code>)</td><td>0.000 – 2.500</td><td>Standard color management for accurate anime sRGB verification</td></tr>
+        <tr><td><code>RIG</code></td><td><code>Elaina_Rig</code> (108 bones: 104 deform + 4 targets/ends)</td><td>0.016 – 1.716</td><td>Root pivot at world origin <code>(0, 0, 0)</code>, applied scale <code>(1, 1, 1)</code></td></tr>
+        <tr><td><code>P01_BaseBody</code></td><td><code>Elaina_BaseBody</code> (headless A-Pose 45° mannequin)</td><td>0.000 – 1.3253</td><td>Flat neck seam cap at <code>Z = 1.3253 m</code>; hosts <code>Mask_Boots</code> &amp; <code>Mask_Clothes</code></td></tr>
+        <tr><td><code>P02_Underwear</code></td><td><code>Underwear_Camisole</code>, <code>Underwear_Spats</code></td><td>0.667 – 1.245</td><td>+2.5–3.5 mm clearance over <code>Elaina_BaseBody</code></td></tr>
+        <tr><td><code>P03_Blouse</code></td><td><code>Blouse_Shirt</code>, <code>Blouse_Ribbon</code></td><td>0.863 – 1.298</td><td>+4 mm torso clearance over Camisole; sleeves clear wrists</td></tr>
+        <tr><td><code>P04_Skirt</code></td><td><code>Skirt_Pleated</code></td><td>0.658 – 0.916</td><td>Waistband nests cleanly between Camisole &amp; Blouse peplum</td></tr>
+        <tr><td><code>P05_Robe</code></td><td><code>Robe_Witch</code></td><td>0.196 – 1.280</td><td>Double-sided plum lining; flared outer hem spans <code>X = ±0.50 m</code></td></tr>
+        <tr><td><code>P06_Boots</code></td><td><code>Boot_L</code>, <code>Boot_R</code></td><td>0.000 – 0.222</td><td>Outsoles flush at <code>Z = 0.0000</code>; pairs with <code>Mask_Boots</code> on BaseBody</td></tr>
+        <tr><td><code>P07_Head_Eyes_Mouth</code></td><td><code>Head_Anime</code> + 23 real 3D eye/lid/lash/brow/mouth objects</td><td>1.296 – 1.556</td><td>Mates flush to <code>Elaina_BaseBody</code> neck at <code>Z = 1.3253 m</code></td></tr>
+        <tr><td><code>P08_Hair</code></td><td><code>Hair_Elaina</code>, <code>Hair_Ahoge</code></td><td>1.000 – 1.613</td><td>Hair crown anchors master 1.580 m height; ahoge toggles via <code>use_hat</code></td></tr>
+        <tr><td><code>P09_Accessories</code></td><td><code>Accessory_WitchHat</code>, <code>Accessory_HatCharm</code>, <code>Accessory_Brooch</code></td><td>1.135 – 1.765</td><td>Witch hat &amp; charm toggle via <code>use_hat</code>; brooch pinned at left robe lapel</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>2. Measured Landmarks &amp; Modular Attachment Sockets</h2>
+    <table>
+      <thead>
+        <tr><th>Socket / Landmark</th><th>Bone / Parent</th><th>World Position (X, Y, Z m)</th><th>Modular Function</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Ground Origin</td><td><code>Elaina_Rig</code> (Object Root)</td><td><code>(0.000, 0.000, 0.000)</code></td><td>Floor contact plane for both barefoot soles and boot outsoles</td></tr>
+        <tr><td>Headless Neck Seam</td><td><code>mixamorig:Neck</code> → <code>mixamorig:Head</code></td><td><code>(0.000, 0.002, 1.3253)</code></td><td>Swappable head attachment plane</td></tr>
+        <tr><td>Left / Right Eye Pivots</td><td><code>Eye_L</code>, <code>Eye_R</code> → <code>Eye_Target_L/R</code></td><td><code>(±0.025, -0.044, 1.396)</code></td><td>Parallel 3D gaze tracking &amp; spherical 3D eyelid blink hinges</td></tr>
+        <tr><td>Jaw Hinge &amp; Chin</td><td><code>Jaw</code> → <code>Tongue_01/02</code></td><td><code>(0.000, 0.012, 1.356)</code></td><td>Viseme &amp; speech articulation exposing 3D teeth, gums, and tongue</td></tr>
+        <tr><td>Chest Brooch Socket</td><td><code>Chest_L_Socket</code> (<code>Spine2</code>)</td><td><code>(0.077, -0.111, 1.158)</code></td><td>Detachable metallic gold witch brooch pin on left robe lapel</td></tr>
+        <tr><td>Witch Hat Socket</td><td><code>Hat_Top_Socket</code> (<code>Head</code>)</td><td><code>(0.008, 0.018, 1.534)</code></td><td>Detachable wide-brimmed hat + <code>Hat_Tip_01/02</code> bounce chain</td></tr>
+        <tr><td>Hat Charm Pendulum</td><td><code>Hat_Charm_Pendulum</code> (<code>Hat_Tip_02</code>)</td><td><code>(0.275, 0.063, 1.716)</code></td><td>Gravity-aligned gold chain &amp; oval medallion pendulum</td></tr>
+        <tr><td>Secondary Physics Sets</td><td><code>Hair_*</code>, <code>Ribbon_*</code>, <code>Skirt_01..08</code>, <code>Robe_Tail_*</code></td><td>Multi-zone</td><td>Direct SpringBone / MagicaCloth / Unreal AnimDynamics binding</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>3. Verification &amp; Review Camera Rig</h2>
+    <p>All review sheets in <code>review/elaina/</code> were rendered from deterministic orthographic and 50–58 mm perspective cameras targeting the character midline <code>(0, 0, 0.90)</code> (full body) and <code>(0, 0, 1.39)</code> (face/hat close-ups) so every modular step from <code>01_base_body</code> through <code>12_final_showcase</code> can be compared pixel-for-pixel against <code>ELN-02</code>..<code>ELN-10</code>.</p>
+    <p>See full step-by-step verification measurements in <a href="assets/blender/elaina-parts.md">assets/blender/elaina-parts.md</a>.</p>
+  </section>
+</main>
+</body>
+</html>

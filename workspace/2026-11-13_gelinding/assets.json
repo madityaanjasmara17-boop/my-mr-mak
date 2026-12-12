@@ -1,0 +1,3385 @@
+{
+  "card": "gelinding",
+  "assetDirs": [],
+  "assets": [
+    {
+      "id": "mbah_sri",
+      "name": "Mbah Sri",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/mbah_sri/mbah_sri-front-tpose.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Pemandu tutorial dan penjual upgrade. Teras Halaman, gerobak di setiap gerbang.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/mbah_sri/mbah_sri-front-tpose.jpg"
+    },
+    {
+      "id": "pak_ucup",
+      "name": "Pak Ucup",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/pak_ucup/pak_ucup-front-tpose.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Sopir Truk Gulali (event).",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/pak_ucup/pak_ucup-front-tpose.jpg"
+    },
+    {
+      "id": "ibu_belanja",
+      "name": "Ibu Belanja",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ibu_belanja/ibu_belanja-front-tpose.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Warga (Pasar, Gang).",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ibu_belanja/ibu_belanja-front-tpose.jpg"
+    },
+    {
+      "id": "bapak_ronda",
+      "name": "Bapak Ronda",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/bapak_ronda/bapak_ronda-front-tpose.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Warga, juga stiker \"Warga Ronda\" di zona 2.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/bapak_ronda/bapak_ronda-front-tpose.jpg"
+    },
+    {
+      "id": "tukang_bakso",
+      "name": "Tukang Bakso",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/tukang_bakso/tukang_bakso-front-tpose.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Warga, pemilik gerobak bakso (Gang).",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/tukang_bakso/tukang_bakso-front-tpose.jpg"
+    },
+    {
+      "id": "tukang_parkir",
+      "name": "Tukang Parkir",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/tukang_parkir/tukang_parkir-front-tpose.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Warga, juga stiker zona 3.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/tukang_parkir/tukang_parkir-front-tpose.jpg"
+    },
+    {
+      "id": "penjual_balon",
+      "name": "Penjual Balon",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/penjual_balon/penjual_balon-front-tpose.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Warga, juga stiker zona 3.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/penjual_balon/penjual_balon-front-tpose.jpg"
+    },
+    {
+      "id": "anak_sekolah",
+      "name": "Anak Sekolah",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/anak_sekolah/anak_sekolah-front-tpose.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Warga (Gang, Alun-alun).",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/anak_sekolah/anak_sekolah-front-tpose.jpg"
+    },
+    {
+      "id": "pak_satpam",
+      "name": "Pak Satpam",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/pak_satpam/pak_satpam-front-tpose.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Warga (Alun-alun, Pelabuhan).",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/pak_satpam/pak_satpam-front-tpose.jpg"
+    },
+    {
+      "id": "mbak_ojek",
+      "name": "Mbak Ojek",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/mbak_ojek/mbak_ojek-front-tpose.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Warga (Pasar, Alun-alun).",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/mbak_ojek/mbak_ojek-front-tpose.jpg"
+    },
+    {
+      "id": "kucing_oren",
+      "name": "Kucing Oren \"Si Gembul\"",
+      "kind": "creature",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kucing_oren/kucing_oren-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Benda bergerak, stiker zona 1.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kucing_oren/kucing_oren-front.jpg"
+    },
+    {
+      "id": "ayam_kampung",
+      "name": "Ayam Kampung",
+      "kind": "creature",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ayam_kampung/ayam_kampung-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Benda bergerak, stiker zona 1, ayam tutorial.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ayam_kampung/ayam_kampung-front.jpg"
+    },
+    {
+      "id": "ayam_emas",
+      "name": "Ayam Emas",
+      "kind": "creature",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ayam_emas/ayam_emas-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Event Ayam Emas, stiker spesial.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ayam_emas/ayam_emas-front.jpg"
+    },
+    {
+      "id": "kambing",
+      "name": "Kambing",
+      "kind": "creature",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kambing/kambing-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Benda bergerak, stiker zona 2.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kambing/kambing-front.jpg"
+    },
+    {
+      "id": "sapi",
+      "name": "Sapi",
+      "kind": "creature",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/sapi/sapi-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Benda bergerak, stiker zona 3.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/sapi/sapi-front.jpg"
+    },
+    {
+      "id": "bola_gulali",
+      "name": "Bola Gulali",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/bola_gulali/bola_gulali-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Bola pemain (skin awal Gulali Pink).",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/bola_gulali/bola_gulali-front.jpg"
+    },
+    {
+      "id": "skin_bola",
+      "name": "Skin bola (11)",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/skin_bola/skin_bola-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Satu lembar: 8 skin album + 3 skin VIP.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/skin_bola/skin_bola-front.jpg"
+    },
+    {
+      "id": "ketapel_bambu",
+      "name": "Ketapel Bambu Raksasa",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ketapel_bambu/ketapel_bambu-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Muncul di bawah bola saat Lempar ke Langit.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ketapel_bambu/ketapel_bambu-front.jpg"
+    },
+    {
+      "id": "truk_gulali",
+      "name": "Truk Gulali",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/truk_gulali/truk_gulali-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Event, bisa ditelan bola ≥ 100.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/truk_gulali/truk_gulali-front.jpg"
+    },
+    {
+      "id": "gerobak_mbah_sri",
+      "name": "Gerobak Mbah Sri",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/gerobak_mbah_sri/gerobak_mbah_sri-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Toko upgrade di Halaman dan setiap gerbang.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/gerobak_mbah_sri/gerobak_mbah_sri-front.jpg"
+    },
+    {
+      "id": "kelereng",
+      "name": "Kelereng",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kelereng/kelereng-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 0,4 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kelereng/kelereng-front.jpg"
+    },
+    {
+      "id": "kancing",
+      "name": "Kancing Baju",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kancing/kancing-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 0,5 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kancing/kancing-front.jpg"
+    },
+    {
+      "id": "permen_jahe",
+      "name": "Permen Jahe",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/permen_jahe/permen_jahe-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 0,6 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/permen_jahe/permen_jahe-front.jpg"
+    },
+    {
+      "id": "kerupuk",
+      "name": "Kerupuk",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kerupuk/kerupuk-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 0,9 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kerupuk/kerupuk-front.jpg"
+    },
+    {
+      "id": "sendok",
+      "name": "Sendok",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/sendok/sendok-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 1 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/sendok/sendok-front.jpg"
+    },
+    {
+      "id": "karet_gelang",
+      "name": "Karet Gelang",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/karet_gelang/karet_gelang-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 0,7 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/karet_gelang/karet_gelang-front.jpg"
+    },
+    {
+      "id": "sandal_jepit",
+      "name": "Sandal Jepit",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/sandal_jepit/sandal_jepit-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 1,2 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/sandal_jepit/sandal_jepit-front.jpg"
+    },
+    {
+      "id": "kaleng_biskuit",
+      "name": "Kaleng Biskuit",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kaleng_biskuit/kaleng_biskuit-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 1,4 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kaleng_biskuit/kaleng_biskuit-front.jpg"
+    },
+    {
+      "id": "ember",
+      "name": "Ember",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ember/ember-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 1,8 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ember/ember-front.jpg"
+    },
+    {
+      "id": "bola_plastik",
+      "name": "Bola Plastik",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/bola_plastik/bola_plastik-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 1,5 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/bola_plastik/bola_plastik-front.jpg"
+    },
+    {
+      "id": "pot_bunga",
+      "name": "Pot Bunga",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/pot_bunga/pot_bunga-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 2 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/pot_bunga/pot_bunga-front.jpg"
+    },
+    {
+      "id": "bantal",
+      "name": "Bantal",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/bantal/bantal-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 2,4 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/bantal/bantal-front.jpg"
+    },
+    {
+      "id": "kursi_plastik",
+      "name": "Kursi Plastik",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kursi_plastik/kursi_plastik-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 1, ukuran 3 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kursi_plastik/kursi_plastik-front.jpg"
+    },
+    {
+      "id": "galon",
+      "name": "Galon",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/galon/galon-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 2,5 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/galon/galon-front.jpg"
+    },
+    {
+      "id": "gentong",
+      "name": "Gentong",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/gentong/gentong-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 9 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/gentong/gentong-front.jpg"
+    },
+    {
+      "id": "jemuran",
+      "name": "Jemuran",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/jemuran/jemuran-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 6 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/jemuran/jemuran-front.jpg"
+    },
+    {
+      "id": "sepeda_ontel",
+      "name": "Sepeda Ontel",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/sepeda_ontel/sepeda_ontel-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 5 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/sepeda_ontel/sepeda_ontel-front.jpg"
+    },
+    {
+      "id": "pohon_pisang",
+      "name": "Pohon Pisang",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/pohon_pisang/pohon_pisang-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 8 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/pohon_pisang/pohon_pisang-front.jpg"
+    },
+    {
+      "id": "tong_sampah",
+      "name": "Tong Sampah",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/tong_sampah/tong_sampah-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 3 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/tong_sampah/tong_sampah-front.jpg"
+    },
+    {
+      "id": "gerobak_bakso",
+      "name": "Gerobak Bakso",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/gerobak_bakso/gerobak_bakso-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 6 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/gerobak_bakso/gerobak_bakso-front.jpg"
+    },
+    {
+      "id": "kotak_surat",
+      "name": "Kotak Surat",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kotak_surat/kotak_surat-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 3,5 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kotak_surat/kotak_surat-front.jpg"
+    },
+    {
+      "id": "motor_bebek",
+      "name": "Motor Bebek",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/motor_bebek/motor_bebek-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 6 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/motor_bebek/motor_bebek-front.jpg"
+    },
+    {
+      "id": "warung_tenda",
+      "name": "Warung Tenda",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/warung_tenda/warung_tenda-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 9 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/warung_tenda/warung_tenda-front.jpg"
+    },
+    {
+      "id": "bangku_panjang",
+      "name": "Bangku Panjang",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/bangku_panjang/bangku_panjang-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 6 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/bangku_panjang/bangku_panjang-front.jpg"
+    },
+    {
+      "id": "pos_kamling",
+      "name": "Pos Kamling",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/pos_kamling/pos_kamling-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 9 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/pos_kamling/pos_kamling-front.jpg"
+    },
+    {
+      "id": "tiang_listrik",
+      "name": "Tiang Listrik",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/tiang_listrik/tiang_listrik-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 2, ukuran 9 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/tiang_listrik/tiang_listrik-front.jpg"
+    },
+    {
+      "id": "lapak_buah",
+      "name": "Lapak Buah",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/lapak_buah/lapak_buah-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 10 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/lapak_buah/lapak_buah-front.jpg"
+    },
+    {
+      "id": "karung_beras",
+      "name": "Karung Beras",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/karung_beras/karung_beras-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 7 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/karung_beras/karung_beras-front.jpg"
+    },
+    {
+      "id": "becak",
+      "name": "Becak",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/becak/becak-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 9 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/becak/becak-front.jpg"
+    },
+    {
+      "id": "bajaj",
+      "name": "Bajaj",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/bajaj/bajaj-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 10 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/bajaj/bajaj-front.jpg"
+    },
+    {
+      "id": "angkot",
+      "name": "Angkot",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/angkot/angkot-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 16 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/angkot/angkot-front.jpg"
+    },
+    {
+      "id": "tenda_pasar",
+      "name": "Tenda Pasar",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/tenda_pasar/tenda_pasar-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 18 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/tenda_pasar/tenda_pasar-front.jpg"
+    },
+    {
+      "id": "gerobak_es_dawet",
+      "name": "Gerobak Es Dawet",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/gerobak_es_dawet/gerobak_es_dawet-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 8 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/gerobak_es_dawet/gerobak_es_dawet-front.jpg"
+    },
+    {
+      "id": "kandang_ayam",
+      "name": "Kandang Ayam",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kandang_ayam/kandang_ayam-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 10 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kandang_ayam/kandang_ayam-front.jpg"
+    },
+    {
+      "id": "mobil_pickup",
+      "name": "Mobil Pick-up",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/mobil_pickup/mobil_pickup-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 17 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/mobil_pickup/mobil_pickup-front.jpg"
+    },
+    {
+      "id": "pohon_mangga",
+      "name": "Pohon Mangga",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/pohon_mangga/pohon_mangga-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 20 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/pohon_mangga/pohon_mangga-front.jpg"
+    },
+    {
+      "id": "menara_toa",
+      "name": "Menara Toa",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/menara_toa/menara_toa-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 20 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/menara_toa/menara_toa-front.jpg"
+    },
+    {
+      "id": "kios_pulsa",
+      "name": "Kios Pulsa",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kios_pulsa/kios_pulsa-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 3, ukuran 12 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kios_pulsa/kios_pulsa-front.jpg"
+    },
+    {
+      "id": "bus_kota",
+      "name": "Bus Kota",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/bus_kota/bus_kota-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 35 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/bus_kota/bus_kota-front.jpg"
+    },
+    {
+      "id": "truk_sayur",
+      "name": "Truk Sayur",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/truk_sayur/truk_sayur-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 28 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/truk_sayur/truk_sayur-front.jpg"
+    },
+    {
+      "id": "ruko",
+      "name": "Ruko",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ruko/ruko-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 40 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ruko/ruko-front.jpg"
+    },
+    {
+      "id": "komidi_putar",
+      "name": "Komidi Putar",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/komidi_putar/komidi_putar-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 30 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/komidi_putar/komidi_putar-front.jpg"
+    },
+    {
+      "id": "pohon_beringin",
+      "name": "Pohon Beringin",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/pohon_beringin/pohon_beringin-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 45 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/pohon_beringin/pohon_beringin-front.jpg"
+    },
+    {
+      "id": "air_mancur",
+      "name": "Air Mancur",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/air_mancur/air_mancur-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 25 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/air_mancur/air_mancur-front.jpg"
+    },
+    {
+      "id": "patung_kuda",
+      "name": "Patung Kuda",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/patung_kuda/patung_kuda-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 22 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/patung_kuda/patung_kuda-front.jpg"
+    },
+    {
+      "id": "halte",
+      "name": "Halte",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/halte/halte-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 18 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/halte/halte-front.jpg"
+    },
+    {
+      "id": "menara_jam",
+      "name": "Menara Jam",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/menara_jam/menara_jam-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 60 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/menara_jam/menara_jam-front.jpg"
+    },
+    {
+      "id": "masjid_kecil",
+      "name": "Masjid Kecil",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/masjid_kecil/masjid_kecil-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 40 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/masjid_kecil/masjid_kecil-front.jpg"
+    },
+    {
+      "id": "panggung_dangdut",
+      "name": "Panggung Dangdut",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/panggung_dangdut/panggung_dangdut-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 30 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/panggung_dangdut/panggung_dangdut-front.jpg"
+    },
+    {
+      "id": "bianglala",
+      "name": "Bianglala",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/bianglala/bianglala-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 70 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/bianglala/bianglala-front.jpg"
+    },
+    {
+      "id": "rumah_joglo",
+      "name": "Rumah Joglo",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/rumah_joglo/rumah_joglo-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 38 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/rumah_joglo/rumah_joglo-front.jpg"
+    },
+    {
+      "id": "kereta_kelinci",
+      "name": "Kereta Kelinci",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kereta_kelinci/kereta_kelinci-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 24 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kereta_kelinci/kereta_kelinci-front.jpg"
+    },
+    {
+      "id": "tugu_kota",
+      "name": "Tugu Kota",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/tugu_kota/tugu_kota-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 4, ukuran 45 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/tugu_kota/tugu_kota-front.jpg"
+    },
+    {
+      "id": "perahu_nelayan",
+      "name": "Perahu Nelayan",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/perahu_nelayan/perahu_nelayan-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 40 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/perahu_nelayan/perahu_nelayan-front.jpg"
+    },
+    {
+      "id": "kontainer",
+      "name": "Kontainer",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kontainer/kontainer-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 40 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kontainer/kontainer-front.jpg"
+    },
+    {
+      "id": "gudang",
+      "name": "Gudang",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/gudang/gudang-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 80 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/gudang/gudang-front.jpg"
+    },
+    {
+      "id": "kapal_feri",
+      "name": "Kapal Feri",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kapal_feri/kapal_feri-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 110 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kapal_feri/kapal_feri-front.jpg"
+    },
+    {
+      "id": "crane",
+      "name": "Crane",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/crane/crane-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 100 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/crane/crane-front.jpg"
+    },
+    {
+      "id": "mercusuar",
+      "name": "Mercusuar",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/mercusuar/mercusuar-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 100 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/mercusuar/mercusuar-front.jpg"
+    },
+    {
+      "id": "kapal_pinisi",
+      "name": "Kapal Pinisi",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kapal_pinisi/kapal_pinisi-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 90 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kapal_pinisi/kapal_pinisi-front.jpg"
+    },
+    {
+      "id": "pelelangan_ikan",
+      "name": "Pelelangan Ikan",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/pelelangan_ikan/pelelangan_ikan-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 70 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/pelelangan_ikan/pelelangan_ikan-front.jpg"
+    },
+    {
+      "id": "tangki_minyak",
+      "name": "Tangki Minyak",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/tangki_minyak/tangki_minyak-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 60 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/tangki_minyak/tangki_minyak-front.jpg"
+    },
+    {
+      "id": "kapal_tunda",
+      "name": "Kapal Tunda",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kapal_tunda/kapal_tunda-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 45 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kapal_tunda/kapal_tunda-front.jpg"
+    },
+    {
+      "id": "dermaga",
+      "name": "Dermaga",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/dermaga/dermaga-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 60 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/dermaga/dermaga-front.jpg"
+    },
+    {
+      "id": "pesawat_amfibi",
+      "name": "Pesawat Amfibi",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/pesawat_amfibi/pesawat_amfibi-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 50 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/pesawat_amfibi/pesawat_amfibi-front.jpg"
+    },
+    {
+      "id": "pabrik_es",
+      "name": "Pabrik Es",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/pabrik_es/pabrik_es-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 75 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/pabrik_es/pabrik_es-front.jpg"
+    },
+    {
+      "id": "menara_pandang",
+      "name": "Menara Pandang",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/menara_pandang/menara_pandang-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 85 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/menara_pandang/menara_pandang-front.jpg"
+    },
+    {
+      "id": "kapal_pesiar",
+      "name": "Kapal Pesiar",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kapal_pesiar/kapal_pesiar-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 5, ukuran 110 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kapal_pesiar/kapal_pesiar-front.jpg"
+    },
+    {
+      "id": "rumah_gadang",
+      "name": "Rumah Gadang",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/rumah_gadang/rumah_gadang-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 110 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/rumah_gadang/rumah_gadang-front.jpg"
+    },
+    {
+      "id": "air_terjun",
+      "name": "Air Terjun",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/air_terjun/air_terjun-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 160 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/air_terjun/air_terjun-front.jpg"
+    },
+    {
+      "id": "kebun_teh",
+      "name": "Kebun Teh",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kebun_teh/kebun_teh-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 150 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kebun_teh/kebun_teh-front.jpg"
+    },
+    {
+      "id": "hutan_pinus",
+      "name": "Hutan Pinus",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/hutan_pinus/hutan_pinus-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 120 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/hutan_pinus/hutan_pinus-front.jpg"
+    },
+    {
+      "id": "candi_kecil",
+      "name": "Candi Kecil",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/candi_kecil/candi_kecil-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 120 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/candi_kecil/candi_kecil-front.jpg"
+    },
+    {
+      "id": "kereta_api",
+      "name": "Kereta Api",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/kereta_api/kereta_api-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 180 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/kereta_api/kereta_api-front.jpg"
+    },
+    {
+      "id": "bendungan",
+      "name": "Bendungan",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/bendungan/bendungan-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 200 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/bendungan/bendungan-front.jpg"
+    },
+    {
+      "id": "jembatan_gantung",
+      "name": "Jembatan Gantung",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/jembatan_gantung/jembatan_gantung-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 200 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/jembatan_gantung/jembatan_gantung-front.jpg"
+    },
+    {
+      "id": "rumah_tongkonan",
+      "name": "Rumah Tongkonan",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/rumah_tongkonan/rumah_tongkonan-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 120 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/rumah_tongkonan/rumah_tongkonan-front.jpg"
+    },
+    {
+      "id": "candi_besar",
+      "name": "Candi Besar",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/candi_besar/candi_besar-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 260 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/candi_besar/candi_besar-front.jpg"
+    },
+    {
+      "id": "bukit_kapur",
+      "name": "Bukit Kapur",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/bukit_kapur/bukit_kapur-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 220 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/bukit_kapur/bukit_kapur-front.jpg"
+    },
+    {
+      "id": "desa_lereng",
+      "name": "Desa di Lereng",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/desa_lereng/desa_lereng-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 200 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/desa_lereng/desa_lereng-front.jpg"
+    },
+    {
+      "id": "danau_kawah",
+      "name": "Danau Kawah",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/danau_kawah/danau_kawah-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 240 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/danau_kawah/danau_kawah-front.jpg"
+    },
+    {
+      "id": "awan_gulali",
+      "name": "Awan Gulali",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/awan_gulali/awan_gulali-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 180 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/awan_gulali/awan_gulali-front.jpg"
+    },
+    {
+      "id": "puncak_gunung",
+      "name": "Puncak Gunung",
+      "kind": "building",
+      "route": "studio",
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/puncak_gunung/puncak_gunung-front.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "Stiker zona 6, ukuran 280 stud.",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/puncak_gunung/puncak_gunung-front.jpg"
+    },
+    {
+      "id": "vehicles",
+      "name": "Vehicles",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "trees",
+      "name": "trees",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "carousel",
+      "name": "carousel",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "ferris_wheel",
+      "name": "ferris wheel",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "stage",
+      "name": "stage",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "ships",
+      "name": "ships",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "tank",
+      "name": "tank",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "seaplane",
+      "name": "seaplane",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "train",
+      "name": "train",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "bridge",
+      "name": "bridge",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "cloud_zones_4_6",
+      "name": "cloud (zones 4–6)",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "masjid",
+      "name": "masjid",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "joglo",
+      "name": "joglo",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "tugu",
+      "name": "tugu",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "pelelangan",
+      "name": "pelelangan",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "tongkonan",
+      "name": "tongkonan",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "candi_kecil_besar",
+      "name": "candi kecil/besar",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "pulau_manis_terrain",
+      "name": "Pulau Manis (terrain",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "roads",
+      "name": "roads",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "sea",
+      "name": "sea)",
+      "kind": "world",
+      "route": "studio",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "skip",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "ikon_2x_gula",
+      "name": "Ikon 2x Gula",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_2x_gula/ikon_2x_gula-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_2x_gula/ikon_2x_gula-art.jpg"
+    },
+    {
+      "id": "ikon_detektor",
+      "name": "Ikon Detektor",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_detektor/ikon_detektor-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_detektor/ikon_detektor-art.jpg"
+    },
+    {
+      "id": "ikon_game",
+      "name": "Ikon Game",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_game/ikon_game-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_game/ikon_game-art.jpg"
+    },
+    {
+      "id": "ikon_gulali_super",
+      "name": "Ikon Gulali Super",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_gulali_super/ikon_gulali_super-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_gulali_super/ikon_gulali_super-art.jpg"
+    },
+    {
+      "id": "ikon_gula_besar",
+      "name": "Ikon Gula Besar",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_gula_besar/ikon_gula_besar-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_gula_besar/ikon_gula_besar-art.jpg"
+    },
+    {
+      "id": "ikon_gula_kecil",
+      "name": "Ikon Gula Kecil",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_gula_kecil/ikon_gula_kecil-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_gula_kecil/ikon_gula_kecil-art.jpg"
+    },
+    {
+      "id": "ikon_gula_sedang",
+      "name": "Ikon Gula Sedang",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_gula_sedang/ikon_gula_sedang-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_gula_sedang/ikon_gula_sedang-art.jpg"
+    },
+    {
+      "id": "ikon_hujan_kelereng",
+      "name": "Ikon Hujan Kelereng",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_hujan_kelereng/ikon_hujan_kelereng-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_hujan_kelereng/ikon_hujan_kelereng-art.jpg"
+    },
+    {
+      "id": "ikon_magnet",
+      "name": "Ikon Magnet",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_magnet/ikon_magnet-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_magnet/ikon_magnet-art.jpg"
+    },
+    {
+      "id": "ikon_ngebut",
+      "name": "Ikon Ngebut",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_ngebut/ikon_ngebut-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_ngebut/ikon_ngebut-art.jpg"
+    },
+    {
+      "id": "ikon_perisai",
+      "name": "Ikon Perisai",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_perisai/ikon_perisai-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_perisai/ikon_perisai-art.jpg"
+    },
+    {
+      "id": "ikon_vip",
+      "name": "Ikon Vip",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/ikon_vip/ikon_vip-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/ikon_vip/ikon_vip-art.jpg"
+    },
+    {
+      "id": "lok_alun",
+      "name": "Lok Alun",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/lok_alun/lok_alun-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/lok_alun/lok_alun-art.jpg"
+    },
+    {
+      "id": "lok_gang",
+      "name": "Lok Gang",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/lok_gang/lok_gang-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/lok_gang/lok_gang-art.jpg"
+    },
+    {
+      "id": "lok_gunung",
+      "name": "Lok Gunung",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/lok_gunung/lok_gunung-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/lok_gunung/lok_gunung-art.jpg"
+    },
+    {
+      "id": "lok_halaman",
+      "name": "Lok Halaman",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/lok_halaman/lok_halaman-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/lok_halaman/lok_halaman-art.jpg"
+    },
+    {
+      "id": "lok_pasar",
+      "name": "Lok Pasar",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/lok_pasar/lok_pasar-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/lok_pasar/lok_pasar-art.jpg"
+    },
+    {
+      "id": "lok_pelabuhan",
+      "name": "Lok Pelabuhan",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/lok_pelabuhan/lok_pelabuhan-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/lok_pelabuhan/lok_pelabuhan-art.jpg"
+    },
+    {
+      "id": "thumb_1",
+      "name": "Thumb 1",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/thumb_1/thumb_1-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/thumb_1/thumb_1-art.jpg"
+    },
+    {
+      "id": "thumb_2",
+      "name": "Thumb 2",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/thumb_2/thumb_2-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/thumb_2/thumb_2-art.jpg"
+    },
+    {
+      "id": "thumb_3",
+      "name": "Thumb 3",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-13_gelinding/visuals/thumb_3/thumb_3-art.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-13_gelinding/visuals/thumb_3/thumb_3-art.jpg"
+    }
+  ],
+  "title": "Gelinding",
+  "folder": "2026-11-13_gelinding",
+  "scanned": "2026-11-25T08:06:31.779Z"
+}

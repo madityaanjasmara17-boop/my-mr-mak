@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Gadis Rambut Perak Turnaround · Visuals: NPCs, models and props</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 28px}
+.views figure{margin:0}
+.views img{width:100%;aspect-ratio:9/16;object-fit:contain;background:#fff;border-radius:8px;border:1px solid rgba(127,127,127,.25)}
+.views figcaption{font-size:13px;margin-top:6px;opacity:.8}
+@media (max-width:640px){.views{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details pre{white-space:pre-wrap;font-size:12px}
+</style></head>
+<body><main class="container"><div class="eyebrow">Gadis Rambut Perak Turnaround</div><h1>Visuals: front, side, back</h1>
+<p class="subtitle">Google Flow (Nano Banana 2.1) in AdFree Browser, 9:16. Side view = right profile. Source images in <code>visuals/ref/</code>; rejected first tries kept beside the finals with <code>-rejected</code> in the name.</p>
+
+<h2>Character</h2>
+<div class="views">
+<figure><img src="visuals/ref/character.jpg" alt="Reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="visuals/character/front.jpg" alt="Front"><figcaption>Front · character/front.jpg</figcaption></figure>
+<figure><img src="visuals/character/side.jpg" alt="Side"><figcaption>Side · character/side.jpg</figcaption></figure>
+<figure><img src="visuals/character/back.jpg" alt="Back"><figcaption>Back · character/back.jpg (2nd try)</figcaption></figure>
+</div>
+
+<h2>Coat (empty)</h2>
+<div class="views">
+<figure><img src="visuals/ref/coat.jpg" alt="Reference"><figcaption>Reference</figcaption></figure>
+<figure><img src="visuals/coat/front.jpg" alt="Front"><figcaption>Front · coat/front.jpg</figcaption></figure>
+<figure><img src="visuals/coat/side.jpg" alt="Side"><figcaption>Side · coat/side.jpg</figcaption></figure>
+<figure><img src="visuals/coat/back.jpg" alt="Back"><figcaption>Back · coat/back.jpg</figcaption></figure>
+</div>
+
+<h2>Boots (separated)</h2>
+<div class="views">
+<figure><img src="visuals/ref/character.jpg" alt="Reference"><figcaption>Reference (on the character)</figcaption></figure>
+<figure><img src="visuals/boots/front.jpg" alt="Front"><figcaption>Front · boots/front.jpg</figcaption></figure>
+<figure><img src="visuals/boots/side.jpg" alt="Side"><figcaption>Side · boots/side.jpg (2nd try)</figcaption></figure>
+<figure><img src="visuals/boots/back.jpg" alt="Back"><figcaption>Back · boots/back.jpg (2nd try)</figcaption></figure>
+</div>
+
+<h2>Character without boots</h2>
+<div class="views">
+<figure><img src="visuals/character/front.jpg" alt="With boots"><figcaption>With boots (approved)</figcaption></figure>
+<figure><img src="visuals/no-boots/front.jpg" alt="Front"><figcaption>Front · no-boots/front.jpg</figcaption></figure>
+<figure><img src="visuals/no-boots/side.jpg" alt="Side"><figcaption>Side · no-boots/side.jpg</figcaption></figure>
+<figure><img src="visuals/no-boots/back.jpg" alt="Back"><figcaption>Back · no-boots/back.jpg</figcaption></figure>
+</div>
+
+<h2>3D models (Hyper3D)</h2>
+<p>Gen-2.5, Best Quality Tri 1M faces, PBR Temperature 7, De-Light; Face Restore on the character. Downloaded at 4K (8K export locked). Task links in <code>3d/hyper3d-ids.txt</code>.</p>
+<ul>
+<li>Character without boots · Extreme-High · <code>3d/character-pbr.glb</code>, <code>3d/character-shaded.glb</code></li>
+<li>Coat · High · <code>3d/coat-pbr.glb</code>, <code>3d/coat-shaded.glb</code></li>
+<li>Boots · High · <code>3d/boots-pbr.glb</code>, <code>3d/boots-shaded.glb</code></li>
+</ul>
+
+<h2>Assembled in Blender</h2>
+<p>Coat and boots fitted on the character, <code>3d/gadis_assembled.blend</code>.</p>
+<div class="views">
+<figure><img src="3d/renders/assembled_front.png" alt="Front"><figcaption>Front</figcaption></figure>
+<figure><img src="3d/renders/assembled_side.png" alt="Side"><figcaption>Side</figcaption></figure>
+<figure><img src="3d/renders/assembled_back.png" alt="Back"><figcaption>Back</figcaption></figure>
+<figure><img src="3d/renders/assembled_three_quarter.png" alt="3/4"><figcaption>3/4</figcaption></figure>
+</div>
+
+<h2>Rigged (Blender)</h2>
+<p><code>3d/gadis_fixed.blend</code> · rig <code>Gadis_Rig</code> · face controls blink, blink_L/R, mouth_open, vis_A/I/U/E/O, smile, frown, coat_on.</p>
+<div class="views">
+<figure><img src="3d/renders/rig_turnaround.png" alt="Turnaround"><figcaption>Turnaround + no coat</figcaption></figure>
+<figure><img src="3d/renders/pose_sheet3.png" alt="Pose"><figcaption>Pose test</figcaption></figure>
+<figure><img src="3d/renders/face_sheet.png" alt="Face"><figcaption>Face: rest, blink, A, O, smile, look</figcaption></figure>
+<figure><img src="3d/renders/blink_sheet2.png" alt="Blink"><figcaption>Blink, wink, E + smile</figcaption></figure>
+</div>
+
+<h2>Prompts</h2>
+<p>Batch 1 (nine items): <a href="visuals/prompts-batch1.txt">visuals/prompts-batch1.txt</a>. Batch 2 (fixes for character back, boots side and back, with the approved front/side views attached): <a href="visuals/prompts-batch2.txt">visuals/prompts-batch2.txt</a>. Without boots: <a href="visuals/prompts-batch3c.txt">visuals/prompts-batch3c.txt</a> (3 and 3b were refused by Flow).</p>
+<p>Designed by the model (not in the references): the back of the hair, top and skirt, the back of the coat, the boot heels and the back of the boot cuffs.</p>
+</main></body></html>

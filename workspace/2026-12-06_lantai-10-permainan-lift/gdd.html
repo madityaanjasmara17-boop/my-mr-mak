@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lantai 10: Permainan Lift · GDD Hub (V4 · 20 Ruangan)</title>
+<link href="../_shared/report.css" rel="stylesheet"/>
+<link href="../_shared/examples.css" rel="stylesheet"/>
+<script defer src="../_shared/report.js"></script>
+<style>
+.zip-hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:center;padding:22px;border:1px solid var(--mak-border);border-radius:12px;background:var(--mak-surface);margin-bottom:24px}
+.zip-hero-art{border-radius:10px;overflow:hidden;border:1px solid var(--mak-border);background:#0c0d11}
+.zip-hero-art img{display:block;width:100%;height:auto;object-fit:cover}
+.ritual-strip{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 12px;padding:7px 11px;border-radius:8px;border:1px solid color-mix(in srgb,var(--mak-accent) 42%,transparent);background:color-mix(in srgb,var(--mak-accent) 10%,transparent);font:600 12px/1.2 ui-monospace,Consolas,monospace;color:var(--mak-accent)}
+.zip-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 26px}
+.zip-stat{padding:12px 14px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.zip-stat strong{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--mak-accent)}
+.zip-stat span{display:block;margin-top:4px;font-size:12px;color:var(--mak-muted)}
+.place-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:16px 0 26px}
+.place-card{padding:18px;border:1px solid var(--mak-border);border-radius:12px;background:var(--mak-surface);display:flex;flex-direction:column;gap:10px}
+.place-card-head{display:flex;align-items:center;gap:10px}
+.place-code{font:600 12px/1 ui-monospace,Consolas,monospace;padding:5px 9px;border-radius:6px;border:1px solid color-mix(in srgb,var(--mak-accent) 45%,transparent);background:color-mix(in srgb,var(--mak-accent) 12%,transparent);color:var(--mak-accent);letter-spacing:.04em}
+.place-card h3{margin:0;font-size:16px}
+.place-role{margin:0;font-size:12px;color:var(--mak-muted)}
+.place-summary{margin:0;font-size:13px;line-height:1.55}
+.place-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mak-muted)}
+.place-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.place-links a{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid var(--mak-border);border-radius:7px;font-size:12px;text-decoration:none;background:rgba(255,255,255,.03)}
+.place-links a.primary{border-color:color-mix(in srgb,var(--mak-accent) 45%,transparent);background:color-mix(in srgb,var(--mak-accent) 12%,transparent)}
+.table-wrap{overflow-x:auto;margin:14px 0 24px}
+.manifest-pre{padding:16px;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-x:auto}
+@media(max-width:720px){.zip-hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>Lantai 10: Permainan Lift · GDD Hub (V4)</h1>
+<p class="subtitle">Roblox R6 Cozy-Spooky Mystery Horror (1–4 Pemain Co-op) · Full 20-Room Visual Edition (V4) · Universe <code>10781733170</code></p>
+
+<div class="zip-hero">
+  <div>
+    <p style="margin:0 0 8px"><strong>Konsep Utama:</strong> Terinspirasi legenda urban <em>The Elevator Game</em>. Pemain berkumpul di <strong>Menara Cakra</strong> (<code>p1</code>), menaiki salah satu dari 4 lift kuningan dalam party 1–4 pemain (mulai baru atau lanjut dari Checkpoint Babak 1–5), menjalankan ritual lantai, lalu menembus <strong>Menara Sungsang</strong> (<code>p2</code>) — Reserved Private Server skala mega <strong>420×360 stud</strong> berisi <strong>20 ruangan (<code>R01</code>–<code>R20</code>) dalam 5 sektor</strong>, <strong>28 objektif berantai (135–160 menit)</strong>, <strong>5 checkpoint auto-save</strong>, <strong>20 lore</strong>, <strong>5 cutscene</strong>, dan <strong>4 ending</strong>.</p>
+    <div class="ritual-strip">Ritual Lift: 4 -&gt; 2 -&gt; 6 -&gt; 2 -&gt; 10 -&gt; 5 &nbsp;|&nbsp; Jam Beku: 02:14 &nbsp;|&nbsp; Kode Apt: 5-0-4 &nbsp;|&nbsp; Kampanye: 5 Babak / 28 Objektif</div>
+    <p style="margin:0;color:var(--mak-muted);font-size:13px">Gunakan pemilih <strong>Places</strong> di atas atau pintasan <code>p1</code> / <code>p2</code> untuk membuka GDD PDF dan tab tiap Place. Tiga dokumen inti (<strong>GDD</strong>, <strong>Execution plan</strong>, <strong>Execution log</strong>) diperbarui realtime pada setiap perubahan.</p>
+  </div>
+  <div class="zip-hero-art"><img src="bundle/foto/place1_lobby/P1_01_thumbnail_key_art.jpg" alt="Key Art Lantai 10: Permainan Lift" data-mak-zoom/></div>
+</div>
+
+<div class="zip-stats">
+  <div class="zip-stat"><strong>2 Places</strong><span>P1 Start + P2 Private</span></div>
+  <div class="zip-stat"><strong>20 Ruangan</strong><span>R01–R20 · 5 Sektor</span></div>
+  <div class="zip-stat"><strong>28 Objektif</strong><span>135–160 Menit · 5 CP</span></div>
+  <div class="zip-stat"><strong>35 Visual</strong><span>8 P1 + 20 Ruang + 7 P2</span></div>
+  <div class="zip-stat"><strong>17 Audio</strong><span>2 BGM · 4 VO · 11 SFX</span></div>
+  <div class="zip-stat"><strong>20 Lore</strong><span>14 Catatan + 6 Visual</span></div>
+  <div class="zip-stat"><strong>4 Ending</strong><span>Normal / True / Secret / Loop</span></div>
+</div>
+
+<h2>Arsitektur Multi-Place (<code>p1</code> &harr; <code>p2</code>)</h2>
+<p>Dibangun 100% di dalam <strong>Roblox Studio</strong> (R6 Classic Blocky, nol Blender dan nol 3D AI eksternal) dengan pemisahan ketat Start Place vs. Reserved Private Server (<code>roblox-lobby-private-server</code>).</p>
+
+<div class="place-cards">
+<article class="place-card">
+  <div class="place-card-head"><span class="place-code">P1</span><h3>Lobby Menara Cakra (Edisi V2)</h3></div>
+  <p class="place-role">Start Place · Public Main Server (1–24 pemain, Party 1–4) · <code>MenaraCakra_Lobby</code> · PlaceId <code>74212063543693</code></p>
+  <p class="place-summary">Lobi hotel vintage 1988 simetris <strong>140×140 stud</strong> berisi 6 zona utama, 4 NPC R6 anti-glide (Pak Darma, Mbak Rina, Bima, Teknisi Hadi), <strong>Panel Objektif &amp; Bantuan Kanan Atas</strong> (4 langkah onboarding + tombol gratis <code>[H] Bantuan Lobi</code>), <strong>Buku Lore 20/20</strong>, <strong>Resume Checkpoint Babak 1–5</strong>, teleport outbound <code>ReserveServer</code>, serta Toko Koin Cakra &amp; Robux non-P2W.</p>
+  <div class="place-meta">
+    <span>GDD: <code>11 halaman (V2)</code></span>
+    <span>Visual: <strong>8</strong></span>
+    <span>Audio: <strong>8</strong></span>
+  </div>
+  <div class="place-links">
+    <a class="primary" href="places/p1/gdd.pdf" target="_blank" rel="noreferrer">Buka P1 GDD PDF</a>
+    <a href="places/p1/systems.html">Lobby, NPC &amp; Toko</a>
+    <a href="places/p1/visuals.html">Visual &amp; Peta</a>
+    <a href="places/p1/audio.html">Audio &amp; SFX</a>
+  </div>
+</article>
+
+<article class="place-card">
+  <div class="place-card-head"><span class="place-code">P2</span><h3>Gameplay Menara Sungsang (Edisi V4)</h3></div>
+  <p class="place-role">Sub-Place · Reserved Private Server (1–4 party terisolasi, 135–160 mnt) · <code>MenaraSungsang_Gameplay</code> · PlaceId <code>117437777191047</code></p>
+  <p class="place-summary">Mega Map <strong>420×360 stud</strong> berisi <strong>20 ruangan saling terhubung (<code>R01</code>–<code>R20</code>)</strong> dalam <strong>5 Sektor (A–E)</strong> dan <strong>5 Babak</strong>. Dilengkapi <strong>28 objektif berantai (<code>OBJ-01</code>–<code>OBJ-28</code>)</strong>, HUD Objektif &amp; <code>[H] Bantuan Petunjuk</code> (jejak emas 10 detik), <strong>5 Auto-Save Checkpoint</strong> (<code>R02, R05, R11, R14, R19</code>), 4 entitas R6, 5 cutscene, <strong>20 lore</strong>, Soft-Scare / Cozy-Scare, dan 4 ending.</p>
+  <div class="place-meta">
+    <span>GDD: <code>14 halaman (V4)</code></span>
+    <span>Visual: <strong>27</strong> (20 Ruang + 7 Map/Char/UI)</span>
+    <span>Audio: <strong>9</strong></span>
+  </div>
+  <div class="place-links">
+    <a class="primary" href="places/p2/gdd.pdf" target="_blank" rel="noreferrer">Buka P2 GDD PDF</a>
+    <a href="places/p2/rooms-objectives.html">20 Ruangan &amp; 28 Objektif</a>
+    <a href="places/p2/narrative.html">Entitas, 20 Lore &amp; 4 Ending</a>
+    <a href="places/p2/visuals.html">Visual &amp; Mega Map</a>
+    <a href="places/p2/audio.html">Audio &amp; SFX</a>
+  </div>
+</article>
+</div>
+
+<h2>Ringkasan Pembaruan V1 &rarr; V4 (Full 20-Room Visual Edition)</h2>
+<p>Pembaruan dari bundel awal (<code>Bundle (1).zip</code>) ke edisi terbaru (<code>Bundle (3).zip</code>) memperluas skala kampanye tanpa memutus aset audio atau ID Roblox yang sudah aktif di Universe <code>10781733170</code>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Aspek</th><th>Versi Awal (V1)</th><th>Edisi Terbaru (V2 P1 / V4 P2)</th></tr></thead>
+<tbody>
+<tr><td>Skala Peta Place 2</td><td>6 zona tunggal</td><td><strong>Mega Map 420×360 stud · 20 Ruangan (<code>R01</code>–<code>R20</code>) · 5 Sektor (A–E)</strong></td></tr>
+<tr><td>Struktur &amp; Durasi Kampanye</td><td>3 Babak · 15–22 menit per sesi</td><td><strong>5 Babak · 28 Objektif (<code>OBJ-01</code>–<code>OBJ-28</code>) · 135–160 menit (2,2–2,6 jam)</strong></td></tr>
+<tr><td>Sistem Checkpoint</td><td>Satu sesi penuh tanpa resume babak</td><td><strong>5 Auto-Save Checkpoint</strong> (<code>R02, R05, R11, R14, R19</code>) + <strong>Resume Babak 1–5</strong> dari Lift P1</td></tr>
+<tr><td>Sistem Bantuan &amp; HUD</td><td>Tutorial 3 langkah di P1; HUD standar di P2</td><td><strong>Panel Objektif &amp; <code>[H] Bantuan Petunjuk</code></strong> kanan atas di P1 (4 langkah) &amp; P2 (jejak partikel emas 10 detik)</td></tr>
+<tr><td>Koleksi Lore &amp; True Ending</td><td>12 Lore (8 Catatan + 4 Visual); True Ending <code>&ge;10/12</code></td><td><strong>20 Lore (14 Catatan + 6 Visual)</strong>; True Ending <code>02:15</code> kini butuh <strong><code>&ge;16/20</code> Lore</strong></td></tr>
+<tr><td>Lokasi Kunci yang Berubah</td><td>Cutscene 3 di Ruang Arsip; Retakan Jam <code>5-0-4</code> di Balkon</td><td>Cutscene 3 (<em>Gema Arsitek Suryo</em>) di <strong><code>R14</code> Apartemen 504</strong> (<code>OBJ-19</code>); Retakan Jam <code>5-0-4</code> di <strong><code>R11</code> Ruang Jaga Lt. 5</strong> (<code>OBJ-14</code>)</td></tr>
+<tr><td>Aset Visual &amp; Audio</td><td>16 visual (<code>images/</code>) + 17 audio</td><td><strong>35 visual</strong> (<code>foto/</code>: 8 P1 + 20 ruangan <code>R01–R20</code> + 7 P2 Map/Char/UI) + <strong>17 audio identik</strong> (seluruh 17 <code>SoundId</code> tetap valid)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Alur Multi-Place &amp; Aturan Produksi</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Aspek</th><th>P1 · MenaraCakra_Lobby (<code>74212063543693</code>)</th><th>P2 · MenaraSungsang_Gameplay (<code>117437777191047</code>)</th></tr></thead>
+<tbody>
+<tr><td>Tipe Server</td><td>Public Start Place (1–24 pemain)</td><td>Reserved Private Server (1–4 party terisolasi)</td></tr>
+<tr><td>Penjaga Masuk</td><td>Join normal + baca progres DataStore (<code>Coins</code>, <code>UnlockedLore[1..20]</code>, <code>UnlockedEndings[1..4]</code>, <code>HighestCheckpointAct</code>)</td><td><code>PrivateSessionManager</code> memverifikasi ReservedServer &amp; <code>TeleportData</code> (timeout party 12 detik) lalu spawn sesuai <code>startAct (1..5)</code></td></tr>
+<tr><td>Alur Teleport</td><td><code>ElevatorQueueManager</code>: pilih Baru (Babak 1) / Resume Checkpoint (Babak 2–5), <code>ReserveServer</code>, <code>CustomLoadingGui</code> (<code>P1_07</code>), jeda sinkron <code>task.wait(2.4)</code>, retry 3× (2/4/8 dtk)</td><td>Auto-save tiap Checkpoint (<code>OBJ-01..28</code>, 20 Lore, Key Items) &amp; simpan Ending/Koin sebelum <code>TeleportAsync(LOBBY_PLACE_ID, players)</code></td></tr>
+<tr><td>Streaming &amp; 3Cs</td><td><code>WalkSpeed=16</code>, <code>JumpPower=50</code>, <code>FOV=70</code>; <code>StreamingEnabled=true</code> (<code>Min=96</code>, <code>Target=256</code>); 4 Lift <code>ModelStreamingMode=Atomic</code></td><td><code>WalkSpeed=14</code>, <code>Sprint=21</code>, <code>Crouch=8</code>; <code>StreamingEnabled=true</code> (<code>Min=96</code>, <code>Target=256</code>) + preload per Sektor</td></tr>
+<tr><td>Avatar &amp; Karakter</td><td>100% Roblox Studio (nol Blender). <strong>Revisi v1.1:</strong> mempertahankan avatar Roblox pemain secara default; sakelar <strong>Settings (⚙) ON/OFF</strong> opsional untuk <em>Penjelajah</em></td><td>100% Roblox Studio + Soft-Scare ceiling (<code>-6 dBFS</code>, mode <code>Cozy-Scare</code>). Mematuhi <code>UseGameCharacter</code> dari DataStore / <code>TeleportData</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Revisi GDD v1.1 yang Dipertahankan · Avatar Default, Settings &amp; 3D Shop</h2>
+<ul>
+  <li><strong>Tanpa Override Avatar Paksa:</strong> Pemain tetap memakai <strong>avatar Roblox miliknya</strong> secara default di <code>p1</code> maupun <code>p2</code>. Seluruh kosmetik 3D Toko menempel rapi pada avatar pemain (kompatibel R6 &amp; R15).</li>
+  <li><strong>Sakelar Settings (<code>⚙</code>) Mode Karakter (ON/OFF):</strong> Tersedia di HUD Lobi kanan atas dan header Toko. <strong>OFF (Default)</strong> = Avatar Roblox pemain; <strong>ON</strong> = Karakter Game <strong>Penjelajah</strong> (parka detektif teal, sweter krem, sepatu bot, strap kulit diagonal, kartu akses cyan sesuai <code>P2_karakter_utama_penjelajah_r6.jpg</code>). Pergantian non-destruktif, disimpan di DataStore, dan diteruskan lewat <code>TeleportData</code>.</li>
+  <li><strong>Ekonomi Koin Cakra &amp; 3D Shop Showcase:</strong> Mata uang gratis dari Ending (+100 s.d. +450), Quest Lore Bima (+150 s.d. +800), Tutorial (+50), dan Check-In Harian Pak Darma (+100 s.d. +600), dapat menebus kosmetik gratis (<strong>Kompas Emas</strong> 750 Koin / 100 R$, <strong>Skin Jaket Detektif</strong> 1.500 Koin / 199 R$). Seluruh 5 item fisik tampil sebagai model 3D native Studio dengan cermin <em>Loadout Saya</em> yang bisa diputar.</li>
+  <li><strong>Antrean Lift Leader Party:</strong> Pintu masuk lobi bersifat statis, tiap lift memiliki invisible wall + prompt <code>[E]</code> untuk Leader memilih <code>Random</code> / <code>Friend Only</code>, jumlah pemain <code>1–4</code>, mode (<code>Story</code> / <code>Normal</code> / <code>Cozy-Scare</code>), serta titik mulai Baru / Resume Checkpoint Babak 1–5.</li>
+</ul>
+
+<h2>Manifest Bundel Terbaru (<code>ASSET_MANIFEST.txt</code> · V4)</h2>
+<pre class="manifest-pre">===========================================================================
+LANTAI 10: PERMAINAN LIFT — FULL 20-ROOM VISUAL EDITION (V4) MANIFEST
+===========================================================================
+
+1. DOKUMEN GDD PDF (2 PDF TERPISAH PER PLACE / SERVER)
+   - pdfs/GDD_Place1_Lobby_Menara_Cakra.pdf
+   - pdfs/GDD_Place2_Gameplay_Menara_Sungsang.pdf
+     (20 Ruangan R01-R20 lengkap dengan 20 foto ruangan + 28 Objektif 135-160 Menit)
+
+2. FOLDER FOTO — PLACE 1 LOBI (8 Foto; catatan header manifest tertulis 7 Foto)
+   - foto/place1_lobby/P1_01_thumbnail_key_art.jpg
+   - foto/place1_lobby/P1_02_lobby_menara_cakra_overview.jpg
+   - foto/place1_lobby/P1_03_lobby_subzone_lift_dan_toko.jpg
+   - foto/place1_lobby/P1_04_lobby_npcs_r6_lineup.jpg
+   - foto/place1_lobby/P1_05_ui_lobby_hud_dan_party_queue.jpg
+   - foto/place1_lobby/P1_06_ui_lobby_toko_dan_loadout.jpg
+   - foto/place1_lobby/P1_07_custom_teleport_loading_screen.jpg
+   - foto/place1_lobby/P1_08_peta_topdown_lobby_menara_cakra.jpg
+
+3. FOLDER FOTO — PLACE 2 SEMUA 20 RUANGAN R01–R20 (20 Foto)
+   - foto/place2_20_ruangan/R01_hall_lift_kedatangan_spawn.jpg
+   - foto/place2_20_ruangan/R02_pos_satpam_dan_ruang_cctv_mati.jpg
+   - foto/place2_20_ruangan/R03_lounge_hujan_merah.jpg
+   - foto/place2_20_ruangan/R04_koridor_timur_dan_loket_surat.jpg
+   - foto/place2_20_ruangan/R05_ruang_arsip_dan_mesin_ketik.jpg
+   - foto/place2_20_ruangan/R06_ruang_genset_dan_turbin_cadangan.jpg
+   - foto/place2_20_ruangan/R07_gudang_logistik_dan_bengkel_teknisi.jpg
+   - foto/place2_20_ruangan/R08_lorong_pipa_uap_dan_tangga_darurat.jpg
+   - foto/place2_20_ruangan/R09_lorong_cermin_lantai_5.jpg
+   - foto/place2_20_ruangan/R10_klinik_darurat_dan_apotek_lama.jpg
+   - foto/place2_20_ruangan/R11_ruang_jaga_pengawas_lantai_5.jpg
+   - foto/place2_20_ruangan/R12_galeri_lukisan_miring_dan_proyektor.jpg
+   - foto/place2_20_ruangan/R13_lorong_apartemen_501_503.jpg
+   - foto/place2_20_ruangan/R14_apartemen_504_kamar_putri_suryo.jpg
+   - foto/place2_20_ruangan/R15_studio_dan_perpustakaan_arsitek_suryo.jpg
+   - foto/place2_20_ruangan/R16_balkon_langit_merah_dan_dek_3_antena.jpg
+   - foto/place2_20_ruangan/R17_jembatan_kaca_antarsayap.jpg
+   - foto/place2_20_ruangan/R18_ruang_roda_gigi_jam_raksasa_0214.jpg
+   - foto/place2_20_ruangan/R19_ruang_kontrol_saklar_induk.jpg
+   - foto/place2_20_ruangan/R20_ruang_panel_lift_utama_klimaks.jpg
+
+4. FOLDER FOTO — PLACE 2 PETA, KARAKTER, ENTITAS, ITEM &amp; UI (7 Foto)
+   - foto/place2_karakter_ui_peta/P2_mega_map_20_ruangan_5_sektor.jpg
+   - foto/place2_karakter_ui_peta/P2_karakter_utama_penjelajah_r6.jpg
+   - foto/place2_karakter_ui_peta/P2_entitas_boss_npc_gameplay_r6.jpg
+   - foto/place2_karakter_ui_peta/P2_item_alat_dan_artefak_lore.jpg
+   - foto/place2_karakter_ui_peta/P2_ui_gameplay_hud_inmatch.jpg
+   - foto/place2_karakter_ui_peta/P2_ui_hud_objektif_bantuan_kanan_atas.jpg
+   - foto/place2_karakter_ui_peta/P2_ui_baca_lore_dan_hasil_ending.jpg
+
+5. AUDIO BGM INSTRUMENTAL (2 Trek MP3)
+   - audio/bgm/bgm_p1_lobby_menara_cakra.mp3
+   - audio/bgm/bgm_p2_gameplay_menara_sungsang.mp3
+
+6. AUDIO SUARA NPC &amp; ANNOUNCER BAHASA INGGRIS DEFAULT (4 File WAV)
+   - audio/voices/voice_p1_pak_darma_en.wav
+   - audio/voices/voice_p1_elevator_announcer_en.wav
+   - audio/voices/voice_p2_wanita_lantai5_en.wav
+   - audio/voices/voice_p2_arsitek_suryo_en.wav
+
+7. AUDIO SFX KUNCI (11 File WAV)
+   - audio/sfx/sfx_p1_elevator_ding.wav
+   - audio/sfx/sfx_p1_queue_ready.wav
+   - audio/sfx/sfx_p1_shop_purchase.wav
+   - audio/sfx/sfx_p1_teleport_whoosh.wav
+   - audio/sfx/sfx_p1_ui_click.wav
+   - audio/sfx/sfx_p2_anomaly_hum.wav
+   - audio/sfx/sfx_p2_ending_chime.wav
+   - audio/sfx/sfx_p2_flashlight_toggle.wav
+   - audio/sfx/sfx_p2_panel_unlock.wav
+   - audio/sfx/sfx_p2_paper_rustle.wav
+   - audio/sfx/sfx_p2_soft_scare_sting.wav</pre>
+</main>
+</body>
+</html>

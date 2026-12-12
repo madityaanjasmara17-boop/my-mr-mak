@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Pesta Banting · Dokumen desain game</title>
+  <link href="../_shared/report.css" rel="stylesheet"/>
+  <link href="../_shared/examples.css" rel="stylesheet"/>
+  <script defer="" src="../_shared/report.js"></script>
+  <style>
+    .diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#14180f;margin:16px 0;padding:12px}
+    .diagram svg{display:block;width:100%;min-width:640px;height:auto}
+    .tight td,.tight th{padding:8px 10px}
+    .tight th{white-space:normal}
+    .num td:not(:first-child),.num th:not(:first-child){text-align:center}
+    .lamp{border-left:3px solid #f0c060;padding:10px 16px;background:#f0c06008;border-radius:0 8px 8px 0;margin:14px 0}
+    .mono{font-variant-numeric:tabular-nums}
+    .table-wrap{overflow-x:auto;margin:14px 0}
+    @media (max-width:650px){table.tight{display:block;overflow-x:auto;white-space:nowrap}}
+  </style>
+</head>
+<body>
+<main class="container">
+  <div class="eyebrow">Pesta Banting · Chaos Multipemain Penghilang Stres</div>
+  <h1>Dokumen desain game</h1>
+  <p class="subtitle">Alun-alun chaos santai untuk hingga 80 pemain dalam satu tempat di Roblox: tanpa HP dan tanpa kematian, pemain menghancurkan bangunan rapuh serta melontarkan sesama pemain menjadi bola pinball pemecah kaca dan menara barang secara berantai.</p>
+
+  <section>
+    <h2>1. Identitas game</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Keputusan desain</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Judul kerja</td><td><strong>Pesta Banting</strong></td></tr>
+          <tr><td>Genre</td><td>Chaos Multipemain / Penghilang Stres (Party &amp; Casual)</td></tr>
+          <tr><td>Platform</td><td>Roblox (Ponsel, Tablet, PC, Konsol)</td></tr>
+          <tr><td>Mode</td><td>Multipemain dalam 1 alun-alun terbuka bersama (kapasitas 1–80 pemain per server)</td></tr>
+          <tr><td>Durasi satu sesi</td><td>10–30 menit santai (tanpa batas ronde kaku; peristiwa server tiap 95 detik)</td></tr>
+          <tr><td>Target pemain</td><td>Pemain kasual usia 9–25 tahun (pelajar dan pekerja) yang mencari pelepas penat santai bersama keramaian</td></tr>
+          <tr><td>Rating usia</td><td>Semua Umur (Minimal: tanpa darah, tanpa senjata tajam, tanpa kata kasar)</td></tr>
+          <tr><td>Gaya visual</td><td>Desain asli Roblox berkarakter <strong>R15</strong> (~5 stud), bangunan Parts dan Unions bermaterial <code>SmoothPlastic</code>, <code>Glass</code>, dan <code>Plastic</code> warna pastel-pop hangat (kuning busa, biru kaca, mint taman, krem kardus, aksen interaktif jingga <code>#FF6B35</code>)</td></tr>
+          <tr><td>Bahasa game</td><td>Bahasa Indonesia untuk seluruh teks layar dan nama item</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Glosarium singkat:</strong> <strong>Poin Lega</strong> adalah mata uang santai yang tidak pernah berkurang; <strong>Bola Pental</strong> adalah status ragdoll memantul selama 2,0 detik saat pemain atau benda besar terlontar; <strong>Klaster</strong> adalah satu kelompok properti rapuh yang mencetak ulang tiap 45 detik.</p>
+  </section>
+
+  <section>
+    <h2>2. Pitch</h2>
+    <p>Pemain langsung bergabung ke <em>Alun-Alun Banting</em>, sebuah taman kota mainan seluas 360 × 360 stud berisi empat distrik rapuh yang dibangun khusus untuk dirusak bersama hingga 80 orang sekaligus. Di detik pertama masuk, pemain sudah memegang <em>Palu Busa</em> di tangan kanan menghadap tumpukan kaleng kerupuk, etalase piring melamin, kubikel berkas kantor, dan dinding kaca gula warna-warni tanpa melewati menu apa pun.</p>
+    <p>Pemain bebas mengayunkan palu untuk merobohkan menara barang, meletuskan ubin gelembung raksasa di jalan lingkar, dan memukul sesama pemain. Setiap zona mencetak ulang barangnya per klaster tiap 45 detik lewat efek awan lembut sehingga aksi terus berjalan tanpa henti, lalu setiap 95 detik <em>Lonceng Pesta</em> memicu kekacauan massal seperti <em>Piñata Kaleng Raksasa</em> di alun-alun pusat.</p>
+    <p>Berbeda dari game chaos lain yang memberi HP, membuang pemain ke jurang, atau melempar pemain ke ruang tunggu, <em>Pesta Banting</em> menghapus kekalahan dan mengubah pukulan antarpemain menjadi peluru pinball kerja sama: teman yang terlontar memecahkan kaca di jalurnya dan memberi 100% Poin Lega bagi pemukul maupun yang terbang.</p>
+  </section>
+
+  <section>
+    <h2>3. Pembeda</h2>
+    <p><strong>Referensi:</strong> Game populer genre chaos dan penghancuran di Roblox (<em>Slap Battles</em>, <em>Destruction Simulator</em>, <em>Ragdoll Engine</em>).</p>
+
+    <h3>DNA referensi</h3>
+    <p><strong>Disukai pemain referensi:</strong> (1) umpan balik fisik dan bunyi renyah saat merobohkan banyak benda sekaligus, (2) komedi ragdoll konyol ketika tubuh melayang di udara, (3) sensasi ramai melihat puluhan pemain saling berinteraksi dalam satu lapangan terbuka, dan (4) aturan sederhana tanpa hafalan rumit.</p>
+    <p><strong>Sekadar kebiasaan genre:</strong> bar HP dan skor kill yang memicu kesal, jurang void tempat pemain mati lalu menunggu di ruang tunggu, senjata berbasis upgrade angka damage yang menindas pemain baru, serta latar arena abu-abu atau baseplate kosong.</p>
+
+    <h3>Tabel perbandingan dengan referensi</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Elemen</th><th>Game referensi</th><th>Pesta Banting</th><th>Alasan desain</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Dipertahankan (DNA)</td><td>Fisika ragdoll konyol dan kehancuran masif di arena terbuka</td><td>Sama: hantaman fisik memicu runtuhan berantai dan ragdoll pelangi bersama 80 pemain</td><td>Menjaga kepuasan langsung genre chaos</td></tr>
+          <tr><td>Diubah (Twist)</td><td>Pemain memukul untuk menjatuhkan lawan ke jurang dan mencetak kill</td><td>Nol HP dan nol kematian; pemain bebas memilih zona rusuh atau istirahat di Taman Bantal</td><td>Menghapus frustrasi agar cocok sebagai pelepas stres</td></tr>
+          <tr><td>Diubah (Twist)</td><td>Bangunan hancur lewat roket berbayar koin atau ronde terpisah yang memutus alur</td><td>Properti pemicu stres sehari-hari pecah renyah dan tercetak ulang per klaster tiap 45 detik</td><td>Menghapus jeda tunggu antarronde</td></tr>
+          <tr><td>Pembeda</td><td>—</td><td>Pukulan ke teman atau benda besar menjadikannya <strong>Bola Pental</strong> pemecah properti dengan hadiah 100% untuk kedua pihak</td><td>Mengubah interaksi antarpemain dari gangguan menjadi kolaborasi lucu</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Jarak klon</h3>
+    <div class="table-wrap">
+      <table class="tight">
+        <thead>
+          <tr><th>Sumbu</th><th>Game referensi</th><th>Pesta Banting</th><th>Berbeda?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Latar</td><td>Pulau apung kosong atau kota blok abu-abu</td><td>Kompleks 4 distrik stres (Kantor Berkas, Gudang Keramik, Menara Kaca, Jalan Gelembung) di sekitar Taman Bantal</td><td>Ya</td></tr>
+          <tr><td>Aksi utama</td><td>Menampar lawan ke luar peta atau menembak bangunan sendirian</td><td>Menghancurkan properti rapuh dan melontarkan pemain atau benda sebagai peluru pinball</td><td>Ya</td></tr>
+          <tr><td>Tujuan</td><td>Mencetak kill terbanyak atau mengumpulkan uang untuk roket lebih besar</td><td>Mengisi Meteran Pesta Server bersama 80 orang untuk memicu Piñata Raksasa dan mengoleksi mainan fisika</td><td>Ya</td></tr>
+          <tr><td>Kondisi kalah</td><td>Mati kehabisan HP atau jatuh ke jurang lalu respawn lama</td><td>Tanpa HP dan tanpa kalah; status Bola Pental punya tombol Pantul Balik untuk mendarat di atap</td><td>Ya</td></tr>
+          <tr><td>Progresi</td><td>Upgrade kekuatan pukulan dan rebirth berulang</td><td>Alat mainan dengan efek gerak berbeda tanpa keunggulan damage PvP, ditambah 18 stiker ekspresi</td><td>Ya</td></tr>
+          <tr><td>Mekanik khas</td><td>Knockback satu arah atau ledakan area senjata</td><td>Bola Pental Berantai yang membagi Poin Lega 100% ke pemukul dan target</td><td>Ya</td></tr>
+          <tr><td>Gaya visual</td><td>Langit badai atau palet neon gelap</td><td>Palet pastel-pop hangat suasana sore Roblox (ClockTime 16,5) dengan konfeti tanpa darah</td><td>Ya</td></tr>
+          <tr><td>Monetisasi</td><td>Sarung tangan OP, pengganda uang pasif, ruang VIP tertutup</td><td>Efek konfeti, Jetpack Bantal santai, dan pemanggil acara untuk dinikmati seluruh 80 pemain</td><td>Ya</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Hasil jarak klon:</strong> 8 dari 8 sumbu berbeda, termasuk 5 aturan inti (Aksi utama, Tujuan, Kondisi kalah, Progresi, Mekanik khas).</p>
+
+    <h3>Pembeda</h3>
+    <p><strong>Pembeda:</strong> Game chaos multipemain tanpa HP dan tanpa kematian di mana pukulan pada teman justru melontarkannya menjadi bola pinball pemecah kaca dan menara barang sehingga tabrakan selalu menguntungkan kedua pemain.</p>
+    <p><strong>Five Fs:</strong> Fresh 5/5 · Felt 5/5 · Fit 5/5 · Feasible 5/5 · Fun 5/5</p>
+    <p><strong>Muncul di:</strong> core loop · nama game · sepuluh detik pertama · langkah tutorial 2 · HUD · ikon dan thumbnail · toko · audio · peristiwa server.</p>
+    <p><strong>Tutorial mengajarkannya lewat:</strong> Langkah 2, pemain memukul Bot Budi Bantal hingga melesat menembus Dinding Kaca Latihan dan melihat kedua nama mendapat +25 Poin Lega.</p>
+
+    <h3>Default yang dilarang</h3>
+    <ul>
+      <li><strong>Pulau apung dengan timer bencana:</strong> Dilarang — diganti kompleks darat berpagar kaca empuk yang langsung aktif sejak detik nol.</li>
+      <li><strong>PvP berbasis HP dan jatuh ke jurang:</strong> Dilarang — diganti status Bola Pental 2,0 detik tanpa damage dan tanpa layar mati.</li>
+      <li><strong>Ruang tunggu, menu utama, dan voting peta:</strong> Dilarang — pemain muncul langsung di Teras Awal dengan Palu Busa di tangan.</li>
+      <li><strong>Upgrade damage atau sistem rebirth:</strong> Dilarang — seluruh alat tetap adil untuk semua level dan berfokus pada fisika lucu.</li>
+      <li><strong>Judul generik seperti Chaos Simulator:</strong> Dilarang — memakai judul <em>Pesta Banting</em> yang langsung menggambarkan keramaian dan aksi banting.</li>
+    </ul>
+
+    <h3>Ide yang tidak dipilih</h3>
+    <ul>
+      <li>Mode lomba tim warna membersihkan satu gedung dalam 60 detik (disimpan jika nanti pemain meminta mode kompetitif).</li>
+      <li>Papan peringkat harian pembanting terbanyak antar teman.</li>
+      <li>Pojok susun menara domino pribadi di luar alun-alun utama.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Pemain dan pengalaman</h2>
+    <p>Target utama <em>Pesta Banting</em> adalah pemain ponsel (65%) dan PC atau konsol (35%) yang ingin melampiaskan penat selama 10–30 menit tanpa aturan rumit atau tekanan kalah. Aturan nol HP menjamin pemain baru berumur 5 detik di server memiliki hak main yang sama dengan pemain veteran. Peta berdiameter 360 stud menjaga kerumunan 80 pemain tetap terasa padat di setiap sudut tanpa membuat jarak tempuh membosankan.</p>
+    <p>Di pusat alun-alun, <em>Taman Bantal</em> beradius 26 stud menerapkan aturan zona teduh bebas hantaman fisik. Pemain yang lelah berlari cukup melangkah ke rumput mint untuk meletuskan ubin gelembung santai, mengobrol di chat, atau menonton orang lain melayang menabrak gedung kaca.</p>
+
+    <h3>Satu pemain cukup</h3>
+    <p>Satu pemain cukup untuk menjalankan seluruh game secara penuh tanpa perlu menunggu orang lain bergabung. Tidak ada ready check, tidak ada tombol mulai, dan tidak ada batas minimum pemain. <em>Bot Budi Bantal</em> yang ditempatkan di Teras Awal serta empat sudut distrik selalu siap dipukul menjadi Bola Pental saat server hanya berisi satu orang, regenerasi properti berjalan otomatis per 45 detik, dan <em>Piñata Kaleng Raksasa</em> tetap muncul tiap siklus 95 detik dengan jumlah hit menyesuaikan jumlah pemain aktif.</p>
+  </section>
+
+  <section>
+    <h2>5. Sepuluh detik pertama</h2>
+    <p>Pemain bergabung langsung ke permainan tanpa layar judul, tanpa lobi, dan tanpa menu penutup layar.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Detik</th><th>Yang terjadi di layar dan dunia</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">0</td><td>Karakter R15 pemain spawn di <em>Teras Awal</em> menghadap utara ke <em>Menara Kaleng Awal</em> (jarak 12 stud) dengan <em>Palu Busa</em> kuning sudah terpegang di tangan kanan.</td></tr>
+          <tr><td class="mono">1–2</td><td>Sorotan tepi jingga <code>#FF6B35</code> menyala di menara kaleng disertai label tipis di atas objek: <code>"Ayunkan Palu Busa — Klik / Ketuk"</code>.</td></tr>
+          <tr><td class="mono">3–4</td><td>Pemain berjalan maju dan memukul menara; 12 kaleng kerupuk pecah berhamburan dengan suara <em>KLONTANG!</em>, konfeti meledak, dan HUD kiri atas bertambah <code>+30 Poin Lega</code>.</td></tr>
+          <tr><td class="mono">5–7</td><td>Panah jingga pindah ke <em>Bot Budi Bantal</em> 10 stud di belakang menara, tepat di depan <em>Dinding Kaca Latihan</em>. Pemain memukul Budi hingga Budi berubah menjadi Bola Pental pelangi dan memecahkan kaca: muncul popup ringan <code>"+25 Kombo Pental!"</code>.</td></tr>
+          <tr><td class="mono">8–10</td><td>Pemain menginjak <em>Bantalan Trampolin</em> biru di ujung teras, melayang masuk ke keramaian puluhan pemain di <em>Alun-Alun Banting</em>, dan langsung melihat <em>Menara Kaca Pelangi</em> di depan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Kenapa:</strong> Dalam 10 detik pertama, pemain sudah merasakan pukulan ASMR, melihat langsung pembeda Bola Pental, dan masuk ke keramaian server tanpa satu klik menu pun.</p>
+  </section>
+
+  <section>
+    <h2>6. Alur permainan</h2>
+    <p><em>Pesta Banting</em> berjalan dengan dua putaran yang saling menopang tanpa memindahkan pemain keluar dari arena: putaran aksi bebas per 45 detik per klaster dan putaran pesta seluruh server setiap 95 detik.</p>
+    <div class="diagram" aria-label="Diagram alur permainan Pesta Banting">
+      <svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f0c060"/>
+          </marker>
+        </defs>
+        <rect x="16" y="34" width="165" height="92" rx="12" fill="#23291e" stroke="#f0c060" stroke-width="1.6"/>
+        <text x="98" y="64" text-anchor="middle" fill="#f7f4eb" font-size="14" font-weight="700">1. Bangun Chaos</text>
+        <text x="98" y="86" text-anchor="middle" fill="#c7ccb8" font-size="11.5">60 detik · Hantam barang</text>
+        <text x="98" y="104" text-anchor="middle" fill="#c7ccb8" font-size="11.5">&amp; lontar Bola Pental</text>
+
+        <line x1="181" y1="80" x2="207" y2="80" stroke="#f0c060" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="209" y="34" width="155" height="92" rx="12" fill="#23291e" stroke="#7fd8be" stroke-width="1.6"/>
+        <text x="286" y="64" text-anchor="middle" fill="#f7f4eb" font-size="14" font-weight="700">2. Lonceng Pesta</text>
+        <text x="286" y="86" text-anchor="middle" fill="#c7ccb8" font-size="11.5">5 detik · Bunyi lonceng</text>
+        <text x="286" y="104" text-anchor="middle" fill="#c7ccb8" font-size="11.5">umumkan 1 dari 4 acara</text>
+
+        <line x1="364" y1="80" x2="390" y2="80" stroke="#f0c060" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="392" y="34" width="175" height="92" rx="12" fill="#23291e" stroke="#ff6b35" stroke-width="1.8"/>
+        <text x="479" y="64" text-anchor="middle" fill="#f7f4eb" font-size="14" font-weight="700">3. Pesta Chaos (2×)</text>
+        <text x="479" y="86" text-anchor="middle" fill="#c7ccb8" font-size="11.5">25 detik · Piñata / Gravitasi</text>
+        <text x="479" y="104" text-anchor="middle" fill="#c7ccb8" font-size="11.5">/ Hujan Bantal / Bubble</text>
+
+        <line x1="567" y1="80" x2="593" y2="80" stroke="#f0c060" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="595" y="34" width="149" height="92" rx="12" fill="#23291e" stroke="#f0a0b0" stroke-width="1.6"/>
+        <text x="669" y="64" text-anchor="middle" fill="#f7f4eb" font-size="14" font-weight="700">4. Ledakan Hadiah</text>
+        <text x="669" y="86" text-anchor="middle" fill="#c7ccb8" font-size="11.5">5 detik · Kembang api</text>
+        <text x="669" y="104" text-anchor="middle" fill="#c7ccb8" font-size="11.5">+150 Poin Lega semua</text>
+
+        <path d="M 669 126 L 669 164 L 98 164 L 98 128" fill="none" stroke="#f0c060" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+        <text x="383" y="184" text-anchor="middle" fill="#d9ceb4" font-size="12">Satu putaran penuh: 95 detik · Klaster properti tetap cetak ulang tiap 45 detik tanpa jeda</text>
+      </svg>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Fase</th><th>Durasi</th><th>Aksi pemain</th><th>Syarat fase berakhir</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bangun Chaos</td><td>Maksimal 60 detik</td><td>Hancurkan properti rapuh, lontarkan Bola Pental ke menara, kumpulkan Poin Lega, buka mainan baru</td><td>Meteran Pesta mencapai 100% (<code>100 + 35 × jumlah pemain</code> poin) atau waktu 60 detik habis</td></tr>
+          <tr><td>Lonceng Pesta</td><td>5 detik</td><td>Berlari menuju Taman Bantal atau titik tinggi sambil melihat banner acara di atas layar</td><td>Penghitung 5 detik selesai</td></tr>
+          <tr><td>Pesta Chaos</td><td>25 detik</td><td>Menghantam Piñata Raksasa bersama, meletuskan 120 lantai gelembung, atau melayang di gravitasi rendah dengan bonus <code>2× Poin Lega</code></td><td>Piñata mencapai batas hit atau waktu 25 detik selesai</td></tr>
+          <tr><td>Ledakan Hadiah</td><td>5 detik</td><td>Menikmati kembang api konfeti dan langsung menerima bonus partisipasi</td><td>Penghitung 5 detik selesai lalu berputar ke Bangun Chaos</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Kenapa:</strong> Siklus 95 detik selalu memberi klimaks kebersamaan di bawah dua menit tanpa pernah membekukan gerakan pemain.</p>
+  </section>
+
+  <section>
+    <h2>7. Mekanik inti</h2>
+
+    <h3>7.1 Ayun dan banting properti</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aksi</th><th>Input</th><th>Aturan</th><th>Hasil</th><th>Gagal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ayun Palu</td><td>Klik Kiri / Ketuk <code>Gebuk</code> / <code>RT</code></td><td>Jangkauan 7 stud, sudut kerucut 90°, jeda pakai 0,45 detik, memberi impuls 45–90 stud/detik pada objek bertag <code>Fragile</code></td><td>Objek pecah jadi 4–6 serpihan ringan di klien (hilang 2,5 detik), bunyi renyah, beri +5 sampai +25 Poin Lega, isi +1% Meteran Pesta</td><td>Mengayun di udara kosong atau mengenai tembok permanen hanya memutar animasi ayun dan bunyi angin lembut tanpa penalti tambahan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Kenapa:</strong> Jeda 0,45 detik cukup cepat untuk ritme banting yang memuaskan sekaligus membatasi banjir paket jaringan saat 80 pemain mengayun bersamaan.</p>
+
+    <h3>7.2 Lontaran Bola Pental</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aksi</th><th>Input</th><th>Aturan</th><th>Hasil</th><th>Gagal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lontar Bola Pental</td><td>Klik Kiri / Ketuk <code>Gebuk</code> ke pemain lain, NPC Budi Bantal, atau objek <code>HeavyBall</code></td><td>Nol damage; target masuk status <code>BolaPental</code> 2,0 detik berkecepatan awal 75 stud/detik dengan sudut angkat 18°. Jeda kebal antar-lontaran 2,2 detik per target. Kebal penuh di dalam Taman Bantal</td><td>Target berguling dalam gelembung pelangi dan memecahkan seluruh objek <code>Fragile</code> dalam radius 5 stud. Pemukul DAN target masing-masing mendapat 100% Poin Lega plus bonus awal +25</td><td>Menabrak tembok permanen memantul 1 kali (koefisien 0,7); setelah 2,0 detik karakter berdiri normal dalam 0,25 detik</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Kenapa:</strong> Pembagian hadiah 100%/100% dan kekebalan di Taman Bantal membuat lemparan antarpemain terasa seperti wahana bersama, bukan gangguan sepihak.</p>
+
+    <h3>7.3 Pantul Balik</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aksi</th><th>Input</th><th>Aturan</th><th>Hasil</th><th>Gagal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pantul Balik</td><td><code>Spasi</code> / Tombol <code>Lompat</code> / <code>A</code> saat berstatus <code>BolaPental</code></td><td>Aktif 1 kali per status <code>BolaPental</code> setelah jeda 0,3 detik dari lontaran awal; memberi dorongan vertikal 55 stud/detik</td><td>Menghentikan putaran ragdoll seketika, memunculkan cincin konfeti putih, dan mengembalikan kendali penuh untuk mendarat di atap gedung</td><td>Ditekan saat berdiri di tanah biasa hanya melakukan lompatan standar tinggi 7 stud</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Kenapa:</strong> Satu tombol instan memastikan pemain selalu punya kendali saat melayang di udara.</p>
+
+    <h3>7.4 Pungut dan lempar barang</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aksi</th><th>Input</th><th>Aturan</th><th>Hasil</th><th>Gagal</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pungut &amp; Lempar</td><td><code>E</code> / Tombol <code>Angkat</code> (jarak ≤ 6 stud), lalu <code>Klik Kiri</code> / <code>Gebuk</code></td><td>Maksimal 1 objek <code>Throwable</code> (kursi plastik, semangka, printer, kaleng); kecepatan jalan turun dari 16 ke 14 stud/detik kecuali bantal (tetap 16). Lemparan melaju 65 stud/detik</td><td>Benda meledak memecahkan seluruh properti dalam radius 8 stud dan memicu Bola Pental ringan (45 stud/detik) jika mengenai pemain lain</td><td>Menekan tombol di luar jarak 6 stud atau saat tangan penuh hanya memunculkan kedipan ikon 0,2 detik</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Kenapa:</strong> Membawa kursi atau printer untuk dilempar memberi variasi taktik jarak jauh sebelum pemain membuka Ketapel Semangka.</p>
+
+    <h3>7.5 Empat peristiwa pesta server</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Peristiwa</th><th>Aturan aktif (25 detik)</th><th>Hadiah tambahan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Piñata Kaleng Raksasa</td><td>Muncul di pusat Taman Bantal ukuran 14 × 18 × 14 stud; butuh <code>25 + 4 × jumlah pemain</code> pukulan bersama</td><td>+15 Poin Lega per pukulan, +150 Poin Lega bagi seluruh peserta saat meledak</td></tr>
+          <tr><td>Gravitasi Bantal</td><td>Gravitasi berubah dari 196,2 menjadi 68 stud/detik² sehingga loncatan naik sampai 21 stud</td><td>Semua Poin Lega selama acara digandakan 2×</td></tr>
+          <tr><td>Hujan Bantal dan Semangka</td><td>40 objek pantul besar jatuh dari ketinggian 70 stud dengan interval 0,6 detik</td><td>Semangka yang disentuh meledak memberi +20 Poin Lega dan memantulkan pemain pelan</td></tr>
+          <tr><td>Lantai Bubble Wrap</td><td>120 ubin gelembung muncul di seluruh Jalan Lingkar Gelembung dan Taman Bantal</td><td>+10 Poin Lega setiap kali ubin meletup dengan bunyi pop bervariasi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Tutorial pemain baru</h2>
+    <p>Tutorial hanya berjalan untuk pemain baru dengan status <code>TutorialSelesai == false</code> di server data. Pemain lama langsung bermain bebas tanpa teks panduan. Seluruh langkah berlangsung langsung di <em>Teras Awal</em> tanpa memindahkan map, tanpa menahan gerakan, dan tombol <strong>Toko</strong> terkunci rapi hingga langkah 3 selesai.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Langkah</th><th>Yang dilakukan pemain</th><th>Lulus kalau</th><th>Keyboard</th><th>Sentuh</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Hantam Menara Pertama</td><td>Berjalan 12 stud ke <em>Menara Kaleng Awal</em> yang disorot jingga lalu ayunkan Palu Busa</td><td>Minimal 3 objek <code>Fragile</code> pecah (jika sudah pecah sebelumnya, langsung lulus)</td><td><code>WASD</code> + <code>Klik Kiri</code></td><td><code>Joystick Kiri</code> + tombol <code>Gebuk</code></td></tr>
+          <tr><td>2. Lontar Bola Pental</td><td>Pukul <em>Bot Budi Bantal</em> yang berdiri di depan <em>Dinding Kaca Latihan</em></td><td>Budi masuk status <code>BolaPental</code> dan menembus minimal 1 panel kaca (cadangan anti-buntu: jika gagal arah selama 12 detik, memukul panel kaca langsung ikut meluluskan)</td><td><code>Klik Kiri</code> menghadap Budi</td><td>Ketuk <code>Gebuk</code> saat panah jingga menunjuk Budi</td></tr>
+          <tr><td>3. Pantul Balik ke Alun-Alun</td><td>Injak <em>Bantalan Trampolin</em> biru dan tekan tombol lompat saat melayang masuk plaza</td><td>Pemain melewati gerbang alun-alun atau mendarat setelah 4 detik di luar teras (menghadiahi +100 Poin Lega dan stiker pertama)</td><td><code>WASD</code> + <code>Spasi</code> di udara</td><td><code>Joystick Kiri</code> + tombol <code>Lompat</code> di udara</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Kenapa:</strong> Keberadaan <em>Bot Budi Bantal</em> menjamin langkah 2 yang mengajarkan pembeda utama tetap bisa diselesaikan meskipun pemain berada di server sendirian.</p>
+  </section>
+
+  <section>
+    <h2>9. Progresi</h2>
+    <p>Progresi membuka 6 mainan pukul dengan gaya pantul dan suara berbeda serta 18 stiker koleksi pencapaian santai. Tidak ada peningkatan damage atau kekuatan kompetitif yang merugikan pemain baru.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Tahap alat</th><th>Syarat Poin Lega</th><th>Yang terbuka dan perilaku fisika</th><th>Estimasi waktu</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Palu Busa</td><td class="mono">0 (Bawaan)</td><td>Alat awal seimbang: dorongan 75 stud/detik, sudut angkat 18°, suara <em>BOING</em> karet lembut</td><td class="mono">0 menit</td></tr>
+          <tr><td>2. Guling Kapuk</td><td class="mono">250</td><td>Jangkauan ayun 8 stud, memutar target bagai baling-baling dan menyebar bulu kapas ringan</td><td class="mono">2–3 menit</td></tr>
+          <tr><td>3. Sapu Ijuk Turbo</td><td class="mono">800</td><td>Ayunan mendatar selebar 11 stud, merobohkan hingga 4 tumpukan kertas atau kaleng sekaligus</td><td class="mono">7–10 menit</td></tr>
+          <tr><td>4. Raket Nyamuk Raksasa</td><td class="mono">1.800</td><td>Sudut lontar tinggi 35° agar teman mudah terbang langsung ke lantai 2–3 Menara Kaca</td><td class="mono">16–20 menit</td></tr>
+          <tr><td>5. Ketapel Semangka</td><td class="mono">3.200</td><td>Menembakkan peluru semangka sejauh 45 stud dengan ledakan radius 7 stud</td><td class="mono">30–35 menit</td></tr>
+          <tr><td>6. Gada Kentongan</td><td class="mono">5.500</td><td>Hantaman ke lantai memicu cincin gelombang suara radius 14 stud yang meruntuhkan seluruh rak sekitar</td><td class="mono">50–60 menit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Kenapa:</strong> Tahap 2 cukup murah (250 Poin Lega) supaya pemain baru pasti membuka mainan keduanya dalam 3 menit pertama bermain.</p>
+  </section>
+
+  <section>
+    <h2>10. Ekonomi</h2>
+    <p><em>Pesta Banting</em> memakai satu mata uang lunak bernama <strong>Poin Lega</strong>. Tidak ada pengurangan poin saat terjatuh dan tidak ada biaya perbaikan.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Sumber Poin Lega</th><th>Nilai (Poin Lega)</th><th>Catatan perolehan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Properti kecil (kaleng, kertas, piring, ubin gelembung)</td><td class="mono">+5 sampai +10</td><td>Bisa dihancurkan massal dalam satu ayunan atau pantulan</td></tr>
+          <tr><td>Properti sedang (meja kantor, printer, panel kaca)</td><td class="mono">+15 sampai +30</td><td>Panel kaca tebal memberi +30 jika ditembus lewat Bola Pental</td></tr>
+          <tr><td>Kombo Bola Pental bersama</td><td class="mono">+25 awal + 100% pecah</td><td>Diberikan penuh ke pemukul sekaligus ke pemain target</td></tr>
+          <tr><td>Partisipasi Peristiwa Pesta Server</td><td class="mono">+150 per siklus</td><td>Cukup memukul minimal 1 kali selama 25 detik acara berlangsung</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Pengeluaran Poin Lega</th><th>Kisaran harga</th><th>Jumlah item</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Alat pukul mainan (Tahap 2 sampai 6)</td><td class="mono">250 – 5.500</td><td>5 alat</td></tr>
+          <tr><td>Jejak konfeti Bola Pental</td><td class="mono">300 – 1.200</td><td>12 pola warna</td></tr>
+          <tr><td>Topi dan aksesoris busa R15</td><td class="mono">400 – 2.000</td><td>6 topi mainan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Hitungan ekonomi sesi 15 menit:</strong> Pemain kasual menghancurkan rata-rata 12 objek per menit (<code>~120 Poin Lega/menit</code>) ditambah 1 kombo Bola Pental per menit (<code>~60 Poin Lega/menit</code>), menghasilkan <code>180 Poin Lega/menit</code> atau <code>2.700 Poin Lega</code> dalam 15 menit. Ditambah 6 kali hadiah peristiwa server (<code>6 × 150 = 900</code>), pendapatan rata-rata per sesi 15 menit adalah <strong>3.600 Poin Lega</strong> (dan ~540 Poin Lega di 3 menit awal). Biaya buka seluruh alat sampai tahap 5 adalah <code>250 + 800 + 1.800 + 3.200 = 6.050 Poin Lega</code>, sehingga harga alat dan hadiah selaras untuk 2 sesi santai tanpa macet.</p>
+  </section>
+
+  <section>
+    <h2>11. Kontrol</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Aksi</th><th>Keyboard dan mouse</th><th>Gamepad</th><th>Sentuh (ponsel/tablet)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Gerak karakter</td><td><code>W A S D</code> atau tombol Panah</td><td>Thumbstick Kiri</td><td>Joystick virtual sisi kiri</td></tr>
+          <tr><td>Lompat dan Pantul Balik</td><td><code>Spasi</code></td><td>Tombol <code>A</code></td><td>Tombol bulat <code>Lompat</code> kanan bawah (72×72 px)</td></tr>
+          <tr><td>Gebuk atau Lempar</td><td><code>Klik Kiri</code></td><td>Pelatuk <code>RT</code></td><td>Tombol utama <code>Gebuk</code> kanan bawah (88×88 px)</td></tr>
+          <tr><td>Pungut barang sekitar</td><td><code>E</code></td><td>Tombol <code>X</code></td><td>Tombol kontekstual <code>Angkat</code> (muncul saat jarak ≤ 6 stud)</td></tr>
+          <tr><td>Ganti slot alat</td><td>Tombol <code>1–4</code> atau scroll mouse</td><td><code>LB</code> / <code>RB</code></td><td>Ketuk langsung kotak slot alat di bawah layar</td></tr>
+          <tr><td>Buka Toko atau Stiker</td><td><code>B</code> / <code>C</code> atau klik ikon kiri atas</td><td><code>View / Select</code></td><td>Ketuk ikon kecil <code>Toko</code> atau <code>Stiker</code> di kiri atas</td></tr>
+          <tr><td>Panel Admin Studio</td><td><code>F2</code> (hanya di Studio)</td><td>—</td><td>Tombol <code>ADMIN</code> di kiri atas (hanya di Studio)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>12. UI dan HUD</h2>
+    <p>Layar permainan langsung terbuka saat bergabung tanpa layar judul atau popup penyambut. Total luas HUD dijaga di bawah 12% luas layar ponsel agar pandangan pemain ke kekacauan alun-alun tetap lega.</p>
+    <ul>
+      <li><strong>Kiri atas:</strong> Kapsul <em>Poin Lega</em> bergaya bantal membulat plus dua tombol kecil <code>Toko</code> dan <code>Stiker</code> (disembunyikan selama 3 langkah tutorial pertama).</li>
+      <li><strong>Tengah atas:</strong> Bar tipis <em>Meteran Pesta Server</em> yang menampilkan jumlah pemain aktif dan hitung mundur acara, contoh: <code>"68/80 Pemain · Piñata dalam 24 dtk"</code>.</li>
+      <li><strong>Bawah tengah:</strong> Bar 2 slot alat bawaan (melebar jadi 4 slot dengan Game Pass), plus satu baris teks tutorial untuk pemain baru yang otomatis menghilang setelah langkah 3.</li>
+      <li><strong>Panel sekunder (opsional dibuka manual, tidak mem-pause permainan):</strong> Panel <em>Toko Mainan</em> (tab Alat Pukul, Jejak Konfeti, Toko Robux) dan Panel <em>Album Stiker</em> (grid 18 kotak dengan siluet stiker yang belum terbuka).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>13. Arah audio</h2>
+    <p>Musik dan efek suara dibuat lewat ElevenLabs API untuk suasana riang pelepas penat, sedangkan gumaman reaksi pendek NPC dibuat di MiniMax Audio.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Momen</th><th>Arah suara</th><th>Pemicu sistem</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Latar normal</td><td>Marimba kayu hangat dan ukulele tempo 90 BPM, volume pelan 35%, tanpa drum keras</td><td>Berputar mulus sejak detik 0 di klien</td></tr>
+          <tr><td>Pecah kaca dan keramik</td><td>Dentingan kaca gula renyah tanpa frekuensi tajam menusuk telinga; pitch naik tangga nada pentatonik (C5–C6) per kombo</td><td>Setiap objek <code>Fragile</code> pecah dalam jendela kombo 1,5 detik</td></tr>
+          <tr><td>Lontaran Bola Pental</td><td>Bunyi karet <em>BOING-BLOOP</em> kartun diikuti desau angin ringan selama melayang</td><td>Saat server memberi status <code>BolaPental</code></td></tr>
+          <tr><td>Ubin Bubble Wrap</td><td>Letupan pop plastik pendek dengan variasi pitch acak ±12% agar tidak monoton</td><td>Setiap ubin gelembung terinjak atau tertabrak</td></tr>
+          <tr><td>Lonceng Pesta Server</td><td>Tiga nada lonceng ceria dan sorak konfeti hangat, menaikkan tempo marimba 10% selama 25 detik</td><td>Saat fase <em>Lonceng Pesta</em> aktif</td></tr>
+          <tr><td>Sapaan NPC</td><td>Gumaman kartun pendek (<code>"wah!"</code>, <code>"aduh, pusing!"</code>) tanpa dialog panjang yang menumpuk</td><td>Saat pemain memukul Budi Bantal atau berada dekat Pak Mandor Pusing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>14. Monetisasi</h2>
+    <p>Seluruh harga di layar wajib ditarik dari <code>MarketplaceService:GetProductInfoAsync</code> agar harga regional Roblox tampil sesuai wilayah pembeli. Tidak ada item yang memberi tambahan damage atau keuntungan menang di alun-alun.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Nama</th><th>Jenis</th><th>Isi dan manfaat</th><th>Harga (Robux)</th><th>Prompt ikon 512×512</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Palu Konfeti Pelangi</td><td>Game Pass</td><td>Ledakan konfeti 2× lebih meriah, bunyi pelangi, dan +25% bonus perolehan Poin Lega untuk membuka kosmetik</td><td class="mono">79</td><td><code>yellow foam mallet bursting with rainbow confetti sparkles in center circle, Roblox icon style, white background.</code></td></tr>
+          <tr><td>Jetpack Bantal Awan</td><td>Game Pass</td><td>Alat terbang santai melayang 3,5 detik (jeda 5 detik) untuk melihat pemandangan kota dari atap</td><td class="mono">149</td><td><code>fluffy pastel blue cloud pillow jetpack with orange straps in center circle, Roblox prop, white background.</code></td></tr>
+          <tr><td>Tas Alat 4 Slot</td><td>Game Pass</td><td>Membuka 4 slot bar bawah (bawaan gratis 2 slot) untuk ganti alat instan</td><td class="mono">49</td><td><code>four-pocket bright orange toy tool belt in center circle, Roblox icon style, white background.</code></td></tr>
+          <tr><td>Panggil Piñata Raksasa</td><td>Developer Product</td><td>Memunculkan 1 Piñata Kaleng Raksasa seketika di Taman Bantal untuk seluruh 80 pemain dengan nama pemanggil di layar</td><td class="mono">39</td><td><code>giant colorful tin cracker box pinata with confetti ribbon in center circle, white background.</code></td></tr>
+          <tr><td>Hujan Bantal Satu Server</td><td>Developer Product</td><td>Memicu acara Hujan Bantal dan Semangka 30 detik langsung untuk seluruh server</td><td class="mono">29</td><td><code>smiling watermelon and pastel pillow falling with sparkles in center circle, white background.</code></td></tr>
+          <tr><td>Paket 1.000 Poin Lega</td><td>Developer Product</td><td>Menambah 1.000 Poin Lega seketika ke akun pemain</td><td class="mono">49</td><td><code>pile of glowing yellow smile tokens in center circle, Roblox icon style, white background.</code></td></tr>
+          <tr><td>Paket 4.000 Poin Lega</td><td>Developer Product</td><td>Menambah 4.000 Poin Lega dengan rasio hemat dibanding paket kecil sebagai opsi jangkar nilai</td><td class="mono">149</td><td><code>overflowing treasure jar of yellow smile tokens with confetti in center circle, white background.</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Alasan harga:</strong> Seluruh harga berada di atas batas minimum 25 Robux dan memakai angka ganjil ramah pemain kasual (29–149 Robux). Produk sosial murah (29 dan 39 Robux) mendorong pemain mentraktir keseruan untuk satu server tanpa memaksa siapa pun membeli agar tetap bisa bermain penuh.</p>
+    <p><strong>Yang tidak dijual:</strong> Kekebalan dari lontaran teman (sudah gratis di Taman Bantal), alat pukul ber-damage PvP, pengganda jarak lontar ke pemain lain, maupun gacha acak tanpa keterbukaan peluang.</p>
+  </section>
+
+  <section>
+    <h2>15. Catatan teknis</h2>
+    <ul>
+      <li><strong>Kapasitas 80 pemain dan performa klien:</strong> <code>Players.MaxPlayers = 80</code>. Server hanya menyimulasikan hitbox sederhana, status klaster, dan posisi <code>BolaPental</code>. Seluruh 4–6 serpihan pecahan fisik setiap properti di-render secara lokal di klien melalui satu <code>RemoteEvent</code> terkelompok (batch tiap 0,05 detik) dengan batas maksimal 180 serpihan aktif per klien agar perangkat ponsel stabil di 30–60 FPS.</li>
+      <li><strong>Streaming dan anggaran part:</strong> <code>Workspace.StreamingEnabled = true</code> (<code>StreamingMinRadius = 96</code>, <code>StreamingTargetRadius = 512</code>). Model utama seperti <em>Teras Awal</em>, <em>Taman Bantal</em>, dan <em>Piñata</em> disetel <code>ModelStreamingMode = Persistent</code>. Total part aktif dijaga di bawah 7.000 part dengan maksimal 4 lampu berbayangan.</li>
+      <li><strong>Penyimpanan data dan keamanan:</strong> Memakai <code>ProfileStore</code> dengan session locking untuk menyimpan <code>PoinLega</code>, <code>TutorialSelesai</code>, <code>AlatDimiliki</code>, <code>StikerTerbuka</code>, dan <code>RiwayatStruk</code>. Setiap permintaan ayunan, pungut, dan transaksi divalidasi penuh di server (jarak, jeda pakai, dan <code>ProcessReceipt</code> yang mencatat ID struk sebelum mengembalikan <code>PurchaseGranted</code>).</li>
+    </ul>
+
+    <h3>Perintah admin khusus Studio</h3>
+    <p>Panel admin hanya disimpan di <code>projects/pesta-banting/studio-only/</code> (tidak pernah masuk <code>src/</code>). Setiap skrip diberi tag <code>StudioOnly</code>, komentar penanda <code>STUDIO_ONLY_ADMIN_PANEL</code>, dan otomatis dilepas oleh gerbang rilis sebelum terbit. Panel dibuka lewat tombol <code>F2</code> atau tombol <code>ADMIN</code> dan otomatis memberi atribut <code>StudioAdminUsed = true</code> agar data uji tidak tersimpan ke DataStore asli.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Perintah</th><th>Sistem terkait</th><th>Fungsi di Studio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>SetLega &lt;angka&gt;</code></td><td>Ekonomi</td><td>Mengatur Poin Lega pemain uji untuk memeriksa toko dan progresi</td></tr>
+          <tr><td><code>ResetZona &lt;distrik|semua&gt;</code></td><td>Klaster properti</td><td>Mencetak ulang barang rapuh seketika tanpa menunggu 45 detik</td></tr>
+          <tr><td><code>PicuEvent &lt;nama&gt;</code></td><td>Peristiwa server</td><td>Menjalankan paksa Piñata, Gravitasi Bantal, Hujan Bantal, atau Lantai Gelembung</td></tr>
+          <tr><td><code>SpawnPinata</code></td><td>Piñata Raksasa</td><td>Memunculkan Piñata Kaleng Raksasa di Taman Bantal</td></tr>
+          <tr><td><code>BolaPentalSendiri</code></td><td>Fisika Bola Pental</td><td>Melontarkan karakter penguji sendiri untuk tes ragdoll dan Pantul Balik</td></tr>
+          <tr><td><code>ResetTutorial</code> / <code>LoncatTutorial &lt;n&gt;</code></td><td>Tutorial</td><td>Mengulang dari awal atau lompat langsung ke langkah 1, 2, atau 3</td></tr>
+          <tr><td><code>BeriAlat &lt;id&gt;</code></td><td>Progresi alat</td><td>Membuka dan memasang salah satu dari 6 alat pukul</td></tr>
+          <tr><td><code>UjiPass &lt;id&gt;</code> / <code>UjiProduk &lt;id&gt;</code></td><td>Monetisasi</td><td>Memanggil fungsi grant server asli untuk mengecek Game Pass dan ProcessReceipt</td></tr>
+          <tr><td><code>SpawnBotUji &lt;jumlah&gt;</code></td><td>Simulasi keramaian</td><td>Memunculkan bot R15 sementara untuk uji beban dan pantulan ramai di Studio</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>16. Halaman rilis</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Kolom halaman rilis</th><th>Isi publikasi Roblox</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Nama game</td><td>Pesta Banting</td></tr>
+          <tr><td>Deskripsi</td><td>Hancurkan kota rapuh penuh kaca, kaleng kerupuk, dan berkas kantor bersama hingga 80 pemain dalam satu alun-alun! Tanpa HP, tanpa mati, dan tanpa ruang tunggu: pukul temanmu menjadi Bola Pental pemecah menara berantai, ikuti Piñata Raksasa tiap 90 detik, dan lepaskan stresmu sekarang.</td></tr>
+          <tr><td>Genre</td><td>Party &amp; Casual</td></tr>
+          <tr><td>Perangkat</td><td>Ponsel, Tablet, PC, Konsol</td></tr>
+          <tr><td>Maksimal pemain</td><td>80</td></tr>
+          <tr><td>Prompt ikon 512×512</td><td><code>smiling blocky Roblox R15 character swinging giant yellow foam mallet into colorful glass cubes and tin cans, confetti.</code></td></tr>
+          <tr><td>Prompt thumbnail 1 (16:9)</td><td><code>crowded sunny Roblox pastel plaza with many blocky characters bouncing through shattering blue glass windows and flying office papers.</code></td></tr>
+          <tr><td>Prompt thumbnail 2 (16:9)</td><td><code>many blocky Roblox R15 characters hitting a giant colorful tin box pinata in a sunny park, confetti burst.</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>17. Tidak ada di game ini kecuali kamu minta</h2>
+    <ul>
+      <li>Lobi tunggu, menu utama, tombol Play penunda masuk, atau layar pemilihan karakter dan kelas.</li>
+      <li>Bar HP, angka damage PvP, skor kill/mati, senjata tajam, darah, atau jurang void yang menghukum pemain.</li>
+      <li>Sistem trading antarpemain, sistem rebirth pengulang level, dan papan peringkat kompetitif pemain terkuat.</li>
+      <li>Popup hadiah harian atau penawaran toko yang muncul mendadak saat pemain baru bergabung.</li>
+      <li>Voice chat wajib atau efek kamera guncang ekstrem yang mengganggu kenyamanan pemain ponsel.</li>
+    </ul>
+  </section>
+
+</main>
+</body>
+</html>

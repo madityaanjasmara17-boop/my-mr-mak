@@ -36,7 +36,7 @@ try {
   // Workspace: link the card to the group, then open every chat of it.
   await page.goto(`${service.urls.workspace}#/race`);
   await page.locator('.open-group-button').waitFor();
-  assert.match(await page.locator('.workflow-badge').textContent(), /1\/5 docs/);
+  assert.match(await page.locator('.workflow-badge').textContent(), /1\/3 core · Game/);
   await page.locator('.open-group-button').click();
   await page.locator('.open-group-menu button', { hasText: 'Lomba Mobil' }).click();
   await page.locator('.open-group-button', { hasText: 'Open group · Lomba Mobil' }).waitFor();
@@ -48,7 +48,13 @@ try {
   assert.ok(service.sessions.get('w-1').open, 'the History chat of the group is reopened');
   // The badge adds the missing documents.
   await page.locator('.workflow-badge').click();
-  await page.locator('.workflow-badge', { hasText: '5/5 docs' }).waitFor();
+  await page.locator('.workflow-badge', { hasText: '3/3 core' }).waitFor();
+  // Change the card's type from its menu: the new type's documents are added.
+  await page.locator('.open-group-more').click();
+  await page.locator('.open-group-types button', { hasText: 'Animation' }).click();
+  await page.locator('.workflow-badge', { hasText: 'Animation' }).waitFor();
+  assert.ok((await readFile(path.join(repo, 'workspace/race/characters.html'), 'utf8')).includes('MRMAK-TODO'), 'the animation set is added');
+  assert.equal(JSON.parse(await readFile(path.join(repo, 'workspace/workspace.json'), 'utf8')).entities[0].cardType, 'animation');
 
   // API keys: saved to .env, shown only as set.
   await page.locator('.rail-tool[aria-label="Toggle API keys"]').click();
@@ -76,7 +82,7 @@ try {
   }
 
   assert.deepEqual(errors, []);
-  console.log(`Workflow UI passed: Workspace link and Open group, five-document badge, API keys, IDE agents in New chat. Screenshots: ${repo}`);
+  console.log(`Workflow UI passed: Workspace link and Open group, the card's documents and card type, API keys, IDE agents in New chat. Screenshots: ${repo}`);
 } finally {
   await browser?.close(); await service?.close();
 }

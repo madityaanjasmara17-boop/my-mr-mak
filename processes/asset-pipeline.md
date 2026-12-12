@@ -1,48 +1,29 @@
-# Asset pipeline: Flow images → Hyper3D, Blender or Studio → hand-keyed animation → Roblox
+# Asset pipeline: Flow images → Roblox Studio ONLY (Roblox) · Blender (non-Roblox)
 
-Every 3D model starts from reference images made in Google Flow. Then each asset
-takes one of three routes, chosen per asset
-([hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md)):
+Reference images/2D art start in Google Flow. Then the route depends strictly on
+the target:
 
-## Which route (the user's rule, 2026-11-06, updated 2026-11-12)
+## Which route
 
-| The asset | Route | Examples |
+| Target / Asset | Route | Examples |
 | --- | --- | --- |
-| **Detailed**: organic shapes and fine surface detail — a face, hair, clothing folds, fur, scales, muscles, many small sculpted pieces | **AI 3D**: Hyper3D (Rodin), run by Claude, in one of two modes (step 4A): **production** — many Roblox characters/NPCs made fast: hyper3d MCP only, `Gen-2.5-High`, clean light Quad topology, rig and animation in Blender; **detail** — hero characters: four views, Extreme High / High, website or MCP, split and rigged by its agent, but MCP only and rigged in Blender once the user has told Claude to separate the parts | characters, NPCs, monsters, animals, creatures, statues, ornate sculpted props |
-| **Prop or nature piece with a little detail** for a Roblox map | **Studio** from Parts, Unions or Terrain whenever that gives the look (no credits, light map); only otherwise **Hyper3D production mode** → Blender check | *gentong* (clay jar), tree, rock, stump, sack |
-| **The Roblox world**: the place the player walks in, on or through | **Roblox Studio**, built by Claude in the open place, piece by piece (step 4C) | map, terrain, roads, rivers, house and other buildings, rooms and interiors, walls, floors, stairs, fences, doors and windows that open, obbies |
-| **Exact, or hard for AI 3D**: exact straight or round geometry, real measurements, separate moving parts (plain boxes and barrels Parts can make go to Studio) | **Blender**, built by hand one part at a time (step 4B) | bottle, table, chair with curves, weapons, car and other vehicles, curved or carved building pieces Parts cannot shape (dome, carved gate) |
+| **ANY Roblox game asset** (NPCs, characters, monsters, bosses, pets, animations, props, weapons, vehicles, buildings, terrain, maps) | **Roblox Studio ONLY** ([roblox-npc-only](../.agents/skills/roblox-npc-only/SKILL.md), [roblox-npc-map-design](../.agents/skills/roblox-npc-map-design/SKILL.md)) — **ZERO Blender, ZERO Hyper3D/Rodin, ZERO external AI 3D.** NPCs MUST match their reference image OR use default Roblox R6/R15, built & animated 100% inside the open Roblox Studio (`R6/R15`, Part/Union/Accessory/Decal/Shirt/Pants, `store_image` + `generate_procedural_model`, `generate_avatar`, `auto_setup_avatar`, `generate_mesh`, `generate_texture`, `generate_animation`, `search_asset`/`insert_asset`, `execute_luau`) | R6/R15 NPCs, image-matched NPCs, enemies, tools, cars, houses, maps, terrain |
+| **Non-Roblox & `animation` 3D assets** (Unity, Unreal, Godot, web/AR, video scenes) | **Blender**, built by hand one part at a time in the open app ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md), [blender-mcp-character](../.agents/skills/blender-mcp-character/SKILL.md)), and non-Roblox animations keyed by hand ([animation-pipeline.md](animation-pipeline.md)) | Non-Roblox characters, vehicles, props, film scenes |
 
-- Decide this **without being told**, for every asset, and write it in the asset
-  list of the execution plan: `asset · route (Hyper3D / Blender / Studio) ·
-  reason in a few words`.
-- Every animation is Blender, keyed by hand
-  ([animation-pipeline.md](animation-pipeline.md)); simple world motion that is
-  gameplay logic (a door opening, a moving platform) is a Studio script.
-- Mixed cases go by what decides the result: a house is Studio even with
-  decoration on it, and an ornament Parts cannot shape is its own Blender piece
-  placed in Studio; a car is Blender, because AI 3D melts its straight panels,
-  wheels, windows and doors together; a character is AI 3D even when it holds a
-  simple prop, and the prop, when it must come off the hand, is its own Blender
-  asset.
-- For a target that is not Roblox (Unity, Unreal, a video scene), maps and
-  buildings go to Blender instead (`blender-environment-kits`,
-  `blender-detail-parts`).
-- An AI 3D model that is still broken after one regenerate (step 5) goes to
-  Blender instead, part by part; write the reason in the execution log.
-- Hunyuan 3D (step 4A-H, Claude in AdFree Browser) only when the user names it;
-  other generators (fal.ai, Higgsfield, Tripo, …) only when the user asks.
+- Write the route in the execution plan's asset list:
+  `asset · Studio · <reason>` (for every Roblox asset) or
+  `asset · Blender · <reason>` (for non-Roblox / `animation` assets).
+- Never use Hyper3D/Rodin or web-based 3D generators (`hyper3d.ai`,
+  `3d.hunyuan.tencent.com`, `tripo3d.ai`, `meshy.ai`, etc.). Other non-web
+  providers (fal.ai, Higgsfield, …) only when the user asks.
 
 | Step | Who | Result |
 | --- | --- | --- |
-| 1. Asset list with the route of each asset, image prompts as numbered batch messages, clip list | Claude | the prompt list in the card |
-| 2. Images in Google Flow, several per message, live in AdFree Browser | Claude | `visuals/<asset>/…` in the card |
-| 3. Check the images; AI 3D assets → numbered model list; Blender assets → part list; Studio assets → piece list | Claude | good → steps 4A, 4B and 4C; not good → exact fixes |
-| 4A. **AI 3D**: Hyper3D (hyper3d MCP), four views per model, Extreme High, every model of the list started without waiting; then split into parts and rigged down to every bone by its agent, with prompts written for each character | Claude | `3d/<asset>.glb`, `3d/<asset>-parts.glb`, `3d/<asset>-rigged.fbx` in the card |
-| 4B. **Blender**: model **one part at a time**, each compared with the reference | Claude, while the Hyper3D jobs run | `<asset>.blend`, one review folder per part |
-| 4C. **Roblox Studio**: the map and every building, piece by piece, in the open place | Claude | Models in the place, `save_place` after each stage |
-| 5. Check every model beside its reference, fix it in Blender, build the game copy | Claude | game-ready `<asset>.blend` |
-| 6. Rig (Hyper3D models: the Hyper3D rig, checked), key every animation by hand, fix, save, send to Roblox Studio | Claude | `assets/<game>/<asset>/…`, asset IDs, model in the open Studio |
+| 1. Asset list with route (`Studio` for all Roblox, `Blender` for non-Roblox), image prompts as numbered batch messages | Claude | the prompt list in the card |
+| 2. Reference / 2D art images in Google Flow, several per message, live in AdFree Browser | Claude | `visuals/<asset>/…` in the card |
+| 3. Check the images; Roblox assets → Studio NPC/piece list; non-Roblox assets → Blender part list | Claude | good → step 4A (Roblox Studio ONLY) or step 4B (non-Roblox Blender); not good → exact fixes |
+| 4A. **Roblox Studio ONLY (ALL Roblox assets & NPCs)**: build NPCs (matching reference image or default R6/R15), animations, props, weapons, vehicles, buildings, and maps directly in the open Studio (`roblox-npc-only`, `roblox-npc-map-design`) | Claude | NPCs & world in the open place, `screen_capture` side-by-side verified, `save_place` |
+| 4B. **Blender (non-Roblox & `animation` only)**: model **one part at a time**, each compared with the reference, rig & animate by hand | Claude | `<asset>.blend`, review folders, non-Roblox export |
 
 Roles: [agent-roles.md](agent-roles.md). Claude does every step itself and
 reports the final result. A step goes to another agent only when the user
@@ -52,9 +33,7 @@ reports, and does not switch back by itself.
 **Batch rule:** when several assets need the same Flow step, do the step for all
 of them, wait until every one is finished and checked, then move on. Google
 Flow: one tab (two tabs triggered "unusual activity"), up to 24 items in one
-message. Hyper3D: every model of the numbered list started one after the other
-without waiting, then waited for together (step 4A). In Blender the opposite holds inside
-one asset: parts never go in a batch.
+message. In Blender (non-Roblox) parts of one asset never go in a batch.
 
 **Never one by one (the user's rule, 2026-11-14):** Claude and OpenCode kept
 sending one prompt, waiting for its picture, then sending the next. That takes
@@ -102,16 +81,13 @@ item (`Image 1 — reference girl_pink-front-tpose.png: …`). Rules:
 
 | What | Where |
 | --- | --- |
-| Front T-pose image | `<card>/visuals/<asset>/<asset>-front-tpose.png` |
+| Reference / front image | `<card>/visuals/<asset>/<asset>-front.png` (or `-front-tpose.png`) |
 | Extra views and close-ups | `<card>/visuals/<asset>/<asset>-<view or part>.png` (`-side`, `-back`, `-eyes`, `-hair-back`, `-shoe`) |
-| Four views (AI 3D route) | `<card>/visuals/<asset>/<asset>-front-tpose.png`, `-back.png`, `-left.png`, `-right.png` |
-| AI 3D download (AI 3D route) | `<card>/3d/<asset>.glb`, the split `<asset>-parts.glb` and the rigged `<asset>-rigged.fbx`, each kept unchanged |
-| Check and fix list (AI 3D route) | `<card>/assets/blender/<asset>-check.md` |
-| Part list and per-part log (Blender route) | `<card>/assets/blender/<asset>-parts.md` |
-| One re-runnable script per part or fix | `<card>/assets/blender/steps/NN_<part or fix>.py` |
-| Working Blender file | `<card>/assets/blender/<asset>.blend` |
-| Comparison images per part or check | `<card>/review/<asset>/NN_<part or check>/` |
-| Everything finished, per asset | `assets/<game>/<asset>/` in the repository root, see step 6.2 |
+| Roblox Studio screenshots (`screen_capture`) | `<card>/review/<asset>/NN_<check>.png` |
+| Part list and per-part log (non-Roblox Blender route) | `<card>/assets/blender/<asset>-parts.md` |
+| One re-runnable script per part or fix (non-Roblox Blender) | `<card>/assets/blender/steps/NN_<part or fix>.py` |
+| Working Blender file (non-Roblox only) | `<card>/assets/blender/<asset>.blend` |
+| Non-Roblox finished files, or Roblox 2D/audio/ID records | `assets/<game>/<asset>/` in the repository root |
 
 Every image also goes into the card's `visuals.html` with its prompt.
 
@@ -120,54 +96,54 @@ Every image also goes into the card's `visuals.html` with its prompt.
 ## 1. Prompts (Claude)
 
 Claude first writes the **asset list** in the execution plan, one line per
-asset with its route and the reason (`zombie_dog · AI 3D · fur, face, ribs`;
-`gentong · Blender · simple round jar`), as in "Which route" above. Then one
+asset with its route and the reason (`guard_npc · Studio · R6 NPC with helmet and armor`;
+`village_map · Studio · playable kampung map`; or for non-Roblox:
+`hero_girl · Blender · non-Roblox character`). Then one
 prompt list (`<card>/prompts.md`) with everything copy-ready, which Claude then
-sends itself in step 2:
+sends itself in step 2. Every prompt is a **short caption, not a specification**
+([simple-image-prompts](../.agents/skills/simple-image-prompts/SKILL.md)): the
+subject and one to three design words, then only the view, pose or background
+words the picture cannot do without. Aim for 8–20 words and never pass 25. Flow
+rewrites a caption into its own detailed description, and that picture is
+prettier than one forced through a long prompt (the owner's comparison,
+2026-11-16).
 
-1. **Identity block** per asset, written once and reused in every prompt:
-   who/what, age or size, body shape, hair, face, outfit or parts with
-   colours, accessories, style. Example: `zombie dog, large, thin, grey-green
-   rotting skin, exposed ribs on the left side, torn red collar, glowing yellow
-   eyes, stylized 3D game creature, Roblox-friendly proportions`.
+1. **Short tag** per asset, written once and reused: who or what, plus the one
+   to three design words that change the silhouette. Example: `zombie dog,
+   besar, kurus, kulit hijau abu-abu, tulang rusuk kiri kelihatan`. No body
+   shape, wardrobe, lighting or style inventory; the reference image carries
+   identity.
 2. **Image batch message**: each asset one numbered item, up to 24 items in one
    message; more than 24 go on in the next message, numbers running on (batch
    rule above). `<n>` is the number of items in that message. Copy-ready:
 
    ```
    Generate <n> images, one per item, in this order.
-   Image 1: <identity block of asset 1>. FRONT view only: the <subject> faces
-   the camera directly, camera at chest height, orthographic look. Pose: T-pose
-   — standing straight, arms straight out to the sides at shoulder height, palms
-   down, fingers together, legs straight and slightly apart, feet flat, looking
-   straight ahead, mouth closed. Whole body in frame with a margin, nothing
-   cropped. Plain light grey background, even studio light, no floor shadow, no
-   props, no text, exactly one <subject>.
-   Image 2: <identity block of asset 2>. FRONT view only: … (the same view,
-   pose and background text as Image 1).
+   Image 1: <short tag of asset 1>. front view, whole body, plain light grey background.
+   Image 2: <short tag of asset 2>. front view, whole body, plain light grey background.
    … and so on up to the last item of this message, at most 24 items.
    ```
 
-   Write the view, pose and background text out in full in every item; Flow
-   reads each item on its own. Under the message list which item becomes which
-   file (`Image 1 → zombie_dog/zombie_dog-front-tpose.png`).
+   Keep the view, pose and background words in every item, worded exactly the
+   same each time (Flow reads each item on its own) — as one short line, never
+   as a paragraph. Under the message list which item becomes which file
+   (`Image 1 → visuals/zombie_dog/zombie_dog-front.png`).
 
-   **AI 3D assets need four views** (Hyper3D takes all four, step 4A): once the
-   front is approved, one more batch message with the other three views of
-   every AI 3D asset, the approved front attached and named in each item:
-   `Image 1 — reference zombie_dog-front-tpose.png: the same <subject>, same
-   pose, scale, framing and background, BACK view only …`, then `LEFT side
-   view only …`, `RIGHT side view only …` (files `-back.png`, `-left.png`,
-   `-right.png`).
+   When extra views are needed (back, side, close-up), attach the approved front
+   and name it in each item:
+   `Image 1 — reference zombie_dog-front.png: the same, back view, white background.`,
+   then `left side view.` and `right side view.` the same way (files `-back.png`,
+   `-left.png`, `-right.png`).
 
-   Neutral pose instead of the T-pose: four-legged animal — standing on all
+   Neutral pose instead of action poses: four-legged animal — standing on all
    four legs, legs straight and visible, head forward, tail straight back;
    vehicle — parked, wheels straight, doors closed; object — upright, nothing in
    front of it.
 3. **Clip list** from the GDD, one row per animation: name, length, loop or
    one-shot, the gameplay event frame. Example: `bite · 2 s · one-shot · bite
-   closes at 0.9 s`. The clip list stays with Claude; no video is generated
-   ([animation-pipeline.md](animation-pipeline.md)).
+   closes at 0.9 s`. For Roblox games, all clips are built/generated inside
+   Roblox Studio (`roblox-npc-only`); for non-Roblox targets, keyed in Blender
+   ([animation-pipeline.md](animation-pipeline.md)). No video is generated.
 4. The file names from the folder table (item → file for every message), and
    the checks of step 2.
 
@@ -190,8 +166,8 @@ Sign-in, captcha or credit screen → `BLOCKED:` line and stop.
    the approved image, not an older attempt.
 3. Count the results against the numbered items, then check each one against
    its item: the view it asks for, the pose, the whole subject in frame, matches
-   the identity block, no extra limbs or fingers, plain background. Failed or
-   missing items → one new message with only those items, same numbers.
+   the short tag and the reference, no extra limbs or fingers, plain background.
+   Failed or missing items → one new message with only those items, same numbers.
 4. Save each result under its item's file name.
 
 Add every file with its prompt to `visuals.html`, then write the image report
@@ -207,35 +183,18 @@ Image report:
 | img 2 · 1 | zombie_dog | visuals/zombie_dog/zombie_dog-side.png | yes: zombie_dog-front-tpose.png, matches identity | – |
 ```
 
-## 3. Check, then the model list and the part lists (Claude)
+## 3. Check, then Studio or Blender part lists (Claude)
 
 Open the files themselves, not only the report.
 
-- **Image:** the requested view, T-pose (arms clear of the body, legs apart,
-  fingers together) or the neutral pose, whole body, plain background, matches
-  the GDD and the identity block, nothing extra. For an AI 3D asset the front
-  image is what the model is made from, so it must show everything: nothing
-  hidden behind an arm, hair or a held object.
-- **AI 3D assets → one numbered model list** for step 4A, every AI 3D asset in
-  it, with its Hyper3D mesh mode and face count (Quad 50k for characters and
-  creatures, Quad 20k for a smaller detailed prop, or what the GDD needs; the
-  game copy is reduced in step 5):
-
-  ```
-  Model 1: visuals/zombie_dog/zombie_dog-{front-tpose,back,left,right}.png → 3d/zombie_dog.glb · Quad 50k
-  Model 2: visuals/girl_pink/girl_pink-{front-tpose,back,left,right}.png → 3d/girl_pink.glb · Quad 50k
-  ```
-
-  Under each model line write its **part prompt** and **bone prompt** for
-  step 4A, worked out from that model's four views (examples in the
-  [router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3, never
-  copied as a template).
-- **Studio assets → piece list:** the map blockout and each building's pieces
-  in build order (floor → walls with openings → roof → stairs → doors → windows
-  → trim), with real stud sizes from the GDD.
-
-- **Blender assets → part list:** write `<asset>-parts.md` with every part of
-  the asset in build order
+- **Image:** the requested view, whole body/object, plain background, matches the
+  GDD and the identity block, nothing extra.
+- **Roblox Studio assets & NPCs (`roblox-npc-only`, `roblox-npc-map-design`):**
+  write the NPC spec (R6/R15 default or reference-matched parts/colors/accessories)
+  and the map/building piece list in build order (`floor → walls with openings →
+  roof → stairs → doors → windows → trim`), with real stud sizes from the GDD.
+- **Non-Roblox Blender assets → part list:** write `<asset>-parts.md` with
+  every part of the asset in build order
   ([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)).
   Next to each part, name the image that shows it clearly. A part no image shows
   clearly gets a Flow item now: `side`, `back` and close-ups of what the front
@@ -243,236 +202,65 @@ Open the files themselves, not only the report.
 
 Not good, or views missing → regenerate them yourself in Flow (step 2) with the
 exact change and the items as numbered batch messages, at most 24 items each.
-Good → start every model of the list in Hyper3D yourself (step 4A), then work
-on the Blender assets (step 4B) and the Studio world (step 4C) while the jobs
-run.
+Good → run step 4A in Roblox Studio (for Roblox) or step 4B in Blender (for
+non-Roblox).
 
-## 4A. AI 3D in Hyper3D (Claude)
+## 4A. Build EVERYTHING for Roblox inside Roblox Studio ONLY (Claude)
 
-Details in
-[hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3.
+In the open Roblox Studio (`list_roblox_studios`, `get_studio_state`; none open →
+`BLOCKED: open the game's place in Roblox Studio`):
+Follow [roblox-npc-only](../.agents/skills/roblox-npc-only/SKILL.md),
+[roblox-npc-map-design](../.agents/skills/roblox-npc-map-design/SKILL.md), and
+`game-level-design`:
 
-**Production mode** (many Roblox characters/NPCs, props Studio cannot make):
-hyper3d MCP only, never the website; every model of the list started without
-waiting with `tier: "Gen-2.5-High"` (never Low or Medium), `mesh_mode: "Quad"`
-at a light face count (clean topology, inside Roblox's 20,000-triangle
-MeshPart limit), `texture_delight: true`; no split, no Hyper3D rig or
-animation preset — rig (R15) and hand-keyed animation in Blender.
+1. **NPCs & characters (`roblox-npc-only`):** NEVER use Blender or external AI
+   3D. Build every NPC inside Roblox Studio so it either matches its approved
+   reference image OR uses the default Roblox R6/R15 character form (`execute_luau`,
+   `Players:CreateHumanoidModelFromDescription`, Parts/Unions/`SpecialMesh`/
+   `Accessory`/`Decal`/`Shirt`/`Pants`, `store_image` + `generate_procedural_model`,
+   `generate_avatar`, `auto_setup_avatar`, `generate_mesh` + `generate_texture`,
+   `search_asset`/`insert_asset`). Check side-by-side against a 5-stud R6/R15
+   dummy and the reference image with `screen_capture` (front, side, back,
+   close-up), fix mismatches, wire animations (`generate_animation`, Roblox
+   defaults, published Studio clips, or procedural `Motor6D.Transform`), and
+   store verified templates in `ServerStorage.NPCs`.
+2. **World, buildings, props, weapons, vehicles:**
+   - **Blockout first:** the whole map in plain anchored Parts at real stud
+     scale from the GDD, walked with `character_navigation` or a playtest before
+     any detail.
+   - **One piece at a time** (`execute_luau`, `multi_edit`): each building is
+     its own named Model (`floor → walls with openings → roof → stairs → doors →
+     windows → trim`), terrain via Terrain API, props/weapons/vehicles via Parts,
+     Unions, or Studio's `generate_procedural_model` / `generate_mesh` /
+     `generate_material` / `generate_texture`.
+   - Look at each piece with `screen_capture` and fix it before the next.
+3. **2D images/decals/audio:** upload 2D decals/textures via `upload_image` or
+   `node scripts/roblox-upload.mjs --file ... --type Decal` and record IDs in
+   `assets/<game>/roblox-ids.md`.
+4. **Playtest & save:** verify with `start_stop_play` and `get_console_output`;
+   call `save_place` after each finished stage.
 
-**Detail mode** (hero characters) runs the steps below. Once the user has told
-Claude to separate the parts (separate images of hair, head … or a split),
-every generation and split runs on the MCP only and step 5 is replaced by a
-rig made in Blender:
+## 4B. Model in Blender, part by part (Non-Roblox & `animation` ONLY)
 
-1. Upload each model's four views with `rodin_create_uploads` (front first,
-   then back, left, right).
-2. Go down the list without waiting: `rodin_generate` per model with all four
-   as `reference_upload_ids`, the mesh mode and face count of its list line
-   (`mesh_mode`, `quality_override`), the identity block as `prompt`. Record
-   list number → generation id. `tier` is **Extreme High** (the tool's highest
-   when it has none, logged) and `quality_override` the maximum for the mesh
-   mode, unless the user asks for lower.
-   **Texture settings, always:** PBR Temperature 7, 8K, Face Restore on,
-   De-Light on, T/A pose button on. The MCP has only De-Light
-   (`texture_delight: true`), so while it lacks the others this generate runs
-   on https://hyper3d.ai in AdFree Browser with every option set and checked
-   before Generate ([router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3).
-3. `rodin_wait` for each, then `rodin_get_result` and save the GLB to the file
-   its list line names, `<card>/3d/<asset>.glb`.
-4. **Parts:** `rodin_generate_bang` on each generation id, `resolution:
-   "High"`, `instruction` = that model's part prompt (hair, head, hands, body,
-   legs, skirt, shoes … — kept short: only the big pieces this character
-   really has, one or two words each, no small details, paired pieces never
-   split into left and right, because a long prompt loses parts). Check that
-   no part went missing. Save
-   `<card>/3d/<asset>-parts.glb`.
-5. **Bones:** `rodin_generate_rigging` on each split model, `bone_template:
-   "custom"`, `skeleton_description` = that model's bone prompt (whole body,
-   jaw and mouth, eyes and eyelids, brows, hair chains, skirt, tail, cape …),
-   `geometry_file_format: "fbx"`, no animation presets. Save
-   `<card>/3d/<asset>-rigged.fbx`.
-   Steps 4 and 5 run down the list without waiting, like step 2; the exact
-   parameters are in the
-   [router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3.
-6. A timed-out call is not retried automatically: ask the user to look in
-   Hyper3D Mine. No credits → `BLOCKED: Hyper3D credits used up (<n> of <m>
-   done)` and stop.
-
-## 4A-H. AI 3D in Hunyuan 3D (Claude, only when the user names it)
-
-Open https://3d.hunyuan.tencent.com/creation (the simple creation page, **not**
-the Studio) in the user's own AdFree Browser with `adfree_open`
-([adfree-live.md](adfree-live.md)). Sign-in, captcha or credit screen →
-`BLOCKED:` line and stop. The page as of 2026-10-30; the browser may show it
-in Chinese or translated (the user's browser shows Indonesian):
-
-| Chinese | Indonesian (translated) | Meaning | Setting |
-| --- | --- | --- | --- |
-| 图生3D | Gambar dibuat dalam 3D | Image to 3D | this tab |
-| 单图 | Gambar tunggal | Single image | this sub-tab (not 多图 / Beberapa gambar) |
-| 上传图片 | Unggah gambar | Upload image | the model's front image from the list (png/jpg/webp, max 10 MB, min 128×128) |
-| 选择模型 | Pilih model | Model | the newest (`Generasi 3D - V3.1` on 2026-10-30) |
-| 模型面数 | Jumlah pesawat model | Face count (1.5m / 1m / 500k / 50k) | as the model list says |
-| 立即生成 | Hasilkan segera | Generate now | submit |
-| 资产 | Aset | Assets | finished models; the newest is top-left |
-
-1. Read the daily quota (the number next to the avatar) and write it in the
-   report. Fewer left than models in the list → do as many as the quota allows
-   in list order, then `BLOCKED: Hunyuan 3D daily quota used up` and stop.
-   At 0: the `BLOCKED:` line at once.
-2. Work down the list without waiting between models: Model 1 — upload its
-   image (单图, one image per model), set its face count, generate; Model 2
-   right away; and so on until **every** model in the list is submitted, with no
-   parallel limit. Only when the page itself refuses another job (a queue-full
-   message), submit the next number as soon as one finishes, and write the
-   page's message in the report.
-3. Record list number → submit order: the asset cards show the 3D result, not
-   the input image.
-4. When a model is finished, check it in the viewer: one complete body, arms
-   and legs separate, colours like the image. A failed or broken model: one
-   retry; a second failure → note it and continue with the others.
-5. Download as GLB (FBX too when offered) to the file its list line names,
-   `<card>/3d/<asset>.glb`. Downloading is part of the job.
-6. All done → report (list number, asset, file, face count, quota before →
-   after, problems) in the execution log, then step 5.
-
-## 4B. Model in Blender, part by part (Claude)
-
-Only the assets whose route is Blender.
+Never use this route for Roblox games or Roblox NPCs. Only for non-Roblox
+targets and `animation` cards whose route is Blender:
 
 Follow [blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md)
 with [blender-mcp-character](../.agents/skills/blender-mcp-character/SKILL.md)
-for the modeling methods. Claude does this **without being told**, for every
-Blender asset, in the open Blender (Blender MCP live tools):
+for the modeling methods, in the open Blender (Blender MCP live tools):
 
 1. **One part at a time, never everything at once.** Base body (no clothes, no
    hair, no eyes) → underwear → each garment → shoes → eyes → hair → each
-   accessory (a character that went to Blender after AI 3D failed). Props and
-   vehicles get their own list the same way: a car is body → wheels → windows →
-   lights → interior → details; a *gentong* is body → rim → handles → pattern;
-   a house for a target that is not Roblox is floor → walls → roof → doors →
-   windows → trim.
-2. **The reference goes behind the model for shape only.** It is hidden wherever
-   the model covers it, so it can never show a detail. **Details are compared
-   beside the model, at the same angle**: the reference on one side, the model
-   on the other, same view, same scale, same crop. The model's front against the
-   reference photo's front, every detail one by one with its own zoomed crop and
-   its own result, then the same for each other view that shows the part.
+   accessory; vehicles/props follow their own part list.
+2. **The reference goes behind the model for shape only.** **Details are
+   compared beside the model, at the same angle.**
 3. **Fix the part before starting the next.** Finished part → log it, save the
-   `.blend`, go on. No asking the user between parts; only a blocker stops the
-   work.
-4. **An unclear image is never guessed.** Too blurry, hidden, or missing a view
-   → Flow item for that exact view or close-up, with the approved image attached
-   as reference, made yourself in Flow (step 2), then continue that part with
-   the result.
-
-## 4C. The Roblox world in Studio, piece by piece (Claude)
-
-Only the assets whose route is Studio, in the Roblox Studio place that is open
-(`list_roblox_studios`, `get_studio_state`; none open → `BLOCKED: open the
-game's place in Roblox Studio`). Follow
-[hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3
-and `game-level-design`:
-
-1. **Blockout first:** the whole map in plain anchored Parts at real stud scale
-   from the GDD, walked with `character_navigation` or a playtest before any
-   detail.
-2. **One piece at a time** from the piece list (`execute_luau`, `multi_edit`):
-   each building is its own named Model, floor → walls with openings → roof →
-   stairs → doors → windows → trim; terrain with the Terrain API. Look at each
-   piece with `screen_capture` and fix it before the next.
-3. Studio's generators (`generate_material`, `generate_texture`,
-   `generate_procedural_model`, `generate_scene`, `generate_mesh`) may give a
-   starting point or scenery filler; each result is checked and fixed like a
-   hand-built piece.
-4. A piece Parts cannot shape (a dome, a carved gate) is a Blender asset
-   (step 4B), uploaded and placed here.
-5. `save_place` after each finished stage; doors, lifts and moving platforms
-   are scripts, not animations.
-
-## 5. Check every model, fix, game copy (Claude)
-
-**AI 3D models** (from step 4A): import `<card>/3d/<asset>-rigged.fbx` into
-the open Blender, the downloads themselves kept unchanged. Check it like a Blender part
-([blender-detail-parts](../.agents/skills/blender-detail-parts/SKILL.md) §1):
-the shape with the reference behind the model, **every detail beside the model
-at the same angle** (`add_reference_beside` + `detail_compare`), front against
-front and side against side, one row per detail in `<asset>-check.md`: face,
-eyes, hair, each garment, hands and fingers, shoes, each accessory, colours.
-
-- **Fix in Blender, one problem at a time**, each checked before the next: fused
-  or missing fingers, arms or legs stuck to the body, holes and floating bits,
-  melted small details, wrong colours in the texture. A small detail AI 3D lost
-  (an earring, a buckle, a horn) is rebuilt in Blender as its own part.
-- **Regenerate instead** when the problem is too big to fix (a wrong body shape,
-  a missing limb, a face that does not match): run that one model in Hyper3D
-  again (step 4A), with a corrected Flow image first when the image caused it. Still
-  broken after that → build the asset in Blender (step 4B) and log why.
-
-**Blender models** (from step 4B) were checked part by part already; look at the
-whole model once more beside the reference.
-
-Then prepare every model for rigging and Roblox: apply transforms, set the
-origin at the feet, scale to the GDD height (1 stud = 0.28 m), build the game
-copy within the triangle budget (at most 20 000 per MeshPart; aim for ≤ 10 000
-for a hero character, ≤ 3 000 for a prop; an AI 3D mesh is cleaned and reduced
-with `blender-workflow-recipes` recipe 5, `blender-retopology-uv` and
-`blender-game-optimization`) with baked textures
-(≤ 1024², 2048² only for a hero). Run `blender-asset-qa` on that copy.
-
-## 6. Rig, animate, save, Roblox (Claude)
-
-### 6.1 Rig and animation
-
-Follow [animation-pipeline.md](animation-pipeline.md):
-
-1. **Rig.** Hyper3D models keep the Hyper3D rig from step 4A: check in
-   Blender that every bone of the bone prompt exists, test it with extreme
-   poses (mouth open, eyes and lids, hair and skirt chains), fix weights, add a
-   missing bone there. Blender models are rigged in Blender with Mixamo bone
-   names, the T-pose as the rest pose, and the same test.
-2. **Key every clip by hand** from the clip list. No video, no mocap.
-3. **Look at the result** from the front and the side at game speed and **fix
-   what is not right**: foot sliding and floor contact, hands through the body,
-   drift in place, loop seams, a weak or late key pose on the event frame.
-
-### 6.2 Save everything
-
-All finished files of the asset go to `assets/<game>/<asset>/`:
-
-```
-assets/<game>/<asset>/
-  <asset>-front-tpose.png     the approved image (and the other approved views)
-  <asset>-hyper3d.glb         AI 3D route: the Hyper3D download, unchanged (-hunyuan.glb from Hunyuan)
-  <asset>-hyper3d-parts.glb   AI 3D route: the split into parts, unchanged
-  <asset>-hyper3d-rigged.fbx  AI 3D route: the rig with every bone, unchanged
-  <asset>-check.md            AI 3D route: the check and every fix
-  <asset>-parts.md            Blender route: the part list with each part's check
-  <asset>.blend               Blender source: the model, rig, every clip
-  steps/NN_<part or fix>.py   the script of each part or fix
-  <asset>.fbx                 the export for Roblox (rig + clips)
-  preview.png                 front render of the finished model
-assets/<game>/roblox-ids.md   every Roblox asset and animation ID
-```
-
-### 6.3 Send it to the open Roblox Studio
-
-1. **Upload with the API** (Open Cloud key, API keys button in Mr. Mak):
-   `node scripts/roblox-upload.mjs --file assets/<game>/<asset>/<asset>.fbx --type Model --name "<Asset>"`.
-   Write the asset ID into `roblox-ids.md` and the execution log.
-2. **Find the open Studio** with the Roblox Studio MCP
-   (`list_roblox_studios`, `get_studio_state`). Use the place that is open
-   now; when several are open, the one for this game (ask the user when that
-   is not clear). None open → `BLOCKED: open the game's place in Roblox Studio`.
-3. **Insert into that place's Workspace** (`insert_asset` with the ID, or
-   `execute_luau` with `InsertService:LoadAsset`), at the spawn or the position
-   from the map blueprint, anchored as the GDD needs. Never into another place.
-4. **Animations:** in the same Studio import each clip on the inserted rig
-   (Animation Editor), publish, write the animation IDs into `roblox-ids.md`,
-   and play them from the character's Animator.
-5. **Verify** in that Studio: the model is in `Workspace`
-   (`search_game_tree`), it looks right (`screen_capture`), the clips play in
-   a playtest (`start_stop_play`). Log it in the execution log.
+   `.blend`, go on.
+4. **An unclear image is never guessed.** Missing view/close-up → Flow item
+   made yourself in Flow (step 2), then continue.
+5. **Rig, key animations by hand (`animation-pipeline.md`), and verify with
+   `blender-asset-qa`**, then save in `assets/<project>/<asset>/` and export to
+   the non-Roblox engine.
 
 ---
 
@@ -508,10 +296,6 @@ assets/<game>/roblox-ids.md   every Roblox asset and animation ID
    file name.
 2. Write the report to the file the brief names and tell the user where it is.
    Do not switch back to Claude unless the user tells you to.
-3. AI 3D is made by Claude in Hyper3D. Only when your brief gives a Hunyuan
-   model list (the user named Hunyuan): Hunyuan 3D creation page, single image,
-   in the user's AdFree Browser: go down the numbered model list without waiting
-   (one image per model, every model submitted), download each to
-   `<card>/3d/`, then report the same way.
+3. **Roblox Studio ONLY:** build all Roblox assets, NPCs, and animations inside the open Roblox Studio (never Blender or external AI 3D). No browser-based 3D generator is allowed anywhere.
 4. Blocked → `BLOCKED:` line, in the chat and the report, then stop. Never
    tell the user the whole project is done.

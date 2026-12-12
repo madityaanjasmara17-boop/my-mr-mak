@@ -1,0 +1,493 @@
+{
+  "_notes": [
+    "C127 ELS: room clamps 13.8m -> 7.1m, lens 35 -> 18",
+    "C128 LS: room clamps 8.6m -> 7.1m, lens 35 -> 29",
+    "C137 ELS: room clamps 13.8m -> 7.1m, lens 35 -> 18"
+  ],
+  "scene": "tabi_e01_s03b",
+  "fps": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "room": {
+    "name": "zephyria_water_channel",
+    "label": "a dry stone water channel between two mill terraces, a public well, waiting buckets",
+    "shape": "box",
+    "size": [
+      22,
+      16,
+      8
+    ],
+    "ceiling": false,
+    "props": [
+      {
+        "name": "dry_channel",
+        "shape": "box",
+        "size": [
+          22,
+          1.6,
+          0.8
+        ],
+        "location": [
+          0,
+          0,
+          -0.4
+        ],
+        "important": true
+      },
+      {
+        "name": "public_well",
+        "shape": "cylinder",
+        "size": [
+          1.2,
+          1.2,
+          1
+        ],
+        "location": [
+          4,
+          4,
+          0.5
+        ]
+      },
+      {
+        "name": "bucket_row",
+        "shape": "box",
+        "size": [
+          0.4,
+          2.6,
+          0.4
+        ],
+        "location": [
+          5.6,
+          4.2,
+          0.2
+        ]
+      }
+    ]
+  },
+  "look": {},
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            -1,
+            0.4
+          ],
+          "facing": 0
+        },
+        {
+          "frame": 1488,
+          "location": [
+            -1,
+            0.4
+          ],
+          "facing": 0
+        }
+      ]
+    },
+    {
+      "id": "fio",
+      "label": "フィオ (Fio)",
+      "role": "second",
+      "height": 1.52,
+      "description": "Windmill mechanic of Zephyria, a girl with brown hair in two short tails, a leather work apron.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_fio.webp",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            1.4,
+            0.2
+          ],
+          "facing": 270
+        },
+        {
+          "frame": 1488,
+          "location": [
+            1.4,
+            0.2
+          ],
+          "facing": 270
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "C127",
+      "seconds": 7,
+      "lens": 18,
+      "camera_move": "ELS eye fix",
+      "action": "A stone channel between terraces, dry, with white mineral lines marking where water used to be",
+      "must_see": [],
+      "path": [
+        [
+          -0.5916666666666668,
+          -7.1,
+          2.7
+        ],
+        [
+          -0.5916666666666668,
+          -7.1,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C128",
+      "seconds": 6,
+      "lens": 29,
+      "camera_move": "LS eye pan_l",
+      "action": "A line of women and children at the public well with buckets, not talking",
+      "must_see": [],
+      "path": [
+        [
+          -0.5916666666666668,
+          -7.1,
+          2.7
+        ],
+        [
+          -0.5916666666666668,
+          -7.1,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          1.1958549098938556,
+          -0.099654575824488,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C129",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia counts the buckets with her eyes, then the people",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -1.346535459142767,
+          -3.7584255097132018,
+          1.4220000000000002
+        ],
+        [
+          -1.346535459142767,
+          -3.7584255097132018,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -1,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -1,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C130",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU high fix",
+      "action": "A girl of six holding a bucket nearly her height; the handle cuts into her palm",
+      "must_see": [],
+      "path": [
+        [
+          -0.612,
+          -1.307,
+          1.9
+        ],
+        [
+          -0.612,
+          -1.307,
+          1.9
+        ]
+      ],
+      "target_path": [
+        [
+          -1,
+          0.4,
+          1.05
+        ],
+        [
+          -1,
+          0.4,
+          1.05
+        ]
+      ]
+    },
+    {
+      "id": "C131",
+      "seconds": 5,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "Fio comes down the steps with a wrench over her shoulder, sees Elia, stops",
+      "must_see": [
+        "hero",
+        "fio"
+      ],
+      "path": [
+        [
+          -0.25111124858821743,
+          -5.113334983058608,
+          1.395
+        ],
+        [
+          -0.25111124858821743,
+          -5.113334983058608,
+          1.395
+        ]
+      ],
+      "target_path": [
+        [
+          0.19999999999999996,
+          0.30000000000000004,
+          1.395
+        ],
+        [
+          0.19999999999999996,
+          0.30000000000000004,
+          1.395
+        ]
+      ]
+    },
+    {
+      "id": "C132",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Fio shifts the wrench to her other shoulder",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.053464540857233,
+          -3.9584255097132015,
+          1.368
+        ],
+        [
+          1.053464540857233,
+          -3.9584255097132015,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          1.4,
+          0.2,
+          1.368
+        ],
+        [
+          1.4,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C133",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia looks at the channel, then back at Fio",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -1.346535459142767,
+          -3.7584255097132018,
+          1.4220000000000002
+        ],
+        [
+          -1.346535459142767,
+          -3.7584255097132018,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -1,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -1,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C134",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Fio looks away, jaw tight; she has been alone with this for weeks",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.1559898246272824,
+          -2.728122104472609,
+          1.368
+        ],
+        [
+          1.1559898246272824,
+          -2.728122104472609,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          1.4,
+          0.2,
+          1.368
+        ],
+        [
+          1.4,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C135",
+      "seconds": 5,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "Fio jerks her chin at the dry channel",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          0.9488887514117825,
+          -5.2133349830586075,
+          1.368
+        ],
+        [
+          0.9488887514117825,
+          -5.2133349830586075,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          1.4,
+          0.2,
+          1.368
+        ],
+        [
+          1.4,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C136",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia looks up at the dead sails above them",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -1.346535459142767,
+          -3.7584255097132018,
+          1.4220000000000002
+        ],
+        [
+          -1.346535459142767,
+          -3.7584255097132018,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -1,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -1,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C137",
+      "seconds": 7,
+      "lens": 18,
+      "camera_move": "ELS low tilt_up",
+      "action": "From the dry channel up the tower to the still sails and the tiny platform",
+      "must_see": [],
+      "path": [
+        [
+          -0.5916666666666668,
+          -7.1,
+          0.4
+        ],
+        [
+          -0.5916666666666668,
+          -7.1,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          2.25
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Character model sheet for a 3D game base model. Reference images attached: char_front.jpg, char_side.jpg and char_back.jpg (approved front, side and back views of the girl). Redraw each view exactly as in its reference: same girl, same pose, same camera, same proportions, same hair, ribbon bow, white sleeveless turtleneck top and red pleated skirt, same anime art style. One change only: remove the boots, so she stands without footwear, simple plain feet drawn like in a standard anime character turnaround sheet, standing flat on the floor. Plain white background, no text, full body with margin. Portrait 9:16.
+
+Image 1: Front view, same as char_front.jpg but without the boots.
+
+Image 2: Side view (right profile), same as char_side.jpg but without the boots.
+
+Image 3: Back view, same as char_back.jpg but without the boots.

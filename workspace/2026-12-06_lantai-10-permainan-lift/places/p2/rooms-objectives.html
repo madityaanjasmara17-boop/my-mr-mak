@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lantai 10: Permainan Lift · P2 · 20 Ruangan &amp; 28 Objektif (V4)</title>
+<link href="../../../_shared/report.css" rel="stylesheet"/>
+<link href="../../../_shared/examples.css" rel="stylesheet"/>
+<script defer src="../../../_shared/report.js"></script>
+<style>
+.zip-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 26px}
+.zip-stat{padding:12px 14px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.zip-stat strong{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--mak-accent)}
+.zip-stat span{display:block;margin-top:4px;font-size:12px;color:var(--mak-muted)}
+.ref-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:14px 0 24px}
+.ref-box{border:1px solid var(--mak-border);border-radius:11px;overflow:hidden;background:var(--mak-surface)}
+.ref-box img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#0c0d11}
+.ref-box figcaption{padding:10px 12px;font-size:12px;color:var(--mak-muted);line-height:1.45}
+.sector-band{margin:24px 0 10px;padding:10px 14px;border-radius:10px;border:1px solid var(--mak-border);background:var(--mak-surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.sector-band strong{font-size:15px;color:var(--mak-accent)}
+.sector-band span{font-size:12px;color:var(--mak-muted)}
+.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:10px 0 24px}
+.room-card{border:1px solid var(--mak-border);border-radius:11px;overflow:hidden;background:var(--mak-surface);display:flex;flex-direction:column}
+.room-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0c0d11}
+.room-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.room-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.room-code{font:700 11px/1 ui-monospace,Consolas,monospace;padding:3px 7px;border-radius:5px;border:1px solid color-mix(in srgb,var(--mak-accent) 45%,transparent);background:color-mix(in srgb,var(--mak-accent) 12%,transparent);color:var(--mak-accent)}
+.room-size{font-size:11px;color:var(--mak-muted);font-variant-numeric:tabular-nums}
+.room-title{font-weight:600;font-size:14px;line-height:1.35}
+.room-desc{margin:0;font-size:12px;line-height:1.5;color:var(--mak-muted)}
+.room-meta{margin-top:auto;padding-top:6px;border-top:1px solid var(--mak-border);font-size:11px;color:var(--mak-muted)}
+.table-wrap{overflow-x:auto;margin:12px 0 24px}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>P2 · Menara Sungsang · 20 Ruangan (R01–R20) &amp; 28 Objektif (V4)</h1>
+<p class="subtitle">Sub-Place (<code>MenaraSungsang_Gameplay</code> · PlaceId <code>117437777191047</code>) · Mega Map <strong>420×360 stud</strong> · 5 Sektor · 5 Babak · 5 Auto-Save Checkpoint · Estimasi Main Ending <strong>135–160 Menit</strong></p>
+
+<div class="zip-stats">
+  <div class="zip-stat"><strong>420×360</strong><span>Mega Map (stud)</span></div>
+  <div class="zip-stat"><strong>20 Ruangan</strong><span>R01 sampai R20</span></div>
+  <div class="zip-stat"><strong>5 Sektor</strong><span>A · B · C · D · E</span></div>
+  <div class="zip-stat"><strong>28 Objektif</strong><span>OBJ-01 – OBJ-28</span></div>
+  <div class="zip-stat"><strong>5 Checkpoint</strong><span>R02 · R05 · R11 · R14 · R19</span></div>
+  <div class="zip-stat"><strong>135–160 mnt</strong><span>Durasi Kampanye</span></div>
+</div>
+
+<div class="ref-strip">
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place2_karakter_ui_peta/P2_mega_map_20_ruangan_5_sektor.jpg" alt="Mega Map Menara Sungsang 20 Ruangan 5 Sektor" data-mak-zoom/>
+    <figcaption><strong>Mega Map Menara Sungsang (420×360 stud):</strong> 5 Sektor saling terhubung — Sektor A Bawah (Teal), Sektor B Kiri (Amber), Sektor C Tengah (Ungu), Sektor D Kanan (Emas), dan Sektor E Atas Klimaks (Merah).</figcaption>
+  </figure>
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place2_karakter_ui_peta/P2_ui_hud_objektif_bantuan_kanan_atas.jpg" alt="HUD Objektif dan Tombol Bantuan Petunjuk Kanan Atas" data-mak-zoom/>
+    <figcaption><strong>Smart Objective &amp; Helper HUD (Kanan Atas):</strong> Menampilkan Babak/Checkpoint aktif, progres sub-langkah (<code>✓ / ○</code>), baris Tips kontekstual, serta tombol gratis <code>[H] BANTUAN PETUNJUK</code> yang menyalakan jejak partikel emas 3D selama <strong>10 detik</strong>.</figcaption>
+  </figure>
+</div>
+
+<h2>Katalog Lengkap 20 Ruangan (<code>R01</code>–<code>R20</code> dalam 5 Sektor)</h2>
+
+<div class="sector-band">
+  <strong>Sektor A (Bawah · Teal) — Sayap Kedatangan &amp; Pos Keamanan</strong>
+  <span>Babak 1 · ~25 menit · OBJ-01 s.d. OBJ-05 · Checkpoint 1 di <code>R02</code></span>
+</div>
+<div class="room-grid">
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R01_hall_lift_kedatangan_spawn.jpg" alt="R01 Hall Lift Kedatangan" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R01</span><span class="room-size">44×36 stud</span></div>
+      <div class="room-title">Hall Lift Kedatangan (Spawn)</div>
+      <p class="room-desc">Zona aman kedatangan (Cutscene 1). Memuat tombol lift tergores <code>4-2-6-10-5</code>, Senter Kuningan, dan Catatan Lore #01.</p>
+      <div class="room-meta">Akses: <code>R02, R03, R04</code> · Sembunyi: Zona Aman Spawn</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R02_pos_satpam_dan_ruang_cctv_mati.jpg" alt="R02 Pos Satpam dan Ruang CCTV Mati" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R02</span><span class="room-size">36×34 stud</span></div>
+      <div class="room-title">Pos Satpam &amp; Ruang CCTV Mati</div>
+      <p class="room-desc">Monitor CRT berkedip statis, Loker Satpam berkode <code>0426</code> (berisi Kunci Sayap Arsip), serta <strong>Checkpoint 1</strong>.</p>
+      <div class="room-meta">Akses: <code>R01, R04</code> · Sembunyi: 1 Meja Kontrol</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R03_lounge_hujan_merah.jpg" alt="R03 Lounge Hujan Merah" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R03</span><span class="room-size">48×40 stud</span></div>
+      <div class="room-title">Lounge Hujan Merah</div>
+      <p class="room-desc">Sofa beludru menghadap jendela hujan merah. Lokasi <strong>Kompas Frekuensi</strong> dan Baterai Cadangan.</p>
+      <div class="room-meta">Akses: <code>R01, R08</code> · Sembunyi: 2 Lemari Mantel</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R04_koridor_timur_dan_loket_surat.jpg" alt="R04 Koridor Timur dan Loket Surat" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R04</span><span class="room-size">68×24 stud</span></div>
+      <div class="room-title">Koridor Timur &amp; Loket Surat</div>
+      <p class="room-desc">12 kotak surat penghuni 1988 (kotak <code>04</code>, <code>02</code>, <code>06</code> menyimpan Memo Satpam), Origami Merah, dan jendela Salib Merah.</p>
+      <div class="room-meta">Akses: <code>R01, R02, R05</code> · Sembunyi: 2 Bilik Telepon</div>
+    </div>
+  </article>
+</div>
+
+<div class="sector-band">
+  <strong>Sektor B (Kiri · Amber) — Sayap Arsip &amp; Utilitas Teknis</strong>
+  <span>Babak 2 · ~30 menit · OBJ-06 s.d. OBJ-11 · Checkpoint 2 di <code>R05</code> · Sekring Utama #1</span>
+</div>
+<div class="room-grid">
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R05_ruang_arsip_dan_mesin_ketik.jpg" alt="R05 Ruang Arsip dan Mesin Ketik" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R05</span><span class="room-size">54×44 stud</span></div>
+      <div class="room-title">Ruang Arsip &amp; Mesin Ketik</div>
+      <p class="room-desc">Puzzle kronologi 4 berkas 1988 pada mesin ketik (<code>14 Feb, 02 Mar, 19 Apr, 02:14</code>), <strong>Checkpoint 2</strong>, dan <strong>Sekring Utama #1</strong>.</p>
+      <div class="room-meta">Akses: <code>R04, R06, R07</code> · Sembunyi: 3 Rak Arsip</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R06_ruang_genset_dan_turbin_cadangan.jpg" alt="R06 Ruang Genset dan Turbin Cadangan" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R06</span><span class="room-size">50×42 stud</span></div>
+      <div class="room-title">Ruang Genset &amp; Turbin Cadangan</div>
+      <p class="room-desc">Puzzle urutan 3 saklar panel cadangan (<code>A -&gt; C -&gt; B</code>). Dengungan turbin meredam langkah kaki dari Bayangan Belboy.</p>
+      <div class="room-meta">Akses: <code>R05, R07, R08</code> · Sembunyi: 2 Bilik Panel</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R07_gudang_logistik_dan_bengkel_teknisi.jpg" alt="R07 Gudang Logistik dan Bengkel Teknisi" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R07</span><span class="room-size">42×36 stud</span></div>
+      <div class="room-title">Gudang Logistik &amp; Bengkel Teknisi</div>
+      <p class="room-desc">Menyimpan <strong>Tang Pemotong Segel</strong>, Kunci Inggris, dan <strong>Kabel Jumper</strong>. Patroli pertama Bayangan Belboy dimulai di sini.</p>
+      <div class="room-meta">Akses: <code>R05, R06</code> · Sembunyi: 2 Peti Kayu Besar</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R08_lorong_pipa_uap_dan_tangga_darurat.jpg" alt="R08 Lorong Pipa Uap dan Tangga Darurat" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R08</span><span class="room-size">62×24 stud</span></div>
+      <div class="room-title">Lorong Pipa Uap &amp; Tangga Darurat</div>
+      <p class="room-desc">Puzzle menutup 3 katup pipa uap bocor (<code>0/3</code>) serta pintu kartu akses hijau menuju Sektor C (Lantai 5 Sungsang).</p>
+      <div class="room-meta">Akses: <code>R03, R06, R09</code> · Sembunyi: 2 Relung Pipa</div>
+    </div>
+  </article>
+</div>
+
+<div class="sector-band">
+  <strong>Sektor C (Tengah · Ungu) — Lantai 5 Sungsang, Klinik &amp; Galeri</strong>
+  <span>Babak 3 · ~32 menit · OBJ-12 s.d. OBJ-17 · Checkpoint 3 di <code>R11</code> · Sekring Utama #2</span>
+</div>
+<div class="room-grid">
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R09_lorong_cermin_lantai_5.jpg" alt="R09 Lorong Cermin Lantai 5" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R09</span><span class="room-size">74×28 stud</span></div>
+      <div class="room-title">Lorong Cermin Lantai 5</div>
+      <p class="room-desc">3 segmen cermin kuningan tinggi, <strong>Cutscene 2</strong>, uji tatapan Wanita Lantai 5 (tunduk &amp; diam 3 detik), jalur paruh Origami Merah.</p>
+      <div class="room-meta">Akses: <code>R08, R10, R11, R12</code> · Sembunyi: 3 Tirai Beludru</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R10_klinik_darurat_dan_apotek_lama.jpg" alt="R10 Klinik Darurat dan Apotek Lama" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R10</span><span class="room-size">44×38 stud</span></div>
+      <div class="room-title">Klinik Darurat &amp; Apotek Lama</div>
+      <p class="room-desc">Lokasi <strong>Teh Penenang Gratis (+100% Ketenangan)</strong> tanpa Robux dan berkas <strong>Rekam Medis 504</strong>.</p>
+      <div class="room-meta">Akses: <code>R09, R11</code> · Sembunyi: 2 Tirai Ranjang</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R11_ruang_jaga_pengawas_lantai_5.jpg" alt="R11 Ruang Jaga Pengawas Lantai 5" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R11</span><span class="room-size">40×36 stud</span></div>
+      <div class="room-title">Ruang Jaga Pengawas Lantai 5</div>
+      <p class="room-desc">Jam dinding retak membentuk angka <strong><code>5-0-4</code></strong> (Lore Visual), <strong>Checkpoint 3</strong>, dan saklar tirai Galeri.</p>
+      <div class="room-meta">Akses: <code>R09, R10, R12</code> · Sembunyi: 1 Lemari Arsip</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R12_galeri_lukisan_miring_dan_proyektor.jpg" alt="R12 Galeri Lukisan Miring dan Proyektor" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R12</span><span class="room-size">52×44 stud</span></div>
+      <div class="room-title">Galeri Lukisan Miring &amp; Proyektor</div>
+      <p class="room-desc">Putar 2 rol film 1988 &amp; luruskan 4 lukisan miring sesuai proyeksi <code>02:14</code> untuk membuka <strong>Sekring Utama #2</strong> dan Kunci Lorong Hunian.</p>
+      <div class="room-meta">Akses: <code>R09, R11, R13</code> · Sembunyi: 2 Partisi Galeri</div>
+    </div>
+  </article>
+</div>
+
+<div class="sector-band">
+  <strong>Sektor D (Kanan · Emas) — Sayap Hunian, Apartemen 504 &amp; Studio Arsitek</strong>
+  <span>Babak 4 · ~30 menit · OBJ-18 s.d. OBJ-23 · Checkpoint 4 di <code>R14</code> · Sekring Utama #3</span>
+</div>
+<div class="room-grid">
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R13_lorong_apartemen_501_503.jpg" alt="R13 Lorong Apartemen 501-503" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R13</span><span class="room-size">64×28 stud</span></div>
+      <div class="room-title">Lorong Apartemen 501–503</div>
+      <p class="room-desc">3 kamar terbuka (<code>501</code>, <code>502</code>, <code>503</code>) menyimpan 3 catatan saksi (Lore #11–#13) serta Kunci Studio Arsitek.</p>
+      <div class="room-meta">Akses: <code>R12, R14, R15</code> · Sembunyi: 3 Lemari Kamar</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R14_apartemen_504_kamar_putri_suryo.jpg" alt="R14 Apartemen 504 Kamar Putri Suryo" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R14</span><span class="room-size">46×42 stud</span></div>
+      <div class="room-title">Apartemen 504 (Kamar Putri Suryo)</div>
+      <p class="room-desc">Dibuka dengan kode <code>5-0-4</code>. Memicu <strong>Cutscene 3 (Gema Arsitek Suryo)</strong>, <strong>Checkpoint 4</strong>, <strong>Jam Saku 02:14</strong>, <strong>Origami Emas</strong>, dan Buku Harian Putri Suryo.</p>
+      <div class="room-meta">Akses: <code>R13, R15</code> · Sembunyi: Zona Aman Penuh</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R15_studio_dan_perpustakaan_arsitek_suryo.jpg" alt="R15 Studio dan Perpustakaan Arsitek Suryo" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R15</span><span class="room-size">52×44 stud</span></div>
+      <div class="room-title">Studio &amp; Perpustakaan Arsitek Suryo</div>
+      <p class="room-desc">Puzzle diorama maket menara skala kecil (susun 3 potongan lantai sesuai cetak biru) untuk memperoleh <strong>Kartu Master Lift</strong>.</p>
+      <div class="room-meta">Akses: <code>R13, R14, R16</code> · Sembunyi: 2 Rak Buku</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R16_balkon_langit_merah_dan_dek_3_antena.jpg" alt="R16 Balkon Langit Merah dan Dek 3 Antena" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R16</span><span class="room-size">56×34 stud</span></div>
+      <div class="room-title">Balkon Langit Merah &amp; Dek 3 Antena</div>
+      <p class="room-desc">Kalibrasi 3 antena ke <code>02.14 MHz</code> memakai Kompas Frekuensi &rarr; <strong>Sekring Utama #3</strong>. Opsional serahkan Origami Emas ke Wanita Lt. 5.</p>
+      <div class="room-meta">Akses: <code>R15, R17</code> · Sembunyi: 2 Pilar Batu</div>
+    </div>
+  </article>
+</div>
+
+<div class="sector-band">
+  <strong>Sektor E (Atas Klimaks · Merah) — Jembatan Salib Merah, Jam Raksasa &amp; Panel Klimaks</strong>
+  <span>Babak 5 · ~28 menit · OBJ-24 s.d. OBJ-28 · Checkpoint 5 di <code>R19</code> · Penjaga Jam 02:14 &amp; 4 Ending</span>
+</div>
+<div class="room-grid">
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R17_jembatan_kaca_antarsayap.jpg" alt="R17 Jembatan Kaca Antar-Sayap" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R17</span><span class="room-size">78×22 stud</span></div>
+      <div class="room-title">Jembatan Kaca Antar-Sayap</div>
+      <p class="room-desc">Jembatan kaca sepanjang 78 stud menghadap Salib Merah penuh; berlindung di balik 4 pilar kaca saat embusan angin &amp; bisikan merah.</p>
+      <div class="room-meta">Akses: <code>R16, R18</code> · Sembunyi: 4 Pilar Kaca</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R18_ruang_roda_gigi_jam_raksasa_0214.jpg" alt="R18 Ruang Roda Gigi Jam Raksasa 02:14" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R18</span><span class="room-size">66×58 stud</span></div>
+      <div class="room-title">Ruang Roda Gigi Jam Raksasa 02:14</div>
+      <p class="room-desc">Jembatan catwalk bertingkat mengitari roda gigi emas raksasa; tarik 3 tuas rem roda gigi (<code>0/3</code>) untuk menghentikan hentakan waktu.</p>
+      <div class="room-meta">Akses: <code>R17, R19</code> · Sembunyi: 4 Pilar Catwalk</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R19_ruang_kontrol_saklar_induk.jpg" alt="R19 Ruang Kontrol Saklar Induk" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R19</span><span class="room-size">44×38 stud</span></div>
+      <div class="room-title">Ruang Kontrol Saklar Induk</div>
+      <p class="room-desc"><strong>Checkpoint 5</strong>, konsol sinkronisasi daya 3 sekring utama, serta gerbang baja merah-emas menuju ruang klimaks <code>R20</code>.</p>
+      <div class="room-meta">Akses: <code>R18, R20</code> · Sembunyi: 2 Bilik Kontrol</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R20_ruang_panel_lift_utama_klimaks.jpg" alt="R20 Ruang Panel Lift Utama Klimaks" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R20</span><span class="room-size">64×56 stud</span></div>
+      <div class="room-title">Ruang Panel Lift Utama (Klimaks)</div>
+      <p class="room-desc"><strong>Cutscene 4 &amp; 5</strong>. Hindari sapuan cahaya emas <strong>Penjaga Jam 02:14</strong> saat memasang 3 Sekring Utama, lalu masukkan kode Ending.</p>
+      <div class="room-meta">Akses: <code>R19 -&gt; Lift Pulang ke P1</code> · Sembunyi: 4 Pilar Art Deco</div>
+    </div>
+  </article>
+</div>
+
+<h2>Daftar Lengkap 28 Objektif Berantai (<code>OBJ-01</code>–<code>OBJ-28</code> · 5 Babak · 135–160 Menit)</h2>
+<p>Setiap objektif otomatis tampil pada Panel Objektif kanan atas. Tombol gratis <strong><code>[H] Bantuan Petunjuk</code></strong> menyalakan jejak partikel emas 3D selama 10 detik menuju ruang/objek target tanpa mengorbankan Koin maupun Robux.</p>
+
+<h3>Babak 1 · Sektor A — Kedatangan &amp; Kunci Arsip (~25 menit)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Kode</th><th>Durasi</th><th>Rute Ruang</th><th>Objektif &amp; Aksi Pemain</th><th>Petunjuk <code>[H]</code> &amp; Milestone</th></tr></thead>
+<tbody>
+<tr><td><code>OBJ-01</code></td><td>4 mnt</td><td><code>R01</code></td><td>Ambil <strong>Senter Kuningan</strong> &amp; baca <strong>Catatan #01</strong> setelah Cutscene 1</td><td>Arahkan ke meja samping kabin lift &amp; uji nyala <code>[F]</code></td></tr>
+<tr><td><code>OBJ-02</code></td><td>5 mnt</td><td><code>R01 &rarr; R03</code></td><td>Temukan <strong>Kompas Frekuensi</strong> &amp; Baterai Cadangan di Lounge Hujan Merah</td><td>Jejak emas ke sofa sudut jendela hujan merah</td></tr>
+<tr><td><code>OBJ-03</code></td><td>5 mnt</td><td><code>R03 &rarr; R04</code></td><td>Periksa 3 kotak surat penghuni 1988 (<code>04</code>, <code>02</code>, <code>06</code>) di Koridor Timur</td><td>Temukan Memo Satpam dengan kode loker <code>0426</code></td></tr>
+<tr><td><code>OBJ-04</code></td><td>6 mnt</td><td><code>R04 &rarr; R02</code></td><td>Buka Loker Satpam di Pos CCTV memakai kode <code>0426</code></td><td>Peroleh <strong>Kunci Sayap Arsip</strong></td></tr>
+<tr><td><code>OBJ-05</code></td><td>5 mnt</td><td><code>R02 &rarr; R04</code></td><td>Aktifkan <strong>Checkpoint 1</strong> (<code>R02</code>) &amp; buka Gerbang Sektor B</td><td>Auto-save Babak 1 selesai; jalur menuju <code>R05</code> terbuka</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Babak 2 · Sektor B — Arsip 1988, Genset &amp; Sekring #1 (~30 menit)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Kode</th><th>Durasi</th><th>Rute Ruang</th><th>Objektif &amp; Aksi Pemain</th><th>Petunjuk <code>[H]</code> &amp; Milestone</th></tr></thead>
+<tbody>
+<tr><td><code>OBJ-06</code></td><td>5 mnt</td><td><code>R05 &rarr; R07</code></td><td>Cari <strong>Tang Pemotong Segel</strong> &amp; <strong>Kabel Jumper</strong> di Gudang Teknisi</td><td>Patroli perdana Bayangan Belboy; sembunyi di 2 peti kayu</td></tr>
+<tr><td><code>OBJ-07</code></td><td>6 mnt</td><td><code>R07 &rarr; R06</code></td><td>Pasang Kabel Jumper &amp; tarik 3 saklar Genset urutan <code>A &rarr; C &rarr; B</code></td><td>Aliran listrik cadangan Sektor B aktif</td></tr>
+<tr><td><code>OBJ-08</code></td><td>5 mnt</td><td><code>R06 &rarr; R05</code></td><td>Kumpulkan 4 Berkas Arsip 1988 (<code>14 Feb, 02 Mar, 19 Apr, 02:14</code>)</td><td>Membuka Catatan Lore #06–#08 di rak arsip</td></tr>
+<tr><td><code>OBJ-09</code></td><td>5 mnt</td><td><code>R05</code></td><td>Susun kronologi pada Mesin Ketik &rarr; ambil <strong>Sekring Utama #1</strong></td><td>Aktifkan <strong>Checkpoint 2</strong> di Ruang Arsip</td></tr>
+<tr><td><code>OBJ-10</code></td><td>5 mnt</td><td><code>R06 &rarr; R08</code></td><td>Tutup 3 katup pipa uap bocor di Lorong Pipa Uap (<code>0/3</code>)</td><td>Membuka jalur aman melintasi uap panas menuju tangga</td></tr>
+<tr><td><code>OBJ-11</code></td><td>4 mnt</td><td><code>R08 &rarr; R09</code></td><td>Gunakan Kartu Akses Hijau di Tangga Darurat menuju Lantai 5 Sungsang</td><td>Memasuki Sektor C (Tengah)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Babak 3 · Sektor C — Lantai 5 Sungsang, Klinik &amp; Sekring #2 (~32 menit)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Kode</th><th>Durasi</th><th>Rute Ruang</th><th>Objektif &amp; Aksi Pemain</th><th>Petunjuk <code>[H]</code> &amp; Milestone</th></tr></thead>
+<tbody>
+<tr><td><code>OBJ-12</code></td><td>6 mnt</td><td><code>R09</code></td><td>Lewati 3 segmen Lorong Cermin tanpa menatap Wanita Lantai 5 (<strong>Cutscene 2</strong>)</td><td>Ikuti arah paruh Origami Merah; tunduk 3 detik saat bisikan</td></tr>
+<tr><td><code>OBJ-13</code></td><td>5 mnt</td><td><code>R09 &rarr; R10</code></td><td>Pulihkan Ketenangan dengan <strong>Teh Penenang Gratis</strong> &amp; ambil Rekam Medis 504</td><td>+100% Ketenangan gratis di Klinik Darurat</td></tr>
+<tr><td><code>OBJ-14</code></td><td>5 mnt</td><td><code>R10 &rarr; R11</code></td><td>Aktifkan <strong>Checkpoint 3</strong>, amati Jam Retak <code>5-0-4</code> &amp; tarik saklar Galeri</td><td>Lore Visual kode <code>5-0-4</code> tercatat otomatis</td></tr>
+<tr><td><code>OBJ-15</code></td><td>6 mnt</td><td><code>R11 &rarr; R12</code></td><td>Temukan 2 Rol Film 1988 di Ruang Jaga &amp; Galeri Lukisan</td><td>Bayangan Belboy mulai berpatroli ke Sektor C</td></tr>
+<tr><td><code>OBJ-16</code></td><td>6 mnt</td><td><code>R12</code></td><td>Putar Proyektor &amp; luruskan 4 Lukisan Miring ke pola <code>02:14</code></td><td>Membuka lemari <strong>Sekring Utama #2</strong> &amp; Kunci Lorong Hunian</td></tr>
+<tr><td><code>OBJ-17</code></td><td>4 mnt</td><td><code>R12 &rarr; R13</code></td><td>Buka pintu menuju Sayap Hunian (Sektor D)</td><td>Transisi ke koridor Apartemen 501–504</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Babak 4 · Sektor D — Apartemen 504, Studio Suryo &amp; Sekring #3 (~30 menit)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Kode</th><th>Durasi</th><th>Rute Ruang</th><th>Objektif &amp; Aksi Pemain</th><th>Petunjuk <code>[H]</code> &amp; Milestone</th></tr></thead>
+<tbody>
+<tr><td><code>OBJ-18</code></td><td>6 mnt</td><td><code>R13</code></td><td>Selidiki kamar terbuka <code>501</code>, <code>502</code>, dan <code>503</code> (<code>0/3</code>)</td><td>Kumpulkan Lore #11–#13 &amp; Kunci Studio Arsitek</td></tr>
+<tr><td><code>OBJ-19</code></td><td>5 mnt</td><td><code>R13 &rarr; R14</code></td><td>Masukkan kode <code>5-0-4</code> di Apartemen 504 &amp; tonton <strong>Cutscene 3</strong></td><td>Hologram Arwah Arsitek Suryo + <strong>Checkpoint 4</strong></td></tr>
+<tr><td><code>OBJ-20</code></td><td>4 mnt</td><td><code>R14</code></td><td>Ambil <strong>Jam Saku 02:14</strong> &amp; <strong>Origami Emas</strong> (opsional Secret Ending)</td><td>Syarat utama True Ending &amp; Secret Ending</td></tr>
+<tr><td><code>OBJ-21</code></td><td>6 mnt</td><td><code>R14 &rarr; R15</code></td><td>Pecahkan puzzle Maket Menara 3 tingkat di Studio Arsitek Suryo</td><td>Peroleh <strong>Kartu Master Lift</strong></td></tr>
+<tr><td><code>OBJ-22</code></td><td>5 mnt</td><td><code>R15 &rarr; R16</code></td><td>Kalibrasi 3 Antena Frekuensi di Balkon Langit Merah ke <code>02.14 MHz</code></td><td>Membuka <strong>Sekring Utama #3</strong></td></tr>
+<tr><td><code>OBJ-23</code></td><td>4 mnt</td><td><code>R16 &rarr; R17</code></td><td>(Opsional Secret) Serahkan Origami Emas ke Wanita Lt. 5 / buka Jembatan Kaca</td><td>Membuka akses Sektor E &amp; tombol tersembunyi <code>Lantai 0</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Babak 5 · Sektor E — Jembatan Kaca, Roda Gigi Jam &amp; Klimaks (~28 menit)</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Kode</th><th>Durasi</th><th>Rute Ruang</th><th>Objektif &amp; Aksi Pemain</th><th>Petunjuk <code>[H]</code> &amp; Milestone</th></tr></thead>
+<tbody>
+<tr><td><code>OBJ-24</code></td><td>5 mnt</td><td><code>R17</code></td><td>Seberangi Jembatan Kaca Salib Merah (78 stud)</td><td>Berlindung di balik 4 pilar kaca saat angin merah menerpa</td></tr>
+<tr><td><code>OBJ-25</code></td><td>7 mnt</td><td><code>R18</code></td><td>Lepas 3 Tuas Rem Roda Gigi Jam Raksasa 02:14 (<code>0/3</code>)</td><td>Gunakan 4 pilar catwalk saat denyut anomali berbunyi</td></tr>
+<tr><td><code>OBJ-26</code></td><td>4 mnt</td><td><code>R18 &rarr; R19</code></td><td>Aktifkan <strong>Checkpoint 5</strong> &amp; sinkronkan 3 Sekring di Ruang Kontrol</td><td>Gerbang baja merah-emas ke <code>R20</code> terbuka</td></tr>
+<tr><td><code>OBJ-27</code></td><td>7 mnt</td><td><code>R20</code></td><td>Pasang 3 Sekring Utama di bawah sapuan <strong>Penjaga Jam 02:14</strong> (<code>0/3</code>)</td><td>Memicu <strong>Cutscene 4 (Panel Menyala)</strong>; berlindung di 4 pilar</td></tr>
+<tr><td><code>OBJ-28</code></td><td>5 mnt</td><td><code>R20</code></td><td>Masukkan kode akhir di Konsol Lift Utama (pilih Ending &rarr; <strong>Cutscene 5</strong>)</td><td>Normal <code>5-10-2-6-2-4-1</code> / True <code>02:15</code> / Secret <code>Lantai 0</code></td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</body>
+</html>

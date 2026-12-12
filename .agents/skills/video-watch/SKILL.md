@@ -1,6 +1,7 @@
 ---
 name: video-watch
 description: Inspect a local or publicly accessible video through sampled scene frames, timestamps and a visual report, especially for motion and 3D reference analysis.
+card-type: any
 ---
 
 # Video Watch

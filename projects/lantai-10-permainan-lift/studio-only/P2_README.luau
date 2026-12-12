@@ -1,0 +1,17 @@
+-- STUDIO_ONLY_ADMIN_PANEL (Place 2 V4 Mirror · NEVER SHIPS TO LIVE ROBLOX)
+-- Place: MenaraSungsang_Gameplay (PlaceId: 117437777191047, ExpectedPlaceRole = "PLAY")
+-- CollectionService Tag: "StudioOnly" on ServerScriptService/StudioOnlyAdmin & StarterPlayerScripts/AdminPanelClient
+-- Runtime Guard: RunService:IsStudio() check destroys itself outside Studio; StudioAdminUsed attribute prevents DataStore taint.
+--
+-- V4 Commands (24 total, F2 or bottom-left ADMIN button):
+--   20 Rooms     : Teleport Room (1-20) with RequestStreamAroundAsync (R01..R20)
+--   Checkpoints  : Resume Checkpoint Act (1-5 -> R02/R05/R11/R14/R19)
+--   Objectives   : Set Objective (1-28 -> OBJ-01..OBJ-28), Test Free [H] 10s Golden Trail
+--   Match        : End 30s Safe Timer, Collect All 3 Fuses, Install 3 Fuses + Wake Boss (R20),
+--                  Unlock Apt 504 (R14 + CP4 + Cutscene 3), Give All Key Artifacts, Deliver Origami (Lantai 0)
+--   Lore (20)    : Unlock Lore (1-20: 14 Written Notes + 6 Visual Lore)
+--   Cutscenes    : Play Cutscene (1-4)
+--   Player       : Set Calm (0-100), Toggle Cozy-Scare, Toggle Penjelajah Avatar (GDD v1.1 Opt-In)
+--   Monetization : Grant Teh Hangat (29 R$), Grant Kompas Arsitek (35 R$), Grant Emote Lentera (49 R$)
+--   Endings      : Trigger Ending 1 (Normal), 2 (True 02:15), 3 (Secret Lantai 0), 4 (Bad/Loop)
+--   Teleports    : Sim Main Lagi (Fresh Private Server), Sim Return to Lobby (P1 74212063543693)

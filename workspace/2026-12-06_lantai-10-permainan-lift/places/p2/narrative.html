@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lantai 10: Permainan Lift · P2 · Entitas, 5 Cutscene, 20 Lore &amp; 4 Ending (V4)</title>
+<link href="../../../_shared/report.css" rel="stylesheet"/>
+<link href="../../../_shared/examples.css" rel="stylesheet"/>
+<script defer src="../../../_shared/report.js"></script>
+<style>
+.ref-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0 24px}
+.ref-box{border:1px solid var(--mak-border);border-radius:11px;overflow:hidden;background:var(--mak-surface)}
+.ref-box img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#0c0d11}
+.ref-box figcaption{padding:10px 12px;font-size:12px;color:var(--mak-muted)}
+.zone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 24px}
+.zone-card{padding:14px 16px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.zone-card strong{display:block;font-size:14px;margin-bottom:4px;color:var(--mak-accent)}
+.zone-card p{margin:0;font-size:13px;line-height:1.5;color:var(--mak-muted)}
+.rule-banner{padding:14px 16px;border:1px solid color-mix(in srgb,var(--mak-accent) 42%,transparent);border-radius:10px;background:color-mix(in srgb,var(--mak-accent) 8%,transparent);margin:14px 0 22px;font-size:13px;line-height:1.55}
+.table-wrap{overflow-x:auto;margin:12px 0 24px}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>P2 · Menara Sungsang · Entitas, 5 Cutscene, 20 Lore &amp; 4 Ending (V4)</h1>
+<p class="subtitle">Sub-Place (<code>MenaraSungsang_Gameplay</code> · PlaceId <code>117437777191047</code> · Universe <code>10781733170</code>) · Reserved Private Server (1–4 party terisolasi · 5 Babak · 135–160 Menit) · Edisi V4 Full 20-Room</p>
+
+<div class="rule-banner">
+  <strong>Kontrak Soft-Scare &amp; Aksesibilitas:</strong> Nol jumpscare layar penuh, puncak audio dibatasi <strong>-6 dBFS</strong>, dan mode <code>Cozy-Scare</code> mengganti kejutan visual menjadi ikon Kompas serta membisukan <code>sfx_p2_soft_scare_sting.wav</code>. <strong>Skala Solo:</strong> ritme patroli Belboy -25% + pemulihan Ketenangan lebih cepat. <strong>Party (2–4):</strong> <code>[F] Tenangkan Teman</code> memulihkan +35% Ketenangan.
+</div>
+
+<div class="ref-strip">
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place2_karakter_ui_peta/P2_entitas_boss_npc_gameplay_r6.jpg" alt="Lineup 4 Entitas R6 Menara Sungsang" data-mak-zoom/>
+    <figcaption>4 Entitas R6 (Invulnerable &amp; Anti-Glide Animator): Wanita Lantai 5, Bayangan Belboy, Penjaga Jam 02:14, Arwah Arsitek Suryo</figcaption>
+  </figure>
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place2_karakter_ui_peta/P2_item_alat_dan_artefak_lore.jpg" alt="Item Alat dan Artefak Lore Menara Sungsang" data-mak-zoom/>
+    <figcaption>Alat &amp; Artefak Kunci: Senter Kuningan, Kompas Frekuensi, Catatan Lore, Origami Merah/Emas, Jam Saku 02:14, Kartu Master Lift</figcaption>
+  </figure>
+</div>
+
+<h2>5 Sektor, 5 Babak &amp; 5 Auto-Save Checkpoint</h2>
+<p>Detail ukuran, koneksi, foto, dan 28 objektif tiap ruangan ada di tab <a href="rooms-objectives.html">P2 · 20 Ruangan &amp; 28 Objektif</a>. Setiap Checkpoint menyimpan nomor objektif (<code>OBJ-01..28</code>), progres <code>20 Lore</code>, dan Key Items ke <code>DataStoreService</code> agar pemain bisa melanjutkan langsung dari Lift P1.</p>
+<div class="zone-grid">
+  <article class="zone-card"><strong>Sektor A · Babak 1 (~25 mnt)</strong><p><code>R01–R04</code> (Lift Kedatangan, Pos CCTV, Lounge Hujan, Koridor Timur). <strong>Checkpoint 1</strong> di <code>R02</code>; peroleh Senter, Kompas Frekuensi, dan Kunci Arsip.</p></article>
+  <article class="zone-card"><strong>Sektor B · Babak 2 (~30 mnt)</strong><p><code>R05–R08</code> (Ruang Arsip, Genset, Gudang Teknisi, Lorong Pipa Uap). <strong>Checkpoint 2</strong> di <code>R05</code>; raih <strong>Sekring Utama #1</strong> &amp; Kartu Tangga.</p></article>
+  <article class="zone-card"><strong>Sektor C · Babak 3 (~32 mnt)</strong><p><code>R09–R12</code> (Lorong Cermin Lt. 5, Klinik Darurat, Ruang Jaga, Galeri Lukisan). <strong>Checkpoint 3</strong> di <code>R11</code>; Teh Penenang Gratis, Jam Retak <code>5-0-4</code> &amp; <strong>Sekring Utama #2</strong>.</p></article>
+  <article class="zone-card"><strong>Sektor D · Babak 4 (~30 mnt)</strong><p><code>R13–R16</code> (Apt 501–503, Apartemen 504, Studio Suryo, Balkon 3 Antena). <strong>Checkpoint 4</strong> di <code>R14</code>; Cutscene 3, Jam Saku <code>02:14</code>, Origami Emas, Kartu Master &amp; <strong>Sekring Utama #3</strong>.</p></article>
+  <article class="zone-card"><strong>Sektor E · Babak 5 (~28 mnt)</strong><p><code>R17–R20</code> (Jembatan Kaca, Roda Gigi Jam, Kontrol Saklar, Panel Klimaks). <strong>Checkpoint 5</strong> di <code>R19</code>; Penjaga Jam 02:14 &amp; Konsol 4 Ending.</p></article>
+</div>
+
+<h2>Karakter Pemain &amp; 4 Entitas R6 (Anti-Glide Animator)</h2>
+<p>Keempat entitas memakai rig R6 <code>Invulnerable</code> dengan state <code>Animator</code> wajib (<code>Idle</code>, <code>Walk</code>, <code>Alert</code>, <code>SoftScare</code>) agar tidak pernah meluncur kaku.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Karakter (R6)</th><th>Peran &amp; Sektor</th><th>Mekanik &amp; Counterplay</th><th>Audio Utama</th></tr></thead>
+<tbody>
+<tr><td><strong>Penjelajah</strong> <em>(Opt-In via Settings · v1.1)</em></td><td>Karakter Game Opsional (Default: Avatar Roblox Pemain)</td><td>Default <code>UseGameCharacter = false</code> menjaga avatar pemain. Mengaktifkan <strong>Settings (⚙) = ON</strong> mengenakan kostum Penjelajah (parka teal, sweter krem, kartu akses cyan). Mendukung semua alat, Stamina, dan Ketenangan.</td><td><code>sfx_p2_flashlight_toggle.wav</code></td></tr>
+<tr><td><strong>Wanita Lantai 5</strong></td><td>Entitas Aturan (<code>R09</code> Cermin &amp; <code>R16</code> Balkon)</td><td>Tundukkan kamera &amp; diam 3 detik; jangan menatap &gt;2 detik. Menerima <strong>Origami Emas</strong> di <code>R16</code> untuk membuka Secret Ending.</td><td><code>voice_p2_wanita_lantai5_en.wav</code> (3D MaxDist 35)</td></tr>
+<tr><td><strong>Bayangan Belboy</strong></td><td>Patroli Stealth (Mulai <code>R07</code> Sektor B &rarr; Sektor C/D)</td><td>Matikan senter <code>[F]</code> atau bersembunyi di lemari/tirai/peti/relung tiap ruangan hingga patroli lewat.</td><td><code>sfx_p2_soft_scare_sting.wav</code> (bisu di Cozy-Scare)</td></tr>
+<tr><td><strong>Penjaga Jam 02:14</strong></td><td>Boss Klimaks Puzzle-Stealth (<code>R20</code> Panel Utama)</td><td>Sapuan cahaya jarum jam emas di <code>R20</code>; berlindung di balik 4 pilar Art Deco &amp; pasang 3 Sekring secara bergantian.</td><td><code>sfx_p2_anomaly_hum.wav</code></td></tr>
+<tr><td><strong>Arwah Arsitek Suryo</strong></td><td>Hologram Amber Ramah (<code>R14</code> Apt 504 &amp; <code>R15</code> Studio)</td><td>Interaksi <code>[E]</code> pada Cutscene 3 di <code>R14</code> untuk petunjuk Jam Saku <code>02:14</code>, Maket Menara, dan True Ending <code>02:15</code>.</td><td><code>voice_p2_arsitek_suryo_en.wav</code> (EqualizerSoundEffect)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>5 Cutscene Sinematik (Camera Rig &amp; TweenService)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>#</th><th>Cutscene</th><th>Durasi</th><th>Lokasi &amp; Pemicu (V4)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Pintu Dunia Balik</strong></td><td>12 detik</td><td><code>R01</code> Hall Lift Kedatangan (<code>OBJ-01</code>): pintu lift kuningan terbuka ke Lantai 10 merah; dapat di-skip saat replay</td></tr>
+<tr><td>2</td><td><strong>Bayangan Lantai 5</strong></td><td>10 detik</td><td><code>R09</code> Lorong Cermin Lantai 5 (<code>OBJ-12</code>): refleksi soft-scare memperkenalkan aturan tatapan Wanita Lantai 5</td></tr>
+<tr><td>3</td><td><strong>Gema Arsitek Suryo</strong></td><td>14 detik</td><td><strong><code>R14</code> Apartemen 504</strong> (<code>OBJ-19</code>, pindah dari Ruang Arsip di V1): hologram amber Suryo membeberkan tragedi 02:14</td></tr>
+<tr><td>4</td><td><strong>Panel Menyala</strong></td><td>9 detik</td><td><code>R20</code> Ruang Panel Lift Utama (<code>OBJ-27</code>): sekring ketiga menyala dan membangkitkan Penjaga Jam 02:14</td></tr>
+<tr><td>5</td><td><strong>Epilog Pintu Pulang</strong></td><td>15–18 detik</td><td><code>R20</code> Konsol Lift Utama (<code>OBJ-28</code>): 4 variasi epilog sesuai Ending yang terpicu</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>20 Lore Format Ganda (14 Catatan Tertulis + 6 Lore Visual)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Format</th><th>Jumlah</th><th>Sebaran &amp; Petunjuk Gameplay (V4)</th></tr></thead>
+<tbody>
+<tr><td><strong>14 Catatan Tertulis</strong></td><td><code>Catatan #01</code> – <code>#14</code></td><td>Tersebar di seluruh 5 Sektor: <code>R01</code> (#01), <code>R04</code> Memo Satpam, <code>R05</code> 4 berkas 1988 (#06–#08), <code>R10</code> Rekam Medis 504, <code>R13</code> saksi Apartemen 501–503 (#11–#13), <code>R14</code> Buku Harian Putri Suryo, hingga arsip Studio &amp; Kontrol. Memicu <code>sfx_p2_paper_rustle.wav</code>.</td></tr>
+<tr><td><strong>6 Lore Visual</strong></td><td><code>Visual #1</code> – <code>#6</code></td><td>(1) Arah paruh <strong>Origami Merah</strong> menunjuk titik sembunyi aman; (2) <strong>Tumpukan origami gagal</strong> di sekitar ruang arsip/hunian; (3) <strong>Sudut 4 lukisan miring</strong> di <code>R12</code>; (4) <strong>Retakan jam <code>5-0-4</code></strong> di <strong><code>R11</code> Ruang Jaga Pengawas Lt. 5</strong> (pindah dari Balkon di V1); (5) <strong>Goresan tombol lift</strong> <code>4-2-6-10-5</code> di <code>R01</code>; (6) <strong>Jejak kaki basah</strong> menuju koridor kedatangan.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Matriks 4 Ending (Diperbarui ke Syarat 20 Lore)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Ending</th><th>Syarat Pemicu (V4)</th><th>Hadiah &amp; Trofi</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Normal — Kembali ke Lobi</strong></td><td>Pasang 3 Sekring Utama di <code>R20</code> + masukkan urutan pulang terbalik <code>5-10-2-6-2-4-1</code></td><td>+250 Koin Cakra · Trofi #1</td></tr>
+<tr><td><strong>2. True — Pintu Pulang 02:15</strong></td><td>Kumpulkan <strong><code>&ge;16/20</code> Lore</strong> (sebelumnya <code>&ge;10/12</code>) + <code>Jam Saku 02:14</code> (<code>R14</code>) + <code>Kartu Master Lift</code> (<code>R15</code>) + putar jam konsol ke <code>02:15</code></td><td>+450 Koin Cakra · Skin Lentera Fajar · Trofi #2</td></tr>
+<tr><td><strong>3. Secret — Penjaga Menara Baru</strong></td><td>Serahkan <code>Origami Emas</code> (dari <code>R14</code>) ke Wanita Lantai 5 di <code>R16</code> Balkon &rarr; tekan tombol tersembunyi <code>Lantai 0</code> di <code>R20</code></td><td>+400 Koin Cakra · Topi Belboy Emas R6 · Trofi #3</td></tr>
+<tr><td><strong>4. Bad / Loop — Gema Berulang</strong></td><td>Ketenangan turun ke 0% atau salah kode pulang 3 kali</td><td>+100 Koin Cakra · Trofi #4</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>3Cs, Streaming, Siklus Sesi &amp; Dev Product In-Match</h2>
+<ul>
+  <li><strong>3Cs &amp; Streaming Mega Map:</strong> <code>WalkSpeed = 14</code>, <code>Sprint = 21</code>, <code>Crouch = 8</code>; kontrol otomatis PC/Mobile/Gamepad. <code>StreamingEnabled = true</code> (<code>StreamingMinRadius = 96</code>, <code>StreamingTargetRadius = 256</code>) dengan preloading per Sektor agar 20 ruangan tetap ringan di ponsel.</li>
+  <li><strong>Siklus Sesi &amp; Checkpoint (<code>PrivateSessionManager.server.lua</code>):</strong> <code>ReplicatedFirst</code> menjaga <code>CustomLoadingGui</code> selama <code>ContentProvider:PreloadAsync()</code>, menunggu kesiapan party (timeout 12 dtk), menempatkan party di ruangan Checkpoint sesuai <code>startAct (1..5)</code>, menyimpan otomatis tiap Checkpoint (<code>R02, R05, R11, R14, R19</code>), dan menyimpan Trofi/Lore/Koin ke DataStore sebelum <code>TeleportAsync(74212063543693, players)</code>.</li>
+  <li><strong>Teh Hangat Pemulih Ketenangan (29 R$ · Dev Product <code>3740591362</code>):</strong> Memulihkan Ketenangan 1× per sesi (batas keras 1×/sesi; tetap ada <em>Teh Penenang Gratis</em> di <code>R10</code> Klinik).</li>
+  <li><strong>Petunjuk Kompas Arsitek (35 R$ · Dev Product <code>3740591369</code>):</strong> Menyalakan jejak emas 20 detik menuju objektif atau Lore belum terbaca (melengkapi tombol gratis <code>[H] Bantuan Petunjuk</code> 10 detik).</li>
+  <li><strong>Emote Lentera Party (49 R$ · Dev Product <code>3740591374</code>):</strong> Emote selebrasi lentera bersama seluruh anggota party.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AdFree Browser · Dokumen desain produk</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">AdFree Browser</div><h1>Dokumen desain produk</h1>
+<p class="subtitle">Ini aplikasi, bukan game; dokumen "GDD" di kartu ini berisi desain produknya. Kode: <code>projects/adfree-browser/</code>.</p>
+
+<h2>Ringkasan</h2>
+<p>Browser desktop (Electron/Chromium) untuk dipakai sendiri yang memblokir iklan, pelacak, pop-up dan iklan YouTube secara diam-diam, sehingga skrip pendeteksi adblock tidak menyadarinya. Mendukung banyak akun (profil) tanpa batas dengan profil default, dan latar tab baru dari foto atau video sendiri.</p>
+
+<h2>Pengguna & alur utama</h2>
+<ol>
+<li>Buka browser → profil default terbuka (tab terakhir dimuat lagi bila diaktifkan).</li>
+<li>Jelajah seperti biasa; iklan hilang, angka di ikon perisai menghitung yang diblokir.</li>
+<li>Situs bermasalah → klik perisai untuk mematikan pemblokir di situs itu saja.</li>
+<li>Tambah akun: avatar → "Tambah akun / profil…" → nama + email → "Tambah & masuk Google".</li>
+<li>Ganti latar: tab baru → "Sesuaikan latar" → pilih foto/video, atur gelap dan blur.</li>
+</ol>
+
+<h2>Panduan untuk pengguna baru</h2>
+<p>Tab baru menjelaskan perisai dan cara menambah akun; tooltip di setiap tombol menyebut pintasannya; halaman Pengaturan menjelaskan setiap opsi dalam satu kalimat.</p>
+
+<h2>Fitur</h2>
+<ul>
+<li><b>Pemblokir iklan</b>: mesin filter Ghostery (open source) dengan daftar uBlock Origin, EasyList, EasyPrivacy, cookie notice dan ABPindo; diperbarui tiap 12 jam; pop-up iklan ditolak.</li>
+<li><b>Tidak terdeteksi</b>: gambar iklan diganti gambar transparan 2×2 dan skrip iklan diganti skrip kosong dari server lokal (seolah termuat), file "umpan" milik situs sendiri dibiarkan, aturan sembunyi generik memakai opacity (ukuran elemen umpan tetap), semua CSS lewat user stylesheet yang tak bisa dibaca halaman, CSP situs ditambah sumber lokal agar tak ada laporan pelanggaran, scriptlet anti-adblock uBO aktif, user agent tanpa jejak "Electron".</li>
+<li><b>YouTube</b>: data iklan (<code>adPlacements</code>, <code>playerAds</code>, <code>adSlots</code>) dibuang sebelum pemutar membacanya; cadangan: iklan yang lolos dibisukan dan dilompati; dialog "Ad blockers are not allowed" dihapus dan video dilanjutkan; slot iklan di beranda, Shorts dan sidebar disembunyikan.</li>
+<li><b>Akun</b>: "Tambahkan email" membuka login Google di akun baru; nama, email dan foto akun mengikuti akun Google yang dimasukkan (email pertama jadi utama, email lain ikut tercatat); batal login = akun tidak dibuat; tanpa batas jumlah; masing-masing dengan login/cookie/bookmark/latar sendiri; dibuka lagi di akun terakhir dipakai (atau default); edit, hapus beserta datanya.</li>
+<li><b>AI & MCP</b>: MCP server stdio dengan 14 tool (state, open, navigate, tab, read, screenshot, click, type, key, scroll, wait, eval, profiles, adblock); API kontrol hanya di 127.0.0.1 dengan token; saklar di Pengaturan; prompt salin-tempel agar AI memasang MCP server sendiri.</li>
+<li><b>Latar tab baru</b>: foto (JPG/PNG/WEBP/GIF/AVIF) atau video (MP4/WEBM/MOV) berulang tanpa suara, 8 gradasi, gelapkan 0–90%, blur 0–40px, per profil.</li>
+<li><b>Lainnya</b>: tab, bookmark (Ctrl+D), pintasan di tab baru, cari di halaman (Ctrl+F), unduhan dengan persen, jendela penyamaran (Ctrl+Shift+N), bisukan tab, Picture-in-Picture, zoom, buka lagi tab yang ditutup (Ctrl+Shift+T), pilihan mesin pencari, cetak, hapus data profil, tema gelap/terang ikut sistem.</li>
+</ul>
+
+<h2>Paket</h2>
+<ul>
+<li><b>Windows</b>: installer NSIS (<code>npm run dist</code>), pilih folder, pintasan Desktop dan Start Menu, uninstall dari Settings.</li>
+<li><b>Android</b>: APK WebView (<code>npm run apk</code>, tanpa Gradle): blokir iklan dan pelacak, YouTube tanpa iklan, latar foto/video, tab, mode desktop. Profil akun terpisah dan MCP belum ada di Android.</li>
+</ul>
+
+<h2>Kontrol</h2>
+<p>Ctrl+T/W/N, Ctrl+Shift+N/T, Ctrl+L, Ctrl+D, Ctrl+F, Ctrl+Tab, Ctrl+1–9, Alt+←/→, Alt+Home, F5, F11, F12, Ctrl+= / Ctrl+- / Ctrl+0.</p>
+
+<h2>Catatan teknis & batasan</h2>
+<ul>
+<li>Electron 45, satu <code>WebContentsView</code> per tab, partisi <code>persist:profile-&lt;id&gt;</code> per profil.</li>
+<li>Google kadang menolak login dari browser berbasis Electron ("browser ini mungkin tidak aman"). User agent sudah seperti Chrome biasa, tapi belum diuji dengan login sungguhan.</li>
+<li>YouTube terus mengubah cara iklannya; perbaikan baru datang lewat daftar uBO quick-fixes yang dibaca otomatis.</li>
+</ul>
+</main></body></html>

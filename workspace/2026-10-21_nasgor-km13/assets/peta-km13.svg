@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1712" height="864" viewBox="-72 -62 214 108" font-family="Segoe UI, Roboto, Arial, sans-serif">
+  <defs>
+    <linearGradient id="ravine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070b"/>
+      <stop offset="1" stop-color="#121a14"/>
+    </linearGradient>
+    <radialGradient id="lamp">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="canopy">
+      <stop offset="0" stop-color="#2c4a26"/>
+      <stop offset="1" stop-color="#18291a"/>
+    </radialGradient>
+    <style>
+      .h{fill:#f1ead8;font-size:3.6px;font-weight:700}
+      .s{fill:#aab3c5;font-size:1.9px}
+      .l{fill:#efe6cf;font-size:1.9px;font-weight:600}
+      .m{fill:#c9c2b0;font-size:1.6px}
+      .c{fill:#7fd3ff;font-size:1.7px;font-weight:700}
+      .w{fill:#ff9f43;font-size:1.6px}
+    </style>
+    <!-- The stall, drawn once in world studs and reused by the map and the inset. -->
+    <g id="stall">
+      <rect x="-8" y="-5" width="16" height="12" fill="#2f5d8a" fill-opacity="0.35" stroke="#5d8fc2" stroke-width="0.35" stroke-dasharray="1.2 0.6"/>
+      <rect x="-7.5" y="-4.4" width="3.8" height="1" fill="#7a5a3a"/>
+      <circle cx="4.5" cy="-3.6" r="0.7" fill="#c0392b"/>
+      <circle cx="6.3" cy="-3.6" r="0.7" fill="#c0392b"/>
+      <rect x="-3.5" y="-1.5" width="7" height="3" fill="#8a5a2b" stroke="#d9b37a" stroke-width="0.3"/>
+      <rect x="-3.2" y="-1.2" width="2.8" height="1.4" fill="#cfe6f2" fill-opacity="0.5"/>
+      <rect x="-0.2" y="-1.2" width="0.7" height="0.7" fill="#b88d3c"/>
+      <rect x="2.7" y="0.5" width="0.6" height="0.6" fill="#555"/>
+      <circle cx="1.6" cy="0" r="0.9" fill="#3a3a3a" stroke="#999" stroke-width="0.2"/>
+      <rect x="-3.9" y="-1.6" width="0.5" height="1.4" fill="#bfe3ff"/>
+      <circle cx="0" cy="-3.4" r="1" fill="none" stroke="#ff9f43" stroke-width="0.35"/>
+      <path d="M0 3.4 L-7 -8 L7 -8 Z" fill="#f1ead8" fill-opacity="0.07"/>
+      <circle cx="0" cy="3.4" r="1" fill="#f1ead8"/>
+      <rect x="3.6" y="3.6" width="1.6" height="1.6" fill="#2e8b57"/>
+      <rect x="-6" y="3.6" width="2.6" height="1.6" fill="#6b4a2a"/>
+      <circle cx="9" cy="6" r="0.6" fill="#d0a060"/>
+    </g>
+  </defs>
+
+  <rect x="-72" y="-62" width="214" height="108" fill="#16200f"/>
+  <text x="-69" y="-55" class="h">Peta Lokasi — Jalan Lintas Kemuning KM 13</text>
+  <text x="-69" y="-51.5" class="s">Tampak atas. 1 kotak grid = 10 stud. Titik (0, 0) = tengah gerobak. Jalan di utara (−Z), pohon beringin di selatan (+Z), tepat di belakang pemain.</text>
+
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="0.15">
+    <path d="M-70 -48V44M-60 -48V44M-50 -48V44M-40 -48V44M-30 -48V44M-20 -48V44M-10 -48V44M0 -48V44M10 -48V44M20 -48V44M30 -48V44M40 -48V44M50 -48V44M60 -48V44M70 -48V44"/>
+    <path d="M-72 -40H72M-72 -30H72M-72 -20H72M-72 -10H72M-72 0H72M-72 10H72M-72 20H72M-72 30H72M-72 40H72"/>
+  </g>
+
+  <!-- Ravine and guardrail -->
+  <rect x="-72" y="-48" width="144" height="11" fill="url(#ravine)"/>
+  <text x="-69" y="-42" class="m">JURANG — tempat Bus "Sinar Kemuning" jatuh, malam 1 Suro 1998</text>
+  <line x1="-72" y1="-36.5" x2="72" y2="-36.5" stroke="#9aa3ad" stroke-width="0.5" stroke-dasharray="2 1"/>
+  <text x="42" y="-37.6" class="m">pagar pembatas (guardrail)</text>
+  <rect x="-15" y="-37" width="9" height="1" fill="#c0392b" opacity="0.8"/>
+  <text x="-15" y="-38.2" class="w">pagar penyok</text>
+
+  <!-- Road -->
+  <rect x="-72" y="-34" width="144" height="24" fill="#2b2d33"/>
+  <line x1="-72" y1="-22" x2="72" y2="-22" stroke="#e8e2cf" stroke-width="0.35" stroke-dasharray="4 3"/>
+  <line x1="-72" y1="-33.6" x2="72" y2="-33.6" stroke="#e8e2cf" stroke-width="0.25"/>
+  <line x1="-72" y1="-10.4" x2="72" y2="-10.4" stroke="#e8e2cf" stroke-width="0.25"/>
+  <text x="-12" y="-27" class="l">JALAN LINTAS KEMUNING (2 lajur × 12 stud)</text>
+  <text x="46" y="-15" class="m">→ ke kota (hilang dalam kabut)</text>
+  <text x="-69" y="-15" class="m">← ke Alas Kemuning</text>
+  <rect x="58" y="-30" width="9" height="4" fill="#4a4f2a" stroke="#c9c06a" stroke-width="0.25"/>
+  <text x="48" y="-31" class="m">Bus 98 parkir (Malam 5)</text>
+
+  <!-- Shoulder -->
+  <rect x="-72" y="-10" width="144" height="5" fill="#4a4436"/>
+  <text x="-69" y="-6.8" class="m">bahu jalan (kerikil) — jalur jalan kaki pembeli</text>
+
+  <!-- Street lamp light, stall, lamp, marker -->
+  <circle cx="11" cy="-7" r="16" fill="url(#lamp)"/>
+  <use href="#stall"/>
+  <text x="10" y="2.6" class="l">WARUNG — lihat inset →</text>
+  <circle cx="11" cy="-7" r="0.9" fill="#ffd27a"/>
+  <text x="1" y="-13.4" class="l">Lampu jalan PJU</text>
+  <text x="1" y="-11.4" class="m">Catatan #3 di tiang</text>
+  <rect x="19.4" y="-8.6" width="1.4" height="1.4" fill="#f5f5f5" stroke="#c0392b" stroke-width="0.3"/>
+  <text x="22" y="-7.4" class="l">Patok KM 13</text>
+  <text x="22" y="-5.4" class="m">Catatan #5 · batas jalan kabur (E3)</text>
+
+  <!-- Bus stop -->
+  <rect x="-36" y="-9" width="13" height="5" fill="#5a5f66" stroke="#9aa3ad" stroke-width="0.3"/>
+  <rect x="-36" y="-9" width="13" height="0.8" fill="#8a3b2c"/>
+  <text x="-36" y="-1.6" class="l">Halte tua</text>
+  <text x="-36" y="0.6" class="m">Ucup tidur di sini · Catatan #4</text>
+
+  <!-- Motorbike -->
+  <rect x="-15" y="1" width="2" height="4" rx="0.8" fill="#7a2f2f"/>
+  <text x="-18.6" y="7" class="m">motor Dimas</text>
+
+  <!-- Banyan -->
+  <circle cx="-4" cy="25" r="13" fill="url(#canopy)"/>
+  <circle cx="-4" cy="25" r="3.2" fill="#4b3826" stroke="#2a1f14" stroke-width="0.4"/>
+  <ellipse cx="-4" cy="22.6" rx="1" ry="0.6" fill="#0b0705"/>
+  <g stroke="#6a5139" stroke-width="0.25">
+    <path d="M-7 25 L-14 29 M-1 25 L7 30 M-4 28 L-5 36 M-6 22 L-12 18 M-2 22 L4 17"/>
+  </g>
+  <text x="-1" y="38.6" class="l">Pohon beringin — Mbah Beringin</text>
+  <text x="-1" y="40.8" class="m">lubang batang = Catatan #7 (sebelum 02:00 di Malam 7)</text>
+  <text x="-31" y="16.4" class="w">"Jangan menoleh ke beringin setelah jam 2"</text>
+
+  <!-- Cemetery -->
+  <rect x="38" y="4" width="26" height="28" fill="none" stroke="#8d8d8d" stroke-width="0.4" stroke-dasharray="1.5 1"/>
+  <g fill="#9a9a9a">
+    <rect x="42" y="9" width="1.2" height="2.2"/><rect x="47" y="9" width="1.2" height="2.2"/><rect x="52" y="9" width="1.2" height="2.2"/>
+    <rect x="44" y="16" width="1.2" height="2.2"/><rect x="49" y="16" width="1.2" height="2.2"/><rect x="56" y="16" width="1.2" height="2.2"/>
+    <rect x="42" y="23" width="1.2" height="2.2"/><rect x="51" y="23" width="1.2" height="2.2"/><rect x="58" y="24" width="1.2" height="2.2"/>
+  </g>
+  <text x="38" y="35" class="l">Makam tua (Blok C)</text>
+  <text x="38" y="37.2" class="m">alamat pesanan Ojol Tanpa Kepala</text>
+
+  <!-- Spawn points -->
+  <circle cx="-68" cy="-7.5" r="1.1" fill="none" stroke="#7fd3ff" stroke-width="0.35"/>
+  <text x="-66.4" y="-3.6" class="c">S1</text>
+  <circle cx="68" cy="-7.5" r="1.1" fill="none" stroke="#7fd3ff" stroke-width="0.35"/>
+  <text x="64" y="-3.6" class="c">S2</text>
+
+  <!-- Camera points -->
+  <g fill="#7fd3ff">
+    <path d="M0 -17 l-1.2 -0.8 v1.6z"/><text x="1.2" y="-16.4" class="c">C1</text>
+    <path d="M-20 12 l-1.2 -0.8 v1.6z"/><text x="-23.6" y="12.6" class="c">C2</text>
+    <path d="M1 7.6 l-1.2 -0.8 v1.6z"/><text x="1.8" y="7.4" class="c">C3</text>
+    <path d="M-4 11 l-1.2 -0.8 v1.6z"/><text x="-3.4" y="13.6" class="c">C4</text>
+    <path d="M16 -17 l-1.2 -0.8 v1.6z"/><text x="17.2" y="-16.4" class="c">C5</text>
+    <path d="M-30 -14 l-1.2 -0.8 v1.6z"/><text x="-28.8" y="-13.4" class="c">C6</text>
+    <path d="M0 -44 l-1.2 -0.8 v1.6z"/><text x="1.2" y="-43.4" class="c">C7</text>
+    <path d="M24 -12 l-1.2 -0.8 v1.6z"/><text x="25.2" y="-11.4" class="c">C8</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="-70" y="16" width="34" height="27" rx="1" fill="#0b1020" fill-opacity="0.82" stroke="#3a4560" stroke-width="0.25"/>
+  <text x="-68" y="19.4" class="l">Legenda</text>
+  <circle cx="-67" cy="22" r="0.7" fill="#f1ead8"/><text x="-65.4" y="22.6" class="m">P = posisi pemain (menghadap jalan)</text>
+  <circle cx="-67" cy="25" r="0.7" fill="none" stroke="#ff9f43" stroke-width="0.3"/><text x="-65.4" y="25.6" class="m">titik pembeli berdiri</text>
+  <circle cx="-67" cy="28" r="0.7" fill="none" stroke="#7fd3ff" stroke-width="0.3"/><text x="-65.4" y="28.6" class="m">S1/S2 = spawn pembeli</text>
+  <path d="M-66.4 31 l-1.2 -0.8 v1.6z" fill="#7fd3ff"/><text x="-65.4" y="31.6" class="m">C1–C8 = titik kamera cutscene</text>
+  <text x="-68" y="34.6" class="m">Batas loop E3: x = ±150 (di luar peta)</text>
+  <text x="-68" y="36.8" class="m">Kabut: Atmosphere Density 0.5 · tanpa dinding</text>
+  <line x1="-68" y1="40" x2="-58" y2="40" stroke="#f1ead8" stroke-width="0.4"/>
+  <text x="-68" y="42.2" class="m">10 stud</text>
+  <text x="-57" y="41.2" class="m">U ↑ (−Z)</text>
+
+  <!-- Inset: stall at 3x scale. World (x, z) maps to (107 + 3x, -16 + 3z). -->
+  <text x="77" y="-43" class="l">Inset: area warung (skala 3×)</text>
+  <svg x="77" y="-40" width="60" height="54" viewBox="-10 -8 20 18" overflow="hidden">
+    <rect x="-10" y="-8" width="20" height="18" fill="#16200f"/>
+    <rect x="-10" y="-10" width="20" height="5" fill="#4a4436"/>
+    <use href="#stall"/>
+  </svg>
+  <rect x="77" y="-40" width="60" height="54" fill="none" stroke="#5d6b88" stroke-width="0.35"/>
+  <text x="79" y="-36.6" class="m">bahu jalan</text>
+  <text x="84.5" y="-30.6" class="m">bangku · Catatan #2</text>
+  <text x="117" y="-30.6" class="m">kursi plastik</text>
+  <text x="103.4" y="-25.6" class="w" text-anchor="end">titik pembeli →</text>
+  <text x="93.6" y="-18.6" class="m" text-anchor="end">cermin</text>
+  <text x="93.6" y="-16.6" class="m" text-anchor="end">gerobak →</text>
+  <text x="98" y="-12.6" class="m">etalase</text>
+  <text x="105.4" y="-21.4" class="m">kaleng uang</text>
+  <text x="110" y="-12.6" class="m">wajan</text>
+  <text x="117.4" y="-12.6" class="m">radio</text>
+  <text x="111" y="-5.2" class="l">P = Dimas</text>
+  <text x="124" y="-2.2" class="m">gas 3 kg</text>
+  <text x="80" y="2.4" class="m">kotak bahan · laci Catatan #1</text>
+  <text x="136.4" y="6.6" class="m" text-anchor="end">kucing (L06)</text>
+  <text x="80" y="11.6" class="m">tenda terpal biru 16 × 12 stud</text>
+  <text x="77" y="18.6" class="s">Pemain berdiri di belakang gerobak menghadap jalan.</text>
+  <text x="77" y="21.2" class="s">Kamera first-person, kepala bisa menoleh ±160°;</text>
+  <text x="77" y="23.8" class="s">berbalik penuh = melihat pohon beringin.</text>
+</svg>

@@ -36,6 +36,9 @@ import { chatCommands } from './chat-commands.mjs';
 import { ApiKeys } from './api-keys.mjs';
 import { AutoHandoff } from './auto-handoff.mjs';
 import { checkProjectCard, scaffoldProjectCard } from './project-card.mjs';
+import { parsePlaceRef } from './places.mjs';
+import { appendExecutionLog, updateExecutionPlan } from './realtime-log.mjs';
+import { importGameZip } from './zip-import.mjs';
 import { briefPrompt, previousChat, writeDigest } from './chat-digest.mjs';
 import { ideBrief, ideInstall, isIde, openIde, writeWorkspace } from './ide.mjs';
 import { SWITCH_SYNTAX, SwitchRequests, briefFile } from './switch.mjs';
@@ -222,8 +225,11 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
         case 'workspace_activity': return workspace.activity(args.date);
         case 'update_workspace': return workspace.update(args.entityId, args);
         case 'show_workspace': {
-          if (args.entityId && !(await registry()).entities.some(item => item.id === args.entityId)) throw new Error('Workspace report does not exist');
-          workspaceRoute = args.entityId ? `#/${encodeURIComponent(args.entityId)}${Number.isInteger(args.step) ? '/' + args.step : ''}` : null;
+          const targetEntity = args.entityId ? (await registry()).entities.find(item => item.id === args.entityId) : null;
+          if (args.entityId && !targetEntity) throw new Error('Workspace report does not exist');
+          const placeNum = args.place !== undefined ? parsePlaceRef(args.place) : null;
+          const suffix = placeNum ? `/p${placeNum}${Number.isInteger(args.step) ? '/' + args.step : ''}` : (Number.isInteger(args.step) ? '/' + args.step : '');
+          workspaceRoute = args.entityId ? `#/${encodeURIComponent(args.entityId)}${suffix}` : null;
           settings.workspaceRoute = workspaceRoute; scheduleSettings();
           show('workspace', { route: workspaceRoute }); return { shown: true, route: workspaceRoute };
         }
@@ -302,6 +308,35 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
           broadcast('workspace-changed', {});
           return json(response, 201, result);
         }
+        if (method === 'POST' && url.pathname === '/api/workspace/import-zip') {
+          const contentType = String(request.headers['content-type'] || '').toLowerCase();
+          if (contentType.includes('application/json')) {
+            const payload = await body(request, 256 * 1024);
+            if (typeof payload.zipPath !== 'string' || !payload.zipPath.trim()) throw Object.assign(new Error('Provide a local ZIP file path.'), { status: 400 });
+            const resolved = await realpath(path.resolve(payload.zipPath.trim()));
+            const result = await importGameZip(repo, { zipPath: resolved, title: payload.title, id: payload.id, group: payload.group, description: payload.description, trigger: 'User' });
+            broadcast('workspace-changed', {});
+            return json(response, 201, result);
+          }
+          const maxZipBytes = 512 * 1024 * 1024;
+          if (Number(request.headers['content-length']) > maxZipBytes) throw Object.assign(new Error('Choose a ZIP archive of 512 MB or less.'), { status: 413 });
+          const chunks = []; let length = 0;
+          for await (const chunk of request) {
+            length += chunk.length;
+            if (length > maxZipBytes) throw Object.assign(new Error('Choose a ZIP archive of 512 MB or less.'), { status: 413 });
+            chunks.push(chunk);
+          }
+          const zipName = decodeURIComponent(url.searchParams.get('name') || request.headers['x-file-name'] || 'game-bundle.zip');
+          const result = await importGameZip(repo, {
+            zipBuffer: Buffer.concat(chunks),
+            zipName,
+            title: url.searchParams.get('title') || undefined,
+            group: url.searchParams.get('group') || undefined,
+            trigger: 'User',
+          });
+          broadcast('workspace-changed', {});
+          return json(response, 201, result);
+        }
         if (method === 'POST' && url.pathname === '/api/attachments') {
           const chunks = []; let length = 0;
           for await (const chunk of request) { length += chunk.length; if (length > MAX_IMAGE_BYTES) throw Object.assign(new Error('Choose an image smaller than 25 MB.'), { status: 413 }); chunks.push(chunk); }
@@ -323,6 +358,20 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
           return json(response, 200, { repo, contentBase: `${files.origin}/view/${files.repoGrant}`, agents: inventory(), sessions: sessions.list(), settings, selectedId, notices, coordinator: coordinator.state, voice: { configured: !!(keys.OPENAI_API_KEY || keys.OPENAI_KEY || process.env.OPENAI_API_KEY), owner: voiceOwner }, voiceHistory, operations: [...coordinator.operations.values(), ...quick.operations.values()].sort((a, b) => a.at.localeCompare(b.at)).slice(-30) });
         }
         if (method === 'GET' && url.pathname === '/api/workspace') return json(response, 200, await registry());
+        const cardLog = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)\/log$/);
+        if (method === 'POST' && cardLog) {
+          const entityId = decodeURIComponent(cardLog[1]);
+          const result = {};
+          if (data.planTick || data.planUntick || data.planAdd) {
+            result.plan = await updateExecutionPlan(repo, entityId, { tick: data.planTick, untick: data.planUntick, add: data.planAdd, phase: data.phase });
+          }
+          if (data.done) {
+            result.log = await appendExecutionLog(repo, entityId, { duration: data.duration, durationMs: data.durationMs, trigger: data.trigger || 'AI', place: data.place, done: data.done, files: data.files, checked: data.checked, next: data.next });
+          }
+          broadcast('workspace-changed', {});
+          broadcast('workspace-file-changed', { entityId, path: result.log?.logPath || result.plan?.planPath || '' });
+          return json(response, 200, result);
+        }
         const cardCheck = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)\/check$/);
         if (method === 'GET' && cardCheck) { const entity = (await registry()).entities.find(item => item.id === decodeURIComponent(cardCheck[1])); if (!entity) throw Object.assign(new Error('Workspace card was not found.'), { status: 404 }); return json(response, 200, await checkProjectCard(repo, entity)); }
         const cardMetadata = url.pathname.match(/^\/api\/workspace\/entities\/([^/]+)$/);
@@ -446,7 +495,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
         }
         if (method === 'GET' && url.pathname === '/api/keys') return json(response, 200, await apiKeys.list());
         if (method === 'POST' && url.pathname === '/api/keys') { const key = await apiKeys.set(data.name, data.value); broadcast('keys-changed', {}); return json(response, 200, key); }
-        if (method === 'POST' && url.pathname === '/api/workspace/scaffold') { const result = await scaffoldProjectCard(repo, { id: data.id, title: data.title, description: data.description, chatGroup: data.chatGroup ? groupLabel(data.chatGroup) : null }); broadcast('workspace-changed', {}); return json(response, 200, result); }
+        if (method === 'POST' && url.pathname === '/api/workspace/scaffold') { const result = await scaffoldProjectCard(repo, { id: data.id, title: data.title, description: data.description, cardType: data.cardType, scope: data.scope, request: data.request, chatGroup: data.chatGroup ? groupLabel(data.chatGroup) : null }); broadcast('workspace-changed', {}); return json(response, 200, result); }
         if (method === 'POST' && url.pathname === '/api/groups/open') {
           // Opens every chat of the group, History included, and shows Chats.
           const name = groupLabel(data.name);
@@ -638,8 +687,25 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
     ws.on('close', () => { clearTimeout(authTimer); clients.delete(ws); if (voiceOwner?.clientId === ws.clientId) { voiceOwner = null; broadcast('voice-owner', { owner: null }); } });
     ws.on('error', () => {});
   });
-  let watcher;
+  let watcher, folderWatcher, fileChangeTimer;
+  const changedPaths = new Set();
+  const flushFileChanges = () => {
+    const items = [...changedPaths];
+    changedPaths.clear();
+    for (const rel of items) broadcast('workspace-file-changed', { path: rel });
+    broadcast('workspace-changed', {});
+  };
   try { watcher = watch(path.join(repo, 'workspace', 'workspace.json'), () => broadcast('workspace-changed', {})); watcher.on('error', () => {}); } catch { /* Registry may be created after first setup. */ }
+  try {
+    folderWatcher = watch(path.join(repo, 'workspace'), { recursive: true }, (_event, filename) => {
+      if (!filename || String(filename).replace(/\\/g, '/') === 'workspace.json') return;
+      const rel = `workspace/${String(filename).replace(/\\/g, '/')}`;
+      changedPaths.add(rel);
+      clearTimeout(fileChangeTimer);
+      fileChangeTimer = setTimeout(flushFileChanges, 120);
+    });
+    folderWatcher.on('error', () => {});
+  } catch { /* Recursive watch optional on some platforms. */ }
   const restoreTimer = restoreSessions ? setTimeout(() => sessions.restore().catch(error => sessions.emit('service-error', error)), 100) : null;
   return {
     origin, contentOrigin: files.origin, token, sessions, coordinator, quick, workspace, files, projects, knowledge, integrations, mobile,
@@ -647,7 +713,7 @@ export async function createService({ repo, uiDir, stateDir, token = secret(), n
       nativeMessage: event => nativeSettings.receive(event),
       async close() {
         if (closing) return; closing = true; mcp.close(); nativeSettings.close(); await files.writes.catch(() => {});
-      watcher?.close(); clearTimeout(restoreTimer); autoHandoff.close(); switches.close(); coordinator.close(); clearTimeout(settingsTimer); await saveSettings(); await transcriptSave; await quick.saves; await workspace.writes;
+      watcher?.close(); folderWatcher?.close(); clearTimeout(fileChangeTimer); clearTimeout(restoreTimer); autoHandoff.close(); switches.close(); coordinator.close(); clearTimeout(settingsTimer); await saveSettings(); await transcriptSave; await quick.saves; await workspace.writes;
       dictation.close(); await mobile.close();
       for (const ws of wss.clients) ws.terminate();
       wss.close(); await sessions.close();

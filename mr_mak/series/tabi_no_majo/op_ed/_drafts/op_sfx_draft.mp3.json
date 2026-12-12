@@ -1,0 +1,13 @@
+{
+  "kind": "sfx",
+  "text": "gentle acoustic fantasy music, wind chimes and flute",
+  "modelId": "eleven_text_to_sound_v3",
+  "durationSeconds": 10,
+  "loop": false,
+  "requestId": null,
+  "apiKey": "…1439",
+  "bytes": 160957,
+  "sha256": "8da00d037deb16635c9dfda106188d82557c593ca88a8b11d26de51c73c30e2a",
+  "state": "candidate",
+  "renderedAt": "2026-11-15T15:46:33.744Z"
+}

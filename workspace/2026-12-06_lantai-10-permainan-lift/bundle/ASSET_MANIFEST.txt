@@ -1,0 +1,72 @@
+===========================================================================
+LANTAI 10: PERMAINAN LIFT — FULL 20-ROOM VISUAL EDITION (V4) MANIFEST
+===========================================================================
+
+1. DOKUMEN GDD PDF (2 PDF TERPISAH PER PLACE / SERVER)
+   - pdfs/GDD_Place1_Lobby_Menara_Cakra.pdf
+   - pdfs/GDD_Place2_Gameplay_Menara_Sungsang.pdf
+     (20 Ruangan R01-R20 lengkap dengan 20 foto ruangan + 28 Objektif 135-160 Menit)
+
+2. FOLDER FOTO — PLACE 1 LOBI (7 Foto)
+   - foto/place1_lobby/P1_01_thumbnail_key_art.jpg
+   - foto/place1_lobby/P1_02_lobby_menara_cakra_overview.jpg
+   - foto/place1_lobby/P1_03_lobby_subzone_lift_dan_toko.jpg
+   - foto/place1_lobby/P1_04_lobby_npcs_r6_lineup.jpg
+   - foto/place1_lobby/P1_05_ui_lobby_hud_dan_party_queue.jpg
+   - foto/place1_lobby/P1_06_ui_lobby_toko_dan_loadout.jpg
+   - foto/place1_lobby/P1_07_custom_teleport_loading_screen.jpg
+   - foto/place1_lobby/P1_08_peta_topdown_lobby_menara_cakra.jpg
+
+3. FOLDER FOTO — PLACE 2 SEMUA 20 RUANGAN R01–R20 (20 Foto)
+   - foto/place2_20_ruangan/R01_hall_lift_kedatangan_spawn.jpg
+   - foto/place2_20_ruangan/R02_pos_satpam_dan_ruang_cctv_mati.jpg
+   - foto/place2_20_ruangan/R03_lounge_hujan_merah.jpg
+   - foto/place2_20_ruangan/R04_koridor_timur_dan_loket_surat.jpg
+   - foto/place2_20_ruangan/R05_ruang_arsip_dan_mesin_ketik.jpg
+   - foto/place2_20_ruangan/R06_ruang_genset_dan_turbin_cadangan.jpg
+   - foto/place2_20_ruangan/R07_gudang_logistik_dan_bengkel_teknisi.jpg
+   - foto/place2_20_ruangan/R08_lorong_pipa_uap_dan_tangga_darurat.jpg
+   - foto/place2_20_ruangan/R09_lorong_cermin_lantai_5.jpg
+   - foto/place2_20_ruangan/R10_klinik_darurat_dan_apotek_lama.jpg
+   - foto/place2_20_ruangan/R11_ruang_jaga_pengawas_lantai_5.jpg
+   - foto/place2_20_ruangan/R12_galeri_lukisan_miring_dan_proyektor.jpg
+   - foto/place2_20_ruangan/R13_lorong_apartemen_501_503.jpg
+   - foto/place2_20_ruangan/R14_apartemen_504_kamar_putri_suryo.jpg
+   - foto/place2_20_ruangan/R15_studio_dan_perpustakaan_arsitek_suryo.jpg
+   - foto/place2_20_ruangan/R16_balkon_langit_merah_dan_dek_3_antena.jpg
+   - foto/place2_20_ruangan/R17_jembatan_kaca_antarsayap.jpg
+   - foto/place2_20_ruangan/R18_ruang_roda_gigi_jam_raksasa_0214.jpg
+   - foto/place2_20_ruangan/R19_ruang_kontrol_saklar_induk.jpg
+   - foto/place2_20_ruangan/R20_ruang_panel_lift_utama_klimaks.jpg
+
+4. FOLDER FOTO — PLACE 2 PETA, KARAKTER, ENTITAS, ITEM & UI (7 Foto)
+   - foto/place2_karakter_ui_peta/P2_mega_map_20_ruangan_5_sektor.jpg
+   - foto/place2_karakter_ui_peta/P2_karakter_utama_penjelajah_r6.jpg
+   - foto/place2_karakter_ui_peta/P2_entitas_boss_npc_gameplay_r6.jpg
+   - foto/place2_karakter_ui_peta/P2_item_alat_dan_artefak_lore.jpg
+   - foto/place2_karakter_ui_peta/P2_ui_gameplay_hud_inmatch.jpg
+   - foto/place2_karakter_ui_peta/P2_ui_hud_objektif_bantuan_kanan_atas.jpg
+   - foto/place2_karakter_ui_peta/P2_ui_baca_lore_dan_hasil_ending.jpg
+
+5. AUDIO BGM INSTRUMENTAL (2 Trek MP3)
+   - audio/bgm/bgm_p1_lobby_menara_cakra.mp3
+   - audio/bgm/bgm_p2_gameplay_menara_sungsang.mp3
+
+6. AUDIO SUARA NPC & ANNOUNCER BAHASA INGGRIS DEFAULT (4 File WAV)
+   - audio/voices/voice_p1_pak_darma_en.wav
+   - audio/voices/voice_p1_elevator_announcer_en.wav
+   - audio/voices/voice_p2_wanita_lantai5_en.wav
+   - audio/voices/voice_p2_arsitek_suryo_en.wav
+
+7. AUDIO SFX KUNCI (11 File WAV)
+   - audio/sfx/sfx_p1_elevator_ding.wav
+   - audio/sfx/sfx_p1_queue_ready.wav
+   - audio/sfx/sfx_p1_shop_purchase.wav
+   - audio/sfx/sfx_p1_teleport_whoosh.wav
+   - audio/sfx/sfx_p1_ui_click.wav
+   - audio/sfx/sfx_p2_anomaly_hum.wav
+   - audio/sfx/sfx_p2_ending_chime.wav
+   - audio/sfx/sfx_p2_flashlight_toggle.wav
+   - audio/sfx/sfx_p2_panel_unlock.wav
+   - audio/sfx/sfx_p2_paper_rustle.wav
+   - audio/sfx/sfx_p2_soft_scare_sting.wav

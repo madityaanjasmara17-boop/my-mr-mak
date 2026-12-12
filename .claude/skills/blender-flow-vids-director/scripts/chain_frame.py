@@ -18,7 +18,7 @@ import os
 import bpy
 
 
-def run(video, out):
+def run(video, out, at_seconds=None):
     video = os.path.abspath(video)
     if not os.path.exists(video):
         raise FileNotFoundError(video)
@@ -36,6 +36,10 @@ def run(video, out):
         sed = sc.sequence_editor_create()
         strip = sed.strips.new_movie("seg", video, 1, 1)
         last = strip.right_handle - 1  # 5.x name of the old frame_final_end
+        # A Vids take is 10 s even when the segment is shorter, so the chain frame
+        # is the frame at the segment's own end, not the clip's end.
+        if at_seconds:
+            last = min(last, 1 + int(round(float(at_seconds) * fps)) - 1)
         sc.frame_start = sc.frame_end = sc.frame_current = last
         st = sc.render.image_settings
         st.media_type, st.file_format, st.color_mode = "IMAGE", "PNG", "RGB"
@@ -53,5 +57,6 @@ def run(video, out):
 
 if __name__ == "__main__":
     RESULT = run(globals().get("VIDEO_PATH") or os.environ["CHAIN_VIDEO"],
-                 globals().get("OUT_PATH") or os.environ["CHAIN_OUT"])
+                 globals().get("OUT_PATH") or os.environ["CHAIN_OUT"],
+                 globals().get("AT_SECONDS"))
     print(json.dumps(RESULT, indent=2))

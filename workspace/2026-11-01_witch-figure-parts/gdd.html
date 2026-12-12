@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Witch Figure Parts · Game design document</title>
+    <link href="../_shared/report.css" rel="stylesheet" />
+    <link href="../_shared/examples.css" rel="stylesheet" />
+    <script defer="" src="../_shared/report.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <div class="eyebrow">Witch Figure Parts</div>
+        <h1>Game design document</h1>
+        <p class="subtitle">This card is an image reference pack, not a game, so game systems do not apply.</p>
+        <h2>Purpose</h2>
+        <p>Split one figure photo of a witch character into separate reference sheets. Each image shows one part from
+            the front, right side and back.</p>
+        <h2>Parts</h2>
+        <ul>
+            <li>Base model in a T-pose, wearing a loose opaque grey top and trousers</li>
+            <li>Head close-up turnaround (front, right side profile, back)</li>
+            <li>Hands close-up reference (top/dorsal view with nails, bottom/palm view with palm lines)</li>
+            <li>Blouse</li>
+            <li>Skirt</li>
+            <li>Boots</li>
+            <li>Hat</li>
+            <li>Accessories: hat chain with charm, hair clasp, shoulder ribbon bows</li>
+        </ul>
+        <h2>Not applicable</h2>
+        <p>Players, core loop, mechanics, progression, economy, controls, UI, audio and monetization: no game was
+            requested.</p>
+        <h2>Technical notes</h2>
+        <p>Images are made in Google Flow from the one reference, landscape 16:9, on a plain light grey background. The
+            3D model is built by hand in Blender with every part as a separate object:
+            <code>assets/blender/witch-figure.blend</code>. It has no base suit and no undressed body: skin only where
+            the outfit shows it, and a one-piece plain mannequin inside them with skeletal structure and no chest or hip
+            shaping (<code>Base_Mannequin</code>). Rigging, game optimisation and engine work are not in scope.</p>
+    </main>
+</body>
+
+</html>

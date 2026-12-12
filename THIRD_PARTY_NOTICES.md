@@ -5,6 +5,11 @@ Third-party components retain their own licenses.
 
 - `img2threejs` is bundled under Apache-2.0. Its license and notices are retained
   in `.agents/skills/img2threejs`. Source: https://github.com/img2threejs/img2threejs.
+- The `remotion-*` skills are copied from the official Remotion Agent Skills
+  (`npx skills add remotion-dev/skills`, source
+  https://github.com/remotion-dev/skills). Remotion itself uses a special license:
+  some uses require a company license (https://remotion.dev/license). These skills
+  contain instructions only and install no Remotion package.
 - JavaScript and Rust dependencies are recorded in their lockfiles. Their
   respective license files remain in the packaged dependency distributions.
 - Codex, Claude Code, Kimi, Blender, Higgsfield, fal.ai and the referenced MCP

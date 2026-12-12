@@ -1,0 +1,3 @@
+character (no boots)  Extreme-High  https://hyper3d.ai/workspace/rodin/734bb0d4-9835-409f-b9f1-7853665401f7
+coat                  High          https://hyper3d.ai/workspace/rodin/80c7de09-643e-425a-ba58-5491d9be5ebc
+boots                 High          https://hyper3d.ai/workspace/rodin/600a5df3-dafa-41c6-ac97-b935dcff1348

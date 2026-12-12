@@ -3,6 +3,7 @@ import { readJson, saveJson, publicError } from './util.mjs';
 import { localDay } from './workspace.mjs';
 import { taskTitle } from './titles.mjs';
 import { defaultWorkerEffort } from './effort.mjs';
+import { parsePlaceRef } from './places.mjs';
 
 const normalize = text => String(text || '').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const polite = text => String(text || '').trim().replace(/^(?:(?:ну|так|слушай|давай|пожалуйста|please|can you)[,\s]+)+/iu, '').replace(/[,\s]+пожалуйста[.!?]?$/iu, '').replace(/[.!?]+$/, '').trim();
@@ -57,6 +58,45 @@ export class QuickActions {
     };
     const cards = await this.workspace.list();
     const currentId = decodeURIComponent(/^#\/([^/]+)/.exec(state.route || '')?.[1] || '');
+    // Direct Place shorthand navigation: "p1", "p2", "buka p2", "lihat gdd p1", "open p2 lantai 10", etc.
+    const placeMatch = /^(?:(?:buka|lihat|tampilkan|ke|open|show|view|goto|switch to)\s+)?(?:gdd\s+)?(p\d{1,3}|place[\s_-]*\d{1,3}|tempat[\s_-]*\d{1,3})(?:\s+(?:gdd\s+)?(.+))?$/iu.exec(text)
+      || /^(?:(?:buka|lihat|tampilkan|open|show|view)\s+)?(?:gdd\s+)?(.+?)\s+(p\d{1,3}|place[\s_-]*\d{1,3}|tempat[\s_-]*\d{1,3})$/iu.exec(text);
+    if (placeMatch) {
+      const firstIsPlace = parsePlaceRef(placeMatch[1]) !== null;
+      const placeNumber = parsePlaceRef(firstIsPlace ? placeMatch[1] : placeMatch[2]);
+      const cardHint = (firstIsPlace ? placeMatch[2] : placeMatch[1]) || '';
+      if (placeNumber) {
+        const currentCard = cards.find(c => c.id === currentId);
+        const hasPlace = c => (Array.isArray(c.places) && c.places.some(p => p.number === placeNumber)) || c.placeNumber === placeNumber;
+        let chosen = null;
+        if (cardHint.trim()) {
+          const hintNorm = normalize(cardHint);
+          const matching = cards.filter(c => hasPlace(c) && (normalize(c.title).includes(hintNorm) || normalize(c.id).includes(hintNorm)));
+          if (matching.length === 1) chosen = matching[0];
+        } else if (currentCard) {
+          if (Array.isArray(currentCard.places) && currentCard.places.some(p => p.number === placeNumber)) chosen = currentCard;
+          else if (currentCard.placeGame) chosen = cards.find(c => c.placeGame === currentCard.placeGame && c.placeNumber === placeNumber) || null;
+        }
+        if (!chosen && !cardHint.trim()) {
+          const activeMatches = cards.filter(c => c.status === 'active' && hasPlace(c));
+          if (activeMatches.length === 1) chosen = activeMatches[0];
+        }
+        if (chosen) {
+          const code = `p${placeNumber}`;
+          if (Array.isArray(chosen.places) && chosen.places.some(p => p.number === placeNumber)) {
+            const placeInfo = chosen.places.find(p => p.number === placeNumber);
+            return async () => {
+              await call('show_workspace', { entityId: chosen.id, place: code });
+              return `Opened ${chosen.title} — ${code.toUpperCase()}${placeInfo?.name ? ` · ${placeInfo.name}` : ''} GDD.`;
+            };
+          }
+          return async () => {
+            await call('show_workspace', { entityId: chosen.id, step: 0 });
+            return `Opened ${chosen.title} (${code.toUpperCase()}).`;
+          };
+        }
+      }
+    }
     const resolve = subject => {
       const kind = subjectKind(subject);
       const card = kind === 'chat' ? null : findNamed(cards, subject, currentId);

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { CARD_TYPES, cardTypesOf, skillTypes, usableFor } from './skills.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = relative => readFile(path.join(root, relative), 'utf8');
@@ -19,6 +20,8 @@ for (const entity of entities) {
     const file = path.join('workspace', entity.folder, step.path);
     const content = await read(file);
     assert.ok(content.trim(), `${file} is empty`);
+    // A PDF tab (a place GDD from roblox-place-cards) is binary: check it is a PDF, not its text.
+    if (/\.pdf$/i.test(file)) { assert.ok(content.startsWith('%PDF'), `${file} is not a PDF`); continue; }
     assert.doesNotMatch(content, /[\u0400-\u04ff]/u, `${file}: authored sample content must be English`);
     if (!file.endsWith('.html')) continue;
     assert.match(content, /data-mak-report="document"/);
@@ -41,17 +44,28 @@ for (const entity of entities) {
 assert.equal(arachneImages.size, 158, 'All Arachne images must be reachable from the tabs.');
 assert.equal(videos.size, 8, 'Keep all eight motion studies.');
 const skillNames = (await readdir(path.join(root, '.agents/skills'), { withFileTypes: true })).filter(e => e.isDirectory()).map(e => e.name);
-assert.equal(skillNames.length, 20);
+assert.equal(skillNames.length, 86);
+assert.ok(skillNames.includes('roblox-open-cloud'), 'Missing Roblox Open Cloud skill: roblox-open-cloud');
+assert.ok(skillNames.includes('roblox-place-cards'), 'Missing Roblox per-place card skill: roblox-place-cards');
+assert.ok(skillNames.includes('roblox-npc-only'), 'Missing mandatory Roblox-only NPC skill: roblox-npc-only');
+assert.ok(skillNames.includes('roblox-lobby-private-server'), 'Missing mandatory Roblox lobby/private-server skill: roblox-lobby-private-server');
+for (const name of ['hyper3d', 'hyper3d-blender-studio-router', 'hyper3d-character-fix']) {
+  assert.ok(!skillNames.includes(name), `Removed skill must stay deleted: ${name}`);
+}
 for (const name of ['game-vfx-workflow', 'game-ui-workflow', 'game-animation-integration', 'game-level-design', 'game-audio-workflow', 'gameplay-visual-review']) {
   assert.ok(skillNames.includes(name), `Missing game production workflow: ${name}`);
 }
 for (const name of skillNames) {
   const skill = await read(`.agents/skills/${name}/SKILL.md`);
   assert.match(skill, /^---\r?\nname:/);
+  const types = cardTypesOf(skill);
+  assert.ok(types.length, `${name} needs a card-type line: any, game, animation, other, or a comma list.`);
+  assert.ok(types.every(type => CARD_TYPES.includes(type)), `${name} has an invalid card-type: ${types.join(', ')}`);
   const entry = await read(`.claude/skills/${name}/SKILL.md`);
   assert.equal(entry, skill, 'Claude must receive the full maintained skill.');
   assert.doesNotMatch(skill, /[A-Z]:[\\/]Users[\\/]/i, 'Shared skills must not contain a local account path.');
 }
+assert.ok(usableFor(await skillTypes(), 'animation').every(skill => !skill.types.includes('other')), 'An animation card never opens an other-only skill.');
 assert.deepEqual(JSON.parse(await read('.mcp.json')), { mcpServers: {} });
 assert.doesNotMatch(await read('.env.example'), /^\w+=(?!\s*$)\S+/m, 'The example env must contain no assigned values.');
 assert.match(await read('src/desktop/client.ts'), /defaultBypass: false/);

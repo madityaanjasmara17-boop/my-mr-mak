@@ -1,0 +1,1119 @@
+{
+  "_notes": [
+    "C057 ELS: room clamps 13.8m -> 6.1m, lens 35 -> 18",
+    "C058 LS: room clamps 8.6m -> 6.1m, lens 35 -> 24.5",
+    "C059 MLS: room clamps 6.3m -> 6.1m, lens 40 -> 38.5",
+    "C061 LS: room clamps 8.6m -> 6.1m, lens 35 -> 24.5",
+    "C065 LS: room clamps 8.6m -> 6.1m, lens 35 -> 24.5",
+    "C066 ELS: room clamps 13.8m -> 6.1m, lens 35 -> 18",
+    "C067 LS: room clamps 8.6m -> 6.1m, lens 35 -> 24.5",
+    "C069 MLS: room clamps 6.3m -> 6.1m, lens 40 -> 38.5",
+    "C071 ELS: room clamps 13.8m -> 6.1m, lens 35 -> 18",
+    "C072 LS: room clamps 8.6m -> 6.1m, lens 35 -> 24.5",
+    "C073 ELS: room clamps 13.8m -> 6.1m, lens 35 -> 18",
+    "C076 LS: room clamps 8.6m -> 6.1m, lens 35 -> 24.5",
+    "C079 LS: room clamps 8.6m -> 6.1m, lens 35 -> 24.5",
+    "C081 ELS: room clamps 13.8m -> 6.1m, lens 35 -> 18",
+    "C082 MLS: room clamps 6.3m -> 6.1m, lens 40 -> 38.5",
+    "C085 LS: room clamps 8.6m -> 6.1m, lens 35 -> 24.5",
+    "C086 ELS: room clamps 13.8m -> 6.1m, lens 35 -> 18",
+    "C087 LS: room clamps 8.6m -> 6.1m, lens 35 -> 24.5"
+  ],
+  "scene": "tabi_e01_s02",
+  "fps": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "room": {
+    "name": "aethelgard_tower_gate",
+    "label": "the tower's base yard and iron gate at morning",
+    "shape": "box",
+    "size": [
+      14,
+      10,
+      8
+    ],
+    "ceiling": false,
+    "props": [
+      {
+        "name": "iron_gate",
+        "shape": "box",
+        "size": [
+          5,
+          0.4,
+          4
+        ],
+        "location": [
+          0,
+          4.6,
+          2
+        ],
+        "important": true
+      },
+      {
+        "name": "tower_wall",
+        "shape": "box",
+        "size": [
+          14,
+          0.8,
+          8
+        ],
+        "location": [
+          0,
+          -4.6,
+          4
+        ]
+      }
+    ]
+  },
+  "look": {},
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0,
+            -1.4
+          ],
+          "facing": 0
+        },
+        {
+          "frame": 4632,
+          "location": [
+            0,
+            -1.4
+          ],
+          "facing": 0
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "C057",
+      "seconds": 7,
+      "lens": 18,
+      "camera_move": "ELS low fix",
+      "action": "The tower's base in morning sun, the iron gate, swallows crossing",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          0.4
+        ],
+        [
+          6.1,
+          0,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C058",
+      "seconds": 6,
+      "lens": 24.5,
+      "camera_move": "LS eye fix",
+      "action": "Scholars and servants crossing the yard with boxes and ledgers",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          2.7
+        ],
+        [
+          6.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C059",
+      "seconds": 5,
+      "lens": 38.5,
+      "camera_move": "MLS eye track_r",
+      "action": "Elia walks through the yard, hood up, hourglass at her belt",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          6.1,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          6.1,
+          -2.2,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -2.2,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C060",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU low fix",
+      "action": "Elia stops and looks up at the tower",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          2.6,
+          -1.4,
+          0.55
+        ],
+        [
+          2.6,
+          -1.4,
+          0.55
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1
+        ],
+        [
+          0,
+          -1.4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "C061",
+      "seconds": 6,
+      "lens": 24.5,
+      "camera_move": "LS low tilt_up",
+      "action": "Up the tower face to the dome, no window open",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          0.4
+        ],
+        [
+          6.1,
+          0,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          2.25
+        ]
+      ]
+    },
+    {
+      "id": "C062",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Wind lifts her hair across her face; she does not fix it",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          2.9382716049382713,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          2.9382716049382713,
+          -1.4,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C063",
+      "seconds": 6,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "Elia says it to the tower, not to anyone",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          5.4320987654321,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          5.4320987654321,
+          -1.4,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C064",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Her two hands on the iron bar; the gate moves an inch",
+      "must_see": [],
+      "path": [
+        [
+          1.58,
+          -0.647,
+          1.1
+        ],
+        [
+          1.58,
+          -0.647,
+          1.1
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.05
+        ],
+        [
+          0,
+          -1.4,
+          1.05
+        ]
+      ]
+    },
+    {
+      "id": "C065",
+      "seconds": 6,
+      "lens": 24.5,
+      "camera_move": "LS eye fix",
+      "action": "The gate swings; beyond it, green and sky with nothing in it",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          2.7
+        ],
+        [
+          6.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C066",
+      "seconds": 8,
+      "lens": 18,
+      "camera_move": "ELS eye fix",
+      "action": "A grass road running north to the horizon, wind moving the grass in long waves",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          2.7
+        ],
+        [
+          6.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C067",
+      "seconds": 5,
+      "lens": 24.5,
+      "camera_move": "LS eye fix",
+      "action": "Elia steps out onto the grass, robe lifting",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          6.1,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          6.1,
+          -1.4,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C068",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU high fix",
+      "action": "Her boots on grass; a beetle gets out of the way",
+      "must_see": [],
+      "path": [
+        [
+          1.58,
+          -0.647,
+          1.05
+        ],
+        [
+          1.58,
+          -0.647,
+          1.05
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          0.2
+        ],
+        [
+          0,
+          -1.4,
+          0.2
+        ]
+      ]
+    },
+    {
+      "id": "C069",
+      "seconds": 5,
+      "lens": 38.5,
+      "camera_move": "MLS eye track_l",
+      "action": "She walks along the ridge, staff over her shoulder",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          6.1,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          6.1,
+          -0.5999999999999999,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -0.5999999999999999,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C070",
+      "seconds": 6,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "Seen from behind, walking away; the tower small at the frame edge",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          5.4320987654321,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          5.4320987654321,
+          -1.4,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C071",
+      "seconds": 11,
+      "lens": 18,
+      "camera_move": "ELS high fix",
+      "action": "The plain, the road, one small figure, the tower behind",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          2.7
+        ],
+        [
+          6.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C072",
+      "seconds": 6,
+      "lens": 24.5,
+      "camera_move": "LS eye pan_r",
+      "action": "Cloud shadow crossing the hills faster than she walks",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          2.7
+        ],
+        [
+          6.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          -1.2,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C073",
+      "seconds": 7,
+      "lens": 18,
+      "camera_move": "ELS low fix",
+      "action": "High clouds streaming over the ridge at noon",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          0.4
+        ],
+        [
+          6.1,
+          0,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C074",
+      "seconds": 6,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "Elia lifts the hourglass against the sun",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          5.4320987654321,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          5.4320987654321,
+          -1.4,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C075",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "ECU eye fix",
+      "action": "Silver sand, no gold, no black; a hairline nothing at the top",
+      "must_see": [],
+      "path": [
+        [
+          0.76,
+          -0.676,
+          1
+        ],
+        [
+          0.76,
+          -0.676,
+          1
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          0.95
+        ],
+        [
+          0,
+          -1.4,
+          0.95
+        ]
+      ]
+    },
+    {
+      "id": "C076",
+      "seconds": 7,
+      "lens": 24.5,
+      "camera_move": "LS eye pan_r",
+      "action": "She comes over the ridge and the wind changes; her robe snaps",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          6.1,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          6.1,
+          -1.4,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -2.5999999999999996,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C077",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "ECU high fix",
+      "action": "A milestone: ZEPHYRIA 12, carved, capped with dust",
+      "must_see": [],
+      "path": [
+        [
+          0.76,
+          -0.676,
+          1.4
+        ],
+        [
+          0.76,
+          -0.676,
+          1.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          0.55
+        ],
+        [
+          0,
+          -1.4,
+          0.55
+        ]
+      ]
+    },
+    {
+      "id": "C078",
+      "seconds": 6,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "She reads the stone with one finger",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          4.172839506172839,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          4.172839506172839,
+          -1.4,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C079",
+      "seconds": 8,
+      "lens": 24.5,
+      "camera_move": "LS high tilt_down",
+      "action": "Down the slope: white terraces, dozens of turning sails",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          2.7
+        ],
+        [
+          6.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          0.6500000000000001
+        ]
+      ]
+    },
+    {
+      "id": "C080",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Elia's eyes widen; she almost smiles",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          2.9382716049382713,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          2.9382716049382713,
+          -1.4,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C081",
+      "seconds": 7,
+      "lens": 18,
+      "camera_move": "ELS eye fix",
+      "action": "The whole valley of mills, white limestone, sails turning in waves",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          2.7
+        ],
+        [
+          6.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C082",
+      "seconds": 6,
+      "lens": 38.5,
+      "camera_move": "MLS eye follow",
+      "action": "She walks down into the mill streets; flour dust in the sun",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          6.1,
+          -2.3,
+          1.4220000000000002
+        ],
+        [
+          6.1,
+          -0.4999999999999999,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -2.3,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -0.4999999999999999,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C083",
+      "seconds": 6,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "A gust hits; she plants the staff and leans into it",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          5.4320987654321,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          5.4320987654321,
+          -1.4,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          0,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C084",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU high fix",
+      "action": "The embroidered hem snapping; dust on her boots",
+      "must_see": [],
+      "path": [
+        [
+          1.58,
+          -0.647,
+          1.05
+        ],
+        [
+          1.58,
+          -0.647,
+          1.05
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          -1.4,
+          0.2
+        ],
+        [
+          0,
+          -1.4,
+          0.2
+        ]
+      ]
+    },
+    {
+      "id": "C085",
+      "seconds": 6,
+      "lens": 24.5,
+      "camera_move": "LS eye pan_r",
+      "action": "Mills turning left to right; one, high on the seventh terrace, stands still",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          2.7
+        ],
+        [
+          6.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          -1.2,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C086",
+      "seconds": 8,
+      "lens": 18,
+      "camera_move": "ELS high fix",
+      "action": "The city below; every sail moving except one, still as a dead thing",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          2.7
+        ],
+        [
+          6.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C087",
+      "seconds": 7,
+      "lens": 24.5,
+      "camera_move": "LS low fix",
+      "action": "Low angle up the dead sails; the canvas hangs slack instead of snapping",
+      "must_see": [],
+      "path": [
+        [
+          6.1,
+          0,
+          0.4
+        ],
+        [
+          6.1,
+          0,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    }
+  ]
+}

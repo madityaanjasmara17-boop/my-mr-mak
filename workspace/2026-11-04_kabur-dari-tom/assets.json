@@ -1,0 +1,1041 @@
+{
+  "card": "kabur-dari-tom",
+  "assetDirs": [],
+  "assets": [
+    {
+      "id": "armchair",
+      "name": "Armchair",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/armchair/armchair-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/armchair/armchair-front.png"
+    },
+    {
+      "id": "barrel",
+      "name": "Barrel",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/barrel/barrel-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/barrel/barrel-front.png"
+    },
+    {
+      "id": "bed",
+      "name": "Bed",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/bed/bed-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/bed/bed-front.png"
+    },
+    {
+      "id": "boiler",
+      "name": "Boiler",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/boiler/boiler-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/boiler/boiler-front.png"
+    },
+    {
+      "id": "bookshelf",
+      "name": "Bookshelf",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/bookshelf/bookshelf-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/bookshelf/bookshelf-front.png"
+    },
+    {
+      "id": "cat_flap",
+      "name": "Cat Flap",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/cat_flap/cat_flap-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/cat_flap/cat_flap-front.png"
+    },
+    {
+      "id": "cereal_box",
+      "name": "Cereal Box",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/cereal_box/cereal_box-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/cereal_box/cereal_box-front.png"
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/cheese/cheese-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/cheese/cheese-front.png"
+    },
+    {
+      "id": "cloth",
+      "name": "Cloth",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/cloth/cloth-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/cloth/cloth-front.png"
+    },
+    {
+      "id": "code_note",
+      "name": "Code Note",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/code_note/code_note-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/code_note/code_note-front.png"
+    },
+    {
+      "id": "console",
+      "name": "Console",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/console/console-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/console/console-front.png"
+    },
+    {
+      "id": "crate",
+      "name": "Crate",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/crate/crate-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/crate/crate-front.png"
+    },
+    {
+      "id": "crib",
+      "name": "Crib",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/crib/crib-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/crib/crib-front.png"
+    },
+    {
+      "id": "desk",
+      "name": "Desk",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/desk/desk-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/desk/desk-front.png"
+    },
+    {
+      "id": "filing_cabinet",
+      "name": "Filing Cabinet",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/filing_cabinet/filing_cabinet-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/filing_cabinet/filing_cabinet-front.png"
+    },
+    {
+      "id": "fuse",
+      "name": "Fuse",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/fuse/fuse-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/fuse/fuse-front.png"
+    },
+    {
+      "id": "fuse_box",
+      "name": "Fuse Box",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/fuse_box/fuse_box-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/fuse_box/fuse_box-front.png"
+    },
+    {
+      "id": "laundry_basket",
+      "name": "Laundry Basket",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/laundry_basket/laundry_basket-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/laundry_basket/laundry_basket-front.png"
+    },
+    {
+      "id": "marble",
+      "name": "Marble",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/marble/marble-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/marble/marble-front.png"
+    },
+    {
+      "id": "matchbox",
+      "name": "Matchbox",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/matchbox/matchbox-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/matchbox/matchbox-front.png"
+    },
+    {
+      "id": "mousetrap",
+      "name": "Mousetrap",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/mousetrap/mousetrap-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/mousetrap/mousetrap-front.png"
+    },
+    {
+      "id": "mouse_hole",
+      "name": "Mouse Hole",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/mouse_hole/mouse_hole-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/mouse_hole/mouse_hole-front.png"
+    },
+    {
+      "id": "nest",
+      "name": "Nest",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/nest/nest-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/nest/nest-front.png"
+    },
+    {
+      "id": "padlock_plate",
+      "name": "Padlock Plate",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/padlock_plate/padlock_plate-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/padlock_plate/padlock_plate-front.png"
+    },
+    {
+      "id": "paint_can",
+      "name": "Paint Can",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/paint_can/paint_can-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/paint_can/paint_can-front.png"
+    },
+    {
+      "id": "parrot",
+      "name": "Parrot",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/parrot/parrot-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/parrot/parrot-front.png"
+    },
+    {
+      "id": "pepper",
+      "name": "Pepper",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/pepper/pepper-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/pepper/pepper-front.png"
+    },
+    {
+      "id": "pot",
+      "name": "Pot",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/pot/pot-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/pot/pot-front.png"
+    },
+    {
+      "id": "rocking_horse",
+      "name": "Rocking Horse",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/rocking_horse/rocking_horse-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/rocking_horse/rocking_horse-front.png"
+    },
+    {
+      "id": "safe",
+      "name": "Safe",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/safe/safe-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/safe/safe-front.png"
+    },
+    {
+      "id": "safe_key",
+      "name": "Safe Key",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/safe_key/safe_key-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/safe_key/safe_key-front.png"
+    },
+    {
+      "id": "shelf",
+      "name": "Shelf",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/shelf/shelf-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/shelf/shelf-front.png"
+    },
+    {
+      "id": "sideboard",
+      "name": "Sideboard",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/sideboard/sideboard-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/sideboard/sideboard-front.png"
+    },
+    {
+      "id": "sofa",
+      "name": "Sofa",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/sofa/sofa-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/sofa/sofa-front.png"
+    },
+    {
+      "id": "spider",
+      "name": "Spider",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/spider/spider-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/spider/spider-front.png"
+    },
+    {
+      "id": "stove",
+      "name": "Stove",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/stove/stove-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/stove/stove-front.png"
+    },
+    {
+      "id": "tin",
+      "name": "Tin",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/tin/tin-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/tin/tin-front.png"
+    },
+    {
+      "id": "tom",
+      "name": "Tom",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/tom/tom-front-tpose.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/tom/tom-front-tpose.png"
+    },
+    {
+      "id": "toy_chest",
+      "name": "Toy Chest",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/toy_chest/toy_chest-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/toy_chest/toy_chest-front.png"
+    },
+    {
+      "id": "trunk",
+      "name": "Trunk",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/trunk/trunk-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/trunk/trunk-front.png"
+    },
+    {
+      "id": "tureen",
+      "name": "Tureen",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/tureen/tureen-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/tureen/tureen-front.png"
+    },
+    {
+      "id": "umbrella_stand",
+      "name": "Umbrella Stand",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/umbrella_stand/umbrella_stand-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/umbrella_stand/umbrella_stand-front.png"
+    },
+    {
+      "id": "wine_rack",
+      "name": "Wine Rack",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-04_kabur-dari-tom/visuals/wine_rack/wine_rack-front.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-04_kabur-dari-tom/visuals/wine_rack/wine_rack-front.png"
+    }
+  ],
+  "title": "Kabur dari Tom",
+  "folder": "2026-11-04_kabur-dari-tom",
+  "scanned": "2026-11-25T08:06:31.865Z"
+}

@@ -1,0 +1,60 @@
+{
+  "film": "hoshi_wo_musubu",
+  "title": "Hoshi wo Musubu (The One Who Ties the Stars)",
+  "fps": 24,
+  "length": 33.5,
+  "language": "Japanese",
+  "characters": [
+    {
+      "id": "shizuku",
+      "name": "Shizuku",
+      "role": "main",
+      "description": "young woman, very long dark-brown hair with loose strands and side bangs, soft violet eyes, gold eight-point star hairpin with a violet-blue crystal on the left side of her head (screen right when she faces the camera) with gold chain tassels, long gold-and-crystal drop earrings, off-shoulder white lace bodice, high black sheer collar and long black sheer sleeves covered in gold thorn-vine ornaments with small crystals",
+      "personality": "quiet and tender, with a quiet resolve; keeps a small light alive even when she is alone",
+      "voice": {
+        "site": "minimax",
+        "language": "Japanese",
+        "description": "soft, clear young female voice"
+      },
+      "sheet": null,
+      "scenes": [
+        "S01"
+      ],
+      "cuts": 7,
+      "first": 0,
+      "vault_sample": "mr_mak/assets_vault/voices/shizuku/voice_sample.wav"
+    }
+  ],
+  "lines": [
+    {
+      "id": "L001",
+      "who": "shizuku",
+      "text": "…まだ、消えないで。",
+      "en": "...Don't go out yet.",
+      "delivery": "whisper, worried",
+      "off": false,
+      "scene": "S01",
+      "cut": "C003",
+      "window": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "L002",
+      "who": "shizuku",
+      "text": "おかえり。",
+      "en": "Welcome back.",
+      "delivery": "soft, warm smile",
+      "off": false,
+      "scene": "S01",
+      "cut": "C007",
+      "window": [
+        28,
+        33.5
+      ]
+    }
+  ],
+  "film_file": "workspace/2026-11-14_hoshi-wo-musubu-anime-pendek/final/hoshi_wo_musubu_final_clean.mp4",
+  "film_duration": 33.5
+}

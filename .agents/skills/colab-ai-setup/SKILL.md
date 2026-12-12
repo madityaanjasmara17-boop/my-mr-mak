@@ -1,6 +1,7 @@
 ---
 name: colab-ai-setup
 description: 'Mandatory whenever the user asks to set up, install, build, make, train or run an AI or AI model ("pasangkan AI", "pasang AI", "buatkan AI", "bikin AI", chatbot, image or video generator, TTS, voice clone, speech to text, background removal, upscaler, segmentation, 3D from image, LLM, fine-tuning), even when Colab is not mentioned. The AI is built and run in Google Colab through colab-mcp from an existing open-source project, tested on a real input, and its results recorded in a runtime history the user picks from. Also applies inside every other skill whenever a step would run an AI model ourselves (Whisper, SAM2, depth, pose or mocap, background removal, upscaling, open TTS or voice clone, open image, video or 3D weights, local LLMs): that step runs in Colab, never installed on this computer unless the user asks for local.'
+card-type: any
 ---
 
 # AI in Google Colab, from open source
@@ -44,13 +45,15 @@ mentions a local install, a virtual environment or a local GPU:
 | `character-sheet-pipeline`, `image-reference-workflow` | Open image models: generation, edits, background removal, segmentation, upscaling |
 | `materials-to-game` | Open material-map or texture models |
 | `motion-reference-workflow` | Pose or mocap extraction, open video models |
-| `game-audio-workflow` | Open TTS, voice clone, sound effect, music or stem-separation models |
+| `game-audio-workflow` | Open TTS, voice clone, sound effect or music models (a film's Seed-VC voice cast runs in the Colab notebook of [film-voice-cast](../film-voice-cast/SKILL.md)) |
+| `film-voice-cast` | Seed-VC voice conversion: `tools/colab/ai-voice-changer` (the cleaning runs on Cleanvoice, not Colab) |
 | `3d-production-routing`, `fal-ai-generation`, `higgsfield-workflow` | Any open model the user wants run themselves instead of a paid service |
 
 Not "running it ourselves", so these stay as they are: the fixed web tools in
-the user's AdFree Browser (Google Flow, Hunyuan 3D, MiniMax Audio), the ElevenLabs API, a paid service the user
-picked (fal.ai, Higgsfield), and tools that are not AI (FFmpeg, PySceneDetect,
-Blender, Roblox Studio, the stdlib `forge` scripts).
+the user's AdFree Browser (Google Flow, MiniMax Audio), the ElevenLabs API,
+a paid service the user picked (fal.ai, Higgsfield),
+and tools that are not AI (FFmpeg, PySceneDetect, Blender, Roblox Studio, the
+stdlib `forge` scripts).
 
 How such a step goes:
 

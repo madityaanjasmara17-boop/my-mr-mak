@@ -28,7 +28,7 @@ the finished film: [example-drift-race.md](example-drift-race.md).
 | Shots | one continuous world, 20 shot cameras, 720 frames at 24 fps (30 s), cameras `CAM_NN_Name` | shot mode: `CAM_NN_<id>` bound to timeline markers |
 | Review | watch timing and cuts; find hidden objects; stills at key frames + preview, agent checks its own work | `visibility_problems`, `shot_still_*`, `blocking_full_*` |
 | Revise | by frame numbers: "from frame 505 … clearly visible and in front" | same, rerun Stage 1 |
-| Generate | one 30 s video reference (Seedance 2.5, 1080p) | Google Vids Edit tab, Omni 1080p Lanskap, segments of whole shots up to 15 s |
+| Generate | one 30 s video reference (Seedance 2.5, 1080p) | Google Vids Edit tab, Omni 1080p Lanskap, segments of whole shots up to 10 s |
 | Prompt | same chat that built the scene writes it: REFERENCES (tag → "match face, build and wardrobe exactly to this sheet; he drives …") + `Shot NN — (start–end s)` lines | `director.mjs prompts`: Character Mapping + timed shot list |
 | Fix | only 3 sections: prompt fix, or re-animate in Blender; cut the clay video to those sections; cheap draft test first | regenerate only the segment; the shot table gives frames |
 | Music | stock track chosen by the agent, placed in the Blender file to watch the blocking with it | ElevenLabs API → `plan.music.path` |

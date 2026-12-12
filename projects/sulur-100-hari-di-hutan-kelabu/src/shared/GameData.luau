@@ -1,0 +1,183 @@
+-- SULUR shared data: items, recipes, weapons, enemies.
+
+local GameData = {}
+
+GameData.Items = {
+	Wood = { name = "Kayu", cat = "Resource", stack = 999, color = Color3.fromRGB(140, 100, 60) },
+	Stone = { name = "Batu", cat = "Resource", stack = 999, color = Color3.fromRGB(120, 120, 120) },
+	Fiber = { name = "Serat", cat = "Resource", stack = 999, color = Color3.fromRGB(120, 160, 80) },
+	Cloth = { name = "Kain", cat = "Resource", stack = 999, color = Color3.fromRGB(200, 190, 170) },
+	Iron = { name = "Besi", cat = "Resource", stack = 999, color = Color3.fromRGB(160, 170, 180) },
+	Cable = { name = "Kabel", cat = "Resource", stack = 999, color = Color3.fromRGB(80, 90, 100) },
+	Electronic = { name = "Elektronik", cat = "Resource", stack = 999, color = Color3.fromRGB(90, 200, 190) },
+	Fuel = { name = "Bensin", cat = "Resource", stack = 999, color = Color3.fromRGB(230, 160, 60) },
+	Charcoal = { name = "Arang", cat = "Resource", stack = 999, color = Color3.fromRGB(50, 50, 50) },
+	Sulfur = { name = "Belerang", cat = "Resource", stack = 999, color = Color3.fromRGB(220, 210, 90) },
+	Nitrate = { name = "Kalium Nitrat", cat = "Resource", stack = 999, color = Color3.fromRGB(220, 220, 210) },
+	Casing = { name = "Selongsong", cat = "Resource", stack = 999, color = Color3.fromRGB(190, 150, 70) },
+	VineSap = { name = "Getah Sulur", cat = "Resource", stack = 999, color = Color3.fromRGB(120, 200, 90) },
+	Meat = { name = "Daging", cat = "Food", stack = 50, color = Color3.fromRGB(180, 80, 70) },
+	Water = { name = "Air Bersih", cat = "Food", stack = 50, color = Color3.fromRGB(90, 160, 220) },
+	Herb = { name = "Tanaman Obat", cat = "Resource", stack = 999, color = Color3.fromRGB(100, 200, 120) },
+	VineCrystal = { name = "Kristal Sulur", cat = "Rare", stack = 99, color = Color3.fromRGB(150, 255, 170) },
+	MoonBlood = { name = "Darah Bulan", cat = "Rare", stack = 99, color = Color3.fromRGB(200, 40, 60) },
+	PowerCore = { name = "Inti Daya", cat = "Mission", stack = 1, color = Color3.fromRGB(255, 210, 90) },
+	RadioCapacitor = { name = "Kapasitor Radio", cat = "Mission", stack = 1, color = Color3.fromRGB(120, 200, 255) },
+	HeliFragment = { name = "Fragmen Peta Helipad", cat = "Mission", stack = 3, color = Color3.fromRGB(230, 220, 180) },
+	EvacCode = { name = "Kode Evakuasi", cat = "Mission", stack = 1, color = Color3.fromRGB(255, 240, 150) },
+	CancelCode = { name = "Kode Pembatalan", cat = "Mission", stack = 1, color = Color3.fromRGB(150, 255, 200) },
+	AmmoPistol = { name = "Peluru Pistol", cat = "Ammo", stack = 300, color = Color3.fromRGB(220, 190, 120) },
+	AmmoShotgun = { name = "Peluru Shotgun", cat = "Ammo", stack = 120, color = Color3.fromRGB(200, 90, 70) },
+	Ammo556 = { name = "Peluru 5,56", cat = "Ammo", stack = 300, color = Color3.fromRGB(190, 200, 120) },
+	Ammo762 = { name = "Peluru 7,62", cat = "Ammo", stack = 300, color = Color3.fromRGB(200, 160, 90) },
+	AmmoHeavy = { name = "Peluru Kaliber Berat", cat = "Ammo", stack = 60, color = Color3.fromRGB(160, 120, 220) },
+	Bolt = { name = "Baut Crossbow", cat = "Ammo", stack = 120, color = Color3.fromRGB(150, 150, 160) },
+	Arrow = { name = "Panah", cat = "Ammo", stack = 120, color = Color3.fromRGB(180, 150, 100) },
+	RocketHE = { name = "Roket HE", cat = "Ammo", stack = 6, color = Color3.fromRGB(220, 80, 50) },
+	RocketFire = { name = "Roket Api", cat = "Ammo", stack = 6, color = Color3.fromRGB(255, 120, 40) },
+	RocketMoon = { name = "Roket Darah Bulan", cat = "Ammo", stack = 6, color = Color3.fromRGB(220, 40, 80) },
+	PowerCell = { name = "Sel Daya", cat = "Ammo", stack = 9, color = Color3.fromRGB(120, 240, 220) },
+	Bandage = { name = "Perban", cat = "Consumable", stack = 20, color = Color3.fromRGB(240, 240, 230) },
+	Antidote = { name = "Penawar Spora", cat = "Consumable", stack = 10, color = Color3.fromRGB(130, 240, 180) },
+	Molotov = { name = "Molotov", cat = "Throwable", stack = 10, color = Color3.fromRGB(230, 120, 50) },
+	Grenade = { name = "Granat", cat = "Throwable", stack = 10, color = Color3.fromRGB(90, 110, 80) },
+	Torch = { name = "Obor", cat = "Tool", stack = 1, color = Color3.fromRGB(240, 170, 70) },
+	BedStraw = { name = "Kasur Jerami", cat = "Build", stack = 1, color = Color3.fromRGB(210, 190, 120) },
+	BedComfort = { name = "Kasur Nyaman", cat = "Build", stack = 1, color = Color3.fromRGB(150, 190, 230) },
+	TurretKit = { name = "Turret Otomatis", cat = "Build", stack = 1, color = Color3.fromRGB(110, 140, 160) },
+	WallKit = { name = "Dinding Kayu", cat = "Build", stack = 50, color = Color3.fromRGB(150, 110, 70) },
+	SpikeKit = { name = "Paku Kayu", cat = "Build", stack = 20, color = Color3.fromRGB(170, 140, 100) },
+	BearTrap = { name = "Perangkap Beruang", cat = "Build", stack = 10, color = Color3.fromRGB(120, 120, 130) },
+	Campfire = { name = "Api Unggun", cat = "Build", stack = 5, color = Color3.fromRGB(230, 140, 60) },
+	WorkbenchKit = { name = "Meja Kerja", cat = "Build", stack = 1, color = Color3.fromRGB(190, 150, 100) },
+	DayMachine1 = { name = "Mesin Hari Mk1", cat = "Build", stack = 1, color = Color3.fromRGB(120, 200, 210) },
+	DayMachine2 = { name = "Mesin Hari Mk2", cat = "Build", stack = 1, color = Color3.fromRGB(120, 220, 200) },
+	DayMachine3 = { name = "Mesin Hari Mk3", cat = "Build", stack = 1, color = Color3.fromRGB(140, 230, 180) },
+	DayMachine4 = { name = "Mesin Hari Mk4", cat = "Build", stack = 1, color = Color3.fromRGB(160, 240, 160) },
+}
+
+-- station: Workbench | Workshop | Smithy | AmmoLab | none
+-- tool: item id of the tool produced (weapons live in GameData.Weapons)
+GameData.Recipes = {
+	{ id = "AxeStone", out = "AxeStone", count = 1, station = "Workbench", req = { Wood = 3, Stone = 2, Fiber = 1 } },
+	{ id = "PickStone", out = "PickStone", count = 1, station = "Workbench", req = { Wood = 3, Stone = 3, Fiber = 1 } },
+	{ id = "Bow", out = "Bow", count = 1, station = "Workbench", req = { Wood = 4, Fiber = 3, Stone = 2 } },
+	{ id = "Arrow", out = "Arrow", count = 5, station = "Workbench", req = { Wood = 2, Fiber = 2, Stone = 1 } },
+	{ id = "Torch", out = "Torch", count = 1, station = "Workbench", req = { Wood = 2, Fiber = 2 } },
+	{ id = "Bandage", out = "Bandage", count = 1, station = "Workbench", req = { Cloth = 2, Herb = 1 } },
+	{ id = "Antidote", out = "Antidote", count = 1, station = "Workbench", req = { Herb = 2, Water = 1 } },
+	{ id = "Molotov", out = "Molotov", count = 1, station = "Workbench", req = { Fuel = 1, Cloth = 1, Wood = 1 } },
+	{ id = "Campfire", out = "Campfire", count = 1, station = "Workbench", req = { Wood = 6, Stone = 4 } },
+	{ id = "WallKit", out = "WallKit", count = 4, station = "Workbench", req = { Wood = 8 } },
+	{ id = "SpikeKit", out = "SpikeKit", count = 2, station = "Workbench", req = { Wood = 6, Stone = 2 } },
+	{ id = "WorkbenchKit", out = "WorkbenchKit", count = 1, station = "Workbench", req = { Wood = 12, Stone = 6, Fiber = 4 } },
+	{ id = "Machete", out = "Machete", count = 1, station = "Workshop", req = { Iron = 3, Wood = 1 } },
+	{ id = "Crossbow", out = "Crossbow", count = 1, station = "Workshop", req = { Iron = 5, Wood = 3, Fiber = 2 } },
+	{ id = "Bolt", out = "Bolt", count = 5, station = "Workshop", req = { Iron = 2, Wood = 2, Fiber = 1 } },
+	{ id = "BearTrap", out = "BearTrap", count = 1, station = "Workshop", req = { Iron = 4, Fiber = 2 } },
+	{ id = "TurretKit", out = "TurretKit", count = 1, station = "Workshop", req = { Iron = 10, Cable = 5 } },
+	{ id = "Pistol", out = "Pistol", count = 1, station = "Smithy", req = { Iron = 6, Electronic = 2 } },
+	{ id = "ShotgunPump", out = "ShotgunPump", count = 1, station = "Smithy", req = { Iron = 8, Wood = 3, Electronic = 2 } },
+	{ id = "SMG", out = "SMG", count = 1, station = "Smithy", req = { Iron = 10, Electronic = 4 } },
+	{ id = "HuntingRifle", out = "HuntingRifle", count = 1, station = "Smithy", req = { Iron = 8, Wood = 4, Electronic = 3 } },
+	{ id = "M4", out = "M4", count = 1, station = "Smithy", req = { Iron = 14, Electronic = 6 } },
+	{ id = "AK47", out = "AK47", count = 1, station = "Smithy", req = { Iron = 12, Electronic = 4, Wood = 2 } },
+	{ id = "AutoShotgun", out = "AutoShotgun", count = 1, station = "Smithy", req = { Iron = 16, Electronic = 8 } },
+	{ id = "Sniper", out = "Sniper", count = 1, station = "Smithy", req = { Iron = 16, Electronic = 8, VineCrystal = 1 } },
+	{ id = "LMG", out = "LMG", count = 1, station = "Smithy", req = { Iron = 24, Electronic = 10 } },
+	{ id = "Grenade", out = "Grenade", count = 1, station = "AmmoLab", req = { Iron = 3, Charcoal = 2, Sulfur = 1 } },
+	{ id = "Mesiu", out = "Mesiu", count = 10, station = "AmmoLab", req = { Charcoal = 2, Sulfur = 1, Nitrate = 1 } },
+	{ id = "AmmoPistol", out = "AmmoPistol", count = 12, station = "AmmoLab", req = { Mesiu = 1, Casing = 12, Iron = 1 } },
+	{ id = "AmmoShotgun", out = "AmmoShotgun", count = 6, station = "AmmoLab", req = { Mesiu = 2, Casing = 6, Cloth = 1 } },
+	{ id = "Ammo556", out = "Ammo556", count = 15, station = "AmmoLab", req = { Mesiu = 2, Casing = 15, Iron = 2 } },
+	{ id = "Ammo762", out = "Ammo762", count = 15, station = "AmmoLab", req = { Mesiu = 3, Casing = 15, Iron = 3 } },
+	{ id = "AmmoHeavy", out = "AmmoHeavy", count = 5, station = "AmmoLab", req = { Mesiu = 3, Casing = 5, Iron = 4 } },
+	{ id = "PowerCell", out = "PowerCell", count = 3, station = "AmmoLab", req = { Electronic = 3, Cable = 3, Fuel = 1 } },
+	{ id = "RocketHE", out = "RocketHE", count = 1, station = "AmmoLab", req = { Iron = 8, Electronic = 4, Mesiu = 3, Fuel = 2, VineCrystal = 1 } },
+	{ id = "RocketFire", out = "RocketFire", count = 1, station = "AmmoLab", req = { Iron = 6, Electronic = 3, Mesiu = 2, Fuel = 6, VineCrystal = 1 } },
+	{ id = "RocketMoon", out = "RocketMoon", count = 1, station = "AmmoLab", req = { Iron = 10, Electronic = 5, Mesiu = 3, VineCrystal = 2, MoonBlood = 1 } },
+	{ id = "BedStraw", out = "BedStraw", count = 1, station = "Workshop", req = { Wood = 10, Fiber = 8, Cloth = 4 } },
+	{ id = "BedComfort", out = "BedComfort", count = 1, station = "Workshop", req = { Wood = 16, Cloth = 10, Fiber = 6 } },
+	{ id = "DayMachine1", out = "DayMachine1", count = 1, station = "Workshop", req = { Iron = 12, Electronic = 4, Cable = 4 } },
+	{ id = "DayMachine2", out = "DayMachine2", count = 1, station = "Workshop", req = { Iron = 18, Electronic = 8, Cable = 6 } },
+	{ id = "DayMachine3", out = "DayMachine3", count = 1, station = "Workshop", req = { Iron = 24, Electronic = 12, Cable = 8 } },
+	{ id = "DayMachine4", out = "DayMachine4", count = 1, station = "Workshop", req = { Iron = 30, Electronic = 16, Cable = 10 } },
+}
+
+-- kind: melee | bow | gun | launcher | laser | throwable
+-- ammo: item id, mag: magazine size, rpm in seconds between shots
+GameData.Weapons = {
+	AxeStone = { name = "Kapak Batu", kind = "melee", damage = 18, rate = 0.85, range = 9, color = Color3.fromRGB(150, 120, 80), model = "axe" },
+	PickStone = { name = "Beliung Batu", kind = "melee", damage = 15, rate = 0.9, range = 9, color = Color3.fromRGB(130, 130, 130), model = "pick" },
+	Machete = { name = "Parang Besi", kind = "melee", damage = 30, rate = 0.7, range = 10, color = Color3.fromRGB(170, 170, 180), model = "machete" },
+	Katana = { name = "Katana", kind = "melee", damage = 34, rate = 0.5, range = 11, color = Color3.fromRGB(220, 220, 230), model = "katana" },
+	Sledge = { name = "Palu Godam", kind = "melee", damage = 52, rate = 1.3, range = 11, color = Color3.fromRGB(120, 120, 130), model = "sledge" },
+	Bow = { name = "Busur", kind = "bow", damage = 45, rate = 1.0, ammo = "Arrow", mag = 1, color = Color3.fromRGB(150, 110, 70), model = "bow", silent = true },
+	Crossbow = { name = "Crossbow", kind = "bow", damage = 72, rate = 1.4, ammo = "Bolt", mag = 1, color = Color3.fromRGB(120, 120, 130), model = "crossbow", silent = true },
+	Sling = { name = "Ketapel", kind = "bow", damage = 20, rate = 0.8, ammo = "Stone", mag = 1, color = Color3.fromRGB(140, 110, 80), model = "sling", silent = true },
+	Pistol = { name = "Pistol", kind = "gun", damage = 18, rate = 0.28, ammo = "AmmoPistol", mag = 12, reload = 1.4, spread = 1.2, range = 220, noise = 60, color = Color3.fromRGB(80, 80, 90), model = "pistol" },
+	ShotgunPump = { name = "Shotgun Pump", kind = "gun", damage = 10, pellets = 6, rate = 0.9, ammo = "AmmoShotgun", mag = 6, reload = 2.4, spread = 5, range = 90, noise = 100, color = Color3.fromRGB(110, 80, 60), model = "shotgun" },
+	SMG = { name = "SMG Kompak", kind = "gun", damage = 12, rate = 0.09, ammo = "AmmoPistol", mag = 30, reload = 1.8, spread = 2.2, range = 180, noise = 60, color = Color3.fromRGB(60, 60, 70), model = "smg" },
+	HuntingRifle = { name = "Senapan Buru", kind = "gun", damage = 70, rate = 1.2, ammo = "Ammo762", mag = 5, reload = 2.6, spread = 0.4, range = 400, noise = 100, color = Color3.fromRGB(110, 80, 55), model = "rifle" },
+	M4 = { name = "M4 Karabin", kind = "gun", damage = 22, rate = 0.11, ammo = "Ammo556", mag = 30, reload = 2.0, spread = 1.4, range = 300, noise = 100, color = Color3.fromRGB(70, 75, 70), model = "rifle" },
+	AK47 = { name = "AK-47", kind = "gun", damage = 28, rate = 0.13, ammo = "Ammo762", mag = 30, reload = 2.2, spread = 2.0, range = 300, noise = 150, color = Color3.fromRGB(90, 65, 45), model = "rifle" },
+	AutoShotgun = { name = "Shotgun Otomatis", kind = "gun", damage = 9, pellets = 6, rate = 0.35, ammo = "AmmoShotgun", mag = 12, reload = 2.8, spread = 5.5, range = 95, noise = 150, color = Color3.fromRGB(85, 85, 90), model = "shotgun" },
+	Sniper = { name = "Senapan Runduk", kind = "gun", damage = 140, rate = 1.6, ammo = "AmmoHeavy", mag = 5, reload = 3.0, spread = 0.1, range = 600, noise = 150, pierce = 2, headshot = 2.5, color = Color3.fromRGB(60, 70, 65), model = "sniper" },
+	LMG = { name = "Senapan Mesin", kind = "gun", damage = 24, rate = 0.08, ammo = "Ammo762", mag = 60, reload = 3.6, spread = 2.6, range = 320, noise = 150, color = Color3.fromRGB(70, 70, 60), model = "lmg" },
+	RPG = { name = "RPG Pemusnah", kind = "launcher", damage = 120, radius = 10, rate = 1.0, ammo = "RocketHE", mag = 1, reload = 3.5, range = 400, noise = 200, color = Color3.fromRGB(90, 100, 80), model = "rpg" },
+	Laser = { name = "Laser Pemangkas", kind = "laser", damage = 10, rate = 0.1, energy = 8, range = 300, noise = 60, color = Color3.fromRGB(90, 240, 220), model = "laser" },
+}
+
+GameData.Enemies = {
+	Walker = { name = "Terinfeksi Pejalan", tier = 1, hp = 60, speed = 9, damage = 8, range = 5, cooldown = 1.2, behavior = "melee", color = Color3.fromRGB(110, 130, 90), scale = 1.0, loot = { Wood = { 1, 2 }, Cloth = { 1, 1 } } },
+	Crow = { name = "Gagak Spora", tier = 1, hp = 35, speed = 17, damage = 5, range = 5, cooldown = 0.9, behavior = "melee", flying = true, color = Color3.fromRGB(50, 60, 50), scale = 0.55, loot = { Fiber = { 1, 2 }, VineSap = { 0, 1 } } },
+	Runner = { name = "Pelari", tier = 2, hp = 55, speed = 16, damage = 12, range = 5, cooldown = 0.9, behavior = "melee", color = Color3.fromRGB(130, 90, 80), scale = 0.95, loot = { Meat = { 1, 1 }, Fiber = { 1, 2 } } },
+	Wolf = { name = "Serigala Terinfeksi", tier = 2, hp = 80, speed = 18, damage = 14, range = 6, cooldown = 0.8, behavior = "melee", color = Color3.fromRGB(80, 75, 70), scale = 0.9, quadruped = true, loot = { Meat = { 1, 2 }, Cloth = { 1, 2 } } },
+	Spitter = { name = "Peludah Asam", tier = 3, hp = 90, speed = 8, damage = 10, range = 45, cooldown = 2.2, behavior = "ranged", color = Color3.fromRGB(120, 170, 80), scale = 1.0, structure = 2, loot = { Herb = { 1, 2 }, VineSap = { 1, 1 } } },
+	TreeAmbusher = { name = "Penyergap Pohon", tier = 3, hp = 140, speed = 11, damage = 22, range = 6, cooldown = 1.1, behavior = "melee", color = Color3.fromRGB(70, 90, 55), scale = 1.15, loot = { Wood = { 2, 4 }, VineSap = { 1, 1 } } },
+	Screamer = { name = "Pelolong", tier = 3, hp = 110, speed = 9, damage = 8, range = 30, cooldown = 4.0, behavior = "summoner", color = Color3.fromRGB(150, 130, 170), scale = 1.05, loot = { Cloth = { 1, 2 }, VineSap = { 1, 2 } } },
+	Bloater = { name = "Gembung", tier = 4, hp = 120, speed = 7, damage = 35, range = 7, cooldown = 1.0, behavior = "exploder", color = Color3.fromRGB(130, 160, 70), scale = 1.1, loot = { VineSap = { 1, 3 }, Sulfur = { 1, 2 } } },
+	Boulder = { name = "Bongkah", tier = 4, hp = 450, speed = 6, damage = 30, range = 7, cooldown = 1.5, behavior = "tank", armor = 0.35, color = Color3.fromRGB(90, 80, 65), scale = 1.5, structure = 3, loot = { Stone = { 3, 6 }, Iron = { 1, 2 } } },
+	MistHunter = { name = "Pemburu Kabut", tier = 4, hp = 160, speed = 14, damage = 24, range = 6, cooldown = 0.9, behavior = "stealth", color = Color3.fromRGB(150, 160, 160), scale = 1.0, loot = { Cloth = { 1, 3 }, VineCrystal = { 0, 1 } } },
+	VineAdept = { name = "Ahli Sulur", tier = 5, hp = 220, speed = 11, damage = 18, range = 35, cooldown = 2.4, behavior = "summoner", color = Color3.fromRGB(80, 140, 90), scale = 1.1, loot = { VineSap = { 2, 3 }, VineCrystal = { 0, 1 } } },
+	Berserker = { name = "Berserker", tier = 5, hp = 300, speed = 15, damage = 26, range = 6, cooldown = 0.8, behavior = "berserk", color = Color3.fromRGB(160, 60, 60), scale = 1.2, loot = { Meat = { 1, 2 }, VineCrystal = { 0, 1 } } },
+}
+
+GameData.Bosses = {
+	Boss1 = {
+		name = "Komandan Karantina", tier = 6, hp = 3000, speed = 9, damage = 30, range = 70,
+		cooldown = 1.6, behavior = "boss1", color = Color3.fromRGB(90, 100, 80), scale = 1.5,
+		loot = { VineCrystal = { 2, 3 }, MoonBlood = { 0, 1 } }, boss = 1,
+	},
+	Boss2 = {
+		name = "Induk Sulur", tier = 6, hp = 6000, speed = 7, damage = 38, range = 55,
+		cooldown = 2.0, behavior = "boss2", color = Color3.fromRGB(80, 150, 100), scale = 2.4,
+		loot = { VineCrystal = { 3, 5 }, MoonBlood = { 1, 2 } }, boss = 2,
+	},
+}
+
+GameData.Zones = {
+	{ id = 1, name = "Kamp Penebang", ring = 600, pos = Vector3.new(0, 0, -240), biome = "Hutan Pinus", code = "417", note = "Papan jadwal tebang: 4-1-7" },
+	{ id = 2, name = "Lembah Berkabut", ring = 800, pos = Vector3.new(-300, 0, 140), biome = "Lembah", code = "283", note = "Jurnal ranger: 2-8-3" },
+	{ id = 3, name = "Rawa Sulur", ring = 1000, pos = Vector3.new(360, 0, 320), biome = "Rawa", code = "956", note = "Peta jamur: 9-5-6" },
+	{ id = 4, name = "Klinik Desa", ring = 1200, pos = Vector3.new(470, 0, -210), biome = "Dataran", code = "154", note = "Rekam medis Dr. Halim: 1-5-4" },
+	{ id = 5, name = "Tambang Gunung", ring = 1400, pos = Vector3.new(-500, 0, -470), biome = "Pegunungan", code = "728", note = "Buku mandor: 7-2-8" },
+	{ id = 6, name = "Gua Akar", ring = 1600, pos = Vector3.new(-560, 0, 430), biome = "Gua", code = "639", note = "Dinding gua: 6-3-9" },
+	{ id = 7, name = "Danau Dalam", ring = 1800, pos = Vector3.new(180, 0, 610), biome = "Danau", code = "512", note = "Log Stasiun Pompa: 5-1-2" },
+}
+
+GameData.BossSites = {
+	{ id = 1, name = "Pos Karantina", pos = Vector3.new(780, 0, -580) },
+	{ id = 2, name = "Fasilitas Akar", pos = Vector3.new(-820, 0, -700) },
+	{ id = 3, name = "Helipad Evakuasi", pos = Vector3.new(720, 0, 720) },
+}
+
+GameData.AmmoForWeapon = {
+	Pistol = "AmmoPistol", SMG = "AmmoPistol",
+	ShotgunPump = "AmmoShotgun", AutoShotgun = "AmmoShotgun",
+	HuntingRifle = "Ammo762", AK47 = "Ammo762", LMG = "Ammo762",
+	M4 = "Ammo556", Sniper = "AmmoHeavy",
+	RPG = "RocketHE", Bow = "Arrow", Crossbow = "Bolt", Sling = "Stone",
+}
+
+return GameData

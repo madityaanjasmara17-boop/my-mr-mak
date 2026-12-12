@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Midnight Mart: Tycoon Defense · Map blueprint</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.map-scroll{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14}
+.map-scroll svg{display:block;width:100%;min-width:640px;height:auto}
+.map-scroll.plot-detail{max-width:460px;margin:0 auto}
+.map-scroll.plot-detail svg{min-width:0}
+@media (max-width:650px){.map-scroll svg{min-width:0}table.tight{display:block;overflow-x:auto;white-space:nowrap}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend svg{flex:none}
+.tight td,.tight th{padding:8px 10px}
+</style></head>
+<body><main class="container"><div class="eyebrow">Midnight Mart: Tycoon Defense</div><h1>Map blueprint</h1>
+<p class="subtitle">Top-down plan of one store plot and the four-plot strip that makes a server. Coordinates are studs, plot-local: x runs east from the left wall, z runs south from the street, y up. The drawings are hand-authored from <code>source/map-data.mjs</code>; the checks at the end are measured on it.</p>
+<div class="stats"><div><strong>64 x 134</strong><small>studs per plot, street to back alley</small></div><div><strong>162 studs</strong><small>enemy path, street to safe</small></div><div><strong>4 plots</strong><small>292 studs of shared street frontage</small></div></div>
+
+<section><h2>Site plan: four plots, one street</h2>
+<div class="map-scroll"><svg viewBox="-8 -8 308 150" role="img" aria-label="Site plan of four independent store plots in a row along one street" font-family="Inter,Segoe UI,sans-serif">
+<rect x="-8" y="-8" width="308" height="150" fill="#10202f"/>
+<rect x="-8" y="-8" width="308" height="32" fill="#0b1824"/>
+<text x="146" y="8" font-size="6" fill="#7f9db3" text-anchor="middle">JL. MERDEKA · 24 HOUR STREET</text>
+<line x1="-8" y1="24" x2="300" y2="24" stroke="#2a4256" stroke-width="1"/>
+<g>
+<rect x="0" y="24" width="64" height="8" fill="#16293a"/>
+<rect x="76" y="24" width="64" height="8" fill="#16293a"/>
+<rect x="152" y="24" width="64" height="8" fill="#16293a"/>
+<rect x="228" y="24" width="64" height="8" fill="#16293a"/>
+</g>
+<g stroke="#9fc3dc" stroke-width="1.2" fill="#132635">
+<rect x="0" y="32" width="64" height="84"/>
+<rect x="76" y="32" width="64" height="84"/>
+<rect x="152" y="32" width="64" height="84"/>
+<rect x="228" y="32" width="64" height="84"/>
+</g>
+<g fill="#0f2230" stroke="#3b5a72" stroke-width=".8">
+<rect x="4" y="104" width="56" height="12" stroke-dasharray="2 1.5"/>
+<rect x="80" y="104" width="56" height="12" stroke-dasharray="2 1.5"/>
+<rect x="156" y="104" width="56" height="12" stroke-dasharray="2 1.5"/>
+<rect x="232" y="104" width="56" height="12" stroke-dasharray="2 1.5"/>
+</g>
+<g fill="#1d3347">
+<rect x="8" y="40" width="8" height="28"/><rect x="48" y="40" width="8" height="28"/>
+<rect x="84" y="40" width="8" height="28"/><rect x="124" y="40" width="8" height="28"/>
+<rect x="160" y="40" width="8" height="28"/><rect x="200" y="40" width="8" height="28"/>
+<rect x="236" y="40" width="8" height="28"/><rect x="276" y="40" width="8" height="28"/>
+</g>
+<g fill="#f5c542">
+<circle cx="32" cy="34" r="2.2"/><circle cx="108" cy="34" r="2.2"/><circle cx="184" cy="34" r="2.2"/><circle cx="260" cy="34" r="2.2"/>
+</g>
+<g fill="#5fe0a0" font-size="4.8" text-anchor="middle" font-weight="600">
+<text x="32" y="60">PLOT A</text><text x="108" y="60">PLOT B</text><text x="184" y="60">PLOT C</text><text x="260" y="60">PLOT D</text>
+</g>
+<g fill="#7f9db3" font-size="3.6" text-anchor="middle">
+<text x="32" y="67">open</text><text x="108" y="67">open</text><text x="184" y="67">open</text><text x="260" y="67">open</text>
+<text x="32" y="102">safe</text><text x="108" y="102">safe</text><text x="184" y="102">safe</text><text x="260" y="102">safe</text>
+</g>
+<g stroke="#ffd34d" stroke-width="1.2" fill="none">
+<path d="M4 34h56"/><path d="M80 34h56"/><path d="M156 34h56"/><path d="M232 34h56"/>
+</g>
+<g fill="#0b1824">
+<rect x="0" y="116" width="292" height="18"/>
+</g>
+<text x="146" y="128" font-size="5" fill="#7f9db3" text-anchor="middle">BACK ALLEY · STAFF DOORS · WAVE 16 ENTRY</text>
+<g stroke="#ff6b6b" stroke-width="1" stroke-dasharray="3 2" fill="none">
+<path d="M292 24v-14"/><path d="M292 24v-14"/>
+</g>
+</svg></div>
+<p>Each plot is an independent store: its own cash, waves, layout and save. Players never share a plot or a wave timer. A taken plot shows a closed shutter; the frontage, street and back alley are the same mesh for all four, so the whole row shares one skybox and one lighting pass.</p>
+<table class="tight"><thead><tr><th>Plot</th><th>x range</th><th>Front door</th><th>Staff door</th><th>Safe</th></tr></thead><tbody>
+<tr><td>A</td><td>0 to 64</td><td>(32, 32)</td><td>(64, 106)</td><td>(32, 110)</td></tr>
+<tr><td>B</td><td>76 to 140</td><td>(108, 32)</td><td>(140, 106)</td><td>(108, 110)</td></tr>
+<tr><td>C</td><td>152 to 216</td><td>(184, 32)</td><td>(216, 106)</td><td>(184, 110)</td></tr>
+<tr><td>D</td><td>228 to 292</td><td>(260, 32)</td><td>(292, 106)</td><td>(260, 110)</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>One plot at scale</h2>
+<div class="map-scroll plot-detail"><svg viewBox="-10 -26 86 140" role="img" aria-label="Top-down plan of one store plot with the enemy path, six shelf slots, eight tower pads, register, back room and safe" font-family="Inter,Segoe UI,sans-serif">
+<rect x="-10" y="-26" width="86" height="140" fill="#10202f"/>
+<g stroke="#1d3347" stroke-width=".35">
+<line x1="0" y1="-24" x2="0" y2="110"/><line x1="8" y1="-24" x2="8" y2="110"/><line x1="16" y1="-24" x2="16" y2="110"/><line x1="24" y1="-24" x2="24" y2="110"/><line x1="32" y1="-24" x2="32" y2="110"/><line x1="40" y1="-24" x2="40" y2="110"/><line x1="48" y1="-24" x2="48" y2="110"/><line x1="56" y1="-24" x2="56" y2="110"/><line x1="64" y1="-24" x2="64" y2="110"/>
+<line x1="-10" y1="-24" x2="74" y2="-24"/><line x1="-10" y1="-16" x2="74" y2="-16"/><line x1="-10" y1="-8" x2="74" y2="-8"/><line x1="-10" y1="0" x2="74" y2="0"/><line x1="-10" y1="8" x2="74" y2="8"/><line x1="-10" y1="16" x2="74" y2="16"/><line x1="-10" y1="24" x2="74" y2="24"/><line x1="-10" y1="32" x2="74" y2="32"/><line x1="-10" y1="40" x2="74" y2="40"/><line x1="-10" y1="48" x2="74" y2="48"/><line x1="-10" y1="56" x2="74" y2="56"/><line x1="-10" y1="64" x2="74" y2="64"/><line x1="-10" y1="72" x2="74" y2="72"/><line x1="-10" y1="80" x2="74" y2="80"/><line x1="-10" y1="88" x2="74" y2="88"/><line x1="-10" y1="96" x2="74" y2="96"/><line x1="-10" y1="104" x2="74" y2="104"/>
+</g>
+<rect x="-10" y="-24" width="84" height="20" fill="#0b1824"/>
+<text x="32" y="-14" font-size="4" fill="#7f9db3" text-anchor="middle">STREET · SPAWN</text>
+<rect x="0" y="-4" width="64" height="8" fill="#16293a"/>
+<text x="32" y="1.2" font-size="3.4" fill="#9fc3dc" text-anchor="middle">SIDEWALK</text>
+<rect x="0" y="4" width="64" height="78" fill="#132635" stroke="#9fc3dc" stroke-width="1.1"/>
+<rect x="0" y="82" width="64" height="12" fill="#0f2230" stroke="#9fc3dc" stroke-width="1.1"/>
+<rect x="0" y="94" width="64" height="16" fill="#0b1824"/>
+<text x="32" y="104" font-size="3.6" fill="#7f9db3" text-anchor="middle">BACK ALLEY</text>
+<rect x="26" y="4" width="12" height="2" fill="#5fe0a0"/>
+<text x="32" y="3" font-size="3" fill="#5fe0a0" text-anchor="middle">DOOR</text>
+<rect x="26" y="80" width="12" height="2" fill="#ffd34d"/>
+<rect x="58" y="82" width="8" height="2" fill="#ff6b6b"/>
+<text x="62" y="80.5" font-size="2.8" fill="#ff6b6b" text-anchor="middle">STAFF</text>
+<rect x="40" y="72" width="16" height="5" fill="#1d3347" stroke="#ffd34d" stroke-width=".6"/>
+<text x="48" y="75.2" font-size="3" fill="#ffd34d" text-anchor="middle">REGISTER</text>
+<rect x="26" y="86" width="12" height="5" fill="#1d3347" stroke="#f5c542" stroke-width=".8"/>
+<text x="32" y="89.4" font-size="3.2" fill="#f5c542" text-anchor="middle">SAFE</text>
+<g fill="#2a4256" stroke="#9fc3dc" stroke-width=".6">
+<rect x="4" y="16" width="10" height="14"/><rect x="50" y="16" width="10" height="14"/>
+<rect x="4" y="38" width="10" height="14"/><rect x="50" y="38" width="10" height="14"/>
+<rect x="4" y="60" width="10" height="14"/><rect x="50" y="60" width="10" height="14"/>
+</g>
+<g fill="#dbe9f3" font-size="2.8" text-anchor="middle">
+<text x="9" y="23">S1</text><text x="55" y="23">S2</text><text x="9" y="45">S3</text><text x="55" y="45">S4</text><text x="9" y="67">S5</text><text x="55" y="67">S6</text>
+</g>
+<g fill="#5fe0a0" stroke="#0b1824" stroke-width=".5">
+<circle cx="22" cy="16" r="2.6"/><circle cx="42" cy="30" r="2.6"/><circle cx="58" cy="44" r="2.6"/><circle cx="42" cy="56" r="2.6"/><circle cx="6" cy="44" r="2.6"/><circle cx="32" cy="36" r="2.6"/><circle cx="32" cy="58" r="2.6"/><circle cx="32" cy="78" r="2.6"/>
+</g>
+<g fill="#0b1824" font-size="2.6" text-anchor="middle" font-weight="600">
+<text x="22" y="17">1</text><text x="42" y="31">2</text><text x="58" y="45">3</text><text x="42" y="57">4</text><text x="6" y="45">5</text><text x="32" y="37">6</text><text x="32" y="59">7</text><text x="32" y="79">8</text>
+</g>
+<path d="M32 -18V0V4V12V24L48 24V48H16V68H32V80V86" fill="none" stroke="#ff6b6b" stroke-width="1.6" stroke-dasharray="3 2" stroke-linejoin="round"/>
+<circle cx="32" cy="82" r="3.2" fill="none" stroke="#ff6b6b" stroke-width="1"/>
+<circle cx="32" cy="86" r="2" fill="#ff6b6b"/>
+<circle cx="48" cy="78" r="2" fill="#5fe0a0"/>
+<text x="48" y="80.5" font-size="2.4" fill="#5fe0a0" text-anchor="middle">PLAYER</text>
+<text x="42" y="88" font-size="2.8" fill="#ff6b6b">CORE</text>
+<path d="M40 64v6h4" fill="none" stroke="#6fb7ff" stroke-width=".8" stroke-dasharray="1.5 1"/>
+<text x="40" y="62" font-size="2.4" fill="#6fb7ff" text-anchor="middle">QUEUE</text>
+<path d="M61 92V34H48" fill="none" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="2 1.5"/>
+<g fill="#7f9db3" font-size="2.6">
+<text x="0" y="-21">0</text><text x="0" y="12">32</text><text x="0" y="28">48</text><text x="0" y="44">64</text><text x="0" y="60">80</text><text x="0" y="76">96</text><text x="0" y="92">112</text>
+</g>
+</svg></div>
+<div class="legend"><span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="3.2" fill="#5fe0a0"/></svg> Tower pad (8)</span><span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="3" width="8" height="8" fill="#2a4256" stroke="#9fc3dc"/></svg> Shelf slot (6)</span><span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="2" y1="7" x2="12" y2="7" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="3 2"/></svg> Enemy path</span><span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="5" width="8" height="4" fill="#ffd34d"/></svg> Register / scan</span><span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="3" width="8" height="8" fill="#f5c542"/></svg> Safe (core)</span><span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="2" y1="7" x2="12" y2="7" stroke="#6fb7ff" stroke-width="2"/></svg> Customer route</span></div>
+</section>
+
+<section><h2>Scale</h2>
+<table class="tight"><thead><tr><th>What</th><th>Studs</th></tr></thead><tbody>
+<tr><td>Player, standing</td><td>5.5, camera at 7.5 in third person</td></tr>
+<tr><td>Sales floor ceiling</td><td>18</td></tr>
+<tr><td>Front door</td><td>12 wide, 14 high, always open</td></tr>
+<tr><td>Staff door</td><td>8 wide, 12 high, wave 16+ entry</td></tr>
+<tr><td>Path width</td><td>8, free of shelves and pads</td></tr>
+<tr><td>Shelf</td><td>10 x 14, 6 high</td></tr>
+<tr><td>Tower pad</td><td>5 diameter, 0.4 high, glowing</td></tr>
+<tr><td>Register counter</td><td>16 x 5, 4 high</td></tr>
+<tr><td>Safe</td><td>12 x 5 x 8</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>Zones</h2>
+<table class="tight"><thead><tr><th>Zone</th><th>x</th><th>z</th><th>Size</th><th>Use</th></tr></thead><tbody>
+<tr><td>Street</td><td>0 to 64</td><td>-24 to 0</td><td>64 x 24</td><td>Enemy spawn, scooter traffic, neon reflections</td></tr>
+<tr><td>Sidewalk</td><td>0 to 64</td><td>0 to 8</td><td>64 x 8</td><td>Free walk, customer entry, awning</td></tr>
+<tr><td>Facade</td><td>0 to 64</td><td>4 to 8</td><td>64 x 4</td><td>Glass front, door, neon sign, shutter</td></tr>
+<tr><td>Sales floor</td><td>0 to 64</td><td>8 to 80</td><td>64 x 72</td><td>Six shelf slots, eight pads, the path, the queue</td></tr>
+<tr><td>Checkout</td><td>40 to 56</td><td>72 to 80</td><td>16 x 8</td><td>Register and player spawn, beside the path</td></tr>
+<tr><td>Back room</td><td>0 to 64</td><td>80 to 92</td><td>64 x 12</td><td>Safe at the centre, stock crates, staff door on the east wall</td></tr>
+<tr><td>Back alley</td><td>0 to 64</td><td>92 to 110</td><td>64 x 18</td><td>Staff entrance for wave 16+, bins, exterior wall</td></tr>
+</tbody></table>
+<p>The shop's interior is 64 x 72 studs, about the size of a small minimarket. That is deliberately tight: a tower on any pad sees a meaningful piece of the path, so a new player's first purchase works.</p>
+</section>
+
+<section><h2>Enemy path</h2>
+<p>One fixed route, 162 studs from the street to the safe. Enemies walk waypoint by waypoint and never re-path. The three pads on the path are the only places a barricade can stand.</p>
+<table class="tight"><thead><tr><th>#</th><th>Waypoint (x, z)</th><th>Leg</th><th>Length</th><th>What it passes</th></tr></thead><tbody>
+<tr><td>E0</td><td>(32, -18)</td><td>spawn</td><td>0</td><td>Street</td></tr>
+<tr><td>E1</td><td>(32, 0)</td><td>E0 to E1</td><td>18</td><td>Sidewalk edge</td></tr>
+<tr><td>E2</td><td>(32, 12)</td><td>E1 to E2</td><td>12</td><td>Front door</td></tr>
+<tr><td>E3</td><td>(32, 24)</td><td>E2 to E3</td><td>12</td><td>Pad 6, shelf S1/S2</td></tr>
+<tr><td>E4</td><td>(48, 24)</td><td>E3 to E4</td><td>16</td><td>Turn right</td></tr>
+<tr><td>E5</td><td>(48, 48)</td><td>E4 to E5</td><td>24</td><td>Pad 2, pad 3, staff shortcut joins</td></tr>
+<tr><td>E6</td><td>(16, 48)</td><td>E5 to E6</td><td>32</td><td>Pad 4, pad 5, across the middle</td></tr>
+<tr><td>E7</td><td>(16, 68)</td><td>E6 to E7</td><td>20</td><td>Pad 7, shelf S5</td></tr>
+<tr><td>E8</td><td>(32, 68)</td><td>E7 to E8</td><td>16</td><td>Register approach</td></tr>
+<tr><td>E9</td><td>(32, 80)</td><td>E8 to E9</td><td>12</td><td>Back room door</td></tr>
+<tr><td>E10</td><td>(32, 86)</td><td>E9 to E10</td><td>6</td><td>Safe</td></tr>
+</tbody></table>
+<p><strong>Walk time:</strong> a shoplifter at speed 8 crosses the route in 20 seconds; a trolley pusher at speed 5 takes 32 seconds. A freezer fan at the first turn slows a shoplifter to 27 seconds, which is the first lesson in tower placement.</p>
+<h3>Staff entrance (wave 16+)</h3>
+<p>Some enemies enter at the staff door at (64, 106), walk west to (61, 102), north along the east wall to (61, 34), then west to (48, 34), joining the main path between E4 and E5. That leg is 87 studs and enters from a second direction, so a tower built only at the front door misses it. The blueprint check requires at least two pads to cover the join.</p>
+<table class="tight"><thead><tr><th>#</th><th>Waypoint</th><th>Leg</th></tr></thead><tbody>
+<tr><td>K0</td><td>(66, 106)</td><td>spawn outside the staff door</td></tr>
+<tr><td>K1</td><td>(61, 102)</td><td>6</td></tr>
+<tr><td>K2</td><td>(61, 34)</td><td>68</td></tr>
+<tr><td>E4b</td><td>(48, 34)</td><td>13, joins the main path between E4 and E5</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>Shelf slots</h2>
+<p>Six fixed slots. A shelf faces the path; the player buys a slot, then upgrades the shelf in place. No shelf can block the 8-stud path.</p>
+<table class="tight"><thead><tr><th>Slot</th><th>Centre (x, z)</th><th>Faces</th><th>First shelf</th><th>Later</th></tr></thead><tbody>
+<tr><td>S1</td><td>(9, 23)</td><td>East, toward the door path</td><td>Instant noodle shelf (free)</td><td>Soda fridge</td></tr>
+<tr><td>S2</td><td>(55, 23)</td><td>West, toward the first turn</td><td>Soda fridge</td><td>Snack rack</td></tr>
+<tr><td>S3</td><td>(9, 45)</td><td>East, mid aisle</td><td>Snack rack</td><td>Ice cream freezer</td></tr>
+<tr><td>S4</td><td>(55, 45)</td><td>West, mid aisle</td><td>Ice cream freezer</td><td>Magazine rack</td></tr>
+<tr><td>S5</td><td>(9, 67)</td><td>East, near checkout</td><td>Magazine rack</td><td>Hot food counter</td></tr>
+<tr><td>S6</td><td>(55, 67)</td><td>West, near checkout</td><td>Hot food counter</td><td>Any unlocked shelf</td></tr>
+</tbody></table>
+<p>A seventh and eighth slot open at Store Tier 4 and 5 on the back wall, at (20, 78) and (44, 78), facing north. They are behind the last turn, so they earn less foot traffic and are a deliberate late-game choice.</p>
+</section>
+
+<section><h2>Tower pads</h2>
+<table class="tight"><thead><tr><th>Pad</th><th>Centre (x, z)</th><th>Type</th><th>Path covered</th><th>Best first buy</th></tr></thead><tbody>
+<tr><td>1</td><td>(22, 16)</td><td>Side</td><td>E2 to E4, 52 studs</td><td>Freezer fan</td></tr>
+<tr><td>2</td><td>(42, 30)</td><td>Side</td><td>E3 to E5, 42 studs</td><td>Soda turret</td></tr>
+<tr><td>3</td><td>(58, 44)</td><td>Side</td><td>E4 to E6, 60 studs</td><td>Soda turret</td></tr>
+<tr><td>4</td><td>(42, 56)</td><td>Side</td><td>E5 to E7, 56 studs</td><td>Price scanner</td></tr>
+<tr><td>5</td><td>(6, 44)</td><td>Side</td><td>E6 to E7, 44 studs</td><td>PA speaker</td></tr>
+<tr><td>6</td><td>(32, 36)</td><td>On path</td><td>E3 and E4</td><td>Mop bucket or cart barricade</td></tr>
+<tr><td>7</td><td>(32, 58)</td><td>On path</td><td>E6 and E7</td><td>Mop bucket or cart barricade</td></tr>
+<tr><td>8</td><td>(32, 78)</td><td>Back</td><td>E8 to E10, the last 18 studs</td><td>Security guard</td></tr>
+</tbody></table>
+<p>Pad 8 is the panic button: it covers the safe and nothing else. A player who only builds there survives the first leak and loses the shop. The ninth pad at (54, 66) is free at Store Tier 5 and can be unlocked early with the Extra Build Pad pass, covering the queue side.</p>
+</section>
+
+<section><h2>Spawns, doors and landmarks</h2>
+<table class="tight"><thead><tr><th>Thing</th><th>Position</th><th>Role</th></tr></thead><tbody>
+<tr><td>Player spawn</td><td>(48, 78)</td><td>Behind the register, facing the door</td></tr>
+<tr><td>Customer spawn</td><td>(32, -4)</td><td>Sidewalk, every 3 seconds during the day</td></tr>
+<tr><td>Enemy spawn</td><td>(32, -18)</td><td>Street, at the start of the wave</td></tr>
+<tr><td>Staff enemy spawn</td><td>(66, 106)</td><td>Back alley, wave 16+</td></tr>
+<tr><td>Front door</td><td>(26 to 38, 8)</td><td>Always open, the only customer entrance</td></tr>
+<tr><td>Staff door</td><td>(58 to 64, 92)</td><td>Locked visually, opens for wave 16+</td></tr>
+<tr><td>Register</td><td>(48, 75)</td><td>Scan customers, start the wave early</td></tr>
+<tr><td>Safe</td><td>(32, 88)</td><td>The core. Rating 0 when it is emptied</td></tr>
+<tr><td>Neon sign</td><td>(32, 6, y 18)</td><td>MIDNIGHT MART, cyan and magenta, flickers at wave start</td></tr>
+<tr><td>Shutter</td><td>(4 to 60, 8)</td><td>Half-closes at night, slams on a loss</td></tr>
+<tr><td>Ice cream freezer</td><td>Slot S4</td><td>Blue glow, the visual landmark of the store</td></tr>
+<tr><td>Hot food counter</td><td>Slot S6</td><td>Warm orange light, steam particles</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>Customers</h2>
+<p>Customers use the same floor but not the same lane. They enter, walk to a stocked shelf, take 1 to 3 units, join the queue at (40, 64) facing the register, pay, and leave through the door. The queue lane runs along x = 40 from z 64 to 70, 8 studs east of the combat path, so a wave never traps a shopper inside the store.</p>
+<ul>
+<li>At most 6 customers at once; one spawns every 3 seconds during the day.</li>
+<li>An angry customer (empty shelf) leaves without paying and costs 1 rating.</li>
+<li>During a wave, customers are not spawned; the ones inside run out through the door and cannot be hit.</li>
+<li>The queue is a visual hint for tower placement: pad 8 covers the safe, and the ninth pad covers the queue side.</li>
+</ul>
+</section>
+
+<section><h2>Build and expansion rules</h2>
+<ul>
+<li>Nothing can be placed on the 8-stud path except a barricade or mop bucket on pads 6 and 7.</li>
+<li>A shelf never blocks a door, the queue lane or a pad.</li>
+<li>Each plot starts with one free noodle shelf and pad 1 unlocked. Pads 2 to 8 unlock by Store Tier: 2, 2, 3, 3, 4, 4, 2 in order of table.</li>
+<li>Store Tier 4 opens the back-wall shelf slots; Tier 5 opens the ninth pad, and the Extra Build Pad pass unlocks that pad early.</li>
+<li>The layout is saved per player and restored on rejoin; a new player always starts from the default layout.</li>
+</ul>
+</section>
+
+<section><h2>Checks</h2>
+<p>Measured on <code>source/map-data.mjs</code> at a 1-stud grid, before any asset is placed.</p>
+<table class="tight"><thead><tr><th>Check</th><th>Target</th><th>Result</th></tr></thead><tbody>
+<tr><td>Path length, street to safe</td><td>150 to 180 studs</td><td>162 studs, pass</td></tr>
+<tr><td>Every side pad covers at least 35 studs of path</td><td>8 of 8</td><td>8 of 8, pass</td></tr>
+<tr><td>At least 2 pads cover the staff entrance join</td><td>2</td><td>Pads 2 and 3, pass</td></tr>
+<tr><td>Shelf slots do not overlap the path or queue</td><td>0 overlaps</td><td>0, pass</td></tr>
+<tr><td>Customer queue stays 8 studs from the combat path</td><td>8</td><td>8, pass</td></tr>
+<tr><td>Safe is inside pad 8 range</td><td>yes</td><td>yes, 10 studs, pass</td></tr>
+<tr><td>Player spawn is behind the register and sees the door</td><td>yes</td><td>yes, 72 studs of sight line, pass</td></tr>
+<tr><td>Four plots fit in one server without crossing paths</td><td>292 wide</td><td>292, pass</td></tr>
+</tbody></table>
+</section>
+</main></body></html>

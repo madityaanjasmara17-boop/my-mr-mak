@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Kabur dari Tom · Game design document</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#10202f;margin:16px 0}
+.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.tight td,.tight th{padding:8px 10px}
+.num td:not(:first-child),.num th:not(:first-child){text-align:center}
+</style></head>
+<body><main class="container"><div class="eyebrow">Kabur dari Tom</div><h1>Game design document</h1>
+<p class="subtitle">A Granny-style Roblox stealth horror game. You are Jerry, a tiny mouse in a huge old house. Tom has locked your cheese in a safe. Get it back, one wedge at a time, and get out.</p>
+
+<div class="stats">
+<div><strong>First person</strong><small>from the floor, as a mouse</small></div>
+<div><strong>1 player</strong><small>per server, playing the moment you join</small></div>
+<div><strong>6 modes + custom</strong><small>changed in the Studio admin panel</small></div>
+</div>
+
+<div class="callout"><strong>Open before public release: the names.</strong> Tom and Jerry are characters owned by Warner Bros. A public Roblox game using those names can be taken down or claimed against. The art in this project is an original cat and mouse and the prompts never name the franchise, but the names themselves stay a risk. All names sit in one table (<code>Config.NAMES</code>), so a rename such as "Kabur dari Kucing" is a one-line change. <strong>The owner decides before the game goes public.</strong></div>
+
+<section><h2>1. Pitch</h2>
+<p>Every piece of furniture is a building. Every footstep above you is a warning. Tom took all of Jerry's cheese and locked it in the old safe in the study, behind a padlocked door. Jerry has a few days before Tom stops playing with him.</p>
+<p>The game works like Granny: wake up, sneak out, find one item at a time, open one lock at a time, get caught, wake up a day later with everything you did still done. The difference is the size of you. You slip under the sofa and into the walls, where Tom cannot follow, and he knows it.</p>
+<h3>Pillars</h3>
+<ul>
+<li><strong>Small in a huge house.</strong> Camera at 2.4 studs, Tom at 16. The scale is the horror.</li>
+<li><strong>Listen first.</strong> Tom's footsteps tell you where he is. Your own noise tells him where you are.</li>
+<li><strong>Everything is one trip.</strong> One item in your paws at a time. Every trip through the house is a decision.</li>
+<li><strong>Getting caught costs a day, never the progress.</strong> Open locks stay open and delivered cheese stays delivered.</li>
+</ul>
+</section>
+
+<section><h2>Differentiator</h2>
+<p>Reference: Granny (named in the pitch), with Doors-style hide-and-survive horror around it. Checked with the creative-edge skill on 2026-11-14.</p>
+<h3>Reference DNA</h3>
+<ul>
+<li><strong>Loved by its players:</strong> one item and one lock at a time; getting caught costs a day, never the progress; a hunter you hear before you see; a house you learn by heart.</li>
+<li><strong>Just habit:</strong> a human-scale camera, wardrobe and bed hiding, a creepy-old-person villain, gore and a jump scare on every capture.</li>
+</ul>
+<h3>Kept / Changed / Pembeda</h3>
+<table class="tight"><thead><tr><th>Element</th><th>Reference does</th><th>We do</th><th>Why</th></tr></thead><tbody>
+<tr><td>Kept (DNA)</td><td>Days, item-and-lock chain, progress kept after a capture</td><td>Key, fuse, code notes, safe key and dial over five days</td><td>The formula players came for; they need no explanation</td></tr>
+<tr><td>Kept (DNA)</td><td>A hunter heard by his footsteps</td><td>Tom's steps, purr and noise radii through walls and floors</td><td>"Listen first" is the tension</td></tr>
+<tr><td>Changed (twist)</td><td>Escape the house</td><td>Open the safe, carry 3 to 6 wedges home one at a time (the wedge smells and does not fit hiding spots), then the Last Run</td><td>A second half with a new kind of risk</td></tr>
+<tr><td>Changed (twist)</td><td>Hide inside furniture</td><td>Hide under furniture where Tom does not fit, so he crouches and swipes a paw</td><td>Hiding feels like being small, not like waiting</td></tr>
+<tr><td>Pembeda</td><td>-</td><td>Mouse scale: ten tunnels in the walls where the hunter cannot follow, and he answers them</td><td>The one rule Granny-likes do not have</td></tr>
+</tbody></table>
+<h3>Clone distance</h3>
+<table class="tight"><thead><tr><th>Axis</th><th>Reference</th><th>Ours</th><th>Different?</th></tr></thead><tbody>
+<tr><td>Setting</td><td>An old house at human scale</td><td>The same kind of house at mouse scale (camera 2.4 studs, Tom 16)</td><td>partly</td></tr>
+<tr><td>Core verb</td><td>Sneak, carry one item, hide</td><td>The same, plus crawling through wall tunnels</td><td>no</td></tr>
+<tr><td>Goal</td><td>Escape the house</td><td>Open the safe, bring every wedge home, then escape through the cat flap</td><td>yes</td></tr>
+<tr><td>Fail state</td><td>Caught: lose a day; last day: bad ending</td><td>The same</td><td>no</td></tr>
+<tr><td>Progression</td><td>Lock chain over days</td><td>Lock chain over days, then the carrying phase</td><td>no</td></tr>
+<tr><td>Signature mechanic</td><td>A hunter who checks hiding spots</td><td>Tunnels the hunter cannot enter: he waits at the hole, swipes inside, walks to the other end and plugs holes each day</td><td>yes</td></tr>
+<tr><td>Art direction</td><td>Dark realistic horror, gore</td><td>Stylized cartoon, hand-painted, dust and moonlight, no gore</td><td>yes</td></tr>
+<tr><td>Monetization</td><td>Revives and skins</td><td>Hari Tambahan, Endus, Kantong Besar, Cakar Senyap: each one built on the mouse's own rules</td><td>yes</td></tr>
+</tbody></table>
+<p>Result: 4/8 axes differ, 2 of them core rules (goal, signature mechanic). It passes, at the minimum. The core verb and the fail state are Granny's on purpose, because that is what was asked for, so the pembeda carries the whole difference and must stay in the first minute and the tutorial.</p>
+<h3>Pembeda</h3>
+<p>Pembeda: it's Granny, but you are a mouse - you slip into the walls where the cat cannot follow, and he knows it.</p>
+<p>Five Fs: Fresh 4/5 · Felt 5/5 · Fit 5/5 · Feasible 4/5 · Fun 4/5</p>
+<p>Appears in: the pillars ("Small in a huge house") · the first 10 seconds (floor-level camera, Tom's footsteps passing through the wall) · tutorial steps 6 and 7 · Tom's AI (waits, swipes, plugs holes) · carrying the cheese (fits tunnels, not hiding spots) · the store (Cakar Senyap, Kantong Besar) · the escape ending (Tom's head jammed in the cat flap).</p>
+<p>Tutorial teaches it by: step 6 "Sembunyi di bawah sofa" (Tom does not fit), then step 7 "Lari ke lubang, dia tidak muat" into tunnel T2.</p>
+<div class="callout"><strong>Never copy: the names still do.</strong> Tom and Jerry are the one element taken straight from an existing franchise (see the note at the top). The art and the rules are original; the names are not. Candidates for the owner to choose before going public, all one line in <code>Config.NAMES</code>: <em>Kabur dari Kucing</em> (already proposed), <em>Cicit Kabur</em> with the mouse Cicit and the cat Si Kumis, or <em>Kabur dari Kumis</em>.</div>
+<h3>Banned defaults</h3>
+<p>Human-scale camera · wardrobe-only hiding · a creepy grandma or grandpa villain · gore and a screamer on capture · a flashlight battery · "escape the house" as the whole goal.</p>
+<h3>Not chosen (later)</h3>
+<p>The ideas in section 19 stay there; none of them enters the plan unless the owner asks.</p>
+</section>
+
+<section><h2>2. Players</h2>
+<p>Roblox players aged about 10 to 17 who like Granny, Doors and other hide-and-survive horror, on phone and computer. They know the Granny formula, so the game can start without explaining it. Player text is Indonesian first, with English for other locales.</p>
+</section>
+
+<section><h2>3. First 10 seconds</h2>
+<p>Nothing is clicked to start. There is no lobby, menu, title screen, character select or cutscene.</p>
+<table class="tight"><thead><tr><th>Second</th><th>What happens</th></tr></thead><tbody>
+<tr><td>0</td><td>Join. Roblox's own loading ends, the character is already standing in the Nest. The run has started on the server.</td></tr>
+<tr><td>0 to 1</td><td>Fade in from black. Jerry can already move and look.</td></tr>
+<tr><td>1 to 2</td><td>The small HUD appears: <em>Hari 1/5 · Normal · Keju 0/4</em>. One line at the top for 4 seconds, while the player moves: <em>Tom mengunci keju kita di brankas. Ambil kembali.</em> A new player also sees tutorial step 1 with a highlight on the blue marble, 4 studs ahead (section 12).</td></tr>
+<tr><td>2 to 4</td><td>Tom's footsteps pass somewhere through the wall, left to right, then fade. Nothing else plays over them.</td></tr>
+<tr><td>4 to 7</td><td>The player walks to the marble. Chalk drawings on the Nest wall show run, sneak and grab, drawn for the player's device (keys or buttons).</td></tr>
+<tr><td>7 to 10</td><td>Near the marble: <em>E: Ambil</em> (or the tap button). The first real action: picking it up. The arched hole out of the Nest is lit from outside, 12 studs away.</td></tr>
+</tbody></table>
+<p>A returning player gets the same seconds without the tutorial text.</p>
+<p><strong>Check in Studio:</strong> start Play and touch nothing. The character must be in the Nest and able to act, with the first tutorial step on screen.</p>
+</section>
+
+<section><h2>4. One player is enough</h2>
+<p>The game is built for one player and needs nobody else. Max players is 1, so each server is one person's run, the way Granny is. A run starts when the player joins and a new run starts by itself after a win or a final capture, a few seconds later, with no button. A run is not saved: leaving ends it.</p>
+</section>
+
+<section><h2>5. Core loop</h2>
+<div class="diagram"><svg viewBox="0 0 900 250" role="img" aria-label="Core loop: wake in the Nest, listen, make a trip for one item, use it on a lock. Being caught costs a day and returns to the Nest. Once the safe is open, carry the cheese home wedge by wedge, then escape." font-family="Inter,Segoe UI,sans-serif">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#9fc3dc"/></marker></defs>
+<g fill="#16293a" stroke="#9fc3dc" stroke-width="1.5">
+<rect x="20" y="60" width="130" height="56" rx="8"/><rect x="190" y="60" width="130" height="56" rx="8"/><rect x="360" y="60" width="130" height="56" rx="8"/><rect x="530" y="60" width="130" height="56" rx="8"/><rect x="700" y="60" width="180" height="56" rx="8"/><rect x="360" y="170" width="130" height="56" rx="8" stroke="#ff6b6b"/><rect x="700" y="170" width="180" height="56" rx="8" stroke="#ffd34d"/>
+</g>
+<g fill="#dbe9f3" font-size="14" text-anchor="middle" font-weight="600">
+<text x="85" y="84">Wake in the Nest</text><text x="255" y="84">Listen for Tom</text><text x="425" y="84">Trip for one item</text><text x="595" y="84">Use it on a lock</text><text x="790" y="84">Safe opens</text><text x="425" y="194">Caught</text><text x="790" y="194">Last Run: escape</text>
+</g>
+<g fill="#7f9db3" font-size="11.5" text-anchor="middle">
+<text x="85" y="103">day N of the mode</text><text x="255" y="103">footsteps through walls</text><text x="425" y="103">sneak, hide, run</text><text x="595" y="103">door, fuse, safe</text><text x="790" y="103">carry each wedge home</text><text x="425" y="213">next day, progress kept</text><text x="790" y="213">out through the cat flap</text>
+</g>
+<g stroke="#9fc3dc" stroke-width="1.6" fill="none" marker-end="url(#a1)">
+<path d="M150 88h38"/><path d="M320 88h38"/><path d="M490 88h38"/><path d="M660 88h38"/><path d="M790 116v52"/><path d="M425 116v52"/><path d="M360 198H85V118"/><path d="M595 60V30H255V58"/>
+</g>
+<text x="425" y="24" fill="#7f9db3" font-size="11.5" text-anchor="middle">next item</text>
+</svg></div>
+<p>A first run on Normal should take 25 to 40 minutes, with the first capture in the first 3 to 5 minutes. These are targets to check in the playtest (section 17).</p>
+</section>
+
+<section><h2>6. A run</h2>
+<h3>Days</h3>
+<p>A run lasts a number of days set by the mode (five on Normal). Being caught ends the day: Tom grabs Jerry, plays with him the way cats do, and throws him back at the Nest. About 4 seconds later Jerry wakes up there. The next day starts at once. If he is caught on the last day, Tom stops playing: a short bad ending, then a new run by itself.</p>
+<p>What carries over between days: open locks, code digits already read, delivered cheese, a covered parrot. What resets: traps are laid anew, and the item in Jerry's paws goes where the mode says (section 10).</p>
+<h3>The lock chain</h3>
+<table class="tight"><thead><tr><th>Step</th><th>What</th><th>Modes</th></tr></thead><tbody>
+<tr><td>1. Study door</td><td>Find the <strong>brass key</strong>. Drag it to the steel plate over the gap under the Study door and open the padlock.</td><td>All</td></tr>
+<tr><td>2. Power</td><td>Find the <strong>fuse</strong>. Carry it down to the fuse box in the boiler room. The safe's red lamp goes green. Until then, the dial does not respond.</td><td>Normal and up</td></tr>
+<tr><td>3. Code</td><td>Find the <strong>code notes</strong>, one digit per note, in 8 possible places. Digits are remembered once read, shown small on the HUD. Notes are not carried.</td><td>All</td></tr>
+<tr><td>4. Safe key</td><td>Find the <strong>safe key</strong> upstairs and turn it in the safe.</td><td>Hard and up</td></tr>
+<tr><td>5. Dial</td><td>Climb the book steps, turn the dial to the code. Each click makes a little noise. When the safe opens, the door is loud and Tom comes.</td><td>All</td></tr>
+</tbody></table>
+<p>All key items are placed by a seed at the start of the run, and every seed is checked to be winnable (blueprint: placement rules).</p>
+<h3>Carrying the cheese</h3>
+<p>The cheese is the second half of the game. The safe holds 3 to 6 wedges, and Jerry carries one at a time to the Nest, 241 studs away on the shortest route: about 34 seconds with a wedge, 24 back without. A wedge means walking at 7 studs per second, no sprinting, no hiding spots (it does not fit). It does fit through tunnels. Press drop to let go at once and run. A dropped wedge stays where it fell, and Tom may guard it. On Normal and up, the cheese's smell also draws Tom while it is in Jerry's paws.</p>
+<h3>Last Run</h3>
+<p>The last wedge dropped in the Nest starts it. All the lights die and Tom roars. Jerry stuffs the cheese in his bindle and has to get out of the house: to the kitchen, 252 studs away, through the cat flap. Its latch takes 3 seconds of holding and can be slid open earlier in the run, by a player who plans ahead. Tom runs to the Nest door at his chase speed plus 10%, and hears everything. Being caught in the Last Run sends Jerry back to the Nest as a normal capture (the next day), and the Last Run begins again.</p>
+<h3>Endings</h3>
+<ul>
+<li><strong>Escape.</strong> Jerry slips through the flap into the night. Tom's head jams in it behind him. 8 seconds, then a new run by itself.</li>
+<li><strong>Caught on the last day.</strong> Black screen, a slow purr, the safe door closing. 5 seconds, then a new run by itself.</li>
+</ul>
+</section>
+
+<section><h2>7. Mechanics</h2>
+<h3>Moving</h3>
+<table class="tight num"><thead><tr><th>Action</th><th>Studs per second</th><th>Note</th></tr></thead><tbody>
+<tr><td>Walk</td><td>10</td><td>Some noise on wood, none on rugs</td></tr>
+<tr><td>Sneak</td><td>5</td><td>Silent. Tom notices 40% more slowly</td></tr>
+<tr><td>Sprint</td><td>16</td><td>Loud. Uses stamina, full again after 12 seconds of not sprinting</td></tr>
+<tr><td>Carrying a wedge or the key</td><td>7</td><td>No sprint. The key scrapes, the wedge smells</td></tr>
+<tr><td>Climbing</td><td>6</td><td>Attic ladder, book steps, step box at the fuse box</td></tr>
+</tbody></table>
+<p>Jump height is 3.5 studs, enough for a low step. There is no fall damage.</p>
+<h3>Carrying</h3>
+<p>One item at a time, like Granny. Pick up, drop, throw (gadgets). Code notes and the matchbox do not take the paw slot.</p>
+<h3>Noise</h3>
+<p>Every noise has a radius. Each wall or floor between the noise and Tom halves it, a closed door multiplies it by 0.3, and the mode's hearing multiplier applies. If Tom is inside the radius, he goes to look.</p>
+<table class="tight num"><thead><tr><th>Noise</th><th>Radius (studs)</th><th>Noise</th><th>Radius (studs)</th></tr></thead><tbody>
+<tr><td>Sneak, or walking on a rug</td><td>0</td><td>Drop light item</td><td>16</td></tr>
+<tr><td>Walk on wood</td><td>6</td><td>Drop heavy item</td><td>30</td></tr>
+<tr><td>Sprint</td><td>14</td><td>Fuse in, padlock open</td><td>30</td></tr>
+<tr><td>Dragging the key (continuous)</td><td>10</td><td>Marble landing</td><td>40</td></tr>
+<tr><td>Dial click</td><td>8</td><td>Trap snap</td><td>45</td></tr>
+<tr><td>Creaky floor patch</td><td>28</td><td>Vase falling</td><td>60</td></tr>
+<tr><td>Wrong code bell</td><td>60 to 120, by mode</td><td>Safe door opening</td><td>100</td></tr>
+<tr><td></td><td></td><td>Parrot squawk</td><td>140</td></tr>
+</tbody></table>
+<h3>Hiding</h3>
+<p>The house has 41 hiding spots of two kinds, so a refuge is never more than 64 studs of walking away (measured in the blueprint).</p>
+<ul>
+<li><strong>Under</strong> low furniture such as the sofa, the bed, the stove. Jerry walks in. Tom does not fit, so he crouches and swipes a paw under it.</li>
+<li><strong>Inside</strong> a container such as a boot, a tin, the cereal box. Press interact to climb in; the camera looks out through the opening. Tom can tip it over.</li>
+</ul>
+<p>If Tom saw Jerry go in, he checks that spot (chance by mode). If he only lost track of him nearby, he may check spots around him while searching. Being found means being caught.</p>
+<h3>Mouse holes</h3>
+<p>Ten tunnels run inside the walls and pipes, linking rooms and levels. Tom cannot enter. This makes them the real escape in a chase, so Tom answers them: he waits at the hole, on Hard and up he swipes a paw inside the first 3 studs and walks to the other end to wait there, and each day he plugs some holes with a wooden block.</p>
+<h3>Traps and vases</h3>
+<p>Tom lays mousetraps along the walls, where mice run. A trap holds Jerry for 3 seconds (mash interact to get free) and is loud. Easy and Normal let him walk on normally after; from Hard up he limps at walking speed for 10 seconds. Traps do not move during a day and can be stepped around. Vases on the edges of furniture fall if brushed.</p>
+<h3>Light</h3>
+<p>The cellar and attic are dark, and the mode dims the rest. The matchbox gives a set number of strikes, each 30 seconds of light. A flame lets Jerry read notes in the dark and scares the spider, but Tom notices 30% faster when he has one lit.</p>
+<h3>Gadgets</h3>
+<table class="tight"><thead><tr><th>Gadget</th><th>Use</th></tr></thead><tbody>
+<tr><td>Marble</td><td>Thrown. Makes a noise where it lands, radius 40. Tom goes there.</td></tr>
+<tr><td>Pepper shaker</td><td>Thrown at Tom within 20 studs. He stops and sneezes for the mode's stun time.</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>8. Tom</h2>
+<p>Tom is one server-controlled character. He never knows where Jerry is unless he sees, hears or smells him. Hiding state and items are checked on the server.</p>
+<div class="diagram"><svg viewBox="0 0 900 330" role="img" aria-label="Tom's states. Patrol goes to Investigate on a noise, to Nap on a timer, and to Chase when the notice meter fills. Investigate leads to Search. Search returns to Patrol or goes to Chase. Chase leads to Grab, Search, or Camp when Jerry enters a hole. Pepper stuns him." font-family="Inter,Segoe UI,sans-serif">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#9fc3dc"/></marker></defs>
+<g fill="#16293a" stroke="#c58cff" stroke-width="1.5">
+<rect x="30" y="40" width="110" height="46" rx="8"/><rect x="230" y="40" width="110" height="46" rx="8"/><rect x="430" y="40" width="120" height="46" rx="8"/><rect x="660" y="40" width="110" height="46" rx="8"/>
+<rect x="230" y="170" width="110" height="46" rx="8"/><rect x="430" y="170" width="120" height="46" rx="8" stroke="#ff6b6b"/><rect x="700" y="170" width="110" height="46" rx="8" stroke="#ff6b6b"/>
+<rect x="430" y="274" width="120" height="46" rx="8"/><rect x="230" y="274" width="110" height="46" rx="8"/>
+</g>
+<g fill="#dbe9f3" font-size="14" text-anchor="middle" font-weight="600">
+<text x="85" y="68">Nap</text><text x="285" y="68">Patrol</text><text x="490" y="68">Investigate</text><text x="715" y="68">Search</text>
+<text x="285" y="198">Camp hole</text><text x="490" y="198">Chase</text><text x="755" y="198">Grab</text><text x="490" y="302">Stunned</text><text x="285" y="302">Rage</text>
+</g>
+<g stroke="#9fc3dc" stroke-width="1.5" fill="none" marker-end="url(#a2)">
+<path d="M230 54H142"/><path d="M142 72h86"/>
+<path d="M340 63h88"/><path d="M550 63h108"/>
+<path d="M715 40V16H285V38"/>
+<path d="M322 86L436 168"/><path d="M490 86v82"/><path d="M672 86L542 168"/>
+<path d="M552 182L696 86"/>
+<path d="M430 193H342"/><path d="M285 170V88"/>
+<path d="M550 193H698"/>
+<path d="M490 216v56"/><path d="M550 297H860V63H772"/>
+<path d="M340 297L436 218"/>
+</g>
+<g fill="#7f9db3" font-size="11">
+<text x="160" y="48">timer</text><text x="130" y="104">timer or loud noise</text>
+<text x="350" y="56">noise heard</text><text x="566" y="56">nothing there</text><text x="440" y="30">search time over</text>
+<text x="498" y="120">notice meter full</text><text x="498" y="135">(from all three)</text><text x="634" y="150">lost sight</text>
+<text x="345" y="210">Jerry in a hole</text><text x="293" y="132">wait over</text>
+<text x="590" y="186">within 5 studs</text><text x="498" y="250">pepper</text><text x="700" y="312">wears off</text><text x="240" y="252">last wedge dropped</text>
+<text x="755" y="232" text-anchor="middle">ends the day</text>
+</g>
+</svg></div>
+<h3>Senses</h3>
+<ul>
+<li><strong>Sight.</strong> A cone from his eyes, with a range and angle set by the mode. Inside it, a notice meter fills over the mode's notice time. Sneaking, darkness and distance slow it. When it fills he hisses and chases. The player can learn this hiss and the half-second before it.</li>
+<li><strong>Hearing.</strong> The noise rules of section 7.</li>
+<li><strong>Smell.</strong> While Jerry carries a wedge, Tom gets a location every 3 seconds if within the mode's scent radius.</li>
+</ul>
+<h3>Rules that keep it fair</h3>
+<ul>
+<li>Tom makes sound all the time: footsteps, a low purr on patrol, a change in the music on chase. No silent appearance.</li>
+<li>Tom never teleports during a day. When stuck he re-paths.</li>
+<li>Each new day he starts at the patrol point farthest from the Nest and waits the mode's grace time before hunting.</li>
+<li>He picks patrol points with a small pull toward the level Jerry is on, stronger in harder modes, so he is not absent for long. It uses the level only, not the exact position.</li>
+<li>He does not enter the Study until it is open.</li>
+<li>Naps: he goes to his bed or armchair on a timer and sleeps. A noise above 30 studs of radius near him wakes him.</li>
+</ul>
+<h3>Other creatures</h3>
+<table class="tight"><thead><tr><th>Creature</th><th>Where</th><th>Behaviour</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Parrot</td><td>Cage by the hall door, living room</td><td>Sees 36 studs. After the mode's delay it squawks Tom's name, noise radius 140, with Tom told the spot. So the main door out of the living room is guarded from the start.</td><td>Sneak past outside its range, or take tunnel T2, or cover the cage with the dish cloth for good.</td></tr>
+<tr><td>Spider</td><td>Attic corner</td><td>Sits in its web and guards one item spot and one code note. Lunges within 12 studs. A bite slows Jerry by half for 15 seconds and is loud. Asleep on Easy, absent in Practice.</td><td>A lit match makes it retreat for 20 seconds.</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>9. Items</h2>
+<table class="tight"><thead><tr><th>Item</th><th>Size in paws</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Brass key</td><td>Heavy (drag, noise)</td><td>Opens the Study door plate</td></tr>
+<tr><td>Fuse</td><td>Light</td><td>Goes in the fuse box, powers the safe</td></tr>
+<tr><td>Safe key</td><td>Light</td><td>Second lock of the safe</td></tr>
+<tr><td>Dish cloth</td><td>Light</td><td>Silences the parrot for the rest of the run</td></tr>
+<tr><td>Marble, pepper shaker</td><td>Light</td><td>Gadgets (section 7)</td></tr>
+<tr><td>Cheese wedge</td><td>Heavy (slow, smell)</td><td>Goal</td></tr>
+<tr><td>Matchbox</td><td>No paw slot</td><td>Gives strikes of light</td></tr>
+<tr><td>Code note</td><td>Not carried</td><td>Read once, digit stays on the HUD</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>10. Modes</h2>
+<p>Six modes and one custom set. The mode is one setting for the whole game, set by the owner in the admin panel (section 11). Players do not choose it; they see its name on the HUD.</p>
+<table class="tight num"><thead><tr><th>Setting</th><th>Practice</th><th>Easy</th><th>Normal</th><th>Hard</th><th>Extreme</th><th>Nightmare</th><th>Panel range</th></tr></thead><tbody>
+<tr><td>Days</td><td>no limit</td><td>7</td><td>5</td><td>4</td><td>3</td><td>1</td><td>1 to 10</td></tr>
+<tr><td>Cheese wedges</td><td>3</td><td>3</td><td>4</td><td>5</td><td>6</td><td>6</td><td>1 to 8</td></tr>
+<tr><td>Code digits</td><td>3</td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td><td>3 to 5</td></tr>
+<tr><td>Fuse needed</td><td>no</td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>on/off</td></tr>
+<tr><td>Safe key needed</td><td>no</td><td>no</td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>on/off</td></tr>
+<tr><td>Tom patrol speed</td><td>off</td><td>6</td><td>8</td><td>9</td><td>10</td><td>11</td><td>0 to 20</td></tr>
+<tr><td>Tom chase speed</td><td>off</td><td>13</td><td>15</td><td>17</td><td>18.5</td><td>20</td><td>0 to 30</td></tr>
+<tr><td>Stamina (seconds)</td><td>no limit</td><td>12</td><td>8</td><td>6</td><td>5</td><td>4</td><td>1 to 60</td></tr>
+<tr><td>Sight range (studs)</td><td>off</td><td>40</td><td>60</td><td>75</td><td>90</td><td>110</td><td>0 to 200</td></tr>
+<tr><td>Sight half-angle</td><td>off</td><td>45°</td><td>55°</td><td>60°</td><td>65°</td><td>70°</td><td>10° to 90°</td></tr>
+<tr><td>Notice time (seconds)</td><td>off</td><td>1.2</td><td>0.8</td><td>0.5</td><td>0.3</td><td>0.2</td><td>0.1 to 3</td></tr>
+<tr><td>Hearing multiplier</td><td>off</td><td>0.6</td><td>1</td><td>1.3</td><td>1.6</td><td>2</td><td>0 to 3</td></tr>
+<tr><td>Search time (seconds)</td><td>off</td><td>8</td><td>15</td><td>25</td><td>40</td><td>60</td><td>0 to 120</td></tr>
+<tr><td>Checks a spot he saw you enter</td><td>never</td><td>50%</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td><td>0 to 100%</td></tr>
+<tr><td>Checks nearby spots while searching</td><td>never</td><td>0%</td><td>20%</td><td>40%</td><td>60%</td><td>80%</td><td>0 to 100%</td></tr>
+<tr><td>Waits at a hole (seconds)</td><td>off</td><td>10</td><td>20</td><td>30</td><td>45</td><td>60</td><td>0 to 120</td></tr>
+<tr><td>Paw in hole, other-end ambush</td><td>no</td><td>no</td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>on/off</td></tr>
+<tr><td>Holes plugged per day</td><td>0</td><td>0</td><td>0</td><td>1</td><td>2</td><td>3</td><td>0 to 5</td></tr>
+<tr><td>Naps (every / for)</td><td>off</td><td>4 min / 60 s</td><td>6 min / 40 s</td><td>9 min / 25 s</td><td>none</td><td>none</td><td>any</td></tr>
+<tr><td>Grace at day start (seconds)</td><td>off</td><td>60</td><td>30</td><td>20</td><td>10</td><td>0</td><td>0 to 120</td></tr>
+<tr><td>Traps per day</td><td>0</td><td>2</td><td>5</td><td>8</td><td>12</td><td>16</td><td>0 to 20</td></tr>
+<tr><td>Gadgets in the house</td><td>10</td><td>10</td><td>7</td><td>5</td><td>3</td><td>2</td><td>0 to 20</td></tr>
+<tr><td>Stun from pepper (seconds)</td><td>off</td><td>8</td><td>6</td><td>4</td><td>3</td><td>2</td><td>0 to 20</td></tr>
+<tr><td>Match strikes</td><td>5</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0 to 10</td></tr>
+<tr><td>Scent radius with a wedge</td><td>off</td><td>0</td><td>20</td><td>40</td><td>60</td><td>80</td><td>0 to 150</td></tr>
+<tr><td>Wrong code bell (radius)</td><td>none</td><td>none</td><td>60</td><td>90</td><td>120</td><td>120</td><td>0 to 200</td></tr>
+<tr><td>Parrot delay (seconds)</td><td>off</td><td>3</td><td>2</td><td>1</td><td>0.5</td><td>0.5</td><td>0 to 5</td></tr>
+<tr><td>Item in paws when caught</td><td>stays</td><td>stays</td><td>stays</td><td>back to its spot</td><td>random spot</td><td>not used</td><td>list</td></tr>
+<tr><td>Hints</td><td>all</td><td>goal text, items sparkle near</td><td>goal text</td><td>goal text, 5 s</td><td>none</td><td>none</td><td>list</td></tr>
+<tr><td>Noise ring on HUD</td><td>on</td><td>on</td><td>on</td><td>on</td><td>off</td><td>off</td><td>on/off</td></tr>
+<tr><td>House light</td><td>bright</td><td>bright</td><td>dim</td><td>dim</td><td>dark</td><td>dark, no lamps</td><td>list</td></tr>
+<tr><td>Store items active</td><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>no</td><td>on/off</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Practice</strong> turns Tom and the creature threats off. It is there for the owner to test the house.</li>
+<li><strong>Nightmare</strong> is one life: the first capture ends the run.</li>
+<li><strong>Custom</strong> starts from whichever mode is active and uses any panel value within its range.</li>
+</ul>
+<h3>Why a chase is survivable: the numbers</h3>
+<p>From a 20-stud lead, sprinting until stamina runs out, then walking. Jerry's sprint is 16 and his walk is 10.</p>
+<table class="tight num"><thead><tr><th>Mode</th><th>Tom chase</th><th>Stamina</th><th>Caught after</th><th>Distance covered</th></tr></thead><tbody>
+<tr><td>Easy</td><td>13</td><td>12 s</td><td>30.7 s</td><td>379 studs</td></tr>
+<tr><td>Normal</td><td>15</td><td>8 s</td><td>13.6 s</td><td>184 studs</td></tr>
+<tr><td>Hard</td><td>17</td><td>6 s</td><td>8.0 s</td><td>116 studs</td></tr>
+<tr><td>Extreme</td><td>18.5</td><td>5 s</td><td>5.9 s</td><td>89 studs</td></tr>
+<tr><td>Nightmare</td><td>20</td><td>4 s</td><td>4.4 s</td><td>68 studs</td></tr>
+</tbody></table>
+<p>Since a refuge is never more than 64 studs of walking away, a player with a 20-stud lead can reach one even on Nightmare, if they run straight there. On Hard and up, gadgets and holes matter more than speed.</p>
+</section>
+
+<section><h2>11. Admin commands</h2>
+<div class="callout"><strong>The panel exists only in Roblox Studio and never ships,</strong> by the project's standing rule. It lives in <code>projects/kabur-dari-tom/studio-only/</code>, outside the game's source, and the release gate removes it from the place before each publish. F2 or the ADMIN button opens it during Play in Studio. Players on the live game have no panel, no remote and no way to reach it.</div>
+<h3>Changing the mode</h3>
+<ol>
+<li>Studio, Play, F2, group <strong>Mode</strong>: press a mode. It applies at once and the run restarts, so you can test it right there. Change any value with <code>tune</code>.</li>
+<li>To make it the mode of the live game: stop Play and set the attribute <code>Mode</code> on <code>ReplicatedStorage.GameSettings</code> in the Properties panel, or ask Claude to do it. A Play session does not change the saved place by itself.</li>
+<li>Publish. New servers use that mode. Each server reads it once, when it starts.</li>
+</ol>
+<p><strong>What this means:</strong> changing the mode for live players takes a publish. A panel that changes it live, without a publish, would need the panel to ship in the game, which is an exception to the rule. It is listed in section 19 and needs the owner's word.</p>
+<h3>Commands, one per system</h3>
+<p>Each one calls the game's own server function, so the panel tests the real code. Using it marks the player with <code>StudioAdminUsed</code>. The only thing the game saves is tutorial progress, and the save code skips any player with that mark, so the panel cannot reach live data.</p>
+<table class="tight"><thead><tr><th>Group</th><th>Command</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Mode</td><td><code>mode practice | easy | normal | hard | extreme | nightmare | custom</code></td><td>Sets the mode and restarts the run</td></tr>
+<tr><td>Mode</td><td><code>tune &lt;setting&gt; &lt;value&gt;</code>, <code>tune.reset</code>, <code>mode.show</code></td><td>Changes one value of section 10 inside its range, resets all, lists the current values and the place's saved mode</td></tr>
+<tr><td>Run</td><td><code>run.restart</code>, <code>run.seed &lt;n&gt;</code>, <code>run.day &lt;n&gt;</code></td><td>New run, run with a chosen seed, jump to a day</td></tr>
+<tr><td>Run</td><td><code>run.win</code>, <code>run.lose</code>, <code>run.lastrun</code></td><td>Plays the ending, or starts the Last Run</td></tr>
+<tr><td>Tutorial</td><td><code>tutorial.restart</code>, <code>tutorial.step &lt;n&gt;</code>, <code>tutorial.finish</code></td><td>Starts it again as a new player, jumps to a step, marks it done</td></tr>
+<tr><td>Jerry</td><td><code>jerry.tp &lt;room&gt;</code>, <code>jerry.stamina</code>, <code>jerry.ignored</code></td><td>Moves him, endless stamina, Tom ignores him</td></tr>
+<tr><td>Tom</td><td><code>tom.ai on | off</code>, <code>tom.state &lt;state&gt;</code>, <code>tom.tp &lt;room&gt;</code></td><td>Stops him, forces any state, moves him</td></tr>
+<tr><td>Tom</td><td><code>tom.grab</code>, <code>tom.stun</code>, <code>tom.debug</code></td><td>Grabs Jerry, stuns Tom, draws his sight cone, path and state</td></tr>
+<tr><td>Noise</td><td><code>noise.ping &lt;radius&gt;</code>, <code>noise.debug</code></td><td>Makes a noise at Jerry, draws each noise and its reach after walls</td></tr>
+<tr><td>Hiding</td><td><code>hide.list</code>, <code>hide.check</code></td><td>Lists spots with state, makes Tom check the spot Jerry is in</td></tr>
+<tr><td>Holes</td><td><code>hole.plug &lt;id&gt;</code>, <code>hole.clear</code></td><td>Plugs a tunnel, clears them all</td></tr>
+<tr><td>Traps and vases</td><td><code>trap.fill</code>, <code>trap.clear</code>, <code>vase.reset</code></td><td>Sets every trap spot, removes all, sets vases back</td></tr>
+<tr><td>Items</td><td><code>item.give &lt;item&gt;</code>, <code>item.show</code>, <code>item.reshuffle</code></td><td>Puts an item in Jerry's paws, highlights all, new placement</td></tr>
+<tr><td>Locks</td><td><code>lock.door</code>, <code>lock.fuse</code>, <code>lock.key</code>, <code>lock.safe</code>, <code>lock.code</code>, <code>lock.reset</code></td><td>Opens each lock through its real function, prints the code, locks all again</td></tr>
+<tr><td>Cheese</td><td><code>cheese.deliver &lt;n&gt;</code>, <code>cheese.give</code></td><td>Adds delivered wedges, puts one in Jerry's paws</td></tr>
+<tr><td>Creatures</td><td><code>parrot.squawk</code>, <code>parrot.cover</code>, <code>spider.lunge</code>, <code>spider.off</code></td><td>Triggers or switches them</td></tr>
+<tr><td>Light</td><td><code>light.set &lt;bright | dim | dark&gt;</code>, <code>match.give &lt;n&gt;</code></td><td>House light, match strikes</td></tr>
+<tr><td>Store</td><td><code>store.extraday</code>, <code>store.sniff</code>, <code>store.pocket</code>, <code>store.quiet</code></td><td>Calls the same grant function as a real purchase</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>12. Tutorial</h2>
+<p>New players learn by doing, inside the real run on day 1. There is no separate map or screen and nothing to click to begin. One short instruction shows at a time on the HUD, with an arrow or highlight on the target. The next step comes when the player has done the thing, and a step already done passes at once.</p>
+<table class="tight"><thead><tr><th>Step</th><th>Instruction and target</th><th>To pass</th><th>Keyboard</th><th>Touch</th></tr></thead><tbody>
+<tr><td>1. Move</td><td><em>Jalan ke kelereng biru.</em> Highlight on the marble.</td><td>Within 5 studs of it</td><td>WASD, mouse</td><td>Left stick, drag right side</td></tr>
+<tr><td>2. Carry</td><td><em>Ambil kelereng itu.</em></td><td>Holding it</td><td>E</td><td>Ambil button</td></tr>
+<tr><td>3. One at a time</td><td><em>Kamu cuma bisa bawa satu. Letakkan.</em></td><td>Dropped it</td><td>Q</td><td>Letakkan button</td></tr>
+<tr><td>4. Quiet</td><td><em>Mengendap tidak bersuara. Coba.</em></td><td>Sneaked for 1 second</td><td>Hold C or Ctrl</td><td>Sneak button</td></tr>
+<tr><td>5. Out</td><td><em>Keluar lewat lubang.</em> Arrow to the Nest hole.</td><td>In the living room</td><td>Same as step 1</td><td>Same as step 1</td></tr>
+<tr><td>6. Hide</td><td><em>Tom datang! Sembunyi di bawah sofa.</em> Highlight on the sofa. Tom walks in and passes by while Jerry is under it.</td><td>Under the sofa, then Tom has passed</td><td>Walk in</td><td>Walk in</td></tr>
+<tr><td>7. Run to a hole</td><td><em>Dia melihatmu! Lari ke lubang, dia tidak muat.</em> Highlight on tunnel T2. Tom starts a slow chase.</td><td>Inside a tunnel</td><td>Hold Shift, E</td><td>Sprint button, Masuk button</td></tr>
+<tr><td>8. The goal</td><td><em>Keju ada di brankas, di balik pintu itu.</em> Highlight on the Study door plate.</td><td>Within 10 studs of it</td><td>Same as step 1</td><td>Same as step 1</td></tr>
+<tr><td>9. A key</td><td><em>Terkunci. Cari kunci kuningan, bawa ke sini.</em> For this run the key is placed on the ground floor, with a sparkle within 20 studs.</td><td>Padlock open</td><td>E to pick up and use</td><td>Ambil, Pakai buttons</td></tr>
+<tr><td>10. Win and lose</td><td><em>Kalau tertangkap, satu hari hilang. Yang terbuka tetap terbuka. Hari habis: kalah.</em> Highlight on the day count. Then: <em>Menang: bawa semua keju ke sarang, lalu kabur lewat pintu kucing di dapur.</em> Highlight on the cheese count.</td><td>Shown 6 seconds each, while playing</td><td>None</td><td>None</td></tr>
+<tr><td>11. What next</td><td><em>Sekarang: buka brankas. Cari angka kodenya di seluruh rumah.</em></td><td>Shown 6 seconds, tutorial finished</td><td>None</td><td>None</td></tr>
+</tbody></table>
+<ul>
+<li><strong>New players only.</strong> Progress is saved per player in the game's data, not on the device, after every step. A returning player never sees it again.</li>
+<li><strong>Safe to learn in.</strong> Until step 6, Tom stays upstairs, in every mode. In steps 6 and 7 he neither checks the sofa nor catches Jerry. From step 8 on he is the real Tom, so step 9 is the first real risk.</li>
+<li><strong>No dead ends.</strong> Being caught, leaving or rejoining continues at the same step, in a new day or a new run. Any step not passed in 90 seconds moves on by itself, so nobody is trapped. In Nightmare, a capture during it starts a new run and the tutorial continues.</li>
+<li><strong>It never sells.</strong> The Store button appears only after step 11.</li>
+<li><strong>If the save cannot be read,</strong> the player plays without the tutorial that session and nothing is overwritten.</li>
+</ul>
+<h3>Hints after the tutorial</h3>
+<p>One line on the HUD the first time each thing comes up in a run. They never stop the game, and Extreme and Nightmare show none.</p>
+<table class="tight"><thead><tr><th>When</th><th>Hint</th></tr></thead><tbody>
+<tr><td>First sprint</td><td><em>Berlari itu berisik.</em></td></tr>
+<tr><td>First time the parrot notices</td><td><em>Burung itu memanggil Tom!</em></td></tr>
+<tr><td>Reaching the safe</td><td><em>Butuh kode. Angkanya tersebar di rumah.</em> And on Normal up, the red lamp: <em>Tidak ada listrik.</em></td></tr>
+<tr><td>Picking up the first wedge</td><td><em>Berat dan berbau. Bawa ke sarang.</em></td></tr>
+<tr><td>Last Run</td><td><em>LARI! Pintu kucing di dapur!</em></td></tr>
+</tbody></table>
+</section>
+
+<section><h2>13. Progression and economy</h2>
+<p><strong>Progression</strong> happens inside the run, the way it does in Granny: more locks open, more cheese home, more of the house known. There is no XP, level or unlock. The only saved data is tutorial progress.</p>
+<p><strong>Economy:</strong> none. There is no in-game currency, since nothing in the game is bought with one. The only purchases are the four Store items in section 16.</p>
+</section>
+
+<section><h2>14. Controls and UI</h2>
+<table class="tight"><thead><tr><th>Action</th><th>Computer</th><th>Phone and tablet</th></tr></thead><tbody>
+<tr><td>Move, look</td><td>WASD, mouse (first person locked)</td><td>Left stick, drag on the right</td></tr>
+<tr><td>Sprint</td><td>Shift</td><td>Sprint button</td></tr>
+<tr><td>Sneak</td><td>C or Ctrl</td><td>Sneak button (toggle)</td></tr>
+<tr><td>Interact, pick up, climb in, hold for locks</td><td>E</td><td>Context button that appears</td></tr>
+<tr><td>Drop</td><td>Q</td><td>Drop button, appears when holding</td></tr>
+<tr><td>Throw gadget</td><td>Left click</td><td>Throw button, appears with a gadget</td></tr>
+<tr><td>Strike a match</td><td>F</td><td>Match button, appears with strikes</td></tr>
+<tr><td>Jump</td><td>Space</td><td>Jump button</td></tr>
+</tbody></table>
+<h3>HUD</h3>
+<p>Almost all of the screen is the game. The HUD never pauses it and never covers it on join.</p>
+<ul>
+<li>Top left: <em>Hari 2/5 · Normal · Keju 1/4</em>, and code digits found so far, such as <em>7 _ 3 _</em>.</li>
+<li>Bottom centre: a thin stamina bar, visible only when not full.</li>
+<li>Centre: small crosshair dot with the noise ring around it, and the item prompt.</li>
+<li>Top right: small Store button, after the tutorial. It opens a small panel beside the play area and never opens by itself. The game keeps running behind it, and Tom keeps hunting.</li>
+<li>Danger: dark edges and a heartbeat when Tom is close, even if he is out of view.</li>
+</ul>
+<p>Safe dial: the camera moves close to the dial and the digits appear next to it. Left and right turn it, one click at a time. Leaving is instant. Sound and sensitivity use Roblox's own Esc menu, so the game needs no settings screen. The Reset button is turned off, because a reset would dodge a capture.</p>
+</section>
+
+<section><h2>15. Art and audio direction</h2>
+<h3>Art</h3>
+<p>Stylized 3D cartoon, hand-painted textures, chunky shapes, in dust and moonlight. Warm only in the Nest, cold everywhere else. Horror comes from scale, shadow and Tom's silhouette: no blood or gore. All 82 images and their prompts are on the Visuals tab. Every model is built by hand in Blender, one part at a time, at most 10,000 triangles for Tom and Jerry and 3,000 for a prop.</p>
+<h3>Animation clips, keyed by hand in Blender</h3>
+<table class="tight"><thead><tr><th>Character</th><th>Clip · length · type · event</th></tr></thead><tbody>
+<tr><td>Tom</td><td>idle 3 s loop · walk 1.2 s loop, foot down at 0.15 and 0.75 · run 0.6 s loop · sniff 2 s · crouch-look 2.5 s · paw swipe 1.4 s, hit at 0.7 · tip container 1.5 s, tip at 0.8 · hole paw 2 s, reach at 1.0 · hiss 1 s, sound at 0.2 · grab 0.8 s, close at 0.4 · throw 2 s, release at 1.2 · nap 4 s loop · wake 1.5 s · sneeze 2 s loop · roar 2 s · head stuck 3 s loop</td></tr>
+<tr><td>Jerry paws</td><td>idle 2 s loop · walk 0.6 s loop · sprint 0.4 s loop · grab 0.4 s, hold at 0.2 · drag 0.8 s loop · climb 0.6 s loop · turn dial 0.5 s, click at 0.3 · turn key 0.8 s, click at 0.6 · throw 0.5 s, release at 0.3 · strike match 0.8 s, flame at 0.5</td></tr>
+<tr><td>Jerry body</td><td>thrown 1.5 s · escape run 0.4 s loop · hug cheese 3 s loop</td></tr>
+<tr><td>Parrot</td><td>idle 3 s loop · squawk 1.2 s, sound at 0.3 · quiet under cloth 3 s loop</td></tr>
+<tr><td>Spider</td><td>idle 3 s loop · walk 0.6 s loop · lunge 1 s, bite at 0.5 · retreat 0.8 s loop</td></tr>
+</tbody></table>
+<h3>Audio</h3>
+<p>Generated in ElevenLabs. The rule is that sound is information, so it comes through clearly and is positioned in 3D.</p>
+<ul>
+<li><strong>Tom:</strong> soft heavy paw steps on wood, rug and stairs, low purr, sniffing, hiss, growl, snarl, roar, sneeze, cloth rip, claws on wood.</li>
+<li><strong>Jerry:</strong> tiny steps on wood and rug, squeak, panting, heartbeat, gasp when grabbed.</li>
+<li><strong>Interactions:</strong> grab, key scrape, padlock, fuse clunk, dial click, wrong code bell, safe door, trap snap, vase smash, marble roll, match strike, tin rattle, boot rustle, cat flap.</li>
+<li><strong>Creatures:</strong> parrot squawk shouting a name, spider skitter and hiss.</li>
+<li><strong>House ambience:</strong> rain and wind outside, slow creaks, pipes, boiler hum, attic beams, one drip in the kitchen.</li>
+<li><strong>Music:</strong> almost none. A warm music box in the Nest, a slow detuned piano when Tom is near, a frantic jazz piano and percussion on a chase, the same chase with brass in the Last Run, a short sting for each ending. All original.</li>
+</ul>
+</section>
+
+<section><h2>16. Store</h2>
+<p>A small Store button on the HUD, nothing else, shown once the tutorial is finished. Nothing is required to win. Prices on screen come from <code>MarketplaceService</code>, never fixed numbers, so regional prices show correctly. Store effects switch off in Practice, Extreme and Nightmare.</p>
+<table class="tight"><thead><tr><th>Item</th><th>Type</th><th>What it gives</th><th>Robux</th><th>Why this price</th></tr></thead><tbody>
+<tr><td>Extra Day (Hari Tambahan)</td><td>Developer product</td><td>One more day in this run. Once per run.</td><td>25</td><td>Bought in a tense moment, and it only helps one run, so it stays small.</td></tr>
+<tr><td>Sniff (Endus)</td><td>Developer product</td><td>The next item Jerry needs glows through walls for 20 seconds.</td><td>15</td><td>The cheapest item, and repeatable.</td></tr>
+<tr><td>Big Pocket (Kantong Besar)</td><td>Game pass</td><td>A second slot, for one gadget only.</td><td>99</td><td>Permanent but modest: the key items still go one at a time.</td></tr>
+<tr><td>Quiet Paws (Cakar Senyap)</td><td>Game pass</td><td>Walking and sprinting are 25% quieter.</td><td>149</td><td>Permanent and useful every run, so it is the highest price.</td></tr>
+</tbody></table>
+<p>Icon prompts are on the Visuals tab, group "Screens and release art": <code>pass_pocket</code>, <code>pass_quiet</code>, <code>product_day</code>, <code>product_sniff</code>.</p>
+</section>
+
+<section><h2>17. Technical notes</h2>
+<ul>
+<li><strong>Layout</strong> follows <code>projects/rumah-sitaan</code>: <code>projects/kabur-dari-tom/src/shared</code>, <code>src/server</code>, <code>src/client</code>, synced to Studio with its sync tool. <code>studio-only/</code> holds the admin panel, outside the source.</li>
+<li><strong>Level from data.</strong> <code>source/map-data.mjs</code> becomes <code>HouseData.luau</code>. A builder makes walls, floors and doors from the rooms, as in Rumah Sitaan, and places the Blender meshes.</li>
+<li><strong>Server modules:</strong> Run (days, seed, endings), Settings (mode and overrides), Tom (brain, senses, director), Noise, Hiding, Holes, Items (placement solver, pick-up), Locks, Cheese, Traps, Creatures, Tutorial, Profile, Store.</li>
+<li><strong>Saved data:</strong> one DataStore holding the tutorial step per user ID. Saved after each step and on leaving, with <code>pcall</code>. Skipped for players marked <code>StudioAdminUsed</code>. Studio tests without API access keep it in memory.</li>
+<li><strong>Client modules:</strong> Controls, Viewmodel, Hud, DialUi, StoreUi, Audio, Fx, Lang.</li>
+<li><strong>Mode storage:</strong> attribute <code>Mode</code> on <code>ReplicatedStorage.GameSettings</code>, in the place, read at server start. The default is <code>normal</code>. The sync tool never overwrites it. The mode is not in a DataStore.</li>
+<li><strong>Character:</strong> custom <code>StarterCharacter</code> mouse, 3 studs tall, <code>CameraMode = LockFirstPerson</code>, field of view 80. Roblox clips anything about 0.5 studs from the camera, so the paw view model stays beyond that. Stairs have invisible ramps.</li>
+<li><strong>Tom's path:</strong> PathfindingService with agent radius 3, height 16, no jumping. The brain runs at 10 Hz, re-pathing only when the goal moves over 8 studs. Tom's height stops him under furniture and in tunnels by the same path rules.</li>
+<li><strong>Trust nothing from the client:</strong> pick-ups, locks, hiding and capture are decided on the server. A speed check catches movement beyond 1.5 × the allowed speed.</li>
+<li><strong>Purchases:</strong> <code>ProcessReceipt</code> grants first, then returns <code>PurchaseGranted</code>. Regional pricing is on for all four and read back from Roblox.</li>
+<li><strong>Performance:</strong> phones are the target. Streaming off, so Tom's paths are stable. All static parts anchored. At most 8 active dynamic lights in view, with lamps off beyond 100 studs. Fog hides the far end of long rooms.</li>
+<li><strong>Measures to read in playtests:</strong> where and when captures happen, days used, time to open the safe, time per wedge, win rate. Targets, to be confirmed: Normal win rate of 25 to 40%, Nightmare under 5%.</li>
+</ul>
+</section>
+
+<section><h2>18. Release page</h2>
+<table class="tight"><tbody>
+<tr><th>Name</th><td>Kabur dari Tom (see the note at the top of this document)</td></tr>
+<tr><th>Description</th><td>Kamu tikus kecil di rumah tua yang raksasa. Tom mengunci kejumu di dalam brankas. Curi kuncinya, buka brankasnya, bawa pulang kejunya satu per satu, lalu kabur, sebelum Tom berhenti bermain-main. Bersembunyi, dengarkan langkahnya, jangan berisik.</td></tr>
+<tr><th>Genre</th><td>Horror</td></tr>
+<tr><th>Devices</th><td>Computer, phone, tablet</td></tr>
+<tr><th>Max players</th><td>1</td></tr>
+<tr><th>Private servers</th><td>Off</td></tr>
+<tr><th>Maturity questionnaire</th><td>Answer from what is in the game: fear and horror themes, a cartoon predator catching the player, no blood, no gore, no spoken violence, purchases present.</td></tr>
+<tr><th>Icon</th><td>Visuals tab, <code>icon</code>, 512 × 512</td></tr>
+<tr><th>Thumbnails</th><td>Visuals tab, <code>thumb1</code>, <code>thumb2</code>, <code>thumb3</code>, 1920 × 1080. Replace them with real Studio captures when those look as good.</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>19. Not in this game unless you ask</h2>
+<ul>
+<li>An admin panel that works in the published game, changing the mode for live players without a publish (an exception to the Studio-only rule).</li>
+<li>Players choosing the mode themselves, in the world, for example on a calendar in the Nest.</li>
+<li>Co-op with friends through private servers.</li>
+<li>Saving a run so that it continues after leaving.</li>
+<li>Mutators: blackout, silent Tom, time limit.</li>
+<li>Belling the cat: a side quest to tie a bell on sleeping Tom, so he is always heard.</li>
+<li>A bulldog in the yard who hates Tom and can be used against him.</li>
+<li>More gadgets: catnip lure, re-setting Tom's traps against him.</li>
+<li>A chiming clock that hides noise for a few seconds.</li>
+<li>A second way into the Study through a vent, and a dumbwaiter between floors.</li>
+<li>Badges, leaderboards, cosmetic skins.</li>
+</ul>
+</section>
+</main></body></html>

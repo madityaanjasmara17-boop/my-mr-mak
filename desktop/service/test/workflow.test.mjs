@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { Sessions } from '../sessions.mjs';
 import { transcriptContext } from '../mobile-transcript.mjs';
-import { checkProjectCard, scaffoldProjectCard, TODO_MARKER } from '../project-card.mjs';
+import { checkProjectCard, detectCardType, scaffoldProjectCard, TODO_MARKER } from '../project-card.mjs';
 import { ApiKeys } from '../api-keys.mjs';
 import { AutoHandoff } from '../auto-handoff.mjs';
 import { briefPrompt, previousChat, writeDigest } from '../chat-digest.mjs';
@@ -27,7 +27,7 @@ test('context usage comes from Codex token counts and Claude reply usage', () =>
   assert.equal(transcriptContext([], 'opencode'), null);
 });
 
-test('a project card gets all five documents and reports what is missing or unfinished', async () => {
+test('a flexible game project card guarantees its 3 mandatory realtime core docs and preserves custom tabs', async () => {
   const repo = await temp('mrmak-card-');
   await mkdir(path.join(repo, 'workspace'), { recursive: true });
   await writeFile(path.join(repo, 'workspace', 'workspace.json'), JSON.stringify({ entities: [{ id: 'old', title: 'Old', type: 'group', category: 'project', created: '2026-10-01', folder: 'old', steps: [{ name: 'GDD', path: 'index.html' }, { name: 'Map', path: 'map.html' }], defaultStep: 1, status: 'active' }] }));
@@ -35,25 +35,103 @@ test('a project card gets all five documents and reports what is missing or unfi
   await writeFile(path.join(repo, 'workspace', 'old', 'index.html'), '<p>Real GDD</p>');
   await writeFile(path.join(repo, 'workspace', 'old', 'map.html'), '<p>Map</p>');
   const before = await checkProjectCard(repo, JSON.parse(await readFile(path.join(repo, 'workspace', 'workspace.json'), 'utf8')).entities[0]);
-  assert.deepEqual(before.missing, ['2 · Visuals & models', '3 · Execution log', '5 · Execution plan']);
+  assert.equal(before.flexible, true);
+  assert.deepEqual(before.missing, ['Execution plan', 'Execution log']);
 
   const { created, entity, check } = await scaffoldProjectCard(repo, { id: 'old', chatGroup: 'Race' });
   assert.equal(created, false);
-  assert.deepEqual(entity.steps.map(step => step.path), ['index.html', 'visuals.html', 'execution-log.md', 'map.html', 'execution-plan.md']);
+  assert.deepEqual(entity.steps.map(step => step.path), ['index.html', 'map.html', 'execution-plan.md', 'execution-log.md']);
   assert.equal(entity.steps[entity.defaultStep].path, 'map.html', 'the default tab stays the same tab');
   assert.equal(entity.chatGroup, 'Race');
   assert.equal(await readFile(path.join(repo, 'workspace', 'old', 'index.html'), 'utf8'), '<p>Real GDD</p>', 'existing files are kept');
   assert.deepEqual(check.missing, []);
-  assert.ok(check.unfinished.includes('2 · Visuals & models') && check.unfinished.includes('5 · Execution plan'));
-  assert.ok(check.plan.total > 0 && check.plan.done === 0 && check.plan.next === 'GDD');
+  assert.ok(check.unfinished.includes('Execution plan') && check.unfinished.includes('Execution log'));
+  assert.ok(check.plan.total > 0 && check.plan.done === 0);
 
   const fresh = await scaffoldProjectCard(repo, { title: 'War Game' });
   assert.equal(fresh.created, true);
-  assert.equal(fresh.entity.steps.length, 5);
-  const visuals = await readFile(path.join(repo, 'workspace', fresh.entity.folder, 'visuals.html'), 'utf8');
-  assert.match(visuals, /data-mak-report="document"/);
-  await writeFile(path.join(repo, 'workspace', fresh.entity.folder, 'visuals.html'), visuals.replace(TODO_MARKER, 'done'));
-  assert.ok((await checkProjectCard(repo, fresh.entity)).unfinished.includes('2 · Visuals & models (no images yet)'), 'visuals need real images');
+  assert.equal(fresh.entity.steps.length, 3, 'flexible game card starts only with mandatory GDD, Execution plan, and Execution log');
+  assert.equal(fresh.entity.cardType, 'game');
+  const gdd = await readFile(path.join(repo, 'workspace', fresh.entity.folder, 'gdd.html'), 'utf8');
+  assert.match(gdd, /data-mak-report="document"/);
+  const log = await readFile(path.join(repo, 'workspace', fresh.entity.folder, 'execution-log.md'), 'utf8');
+  assert.match(log, /\| Time \| Duration \| Trigger \| Done \| Files \/ assets \| Checked \| Next \|/);
+});
+
+test('a card has one of three types, and the type decides its documents', async () => {
+  const repo = await temp('mrmak-types-');
+  await mkdir(path.join(repo, 'workspace'));
+
+  // The user did not name a type: the first message decides it.
+  assert.equal(detectCardType('buat anime novel lalu manga, 6 episode per arc'), 'animation');
+  assert.equal(detectCardType('buatkan gdd game roblox horor di rumah sitaan'), 'game');
+  assert.equal(detectCardType('pelajari skill blender ini, baca link yang saya kirim'), 'other');
+
+  const series = await scaffoldProjectCard(repo, { title: 'Hujan di Menara', request: 'buat anime dari novel' });
+  assert.equal(series.entity.cardType, 'animation');
+  assert.deepEqual(series.entity.steps.map(step => step.path), ['characters.html', 'novel.html', 'manga.html', 'anime.html', 'series.md', 'execution-log.md', 'execution-plan.md', 'cast.html']);
+  assert.deepEqual([series.check.type, series.check.label, series.check.total, series.check.done, series.check.missing.length], ['animation', 'Animation', 8, 8, 0]);
+  assert.ok(series.check.unfinished.includes('1 · Characters & roles'));
+  const charactersFile = path.join(repo, 'workspace', series.entity.folder, 'characters.html');
+  await writeFile(charactersFile, (await readFile(charactersFile, 'utf8')).replace(TODO_MARKER, 'done'));
+  assert.ok((await checkProjectCard(repo, series.entity)).unfinished.includes('1 · Characters & roles (no images yet)'), 'a character list needs images');
+  const anime = await readFile(path.join(repo, 'workspace', series.entity.folder, 'anime.html'), 'utf8');
+  assert.match(anime, /Episode titles|episode index/i, 'the anime tab lists arcs and episode titles before the episodes');
+  const novel = await readFile(path.join(repo, 'workspace', series.entity.folder, 'novel.html'), 'utf8');
+  assert.match(novel, /Arc and episode index/, 'the novel tab lists arcs and episode titles first');
+  const cast = await readFile(path.join(repo, 'workspace', series.entity.folder, 'cast.html'), 'utf8');
+  assert.match(cast, /first voice that character had in the first generated video/, 'the cast tab keeps each character first voice as its sample');
+
+  const other = await scaffoldProjectCard(repo, { title: 'Belajar Blender', request: 'pelajari skill blender' });
+  assert.equal(other.entity.cardType, 'other');
+  assert.deepEqual(other.entity.steps.map(step => step.path), ['notes.md', 'sources.md', 'execution-log.md', 'execution-plan.md']);
+  assert.deepEqual([other.check.total, other.check.done], [4, 4]);
+
+  // An explicit type wins over the guess, and changing it adds that type's documents.
+  const forced = await scaffoldProjectCard(repo, { id: 'belajar-blender', cardType: 'animation' });
+  assert.equal(forced.created, false);
+  assert.equal(forced.entity.cardType, 'animation');
+  assert.ok(forced.entity.steps.some(step => step.path === 'novel.html'), 'the animation set is added');
+  assert.ok(forced.entity.steps.some(step => step.path === 'notes.md'), 'the other tabs are kept');
+  await assert.rejects(scaffoldProjectCard(repo, { id: 'belajar-blender', cardType: 'film' }), /card types/);
+  const kept = await readFile(path.join(repo, 'workspace', forced.entity.folder, 'notes.md'), 'utf8');
+  assert.ok(kept.includes(TODO_MARKER), 'existing files are never overwritten');
+});
+
+test('an anime gets a series card, a card per episode and one card for the voices', async () => {
+  const repo = await temp('mrmak-scopes-');
+  await mkdir(path.join(repo, 'workspace'));
+
+  const series = await scaffoldProjectCard(repo, { title: 'Hoshi Yomi', cardType: 'animation', scope: 'series' });
+  assert.deepEqual(series.check.scope, 'series');
+  assert.equal(series.entity.steps.length, 8);
+
+  // An episode card carries the episode itself, not the novel, the manga or the bible.
+  const episode = await scaffoldProjectCard(repo, { id: 'hoshi-yomi-e03', title: 'Hoshi Yomi · Episode 03', cardType: 'animation', scope: 'episode' });
+  assert.equal(episode.entity.cardType, 'animation', 'an episode stays an animation card');
+  assert.deepEqual(episode.entity.steps.map(step => step.path), ['characters.html', 'anime.html', 'cast.html', 'execution-log.md', 'execution-plan.md']);
+  assert.deepEqual([episode.check.total, episode.check.done, episode.check.missing.length, episode.check.scopeLabel], [5, 5, 0, 'Episode']);
+  const episodeTab = await readFile(path.join(repo, 'workspace', episode.entity.folder, 'anime.html'), 'utf8');
+  assert.match(episodeTab, /Episode index/, 'the episode tab opens with the episode index');
+  assert.match(await readFile(path.join(repo, 'workspace', episode.entity.folder, 'execution-plan.md'), 'utf8'), /Cut list written/, 'the episode plan is about one episode, not the series');
+
+  // The voices card carries the cast and its samples.
+  const voices = await scaffoldProjectCard(repo, { id: 'hoshi-yomi-voices', title: 'Hoshi Yomi · Voices', cardType: 'animation', scope: 'voices' });
+  assert.deepEqual(voices.entity.steps.map(step => step.path), ['characters.html', 'cast.html', 'execution-log.md', 'execution-plan.md']);
+  assert.deepEqual([voices.check.total, voices.check.scope, voices.check.scopeLabel], [4, 'voices', 'Voices']);
+  assert.match(await readFile(path.join(repo, 'workspace', voices.entity.folder, 'cast.html'), 'utf8'), /first generated video/, 'the voices tab keeps each character first voice as its sample');
+
+  // A card made before scopes existed is a series card and keeps its documents.
+  const legacy = await scaffoldProjectCard(repo, { id: 'old-anime', title: 'Old Anime', cardType: 'animation' });
+  assert.equal(legacy.check.scope, 'series');
+  assert.equal(legacy.entity.steps.length, 8);
+  const picked = await scaffoldProjectCard(repo, { id: 'old-anime', scope: 'voices' });
+  assert.equal(picked.check.scope, 'voices');
+  assert.ok(picked.entity.steps.some(step => step.path === 'novel.html'), 'documents of the old scope are kept, never deleted');
+  assert.ok(!picked.check.missing.length, 'only the voices documents are required');
+
+  await assert.rejects(scaffoldProjectCard(repo, { title: 'War Game', cardType: 'game', scope: 'episode' }), /belong to animation cards/);
+  await assert.rejects(scaffoldProjectCard(repo, { title: 'Anime', cardType: 'animation', scope: 'trailer' }), /animation scopes/);
 });
 
 test('API keys are written to .env without showing their values', async () => {

@@ -1,6 +1,7 @@
 ---
 name: blender-walk-cycle
 description: Key a walk cycle by hand in the open Blender through the MCP, the way animators block it - contact, down, passing, up for each foot on frames 1 4 7 10 13 16 19 22 (25 = 1) at 24 fps, second step mirrored, weight shift, contrapposto, arm drag, foot roll on heel and ball - on a Mixamo-named rig, with a temporary IK foot layer baked back to FK for export. Use for "buat animasi jalan", "walk cycle", "animasi berjalan", "jalan kaki karakter", "siklus jalan", "walk loop", "bikin karakter jalan di Blender", or the walk clip of any game character.
+card-type: game, animation
 ---
 
 # Walk cycle, keyed by hand

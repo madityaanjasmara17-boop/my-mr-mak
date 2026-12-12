@@ -74,12 +74,35 @@ const isCream = c => c.hsl[0] >= 25 && c.hsl[0] <= 55 && c.hsl[1] >= 0.15 && c.h
 const isTerracotta = c => c.hsl[0] >= 5 && c.hsl[0] <= 28 && c.hsl[1] >= 0.4 && c.hsl[2] >= 0.35 && c.hsl[2] <= 0.62;
 
 // ---------- vocab ----------
-const DEFAULT_FONTS = new Set(['inter', 'roboto', 'arial', 'helvetica', 'helvetica neue', 'open sans', 'poppins', 'montserrat', 'lato', 'noto sans', 'segoe ui', 'system-ui', '-apple-system', 'blinkmacsystemfont', 'ui-sans-serif', 'ui-serif', 'ui-monospace', 'sans-serif', 'serif', 'monospace', 'cursive', 'emoji', 'apple color emoji', 'segoe ui emoji', 'segoe ui symbol', 'noto color emoji', 'inherit', 'initial', 'var', 'times new roman', 'times', 'courier new', 'menlo', 'consolas', 'monaco', 'sf mono', 'liberation mono']);
+const DEFAULT_FONTS = new Set(['inter', 'roboto', 'arial', 'helvetica', 'helvetica neue', 'open sans', 'poppins', 'montserrat', 'lato', 'noto sans', 'segoe ui', 'system-ui', '-apple-system', 'blinkmacsystemfont', 'ui-sans-serif', 'ui-serif', 'ui-monospace', 'sans-serif', 'serif', 'monospace', 'cursive', 'emoji', 'apple color emoji', 'segoe ui emoji', 'segoe ui symbol', 'noto color emoji', 'inherit', 'initial', 'var', 'times new roman', 'times', 'courier new', 'menlo', 'consolas', 'monaco', 'sf mono', 'liberation mono', 'geist', 'geist sans', 'geist mono']);
 const GENERIC = new Set(['sans-serif', 'serif', 'monospace', 'system-ui', '-apple-system', 'blinkmacsystemfont', 'ui-sans-serif', 'ui-serif', 'ui-monospace', 'cursive', 'emoji', 'inherit', 'initial', 'var', 'apple color emoji', 'segoe ui emoji', 'segoe ui symbol', 'noto color emoji']);
 const DEFAULT_SERIFS = ['instrument serif', 'fraunces', 'playfair display', 'dm serif display', 'dm serif text', 'newsreader', 'cormorant', 'cormorant garamond', 'eb garamond', 'libre baskerville', 'lora', 'crimson pro', 'crimson text'];
-const BUZZ = /\b(unlock(s|ing)? (the|your)|elevate (your|the)|seamless(ly)?|supercharge|revolutioni[sz]e|empower(s|ing)? (you|your|teams)|next[- ]gen(eration)?|harness the power|game[- ]chang(er|ing)|cutting[- ]edge|to the next level|unleash|effortless(ly)?|in today's (fast[- ]paced|digital)|transform the way)\b/i;
+const BUZZ = /\b(unlock(s|ing)? (the|your)|elevate (your|the)|seamless(ly)?|supercharge|revolutioni[sz]e|empower(s|ing)? (you|your|teams)|next[- ]gen(eration)?|harness the power|game[- ]chang(er|ing)|cutting[- ]edge|world[- ]class|best[- ]in[- ]class|industry[- ]leading|state[- ]of[- ]the[- ]art|to the next level|unleash|effortless(ly)?|in today's (fast[- ]paced|digital)|transform the way)\b/i;
 const EMOJI_EXTRA = new Set([...'✨⚡✅❌⭐❤✔☀☕⏱⌛✏✈⚙☁⚠'].map(c => c.codePointAt(0)));
 const hasEmoji = line => [...line].some(ch => { const cp = ch.codePointAt(0); return (cp >= 0x1f300 && cp <= 0x1faff) || EMOJI_EXTRA.has(cp); });
+
+function overshootEasing(line) {
+  for (const m of line.matchAll(/cubic-bezier\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)/g)) {
+    const y1 = +m[2], y2 = +m[4];
+    if (y1 > 1 || y2 > 1 || y1 < 0 || y2 < 0) return true;
+  }
+  return false;
+}
+
+function hasNestedCards(html) {
+  const stack = [];
+  const re = /<(\/?)div\b[^>]*>/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    const tag = m[0];
+    if (m[1]) { stack.pop(); continue; }
+    const isCard = /\bclass\s*=\s*["'][^"']*\bcard\b/i.test(tag);
+    if (isCard && stack.some(Boolean)) return true;
+    stack.push(isCard);
+    if (/\/>$/.test(tag)) stack.pop();
+  }
+  return false;
+}
 
 // ---------- audit ----------
 const files = [];
@@ -100,6 +123,10 @@ for (const file of files) {
   const lines = text.split(/\r?\n/);
   const firstHit = {};
   const hit = (rule, i, level, detail) => {
+    const line = lines[i] || '';
+    // A deliberate choice can be waived in place with `slop-ignore: <rule>` or
+    // `data-slop-ignore="<rule>"`; the delivery must still explain it.
+    if (/slop-ignore/i.test(line) && new RegExp(`slop-ignore[^\\n]*\\b${rule}\\b`, 'i').test(line)) return;
     if (firstHit[rule] !== undefined && firstHit[rule] >= 3) return; // max 3 lines per rule per file
     firstHit[rule] = (firstHit[rule] || 0) + 1;
     add(level, rule, `${rel}:${i + 1}`, detail);
@@ -110,7 +137,7 @@ for (const file of files) {
     if (/lorem ipsum|dolor sit amet/i.test(line)) hit('placeholder-text', i, 'FAIL', short);
     if (/\b(from|via|to)-(indigo|violet|purple|fuchsia)-\d{2,3}\b/.test(line)) hit('purple-gradient', i, 'FAIL', short);
     if (/(linear|radial|conic)-gradient/i.test(line) && colours(line).some(isPurple)) hit('purple-gradient', i, 'FAIL', short);
-    if (/background-clip:\s*text|bg-clip-text/i.test(line)) hit('gradient-text', i, 'WARN', short);
+    if (/background-clip:\s*text|bg-clip-text/i.test(line)) hit('gradient-text', i, 'FAIL', short);
     if (/shadow-2xl|box-shadow:[^;]*\b([4-9]\d|\d{3,})px/i.test(line)) { counts.bigShadow++; hit('big-shadow', i, 'WARN', short); }
     if (copyFile && BUZZ.test(line)) { counts.buzz++; hit('buzzword-copy', i, 'WARN', short); }
     if (copyFile && /\bwelcome to\b/i.test(line)) hit('welcome-headline', i, 'WARN', short);
@@ -121,6 +148,25 @@ for (const file of files) {
     counts.glass += (line.match(/backdrop-filter|backdrop-blur/g) || []).length;
     counts.infinite += (line.match(/animation[^;"]*infinite|\banimate-(pulse|bounce|ping)\b/g) || []).length;
     if (/grid-cols-3\b|repeat\(\s*3\s*,/.test(line)) counts.threeGrid++;
+
+    // Hard interaction and motion rules.
+    if (/transition\s*:\s*all\b|transition-all\b/i.test(line)) hit('transition-all', i, 'FAIL', short);
+    if (/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\D|$)/i.test(line)) hit('mobile-zoom-disabled', i, 'FAIL', short);
+    if (/\b100vw\b|overflow-x\s*:\s*hidden/i.test(line)) hit('viewport-overflow', i, 'WARN', short);
+    if (/animation[^;]*\b(?:pulse|ping)\b|animate-pulse\b/i.test(line)) hit('pulsing-dot', i, 'WARN', short);
+    if (/animation[^;]*\bblink\b|animate-blink|caret-blink/i.test(line)) hit('blinking-cursor', i, 'WARN', short);
+    if (/<marquee|animation[^;]*marquee|animate-marquee/i.test(line)) hit('marquee', i, 'WARN', short);
+    if (/animate-bounce|animation[^;]*\bbounce\b/i.test(line) || overshootEasing(line)) hit('bounce-easing', i, 'WARN', short);
+
+    // Newer visual tells.
+    if (/border-left\s*:\s*[3-9]px|border-l-[3-9]\b/i.test(line)) hit('side-tab', i, 'WARN', short);
+    if (/box-shadow\s*:\s*[1-9]\d?px\s+[1-9]\d?px\s+0(?:\s|;|,)/i.test(line) || /shadow-\[[1-9]\d?px_[1-9]\d?px_0/.test(line)) hit('hard-offset-shadow', i, 'WARN', short);
+    if (/radial-gradient\(/i.test(line)) hit('radial-halo', i, 'WARN', short);
+    if (/repeating-(?:linear|radial)-gradient\(/i.test(line)) hit('repeating-stripes', i, 'WARN', short);
+    if (/text-align\s*:\s*justify|text-justify\b/i.test(line)) hit('justified-text', i, 'WARN', short);
+    if (/font-size\s*:\s*(?:[0-9](?:\.\d+)?|10(?:\.\d+)?)px|font-size\s*:\s*0\.[0-6]\d*rem|text-\[(?:[0-9]|10)px\]/i.test(line)) hit('tiny-text', i, 'WARN', short);
+    if (/text-transform\s*:\s*uppercase/i.test(line) && /letter-spacing\s*:\s*0\.(?:0[5-9]|[1-9])/i.test(line)) hit('tracked-caps', i, 'WARN', short);
+    if (/\buppercase\b/.test(line) && /\btracking-(?:wide|wider|widest)\b/.test(line)) hit('tracked-caps', i, 'WARN', short);
   });
 
   // fonts
@@ -135,6 +181,26 @@ for (const file of files) {
   for (const m of text.matchAll(/border-radius\s*:\s*([^;}\n]+)/gi)) all.radii.add(m[1].trim());
   all.vars += (text.match(/--[a-z0-9-]+\s*:/gi) || []).length;
   all.decls += (text.match(/[a-z-]+\s*:\s*[^;{}]+;/gi) || []).length;
+
+  // File-level markup checks.
+  if (MARKUP.has(ext)) {
+    const images = text.match(/<img\b[^>]*>/gi) || [];
+    const missingAlt = images.filter(tag => !/\balt\s*=/.test(tag));
+    if (missingAlt.length) add('FAIL', 'img-no-alt', rel, `${missingAlt.length} image(s) without alt text.`);
+    if (/<div\b[^>]*(?:onClick|@click|on:click)/i.test(text)) add('WARN', 'div-click', rel, 'A div is used as a clickable control; use a button or a link.');
+    if (/class=["'][^"']*\b(?:eyebrow|kicker|overline|pretitle|section-label|hero-label)\b[^"']*["']/i.test(text)) add('WARN', 'eyebrow-label', rel, 'Eyebrow/kicker label class found; remove it or put the words into the heading.');
+    if (/<(?:span|div|p)[^>]*class=["'][^"']*(?:badge|pill|chip|tag)[^"']*["'][^>]*>[^<]{1,60}<\/[^>]+>\s*<h1\b/i.test(text)) add('WARN', 'badge-above-headline', rel, 'Badge or pill above the h1; remove it or merge the information into the headline.');
+    if (/class=["'][^"']*\b(?:section-number|section-index|numbered|step-index)\b[^"']*["']/i.test(text) || /<span[^>]*>\s*0[1-9]\s*<\/span>\s*<h[1-3]\b/i.test(text)) add('WARN', 'numbered-labels', rel, 'Numbered section labels found; keep numbering only for a real sequence.');
+    if ((/\.html?$/i.test(file) || /\.htm$/i.test(file)) && hasNestedCards(text)) add('WARN', 'nested-cards', rel, 'A card is nested inside another card; flatten with space, typography or a divider.');
+  }
+
+  if (copyFile) {
+    const emDashes = (text.match(/—/g) || []).length;
+    if (emDashes > 4) add('WARN', 'em-dash-overuse', rel, `${emDashes} em dashes in copy; use full stops and vary punctuation.`);
+    if (/\bnot (?:just |only )?an? [a-z][a-z -]{2,30}[.,]?\s*(?:a|an|the|it'?s|but)\s/i.test(text)) add('WARN', 'forced-contrast', rel, 'Forced-contrast slogan pattern ("Not a X. A Y."); explain the distinction instead.');
+    if (/\btheater\b/i.test(text)) add('WARN', 'theater-copy', rel, 'Calling something "theater" replaces an explanation; name what is wrong.');
+    if (/\btrusted by\b|\bas seen (?:in|on)\b|\b\d+(?:\.\d+)?x\b|\b\d{1,3}% (?:of|faster|more)\b|\b\d+[kKmM]\+? (?:users|customers|teams)\b/i.test(text)) add('WARN', 'unverified-proof', rel, 'Metric, logo or testimonial claim found; verify it is real material, not invented.');
+  }
 }
 
 const T = all.text;
@@ -154,7 +220,7 @@ const interactive = /<button|<a\s|<input|<select|<textarea|onClick|@click|on:cli
 const hasFocus = /:focus-visible|focus-visible:|:focus\b|\bfocus:/.test(T);
 if (interactive && !hasFocus) add('FAIL', 'no-focus-style', '(all files)', `Interactive elements but no focus style${/outline:\s*(none|0)|outline-none/.test(T) ? ' (and outlines are removed)' : ''}. Add :focus-visible rings.`);
 const moves = /transition|animation\s*:|@keyframes|\banimate-/.test(T);
-if (moves && !/prefers-reduced-motion|motion-reduce|motion-safe/.test(T)) add('WARN', 'no-reduced-motion', '(all files)', 'Motion without a prefers-reduced-motion fallback.');
+if (moves && !/prefers-reduced-motion|motion-reduce|motion-safe/.test(T)) add('FAIL', 'no-reduced-motion', '(all files)', 'Motion without a prefers-reduced-motion fallback.');
 
 if (all.hex.size > 18 && all.vars < 6) add('WARN', 'colour-sprawl', '(all files)', `${all.hex.size} distinct hex colours and almost no CSS variables - define tokens.`);
 if (all.sizes.size > 10) add('WARN', 'type-scale-sprawl', '(all files)', `${all.sizes.size} distinct font sizes - use one modular scale (6-8 steps).`);
@@ -166,6 +232,18 @@ if (counts.infinite > 2) add('WARN', 'endless-motion', '(all files)', `${counts.
 if (counts.center >= 8) add('WARN', 'centered-everything', '(all files)', `${counts.center} centered text blocks - left-align reading text.`);
 if (counts.threeGrid) add('INFO', 'three-card-grid', '(all files)', `${counts.threeGrid} three-column grid(s). Are these really three equal things? Consider a lead item, a list or a table.`);
 
+// Cross-line visual checks that cannot be seen line by line.
+for (const m of T.matchAll(/@keyframes\s+[\w-]+\s*\{(?:[^{}]|\{[^{}]*\})*\}/g)) {
+  if (/\b(?:width|height|top|left|right|bottom|margin|padding)\s*:/i.test(m[0])) {
+    add('WARN', 'animate-layout', '(all files)', 'A @keyframes block animates a layout property; animate transform and opacity instead.');
+    break;
+  }
+}
+if (/border(?:-width)?\s*:\s*1px/i.test(T) && /box-shadow\s*:[^;{}]*\b(?:2[4-9]|[3-9]\d|\d{3,})px/i.test(T)) add('WARN', 'hairline-wide-shadow', '(all files)', 'A hairline border and a wide shadow both define a surface; choose one depth language.');
+if (/background-size\s*:\s*\d+px\s+\d+px/i.test(T) && /(?:repeating-)?linear-gradient\(/i.test(T)) add('WARN', 'grid-background', '(all files)', 'A gradient grid background adds lines without helping the task; keep grids for canvases and maps.');
+if (/max-width\s*:\s*(?:8[1-9]|9\d|\d{3,})ch/i.test(T)) add('WARN', 'line-length', '(all files)', 'A text measure above 80ch; use 55-75ch for reading text.');
+if (/(?:^|\})\s*(?:p|body|li)\b[^{}]*\{[^}]*text-transform\s*:\s*uppercase/i.test(T)) add('WARN', 'all-caps-body', '(all files)', 'Body text in all caps is tiring to read; use sentence case.');
+
 const order = { FAIL: 0, WARN: 1, INFO: 2 };
 findings.sort((a, b) => order[a.level] - order[b.level]);
 const tally = { FAIL: 0, WARN: 0, INFO: 0 };
@@ -174,7 +252,7 @@ findings.forEach(f => tally[f.level]++);
 if (asJson) console.log(JSON.stringify({ files: files.length, fonts: named, tally, findings }, null, 2));
 else {
   console.log(`UI slop audit - ${files.length} file(s); fonts: ${named.join(', ') || 'none'}`);
-  for (const f of findings) console.log(`${f.level.padEnd(5)} ${f.rule.padEnd(22)} ${f.where}  ${f.detail}`);
+  for (const f of findings) console.log(`${f.level.padEnd(5)} ${f.rule.padEnd(24)} ${f.where}  ${f.detail}`);
   console.log(`\nResult: ${tally.FAIL} FAIL, ${tally.WARN} WARN, ${tally.INFO} INFO${tally.FAIL ? ' - fix every FAIL' : ''}. A clean audit is necessary, not sufficient: render it and critique the screenshot (references/critique.md).`);
 }
 process.exitCode = tally.FAIL ? 1 : 0;

@@ -1,6 +1,7 @@
 ---
 name: plan
 description: Turn a broad project request into a small actionable plan with concrete deliverables, dependencies and acceptance checks.
+card-type: any
 ---
 
 # Plan useful work

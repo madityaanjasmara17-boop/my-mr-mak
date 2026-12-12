@@ -1,6 +1,7 @@
 ---
 name: blender-flow-vids-director
-description: 'Direct a long video scene from Blender 3D blocking to Google Vids: a bpy blocking scene (flat-matte room, colour-coded character blocks BLACK main / WHITE second / YELLOW NPC or key object, camera on its own Bezier rail looking at an Empty on a separate rail) rendered to mr_mak/temp_disposable, reference photos in Google Flow (environment master from the Blender frame 1, 3-panel character sheet on #808080) skipped when the vault already has them, a verbatim Master Environment & Lighting Lock with last-frame chaining across segments of up to 15 s, the camera changing in under 15 s, the per-segment Google Vids Omni prompt format (1080p, Lanskap, duration set to the need, the clip's own sound kept and joined into one film), and the asset-lifecycle cleanup (keepers to mr_mak/assets_vault, disposables deleted). Also the story brief (Where/Opening/Beats/Time of day/Feeling) and Flow storyboard before blocking, shot mode (one continuous world, one camera per shot cut by timeline markers, timed shot-list prompts), the visibility check (what the camera cannot see the AI cannot see), look-alikes differing in shape, music in the blocking, and fixing only the wrong part. Use for "blocking Blender ke Google Vids", "grey box / clay render jadi video AI", "video referensi untuk AI video", "previs", "storyboard ke Blender", "banyak shot / adegan", "kamera AI salah arah", "video panjang konsisten", "frame chaining", "prompt Google Vids per segmen", "perbaiki satu bagian video AI", "bersihkan workspace mr mak", or any multi-shot or multi-segment AI video built from a Blender layout.'
+description: 'Direct a long video scene from Blender 3D blocking to Google Vids: a bpy blocking scene (flat-matte room, colour-coded character blocks BLACK main / WHITE second / YELLOW NPC or key object, camera on its own Bezier rail looking at an Empty on a separate rail) rendered to mr_mak/temp_disposable, reference photos in Google Flow (environment master from the Blender frame 1, 3-panel character sheet on #808080) skipped when the vault already has them, a verbatim Master Environment & Lighting Lock with last-frame chaining across segments of up to 10 s, the camera changing in under 15 s, the per-segment Google Vids Omni prompt format (1080p, Lanskap, duration set to the need, the clip''s own sound kept and joined into one film), the final voice cast (clean the joined film''s voices on Cleanvoice at app.cleanvoice.ai/beta, separating music first only when it must be kept, one track per character with 3 s between cuts, Seed-VC each character with a line to its sample in the Colab notebook, put every line back at its original time, Workspace cast tab with photo and playable sample), and the asset-lifecycle cleanup (keepers to mr_mak/assets_vault, disposables deleted). Also the story brief (Where/Opening/Beats/Time of day/Feeling) and Flow storyboard before blocking, shot mode (one continuous world, one camera per shot cut by timeline markers, timed shot-list prompts), the visibility check (what the camera cannot see the AI cannot see), look-alikes differing in shape, music in the blocking, and fixing only the wrong part. Use for "blocking Blender ke Google Vids", "grey box / clay render jadi video AI", "video referensi untuk AI video", "previs", "storyboard ke Blender", "banyak shot / adegan", "kamera AI salah arah", "video panjang konsisten", "frame chaining", "prompt Google Vids per segmen", "perbaiki satu bagian video AI", "bersihkan workspace mr mak", or any multi-shot or multi-segment AI video built from a Blender layout.'
+card-type: animation
 ---
 
 # Blender → Flow → Vids director
@@ -11,10 +12,10 @@ production root `mr_mak/` in the workspace (change it with `--root` or
 
 ```
 mr_mak/
-  temp_disposable/<scene>/      layout_temp_*, blocking_chunk_*, chain_frame_*, reroll_*   (deleted in Stage 5)
+  temp_disposable/<scene>/      layout_temp_*, blocking_chunk_*, chain_frame_*, reroll_*   (deleted in Stage 6)
   productions/<scene>/          plan.json, blocking_timeline.json, flow_brief.md, vids_prompts.md
-    characters/  environments/  blender_masters/  final_renders/  segments/
-  assets_vault/                 characters/ environments/ blender_masters/ final_renders/  (permanent)
+    characters/  environments/  blender_masters/  final_renders/  segments/  voice/
+  assets_vault/                 characters/ environments/ blender_masters/ final_renders/ voices/  (permanent)
 ```
 
 Scripts are in `scripts/` next to this file: `director.mjs` (Node, any agent),
@@ -60,12 +61,18 @@ and just prompt Vids. Learned from a published workflow, see
    camera for 15 s or more — split a long beat into two shots with another size
    or angle. A single-camera plan of 15 s or more gets a warning too; use
    `shots` for it. Length per shot is whatever the beat needs below that.
-4. **Sound is the Google Vids original.** The characters speak their lines inside
-   each Vids clip and that sound stays: no voice re-made in MiniMax, no voice
-   swap, no extra voice generation. Music or sound effects from the ElevenLabs
-   API ([elevenlabs-api](../elevenlabs-api/SKILL.md)) only when the user asks for
-   them; then generate the track now at the scene's length, put its path in
-   `plan.music.path`, and the cuts land on its beats.
+4. **Sound during generation is the Google Vids original.** The characters speak
+   their lines inside each Vids clip and that sound stays through every take and
+   the join: no voice re-made in MiniMax while generating, no per-take voice
+   swap. After the join, the final stage cleans the film audio on Cleanvoice
+   (app.cleanvoice.ai/beta), separating music first only when it must be kept,
+   and converts every kept character to its voice sample with Seed-VC in the
+   Colab notebook
+   ([film-voice-cast](../film-voice-cast/SKILL.md)), which is the only place a
+   voice is replaced. Music or sound effects from the
+   ElevenLabs API ([elevenlabs-api](../elevenlabs-api/SKILL.md)) only when the
+   user asks for them; then generate the track now at the scene's length, put its
+   path in `plan.music.path`, and the cuts land on its beats.
 
 ## Stage 1 — 3D blocking and camera (Blender)
 
@@ -86,13 +93,18 @@ builds a **new scene `BLK_<slug>`** and never touches the user's scenes:
   moving curve points; `rail_keys` / `target_keys` (`[[frame, 0..1], …]`) change
   the timing (ease-in, holds).
 - **Segments**: `seconds` per segment, as long as the action needs, **up to
-  15 s** (the Google Vids Omni maximum; a warning above it). Segment k+1 starts
+  10 s** (the Google Vids Omni Edit maximum — it will only take a 10-second
+  segment of an uploaded clip; a warning above it). Segment k+1 starts
   on the frame segment k ends, the chain frame.
 - **Renders** (Workbench = the viewport/OpenGL look: flat light so every colour
   stays exact, cavity lines for edges, a dark blue-grey sky, and backface
   culling so a wall between an outside camera and the room drops away like a
   dollhouse) into `temp_disposable/<slug>/`: `layout_temp_<slug>.png` (frame 1) and
-  `blocking_chunk_<slug>_segNN.mp4` per segment.
+  `blocking_chunk_<slug>_segNN.mp4` per segment. The chunk pass renders at 40 %
+  and ~12 fps, and it **skips frames** (`frame_step`) instead of lowering fps over
+  the same range: lowering fps alone stretches an 8 s segment into 16 s of slow
+  motion, and Vids then reads a reference that plays at half speed. Check every
+  chunk's `mvhd` duration against its segment (`scratch/mp4-duration.mjs`).
 - **Also writes** `blocking_timeline.json` (camera and each character at every
   segment's first and last frame, with frame position, distance, facing) and the
   reusable room master `blender_masters/<room>_layout_master.blend` + `.py`
@@ -101,7 +113,7 @@ builds a **new scene `BLK_<slug>`** and never touches the user's scenes:
 **Shot mode** (`shots` in the plan): one continuous world, one camera per shot
 (`CAM_NN_<id>`, each on its own rail and aim rail) bound to a timeline marker at
 the shot's first frame, so the render cuts like an edit. Without `segments` in
-the plan, segments are made from whole shots, up to 15 s each, cutting only on
+the plan, segments are made from whole shots, up to 10 s each, cutting only on
 shot boundaries (`opens_on_cut`: no chain frame needed). A shot of 15 s or more
 is reported in `warnings`: cut it to a new camera. Extra outputs:
 `shot_still_<slug>_NN.png` (middle frame of every shot), `blocking_full_<slug>.mp4`
@@ -170,6 +182,16 @@ whether one of them is the same room or character before making a new one.
 
 ## Stage 3 — consistency across segments
 
+- **Audit the facing before any take**: a character whose close-up camera sits
+  behind them turns every reaction shot into the back of a head. Before Stage 4,
+  list each shot where a character is framed inside 4.5 m and `dot(facing, toCamera)`
+  is below −0.3 — that is a blocked-in-the-round mistake, not a style. The fix is
+  usually the **facing**, not the camera: point the character at the person they
+  speak to and the existing cameras become clean profiles (in this film 15
+  back-to-camera close-ups became profiles by changing one facing value). Only
+  move a camera when it is still behind the subject afterwards, and keep the
+  180° line: a shot/reverse-shot pair puts each camera on the other player's side.
+  Helper: `scratch/audit-facing.mjs <scene…>` prints the offenders per scene.
 - **Master Environment & Lighting Lock**: one English block in
   `plan.environment_lock`. When empty, `flow-brief`/`prompts` build it once from
   `look` and write it into the plan, so it never changes afterwards. It is pasted
@@ -192,13 +214,19 @@ writes `vids_prompts.md`, one block per segment:
 
 - **[Vids Settings]** the settings to pick in the Vids video panel before every
   take: **Model video `Omni`**, **Resolusi `1080p`**, **Rasio aspek `Lanskap`**,
-  **Durasi video** = the segment's length rounded up to whole seconds (slider,
-  up to 15 s). Never leave the slider at its default 15 s for a shorter
-  segment; set it to what the segment needs.
+  and on the Edit tab the **10-second segment** — Vids makes you mark a 10 s
+  window of the uploaded clip, so a segment is never longer than 10 s.
 - **[Input Assets]** start frame (environment photo or the previous chain frame),
-  the character sheets, the blocking video `blocking_chunk_<slug>_segNN.mp4`.
+  the character sheets, every prop sheet the segment's action names (a prop left
+  out is a prop Vids invents: the hourglass was missing from the pedestal until
+  its sheet was attached), the blocking video
+  `blocking_chunk_<slug>_segNN.mp4`.
 - **[Master Environment Lock]** the verbatim lock.
 - **[Character Mapping]** BLACK/WHITE/YELLOW block → name → sheet file.
+- **[Costume Lock]** one verbatim sentence naming the costume and, explicitly,
+  what must **never** appear. A sheet alone is not enough: a take added a
+  wide-brimmed witch hat that the approved design does not have, because the
+  prompt described a hooded coat and nothing denied a hat.
 - **[Camera & Action Prompt]** the plan's camera move and action, timed to the
   segment, with the camera height, angle, aim, lens and every character's frame
   position at the start and the end (from `blocking_timeline.json`).
@@ -211,6 +239,12 @@ place>. <action>. Start: … End: …` — and "hard cuts exactly at these times
 following the blocking video cut for cut". Keep the prompt tight: doubling a
 prompt's length made results worse in the source workflow; add a sentence only
 for something the blocking cannot show (a material, an emotion, a sound).
+
+**An insert never says "out of frame"**: a hands / boots / hem close-up frames a
+body part, and the root-based frame test calls the character absent, so the
+prompt used to deny the very person whose hands fill the shot — and no sheet was
+attached, so Vids invented the hands. Write instead "Only that body part of
+<name> is in frame — no face, no full body", and attach that character's sheet.
 
 **Fix a part, not the film**: when one shot is wrong, regenerate only the
 segment that holds it. Prompt problem → change the prompt. Structural problem
@@ -232,22 +266,84 @@ path, which made the camera drift away from Blender. Change the clip with
 `button[aria-label="Hapus video"]` (visible on hover) before the next segment.
 Send two takes per segment and keep the better one.
 
-Vids "Edit video" (Omni) route, checked 2026-11-14: open
-`docs.google.com/videos/create` → **Edit video**; open the settings chip under
-the prompt (it reads like `Omni · 1080p · 15s`) and set **Model video Omni,
-Resolusi 1080p, Rasio aspek Lanskap, Durasi video** to the segment's seconds
-from `[Vids Settings]`, then check the chip shows them before sending; the blocking clip goes to the
-hidden `input[type=file][accept^="video"]`; the character sheet goes in by
-**dropping** the PNG on the button `Tambahkan avatar atau bahan`
+Vids "Edit video" (Omni) route, checked 2026-11-17: open
+`docs.google.com/videos/create` → **Edit video** (or **Buat klip video AI** on an
+open project) → tab **Edit**; open the settings chip (`Omni · 1080p · Lanskap`)
+and set **Model video Omni, Resolusi 1080p, Rasio aspek Lanskap** — the chip
+falls back to 720p after every reload, so check it before every take. The blocking clip goes to the
+hidden `input[type=file][accept^="video"]`.
+
+**A Vids Edit take is a 10-second segment, always.** The picker says *"Pilih
+segmen 10 detik untuk diedit"*: an uploaded clip longer than 10 s is cut to a
+10 s window, and the generated take comes back 10 s even when the segment asked
+for 8. So (1) blocking segments are packed to 10 s or less, (2) a take is trimmed
+to its segment's own length when the film is joined, and (3) the chain frame for
+the next segment is read at the segment's end (`chain_frame.py` with
+`AT_SECONDS`), never at the clip's end.
+
+Materials go in by **dropping** them on `Tambahkan avatar atau bahan`
 (`adfree_upload` with that ref — its Upload menu opens a Drive Picker the tools
-cannot type into, and a .webp is refused, so convert it to PNG first). Vids then
-inserts a chip `Gambar1` at the start of the prompt: refer to the sheet as
-`@Gambar1`. After a take, the composer keeps the old inputs: collapse the panel
-(chevron) and press **Hapus** before the next cut. Omni sometimes **burns its own
-subtitles** for a spoken line and adds a paper-edge frame: look at the frame at
-the line, and crop it away in the edit (a 120 % crop shifted up removes both) or
-pick the other take — but check the hairpin/side of every accessory first, a
-cleaner take can flip it.
+cannot type into, and a .webp is refused **silently**: the drop reports success
+and no chip ever appears, so convert every picture to a PNG copy first:
+`node scratch/convert-vids-png.mjs` writes `visuals/vids_png/*.png` for the
+environment masters, props and character sheets). The start frame is a material
+too: environment master on the first segment, the previous chain frame after
+that. **A chip appears only when Vids has processed the image, about 10 s
+later**, and the drop button's ref changes after every drop, so take a fresh
+snapshot and wait for the chip count to rise before the next one; the chip
+arrives at the start of the prompt, so type the prompt after it. Count the chips
+before pressing Buat: a take with a missing material keeps the layout but invents
+the character.
+
+**The Edit composer holds three references, and the drop target disappears
+once the third chip lands** — a fourth drop reports `no sheet drop target`. So
+attach the start frame, then only the characters who are actually in frame
+(every `out of frame` character can lose their chip), then a prop the shot is
+about. When a segment needs four, give up the prop and say so in the log rather
+than spending the take on a missing character.
+
+**A panel that has made a take shows the result, not the composer**
+(`Sisipkan / Perpanjang / Edit / Buat ulang`), and closing and reopening it brings
+the same result back. The only reset that returns the empty composer is a page
+reload, then opening the clip panel again. The take's clip is saved in the
+project, so the project's timeline accumulates takes unless they are deleted
+after each one.
+
+**Getting the mp4 out**: after a take, click **Sisipkan** — only then does the
+clip get a real `<video src="https://contribution-rt.usercontent.google.com/...">`.
+That URL refuses a cross-origin fetch (`adfree_save` fails with *Failed to
+fetch*), but a `fetch` from the Vids page itself returns the mp4, so read the
+bytes in the page and carry them out in base64 slices
+(`scratch/grab-vids-clip.mjs`). File → Download → Video MP4 is the slower
+alternative and does not always land in Downloads.
+
+**A take that fails in seconds is not the prompt** — read the panel's own words.
+Vids states *"Anda telah mencapai batas untuk membuat video di Vids."* when the
+account's video-creation limit is used up: the panel then shows only `Coba lagi`
+and `Hapus`, the chips and prompt survive, and every new segment fails the same
+way in under a minute. That is a blocker, not a bad block: stop the queue and say
+`BLOCKED:` with that sentence, and never spend the wait re-uploading chips or
+rewriting prompts. Distinguish it from a genuine server fault, which arrives
+after minutes of generating and leaves `Coba lagi` with no quota sentence
+(`node scratch/vids-why.mjs <tab>` prints the panel's own words;
+`node scratch/resume-take.mjs <out.mp4>` retries a failed take in place).
+Poll the panel with a few booleans (`scratch/panel-state.mjs`) rather than a full
+snapshot every five seconds: the heavy snapshot on a 10-minute take is what upsets
+the browser renderer and loses the tab.
+
+Omni sometimes **burns its own subtitles** for a spoken line and adds a
+paper-edge frame: look at the frame at the line, and crop it away in the edit (a
+120 % crop shifted up removes both) or pick the other take — but check the
+hairpin/side of every accessory first, a cleaner take can flip it.
+
+**One segment at a time by hand does not scale to a 21-minute cut**: a scene
+runner does the loop in one background process — `node scratch/vids-run.mjs
+<scene> [fromSeg] [toSeg]` — take → chain frame at the segment's own end → next
+segment, stopping at the first blockage so a bad frame is never chained forward.
+A take already newer than its blocking chunk is skipped, so the same command
+resumes. `vids-take.mjs <scene> <seg> --reroll` generates again without touching
+the accepted clip and keeps the rejected one as `reroll_<slug>_segNN_<n>.mp4`.
+A `.jpg` material is accepted as-is; only `.webp` is refused.
 
 **Check every take before the next segment** (the user's rule): a contact sheet
 of the take over its blocking chunk, plus the first and last frame large. Reject
@@ -259,7 +355,7 @@ segment end into the next prompt.
 
 **Watermark**: Vids puts a translucent ✦ in the bottom-right corner. Remove it
 from every accepted segment by reversing the alpha blend (no blur):
-`node scripts/remove_vids_watermark.mjs learn --out <mask.json> <all takes>.mp4`
+`node .agents/skills/blender-flow-vids-director/scripts/remove_vids_watermark.mjs learn --out <mask.json> <all takes>.mp4`
 once, then `clean --mask <mask.json> --in <seg>.mp4 --out <seg>_clean.mp4`.
 A rejected take is saved as `temp_disposable/<slug>/reroll_<slug>_segNN_<n>.mp4`
 and the segment is generated again with the same block. Check each accepted
@@ -267,10 +363,14 @@ segment against the lock and the end-frame hook before chaining.
 
 **Sound**: keep each take's own Vids sound (the spoken lines, breaths,
 ambience) exactly as generated. Do not re-make voices in MiniMax, do not swap or
-regenerate audio. Write every spoken line into the prompt as an on-screen line
-(who speaks, the words, the delivery) and give each character the same short
-voice description in every segment so Vids keeps the voice close; a take whose
-voice clearly changes, mumbles or cuts a line is rejected like a visual fault.
+regenerate audio at this stage; the joined film goes to
+[film-voice-cast](../film-voice-cast/SKILL.md) next, where the audio is cleaned
+on Cleanvoice and every kept character is converted to its own sample with
+Seed-VC in the Colab notebook and put back at the same times. Write every
+spoken line into the prompt as an on-screen line (who speaks, the words, the
+delivery) and give each character the same short voice description in every
+segment so Vids keeps the voice close; a take whose voice clearly changes,
+mumbles or cuts a line is rejected like a visual fault.
 
 When every segment is accepted, join them **with their audio** into one film,
 `productions/<slug>/final_renders/<slug>_final.mp4`, one continuous duration:
@@ -283,7 +383,36 @@ clip, `0` = whole clip; the sound is cut with it). Watch and listen to the resul
 no doubled frame, no sound jump at a join, total length = the sum of the
 segments.
 
-## Stage 5 — workspace cleanup (after every finished production)
+## Stage 5 — voice cast (the last stage, after the join)
+
+The joined film, not the separate segments, is the input: the picture is already
+final and nothing is re-cut from here.
+
+```bash
+node .agents/skills/film-voice-cast/scripts/voicecast.mjs prep --scene <slug> \
+  --film <joined final>.mp4 [--sample <id>=<file>]...
+# clean: Cleanvoice (app.cleanvoice.ai/beta); separate music first only if it must stay:
+# film_audio.wav → stems/vocals_clean.wav (+ background.wav)
+node .agents/skills/film-voice-cast/scripts/voicecast.mjs split --scene <slug>
+# Seed-VC Colab notebook (tools/colab/ai-voice-changer), every character with a
+# line: Source = tracks/<id>_track.wav, Reference = samples/<id>.wav,
+# Diffusion Steps 50, Length Adjust 1.0 → converted/<id>_track_vc.wav
+node .agents/skills/film-voice-cast/scripts/voicecast.mjs assemble --scene <slug> --film <joined final>.mp4
+node .agents/skills/film-voice-cast/scripts/voicecast.mjs cast --scene <slug> \
+  --card workspace/<card folder> --film <joined final>.mp4
+```
+
+[film-voice-cast](../film-voice-cast/SKILL.md) has the exact Cleanvoice steps,
+the Seed-VC Colab controls, the sample order (the user's sample,
+else the vault, else the character's first line in this film), the 3 s gap
+between different cuts and every check. The new film
+is `final_renders/<name>_voiced.mp4` (copy the accepted one into the card's
+`final/`); the card gets the `Cast & voices` tab with photo, name, description,
+personality and a playable sample, ordered main → supporting → recurring NPC,
+with one-scene NPCs left out. Do not join after this stage and do not skip it on
+a finished film.
+
+## Stage 6 — workspace cleanup (after every finished production)
 
 ```bash
 node .agents/skills/blender-flow-vids-director/scripts/director.mjs cleanup --scene <slug>

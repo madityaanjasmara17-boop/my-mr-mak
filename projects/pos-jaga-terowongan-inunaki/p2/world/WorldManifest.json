@@ -1,0 +1,3064 @@
+{
+  "meta": {
+    "game": "Pos Jaga: Terowongan Inunaki",
+    "place": "P2",
+    "placeId": 78528422610752,
+    "universeId": 10782067917,
+    "complexBounds": {
+      "min": [
+        -230,
+        0,
+        -180
+      ],
+      "max": [
+        230,
+        60,
+        180
+      ],
+      "size": [
+        460,
+        60,
+        360
+      ]
+    },
+    "playableBounds": {
+      "min": [
+        -218,
+        0,
+        -144
+      ],
+      "max": [
+        198,
+        26,
+        137
+      ],
+      "size": [
+        416,
+        26,
+        281
+      ]
+    },
+    "corridorWidthRange": [
+      18,
+      26
+    ],
+    "floorTopY": 0,
+    "hierarchyRoot": "Workspace.InunakiComplex"
+  },
+  "sectors": {
+    "SectorA": [
+      "R01",
+      "R02",
+      "R03",
+      "R04"
+    ],
+    "SectorB": [
+      "R05",
+      "R06",
+      "R07",
+      "R08"
+    ],
+    "SectorC": [
+      "R09",
+      "R10",
+      "R11",
+      "R12"
+    ],
+    "SectorD": [
+      "R13",
+      "R14",
+      "R15",
+      "R16"
+    ],
+    "SectorE": [
+      "R17",
+      "R18",
+      "R19",
+      "R20"
+    ]
+  },
+  "rooms": {
+    "R01": {
+      "name": "Pos Jaga Utama",
+      "sector": "SectorA",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -144,
+          0,
+          52
+        ],
+        "max": [
+          -116,
+          14,
+          76
+        ],
+        "size": [
+          28,
+          14,
+          24
+        ],
+        "center": [
+          -130.0,
+          0.0,
+          64.0
+        ],
+        "height": 14
+      },
+      "connections": [
+        "R02",
+        "R03",
+        "R05"
+      ],
+      "role": "Markas utama jaga malam, monitor CCTV 4 kanal, meja radio, jendela ke mulut terowongan."
+    },
+    "R02": {
+      "name": "Gerbang Palang & Pos Pom Bensin Tua",
+      "sector": "SectorA",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          -200,
+          0,
+          52
+        ],
+        "max": [
+          -144,
+          20,
+          92
+        ],
+        "size": [
+          56,
+          20,
+          40
+        ],
+        "center": [
+          -172.0,
+          0.0,
+          72.0
+        ],
+        "height": 20
+      },
+      "connections": [
+        "R01",
+        "R04",
+        "R05"
+      ],
+      "role": "Gerbang palang merah-putih, pompa bensin tua, titik Kakek Genji & Turis Rina (H2), jalur Normal Ending."
+    },
+    "R03": {
+      "name": "Ruang Istirahat & Mess Petugas",
+      "sector": "SectorA",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -140,
+          0,
+          76
+        ],
+        "max": [
+          -116,
+          12,
+          96
+        ],
+        "size": [
+          24,
+          12,
+          20
+        ],
+        "center": [
+          -128.0,
+          0.0,
+          86.0
+        ],
+        "height": 12
+      },
+      "connections": [
+        "R01"
+      ],
+      "role": "Ranjang tingkat (tidur ganti hari), checkpoint H1-H7, meja catatan buku harian kode 0417."
+    },
+    "R04": {
+      "name": "Gudang Genset & Bengkel Peralatan",
+      "sector": "SectorA",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -188,
+          0,
+          92
+        ],
+        "max": [
+          -156,
+          16,
+          120
+        ],
+        "size": [
+          32,
+          16,
+          28
+        ],
+        "center": [
+          -172.0,
+          0.0,
+          106.0
+        ],
+        "height": 16
+      },
+      "connections": [
+        "R02",
+        "R05"
+      ],
+      "role": "Gudang seng, generator diesel 3-fasa, jerigen BBM, meja perkakas & sekering cadangan."
+    },
+    "R05": {
+      "name": "Pelataran Mulut Terowongan & Rambu Larangan",
+      "sector": "SectorB",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          -192,
+          0,
+          8
+        ],
+        "max": [
+          -128,
+          24,
+          52
+        ],
+        "size": [
+          64,
+          24,
+          44
+        ],
+        "center": [
+          -160.0,
+          0.0,
+          30.0
+        ],
+        "height": 24
+      },
+      "connections": [
+        "R01",
+        "R02",
+        "R04",
+        "R06"
+      ],
+      "role": "Portal beton melengkung OLD INUNAKI TUNNEL, penghalang beton kuning-hitam, papan DILARANG MASUK, kamera CCTV-01."
+    },
+    "R06": {
+      "name": "Koridor Terowongan Barat - Segmen 1",
+      "sector": "SectorB",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -128,
+          0,
+          17
+        ],
+        "max": [
+          -38,
+          18,
+          43
+        ],
+        "size": [
+          90,
+          18,
+          26
+        ],
+        "center": [
+          -83.0,
+          0.0,
+          30.0
+        ],
+        "height": 18
+      },
+      "connections": [
+        "R05",
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "role": "Koridor terowongan beton lebar 26 stud, lampu natrium amber, panel B1, 3 tumpukan batu longsor."
+    },
+    "R07": {
+      "name": "Bilik Telepon Darurat SOS",
+      "sector": "SectorB",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -84,
+          0,
+          -3
+        ],
+        "max": [
+          -62,
+          14,
+          17
+        ],
+        "size": [
+          22,
+          14,
+          20
+        ],
+        "center": [
+          -73.0,
+          0.0,
+          7.0
+        ],
+        "height": 14
+      },
+      "connections": [
+        "R06",
+        "R08"
+      ],
+      "role": "Ceruk beton berlumut, bilik kaca telepon SOS merah dengan kabel terputus, titik Manifestasi SOS."
+    },
+    "R08": {
+      "name": "Ruang Panel Kontrol & Pompa Drainase",
+      "sector": "SectorB",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -84,
+          0,
+          43
+        ],
+        "max": [
+          -48,
+          16,
+          73
+        ],
+        "size": [
+          36,
+          16,
+          30
+        ],
+        "center": [
+          -66.0,
+          0.0,
+          58.0
+        ],
+        "height": 16
+      },
+      "connections": [
+        "R06",
+        "R07",
+        "R11"
+      ],
+      "role": "Pompa drainase hijau dengan 2 katup tekanan, brankas ruang pompa kode 0417."
+    },
+    "R09": {
+      "name": "Terowongan Servis Samping",
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -18,
+          0,
+          -54
+        ],
+        "max": [
+          66,
+          14,
+          -36
+        ],
+        "size": [
+          84,
+          14,
+          18
+        ],
+        "center": [
+          24.0,
+          0.0,
+          -45.0
+        ],
+        "height": 14
+      },
+      "connections": [
+        "R06",
+        "R10",
+        "R12",
+        "R13"
+      ],
+      "role": "Jalur rotasi cepat anti-stuck selebar 18 stud, pipa uap berkarat, 4 loker servis Co-Op."
+    },
+    "R10": {
+      "name": "Pos Sinyal Rel Kereta Mati",
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          8,
+          0,
+          -18
+        ],
+        "max": [
+          40,
+          16,
+          8
+        ],
+        "size": [
+          32,
+          16,
+          26
+        ],
+        "center": [
+          24.0,
+          0.0,
+          -5.0
+        ],
+        "height": 16
+      },
+      "connections": [
+        "R09",
+        "R11",
+        "R12"
+      ],
+      "role": "3 tuas sinyal rel ATAS-BAWAH-ATAS, buku jadwal rel (clue 1-UP 2-DOWN 3-UP & 7392)."
+    },
+    "R11": {
+      "name": "Ruang Arsip Proyek 1988",
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          7,
+          0,
+          41
+        ],
+        "max": [
+          41,
+          14,
+          69
+        ],
+        "size": [
+          34,
+          14,
+          28
+        ],
+        "center": [
+          24.0,
+          0.0,
+          55.0
+        ],
+        "height": 14
+      },
+      "connections": [
+        "R08",
+        "R10",
+        "R12"
+      ],
+      "role": "Lemari arsip berkarat, brankas arsip 1988, foto proyek INSIDEN 1988 & cetak biru gardu 2-1-3."
+    },
+    "R12": {
+      "name": "Simpang Tiga Terowongan & Mobil Terbengkalai",
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -10,
+          0,
+          89
+        ],
+        "max": [
+          58,
+          20,
+          137
+        ],
+        "size": [
+          68,
+          20,
+          48
+        ],
+        "center": [
+          24.0,
+          0.0,
+          113.0
+        ],
+        "height": 20
+      },
+      "connections": [
+        "R09",
+        "R10",
+        "R11",
+        "R13",
+        "R15"
+      ],
+      "role": "Persimpangan 3 arah anti-stuck, pilar R12, mobil sedan putih 1980-an lampu hazard (bagasi kode 7392), titik Turis Rina H6."
+    },
+    "R13": {
+      "name": "Dinding Beton Segel Lama",
+      "sector": "SectorD",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          86,
+          0,
+          14
+        ],
+        "max": [
+          130,
+          18,
+          46
+        ],
+        "size": [
+          44,
+          18,
+          32
+        ],
+        "center": [
+          108.0,
+          0.0,
+          30.0
+        ],
+        "height": 18
+      },
+      "connections": [
+        "R09",
+        "R12",
+        "R14",
+        "R17"
+      ],
+      "role": "Dinding beton segel retak ber-ofuda & pita kuning-hitam, perancah besi, suar merah, gerbang baja Normal Ending."
+    },
+    "R14": {
+      "name": "Kuil Shinto Pinggir Hutan",
+      "sector": "SectorD",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          130,
+          0,
+          8
+        ],
+        "max": [
+          182,
+          24,
+          52
+        ],
+        "size": [
+          52,
+          24,
+          44
+        ],
+        "center": [
+          156.0,
+          0.0,
+          30.0
+        ],
+        "height": 24
+      },
+      "connections": [
+        "R13",
+        "R15"
+      ],
+      "role": "Gerbang Torii merah usang, prasasti kayu clue lonceng, lentera batu, paviliun kuil, lonceng & kotak persembahan (Ofuda #2 + Key_BunkerR16)."
+    },
+    "R15": {
+      "name": "Ruang Gardu Listrik Bawah Tanah",
+      "sector": "SectorD",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          104,
+          0,
+          64
+        ],
+        "max": [
+          150,
+          18,
+          100
+        ],
+        "size": [
+          46,
+          18,
+          36
+        ],
+        "center": [
+          127.0,
+          0.0,
+          82.0
+        ],
+        "height": 18
+      },
+      "connections": [
+        "R12",
+        "R14",
+        "R16"
+      ],
+      "role": "Trafo tegangan tinggi berkerangkeng, panel 3 sakelar daya DAYA 1/2/3 urutan 2-1-3."
+    },
+    "R16": {
+      "name": "Kamar Mayat Darurat / Bunker Isolasi",
+      "sector": "SectorD",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          110,
+          0,
+          100
+        ],
+        "max": [
+          144,
+          14,
+          126
+        ],
+        "size": [
+          34,
+          14,
+          26
+        ],
+        "center": [
+          127.0,
+          0.0,
+          113.0
+        ],
+        "height": 14
+      },
+      "connections": [
+        "R15"
+      ],
+      "role": "Bunker medis keramik hijau kusam, ranjang besi & tirai medis, troli pemutar kaset & Ofuda #3."
+    },
+    "R17": {
+      "name": "Gerbang Kayu Desa Inunaki",
+      "sector": "SectorE",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          86,
+          0,
+          -40
+        ],
+        "max": [
+          140,
+          24,
+          -2
+        ],
+        "size": [
+          54,
+          24,
+          38
+        ],
+        "center": [
+          113.0,
+          0.0,
+          -21.0
+        ],
+        "height": 24
+      },
+      "connections": [
+        "R13",
+        "R18",
+        "R19"
+      ],
+      "role": "Tembok beton jebol berbesi beton, gerbang Torii kayu gelap bershimenawa, papan DESA INUNAKI - HUKUM TIDAK BERLAKU, rumah kayu tua & kabut merah."
+    },
+    "R18": {
+      "name": "Rumah Kepala Desa Tua",
+      "sector": "SectorE",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          158,
+          0,
+          -58
+        ],
+        "max": [
+          198,
+          16,
+          -24
+        ],
+        "size": [
+          40,
+          16,
+          34
+        ],
+        "center": [
+          178.0,
+          0.0,
+          -41.0
+        ],
+        "height": 16
+      },
+      "connections": [
+        "R17",
+        "R19"
+      ],
+      "role": "Rumah tradisional tatami & pintu shoji, altar leluhur ber-lilin merah, kotak kayu lak (Ofuda #4 + Key_CliffGateR20), 3 lemari tatami."
+    },
+    "R19": {
+      "name": "Sumur Batu & Lapangan Ritual",
+      "sector": "SectorE",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          86,
+          0,
+          -104
+        ],
+        "max": [
+          158,
+          26,
+          -40
+        ],
+        "size": [
+          72,
+          26,
+          64
+        ],
+        "center": [
+          122.0,
+          0.0,
+          -72.0
+        ],
+        "height": 26
+      },
+      "connections": [
+        "R17",
+        "R18",
+        "R20"
+      ],
+      "role": "Arena klimaks batu bulat, sumur batu berantai di tengah, 4 alas segel bercahaya merah, 4 pilar rumah desa berlentera merah."
+    },
+    "R20": {
+      "name": "Jalur Keluar Darurat Tebing Utara",
+      "sector": "SectorE",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          100,
+          0,
+          -144
+        ],
+        "max": [
+          158,
+          24,
+          -104
+        ],
+        "size": [
+          58,
+          24,
+          40
+        ],
+        "center": [
+          129.0,
+          0.0,
+          -124.0
+        ],
+        "height": 24
+      },
+      "connections": [
+        "R19"
+      ],
+      "role": "Gerbang baja raksasa R20 JALUR KELUAR DARURAT TEBING UTARA, jalan tebing berpagar besi, cahaya fajar, Truk Evakuasi."
+    }
+  },
+  "corridors": {
+    "Corridor_WestLoop": {
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -38,
+          0,
+          -54
+        ],
+        "max": [
+          -18,
+          16,
+          137
+        ],
+        "size": [
+          20,
+          16,
+          191
+        ],
+        "center": [
+          -28.0,
+          0.0,
+          41.5
+        ],
+        "height": 16
+      },
+      "width": 20,
+      "connects": [
+        "R06",
+        "R08",
+        "R09",
+        "R12",
+        "Corridor_CenterSpine"
+      ]
+    },
+    "Corridor_EastLoop": {
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          66,
+          0,
+          -54
+        ],
+        "max": [
+          86,
+          16,
+          137
+        ],
+        "size": [
+          20,
+          16,
+          191
+        ],
+        "center": [
+          76.0,
+          0.0,
+          41.5
+        ],
+        "height": 16
+      },
+      "width": 20,
+      "connects": [
+        "R09",
+        "R12",
+        "R13",
+        "R15",
+        "Corridor_CenterSpine"
+      ]
+    },
+    "Corridor_CenterSpine": {
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -18,
+          0,
+          19
+        ],
+        "max": [
+          66,
+          18,
+          41
+        ],
+        "size": [
+          84,
+          18,
+          22
+        ],
+        "center": [
+          24.0,
+          0.0,
+          30.0
+        ],
+        "height": 18
+      },
+      "width": 22,
+      "connects": [
+        "Corridor_WestLoop",
+        "Corridor_EastLoop",
+        "R10",
+        "R11"
+      ]
+    },
+    "Corridor_R09_R10": {
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          15,
+          0,
+          -36
+        ],
+        "max": [
+          33,
+          14,
+          -18
+        ],
+        "size": [
+          18,
+          14,
+          18
+        ],
+        "center": [
+          24.0,
+          0.0,
+          -27.0
+        ],
+        "height": 14
+      },
+      "width": 18,
+      "connects": [
+        "R09",
+        "R10"
+      ]
+    },
+    "Corridor_R10_Spine": {
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          15,
+          0,
+          8
+        ],
+        "max": [
+          33,
+          14,
+          19
+        ],
+        "size": [
+          18,
+          14,
+          11
+        ],
+        "center": [
+          24.0,
+          0.0,
+          13.5
+        ],
+        "height": 14
+      },
+      "width": 18,
+      "connects": [
+        "R10",
+        "Corridor_CenterSpine"
+      ]
+    },
+    "Corridor_R08_WestLoop": {
+      "sector": "SectorB",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -48,
+          0,
+          49
+        ],
+        "max": [
+          -38,
+          14,
+          67
+        ],
+        "size": [
+          10,
+          14,
+          18
+        ],
+        "center": [
+          -43.0,
+          0.0,
+          58.0
+        ],
+        "height": 14
+      },
+      "width": 18,
+      "connects": [
+        "R08",
+        "Corridor_WestLoop"
+      ]
+    },
+    "Corridor_WestLoop_R11": {
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -18,
+          0,
+          49
+        ],
+        "max": [
+          7,
+          14,
+          67
+        ],
+        "size": [
+          25,
+          14,
+          18
+        ],
+        "center": [
+          -5.5,
+          0.0,
+          58.0
+        ],
+        "height": 14
+      },
+      "width": 18,
+      "connects": [
+        "Corridor_WestLoop",
+        "R11"
+      ]
+    },
+    "Corridor_R11_R12": {
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          15,
+          0,
+          69
+        ],
+        "max": [
+          33,
+          14,
+          89
+        ],
+        "size": [
+          18,
+          14,
+          20
+        ],
+        "center": [
+          24.0,
+          0.0,
+          79.0
+        ],
+        "height": 14
+      },
+      "width": 18,
+      "connects": [
+        "R11",
+        "R12"
+      ]
+    },
+    "Corridor_WestLoop_R12": {
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          -18,
+          0,
+          102
+        ],
+        "max": [
+          -10,
+          18,
+          124
+        ],
+        "size": [
+          8,
+          18,
+          22
+        ],
+        "center": [
+          -14.0,
+          0.0,
+          113.0
+        ],
+        "height": 18
+      },
+      "width": 22,
+      "connects": [
+        "Corridor_WestLoop",
+        "R12"
+      ]
+    },
+    "Corridor_R12_EastLoop": {
+      "sector": "SectorC",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          58,
+          0,
+          102
+        ],
+        "max": [
+          66,
+          18,
+          124
+        ],
+        "size": [
+          8,
+          18,
+          22
+        ],
+        "center": [
+          62.0,
+          0.0,
+          113.0
+        ],
+        "height": 18
+      },
+      "width": 22,
+      "connects": [
+        "R12",
+        "Corridor_EastLoop"
+      ]
+    },
+    "Corridor_EastLoop_R15": {
+      "sector": "SectorD",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          86,
+          0,
+          73
+        ],
+        "max": [
+          104,
+          16,
+          91
+        ],
+        "size": [
+          18,
+          16,
+          18
+        ],
+        "center": [
+          95.0,
+          0.0,
+          82.0
+        ],
+        "height": 16
+      },
+      "width": 18,
+      "connects": [
+        "Corridor_EastLoop",
+        "R15"
+      ]
+    },
+    "Corridor_R14_R15": {
+      "sector": "SectorD",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          132,
+          0,
+          52
+        ],
+        "max": [
+          150,
+          18,
+          64
+        ],
+        "size": [
+          18,
+          18,
+          12
+        ],
+        "center": [
+          141.0,
+          0.0,
+          58.0
+        ],
+        "height": 18
+      },
+      "width": 18,
+      "connects": [
+        "R14",
+        "R15"
+      ]
+    },
+    "Corridor_Breach_R13_R17": {
+      "sector": "SectorD",
+      "outdoor": false,
+      "bounds": {
+        "min": [
+          97,
+          0,
+          -2
+        ],
+        "max": [
+          119,
+          18,
+          14
+        ],
+        "size": [
+          22,
+          18,
+          16
+        ],
+        "center": [
+          108.0,
+          0.0,
+          6.0
+        ],
+        "height": 18
+      },
+      "width": 22,
+      "connects": [
+        "R13",
+        "R17"
+      ]
+    },
+    "Corridor_R17_R18": {
+      "sector": "SectorE",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          140,
+          0,
+          -40
+        ],
+        "max": [
+          158,
+          20,
+          -22
+        ],
+        "size": [
+          18,
+          20,
+          18
+        ],
+        "center": [
+          149.0,
+          0.0,
+          -31.0
+        ],
+        "height": 20
+      },
+      "width": 18,
+      "connects": [
+        "R17",
+        "R18"
+      ]
+    },
+    "Corridor_R04_R05": {
+      "sector": "SectorA",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          -218,
+          0,
+          30
+        ],
+        "max": [
+          -200,
+          20,
+          116
+        ],
+        "size": [
+          18,
+          20,
+          86
+        ],
+        "center": [
+          -209.0,
+          0.0,
+          73.0
+        ],
+        "height": 20
+      },
+      "width": 18,
+      "connects": [
+        "R04",
+        "R02",
+        "R05"
+      ]
+    },
+    "Corridor_R04_R05_North": {
+      "sector": "SectorA",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          -200,
+          0,
+          30
+        ],
+        "max": [
+          -192,
+          20,
+          52
+        ],
+        "size": [
+          8,
+          20,
+          22
+        ],
+        "center": [
+          -196.0,
+          0.0,
+          41.0
+        ],
+        "height": 20
+      },
+      "width": 22,
+      "connects": [
+        "Corridor_R04_R05",
+        "R05"
+      ]
+    },
+    "Corridor_R04_R05_South": {
+      "sector": "SectorA",
+      "outdoor": true,
+      "bounds": {
+        "min": [
+          -200,
+          0,
+          96
+        ],
+        "max": [
+          -188,
+          20,
+          116
+        ],
+        "size": [
+          12,
+          20,
+          20
+        ],
+        "center": [
+          -194.0,
+          0.0,
+          106.0
+        ],
+        "height": 20
+      },
+      "width": 20,
+      "connects": [
+        "Corridor_R04_R05",
+        "R04"
+      ]
+    }
+  },
+  "openings": [
+    {
+      "a": "R01",
+      "b": "R02",
+      "axis": "X",
+      "coord": -144,
+      "min": 58.0,
+      "max": 70.0,
+      "width": 12.0,
+      "height": 12.0
+    },
+    {
+      "a": "R01",
+      "b": "R03",
+      "axis": "Z",
+      "coord": 76,
+      "min": -134.0,
+      "max": -122.0,
+      "width": 12.0,
+      "height": 10.0
+    },
+    {
+      "a": "R01",
+      "b": "R05",
+      "axis": "Z",
+      "coord": 52,
+      "min": -142.0,
+      "max": -130.0,
+      "width": 12.0,
+      "height": 12.0
+    },
+    {
+      "a": "R02",
+      "b": "R04",
+      "axis": "Z",
+      "coord": 92,
+      "min": -178.0,
+      "max": -166.0,
+      "width": 12.0,
+      "height": 14.0
+    },
+    {
+      "a": "R02",
+      "b": "R05",
+      "axis": "Z",
+      "coord": 52,
+      "min": -192.0,
+      "max": -144.0,
+      "width": 48,
+      "height": 20
+    },
+    {
+      "a": "R02",
+      "b": "Corridor_R04_R05",
+      "axis": "X",
+      "coord": -200,
+      "min": 52.0,
+      "max": 92.0,
+      "width": 40,
+      "height": 20
+    },
+    {
+      "a": "R04",
+      "b": "Corridor_R04_R05_South",
+      "axis": "X",
+      "coord": -188,
+      "min": 96.0,
+      "max": 116.0,
+      "width": 20,
+      "height": 14.0
+    },
+    {
+      "a": "R05",
+      "b": "R06",
+      "axis": "X",
+      "coord": -128,
+      "min": 18.0,
+      "max": 42.0,
+      "width": 24.0,
+      "height": 14.0
+    },
+    {
+      "a": "R05",
+      "b": "Corridor_R04_R05_North",
+      "axis": "X",
+      "coord": -192,
+      "min": 30.0,
+      "max": 52.0,
+      "width": 22,
+      "height": 20
+    },
+    {
+      "a": "R06",
+      "b": "R07",
+      "axis": "Z",
+      "coord": 17,
+      "min": -83.0,
+      "max": -63.0,
+      "width": 20.0,
+      "height": 12.0
+    },
+    {
+      "a": "R06",
+      "b": "R08",
+      "axis": "Z",
+      "coord": 43,
+      "min": -78.0,
+      "max": -54.0,
+      "width": 24.0,
+      "height": 14.0
+    },
+    {
+      "a": "R06",
+      "b": "Corridor_WestLoop",
+      "axis": "X",
+      "coord": -38,
+      "min": 18.0,
+      "max": 42.0,
+      "width": 24.0,
+      "height": 14.0
+    },
+    {
+      "a": "R08",
+      "b": "Corridor_R08_WestLoop",
+      "axis": "X",
+      "coord": -48,
+      "min": 49.0,
+      "max": 67.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "R09",
+      "b": "Corridor_WestLoop",
+      "axis": "X",
+      "coord": -18,
+      "min": -54.0,
+      "max": -36.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "R09",
+      "b": "Corridor_EastLoop",
+      "axis": "X",
+      "coord": 66,
+      "min": -54.0,
+      "max": -36.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "R09",
+      "b": "Corridor_R09_R10",
+      "axis": "Z",
+      "coord": -36,
+      "min": 15.0,
+      "max": 33.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "R10",
+      "b": "Corridor_R09_R10",
+      "axis": "Z",
+      "coord": -18,
+      "min": 15.0,
+      "max": 33.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "R10",
+      "b": "Corridor_R10_Spine",
+      "axis": "Z",
+      "coord": 8,
+      "min": 15.0,
+      "max": 33.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "R11",
+      "b": "Corridor_CenterSpine",
+      "axis": "Z",
+      "coord": 41,
+      "min": 12.0,
+      "max": 36.0,
+      "width": 24.0,
+      "height": 12.0
+    },
+    {
+      "a": "R11",
+      "b": "Corridor_WestLoop_R11",
+      "axis": "X",
+      "coord": 7,
+      "min": 49.0,
+      "max": 67.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "R11",
+      "b": "Corridor_R11_R12",
+      "axis": "Z",
+      "coord": 69,
+      "min": 15.0,
+      "max": 33.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "R12",
+      "b": "Corridor_R11_R12",
+      "axis": "Z",
+      "coord": 89,
+      "min": 15.0,
+      "max": 33.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "R12",
+      "b": "Corridor_WestLoop_R12",
+      "axis": "X",
+      "coord": -10,
+      "min": 103.0,
+      "max": 123.0,
+      "width": 20.0,
+      "height": 14.0
+    },
+    {
+      "a": "R12",
+      "b": "Corridor_R12_EastLoop",
+      "axis": "X",
+      "coord": 58,
+      "min": 103.0,
+      "max": 123.0,
+      "width": 20.0,
+      "height": 14.0
+    },
+    {
+      "a": "R13",
+      "b": "R14",
+      "axis": "X",
+      "coord": 130,
+      "min": 24.0,
+      "max": 36.0,
+      "width": 12.0,
+      "height": 14.0
+    },
+    {
+      "a": "R13",
+      "b": "Corridor_EastLoop",
+      "axis": "X",
+      "coord": 86,
+      "min": 18.0,
+      "max": 42.0,
+      "width": 24.0,
+      "height": 14.0
+    },
+    {
+      "a": "R13",
+      "b": "Corridor_Breach_R13_R17",
+      "axis": "Z",
+      "coord": 14,
+      "min": 98.0,
+      "max": 118.0,
+      "width": 20.0,
+      "height": 14.0
+    },
+    {
+      "a": "R14",
+      "b": "Corridor_R14_R15",
+      "axis": "Z",
+      "coord": 52,
+      "min": 132.0,
+      "max": 150.0,
+      "width": 18,
+      "height": 18
+    },
+    {
+      "a": "R15",
+      "b": "R16",
+      "axis": "Z",
+      "coord": 100,
+      "min": 121.0,
+      "max": 133.0,
+      "width": 12.0,
+      "height": 12.0
+    },
+    {
+      "a": "R15",
+      "b": "Corridor_EastLoop_R15",
+      "axis": "X",
+      "coord": 104,
+      "min": 73.0,
+      "max": 91.0,
+      "width": 18,
+      "height": 14.0
+    },
+    {
+      "a": "R15",
+      "b": "Corridor_R14_R15",
+      "axis": "Z",
+      "coord": 64,
+      "min": 132.0,
+      "max": 150.0,
+      "width": 18,
+      "height": 14.0
+    },
+    {
+      "a": "R17",
+      "b": "R19",
+      "axis": "Z",
+      "coord": -40,
+      "min": 86.0,
+      "max": 140.0,
+      "width": 54,
+      "height": 24
+    },
+    {
+      "a": "R17",
+      "b": "Corridor_Breach_R13_R17",
+      "axis": "Z",
+      "coord": -2,
+      "min": 98.0,
+      "max": 118.0,
+      "width": 20.0,
+      "height": 14.0
+    },
+    {
+      "a": "R17",
+      "b": "Corridor_R17_R18",
+      "axis": "X",
+      "coord": 140,
+      "min": -40.0,
+      "max": -22.0,
+      "width": 18,
+      "height": 20
+    },
+    {
+      "a": "R18",
+      "b": "R19",
+      "axis": "X",
+      "coord": 158,
+      "min": -55.0,
+      "max": -43.0,
+      "width": 12.0,
+      "height": 14.0
+    },
+    {
+      "a": "R18",
+      "b": "Corridor_R17_R18",
+      "axis": "X",
+      "coord": 158,
+      "min": -40.0,
+      "max": -24.0,
+      "width": 16,
+      "height": 14.0
+    },
+    {
+      "a": "R19",
+      "b": "R20",
+      "axis": "Z",
+      "coord": -104,
+      "min": 100.0,
+      "max": 158.0,
+      "width": 58,
+      "height": 24
+    },
+    {
+      "a": "Corridor_WestLoop",
+      "b": "Corridor_CenterSpine",
+      "axis": "X",
+      "coord": -18,
+      "min": 20.0,
+      "max": 40.0,
+      "width": 20.0,
+      "height": 14.0
+    },
+    {
+      "a": "Corridor_WestLoop",
+      "b": "Corridor_R08_WestLoop",
+      "axis": "X",
+      "coord": -38,
+      "min": 49.0,
+      "max": 67.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "Corridor_WestLoop",
+      "b": "Corridor_WestLoop_R11",
+      "axis": "X",
+      "coord": -18,
+      "min": 49.0,
+      "max": 67.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "Corridor_WestLoop",
+      "b": "Corridor_WestLoop_R12",
+      "axis": "X",
+      "coord": -18,
+      "min": 103.0,
+      "max": 123.0,
+      "width": 20.0,
+      "height": 14.0
+    },
+    {
+      "a": "Corridor_EastLoop",
+      "b": "Corridor_CenterSpine",
+      "axis": "X",
+      "coord": 66,
+      "min": 20.0,
+      "max": 40.0,
+      "width": 20.0,
+      "height": 14.0
+    },
+    {
+      "a": "Corridor_EastLoop",
+      "b": "Corridor_R12_EastLoop",
+      "axis": "X",
+      "coord": 66,
+      "min": 103.0,
+      "max": 123.0,
+      "width": 20.0,
+      "height": 14.0
+    },
+    {
+      "a": "Corridor_EastLoop",
+      "b": "Corridor_EastLoop_R15",
+      "axis": "X",
+      "coord": 86,
+      "min": 73.0,
+      "max": 91.0,
+      "width": 18,
+      "height": 14.0
+    },
+    {
+      "a": "Corridor_CenterSpine",
+      "b": "Corridor_R10_Spine",
+      "axis": "Z",
+      "coord": 19,
+      "min": 15.0,
+      "max": 33.0,
+      "width": 18,
+      "height": 12.0
+    },
+    {
+      "a": "Corridor_R04_R05",
+      "b": "Corridor_R04_R05_North",
+      "axis": "X",
+      "coord": -200,
+      "min": 30.0,
+      "max": 52.0,
+      "width": 22,
+      "height": 20
+    },
+    {
+      "a": "Corridor_R04_R05",
+      "b": "Corridor_R04_R05_South",
+      "axis": "X",
+      "coord": -200,
+      "min": 96.0,
+      "max": 116.0,
+      "width": 20,
+      "height": 20
+    }
+  ],
+  "interactables": {
+    "Radio_ShiftDesk": {
+      "room": "R01",
+      "pos": [
+        -130,
+        3.3,
+        57
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "actionText": "Gunakan Radio",
+      "objectText": "Radio Meja Shift",
+      "holdDuration": 0.0,
+      "maxDistance": 7
+    },
+    "Bed_AdvanceDay": {
+      "room": "R03",
+      "pos": [
+        -122,
+        2.2,
+        88
+      ],
+      "facing": [
+        -1,
+        0,
+        0
+      ],
+      "actionText": "Istirahat & Simpan Hari",
+      "objectText": "Ranjang Petugas",
+      "holdDuration": 1.5,
+      "maxDistance": 8
+    },
+    "Gen_MainDiesel": {
+      "room": "R04",
+      "pos": [
+        -172,
+        3.0,
+        108
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "actionText": "Isi BBM / Pasang Sekering",
+      "objectText": "Generator Diesel Utama",
+      "holdDuration": 2.0,
+      "maxDistance": 9
+    },
+    "Safe_PumpRoom": {
+      "room": "R08",
+      "pos": [
+        -54,
+        3.2,
+        67
+      ],
+      "facing": [
+        -1,
+        0,
+        0
+      ],
+      "actionText": "Buka Keypad Brankas",
+      "objectText": "Brankas Ruang Pompa",
+      "holdDuration": 0.0,
+      "maxDistance": 7,
+      "code": "0417",
+      "clueRoom": "R03"
+    },
+    "Safe_Archive1988": {
+      "room": "R11",
+      "pos": [
+        36,
+        3.0,
+        66
+      ],
+      "facing": [
+        -1,
+        0,
+        0
+      ],
+      "actionText": "Buka Brankas Arsip",
+      "objectText": "Brankas Arsip 1988",
+      "holdDuration": 0.0,
+      "maxDistance": 7,
+      "code": "1988",
+      "clueRoom": "R11"
+    },
+    "Phone_SOSBooth": {
+      "room": "R07",
+      "pos": [
+        -73,
+        4.2,
+        1
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "actionText": "Verifikasi & Angkat SOS",
+      "objectText": "Telepon Darurat SOS",
+      "holdDuration": 1.0,
+      "maxDistance": 7
+    },
+    "Levers_RailSignal": {
+      "room": "R10",
+      "pos": [
+        13,
+        3.5,
+        -5
+      ],
+      "facing": [
+        1,
+        0,
+        0
+      ],
+      "actionText": "Tarik Tuas",
+      "objectText": "Panel 3 Tuas Sinyal Rel",
+      "holdDuration": 0.5,
+      "maxDistance": 8,
+      "code": "ATAS-BAWAH-ATAS",
+      "clueRoom": "R10"
+    },
+    "Trunk_OldSedan": {
+      "room": "R12",
+      "pos": [
+        38,
+        2.5,
+        122
+      ],
+      "facing": [
+        -1,
+        0,
+        0
+      ],
+      "actionText": "Buka Kunci Bagasi",
+      "objectText": "Bagasi Mobil Sedan Tua",
+      "holdDuration": 0.0,
+      "maxDistance": 8,
+      "code": "7392",
+      "clueRoom": "R10"
+    },
+    "Box_ShrineOffering": {
+      "room": "R14",
+      "pos": [
+        170,
+        2.4,
+        30
+      ],
+      "facing": [
+        -1,
+        0,
+        0
+      ],
+      "actionText": "Ambil Jimat & Kunci",
+      "objectText": "Kotak Persembahan Kuil",
+      "holdDuration": 1.0,
+      "maxDistance": 8,
+      "clueRoom": "R14"
+    },
+    "Tray_MedicalCassette": {
+      "room": "R16",
+      "pos": [
+        127,
+        3.2,
+        118
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ],
+      "actionText": "Putar Kaset & Ambil Jimat",
+      "objectText": "Troli Kaset & Jimat Medis",
+      "holdDuration": 1.0,
+      "maxDistance": 8
+    },
+    "Breakers_VaultR15": {
+      "room": "R15",
+      "pos": [
+        146,
+        4.5,
+        82
+      ],
+      "facing": [
+        -1,
+        0,
+        0
+      ],
+      "actionText": "Tarik Sakelar Daya",
+      "objectText": "Panel 3 Sakelar Gardu",
+      "holdDuration": 1.5,
+      "maxDistance": 8,
+      "code": "2-1-3",
+      "clueRoom": "R11"
+    },
+    "Box_HeadmanAltar": {
+      "room": "R18",
+      "pos": [
+        190,
+        2.8,
+        -41
+      ],
+      "facing": [
+        -1,
+        0,
+        0
+      ],
+      "actionText": "Ambil Dokumen & Kunci",
+      "objectText": "Kotak Altar Kepala Desa",
+      "holdDuration": 1.5,
+      "maxDistance": 8
+    },
+    "Pedestals_WellR19": {
+      "room": "R19",
+      "pos": [
+        122,
+        3.0,
+        -72
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ],
+      "actionText": "Pasang Segel Ritual",
+      "objectText": "4 Alas Segel Sumur Inunaki",
+      "holdDuration": 2.0,
+      "maxDistance": 9
+    }
+  },
+  "clues": [
+    {
+      "id": "Clue_Diary0417",
+      "room": "R03",
+      "pos": [
+        -135,
+        2.8,
+        82
+      ],
+      "title": "BUKU HARIAN PETUGAS LAMA",
+      "text": "17 April (04/17) — Hari terakhir shift sebelum pompa rusak. Kunci arsip kusimpan di Brankas Ruang Pompa R08. Kode: tanggal hari ini [0417]."
+    },
+    {
+      "id": "Clue_RailSchedule",
+      "room": "R10",
+      "pos": [
+        34,
+        3.2,
+        -5
+      ],
+      "title": "BUKU JADWAL REL MATI",
+      "text": "URUTAN TUAS SINYAL REL:\nJalur 1: ATAS\nJalur 2: BAWAH\nJalur 3: ATAS\n---\nNomor Gerbong Terakhir (dilingkari merah): 7392\n(Cat: Kode bagasi mobil sedan di R12!)"
+    },
+    {
+      "id": "Clue_Photo1988",
+      "room": "R11",
+      "pos": [
+        16,
+        3.2,
+        57
+      ],
+      "title": "FOTO PROYEK — INSIDEN 1988",
+      "text": "TEROWONGAN INUNAKI — INSIDEN 1988\nTahun penutupan permanen: [1988]\nBrankas Arsip R11 memakai tahun insiden ini."
+    },
+    {
+      "id": "Clue_Substation213",
+      "room": "R11",
+      "pos": [
+        22,
+        3.2,
+        57
+      ],
+      "title": "CETAK BIRU GARDU LISTRIK R15",
+      "text": "PROSEDUR DARURAT GARDU R15:\nNyalakan Sakelar Daya berurutan:\n[ 2  ->  1  ->  3 ]\n(DAYA 2, lalu DAYA 1, lalu DAYA 3)"
+    },
+    {
+      "id": "Clue_ShrineTorii",
+      "room": "R14",
+      "pos": [
+        144,
+        4.5,
+        20
+      ],
+      "title": "PRASASTI KUIL SHINTO",
+      "text": "TATA CARA PENGHORMATAN:\nBunyikan Lonceng Kuil 1x di depan Altar\nuntuk membuka Kotak Persembahan Suci."
+    },
+    {
+      "id": "Clue_WellRitual",
+      "room": "R19",
+      "pos": [
+        102,
+        4.5,
+        -46
+      ],
+      "title": "PRASASTI SUMUR INUNAKI",
+      "text": "RITUAL PENYEGELAN DESA:\nPasang keempat Jimat Ofuda (#1-#4)\npada 4 Alas Segel di sekeliling Sumur Batu."
+    }
+  ],
+  "hidingSpots": [
+    {
+      "id": "Hide_R01_Locker",
+      "room": "R01",
+      "kind": "Locker",
+      "pos": [
+        -119,
+        0,
+        72
+      ],
+      "entryPos": [
+        -123,
+        3,
+        72
+      ]
+    },
+    {
+      "id": "Hide_R02_Kiosk",
+      "room": "R02",
+      "kind": "Kiosk",
+      "pos": [
+        -186,
+        0,
+        82
+      ],
+      "entryPos": [
+        -180,
+        3,
+        82
+      ]
+    },
+    {
+      "id": "Hide_R03_UnderBed",
+      "room": "R03",
+      "kind": "UnderBed",
+      "pos": [
+        -122,
+        0,
+        92
+      ],
+      "entryPos": [
+        -128,
+        3,
+        92
+      ]
+    },
+    {
+      "id": "Hide_R04_CableRack",
+      "room": "R04",
+      "kind": "Rack",
+      "pos": [
+        -160,
+        0,
+        114
+      ],
+      "entryPos": [
+        -165,
+        3,
+        114
+      ]
+    },
+    {
+      "id": "Hide_R05_Barrier",
+      "room": "R05",
+      "kind": "Barrier",
+      "pos": [
+        -148,
+        0,
+        14
+      ],
+      "entryPos": [
+        -148,
+        3,
+        19
+      ]
+    },
+    {
+      "id": "Hide_R06_AlcoveB1",
+      "room": "R06",
+      "kind": "Alcove",
+      "pos": [
+        -102,
+        0,
+        20
+      ],
+      "entryPos": [
+        -102,
+        3,
+        24
+      ]
+    },
+    {
+      "id": "Hide_R07_Corner",
+      "room": "R07",
+      "kind": "Alcove",
+      "pos": [
+        -65,
+        0,
+        1
+      ],
+      "entryPos": [
+        -69,
+        3,
+        5
+      ]
+    },
+    {
+      "id": "Hide_R08_BehindPump",
+      "room": "R08",
+      "kind": "Machinery",
+      "pos": [
+        -78,
+        0,
+        67
+      ],
+      "entryPos": [
+        -73,
+        3,
+        63
+      ]
+    },
+    {
+      "id": "Hide_R09_Locker1",
+      "room": "R09",
+      "kind": "Locker",
+      "pos": [
+        -6,
+        0,
+        -51
+      ],
+      "entryPos": [
+        -6,
+        3,
+        -46
+      ]
+    },
+    {
+      "id": "Hide_R09_Locker2",
+      "room": "R09",
+      "kind": "Locker",
+      "pos": [
+        14,
+        0,
+        -51
+      ],
+      "entryPos": [
+        14,
+        3,
+        -46
+      ]
+    },
+    {
+      "id": "Hide_R09_Locker3",
+      "room": "R09",
+      "kind": "Locker",
+      "pos": [
+        38,
+        0,
+        -51
+      ],
+      "entryPos": [
+        38,
+        3,
+        -46
+      ]
+    },
+    {
+      "id": "Hide_R09_Locker4",
+      "room": "R09",
+      "kind": "Locker",
+      "pos": [
+        56,
+        0,
+        -51
+      ],
+      "entryPos": [
+        56,
+        3,
+        -46
+      ]
+    },
+    {
+      "id": "Hide_R10_UnderDesk",
+      "room": "R10",
+      "kind": "Desk",
+      "pos": [
+        35,
+        0,
+        -13
+      ],
+      "entryPos": [
+        30,
+        3,
+        -10
+      ]
+    },
+    {
+      "id": "Hide_R11_FileCabinet",
+      "room": "R11",
+      "kind": "Cabinet",
+      "pos": [
+        11,
+        0,
+        66
+      ],
+      "entryPos": [
+        16,
+        3,
+        66
+      ]
+    },
+    {
+      "id": "Hide_R12_BehindSedan",
+      "room": "R12",
+      "kind": "Vehicle",
+      "pos": [
+        46,
+        0,
+        126
+      ],
+      "entryPos": [
+        46,
+        3,
+        119
+      ]
+    },
+    {
+      "id": "Hide_R13_Scaffolding",
+      "room": "R13",
+      "kind": "Scaffold",
+      "pos": [
+        92,
+        0,
+        19
+      ],
+      "entryPos": [
+        97,
+        3,
+        22
+      ]
+    },
+    {
+      "id": "Hide_R14_ToriiPillar",
+      "room": "R14",
+      "kind": "Pillar",
+      "pos": [
+        152,
+        0,
+        15
+      ],
+      "entryPos": [
+        152,
+        3,
+        20
+      ]
+    },
+    {
+      "id": "Hide_R15_Transformer",
+      "room": "R15",
+      "kind": "Machinery",
+      "pos": [
+        110,
+        0,
+        94
+      ],
+      "entryPos": [
+        116,
+        3,
+        90
+      ]
+    },
+    {
+      "id": "Hide_R16_MedCurtain",
+      "room": "R16",
+      "kind": "Curtain",
+      "pos": [
+        114,
+        0,
+        121
+      ],
+      "entryPos": [
+        119,
+        3,
+        117
+      ]
+    },
+    {
+      "id": "Hide_R17_WoodPillar",
+      "room": "R17",
+      "kind": "Pillar",
+      "pos": [
+        93,
+        0,
+        -22
+      ],
+      "entryPos": [
+        98,
+        3,
+        -22
+      ]
+    },
+    {
+      "id": "Hide_R18_Closet1",
+      "room": "R18",
+      "kind": "Closet",
+      "pos": [
+        168,
+        0,
+        -55
+      ],
+      "entryPos": [
+        168,
+        3,
+        -50
+      ]
+    },
+    {
+      "id": "Hide_R18_Closet2",
+      "room": "R18",
+      "kind": "Closet",
+      "pos": [
+        182,
+        0,
+        -55
+      ],
+      "entryPos": [
+        182,
+        3,
+        -50
+      ]
+    },
+    {
+      "id": "Hide_R18_Closet3",
+      "room": "R18",
+      "kind": "Closet",
+      "pos": [
+        174,
+        0,
+        -27
+      ],
+      "entryPos": [
+        174,
+        3,
+        -32
+      ]
+    },
+    {
+      "id": "Hide_R19_EaveNW",
+      "room": "R19",
+      "kind": "Eave",
+      "pos": [
+        92,
+        0,
+        -98
+      ],
+      "entryPos": [
+        98,
+        3,
+        -92
+      ]
+    },
+    {
+      "id": "Hide_R19_EaveNE",
+      "room": "R19",
+      "kind": "Eave",
+      "pos": [
+        152,
+        0,
+        -98
+      ],
+      "entryPos": [
+        146,
+        3,
+        -92
+      ]
+    },
+    {
+      "id": "Hide_R19_EaveSW",
+      "room": "R19",
+      "kind": "Eave",
+      "pos": [
+        92,
+        0,
+        -46
+      ],
+      "entryPos": [
+        98,
+        3,
+        -52
+      ]
+    },
+    {
+      "id": "Hide_R19_EaveSE",
+      "room": "R19",
+      "kind": "Eave",
+      "pos": [
+        152,
+        0,
+        -46
+      ],
+      "entryPos": [
+        146,
+        3,
+        -52
+      ]
+    },
+    {
+      "id": "Hide_R20_EvacTruck",
+      "room": "R20",
+      "kind": "Vehicle",
+      "pos": [
+        120,
+        0,
+        -128
+      ],
+      "entryPos": [
+        126,
+        3,
+        -122
+      ]
+    }
+  ],
+  "checkpoints": {
+    "Spawn_R01": {
+      "room": "R01",
+      "pos": [
+        -130,
+        0.5,
+        66
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "CP_1": {
+      "room": "R01",
+      "day": 1,
+      "pos": [
+        -130,
+        0.5,
+        66
+      ]
+    },
+    "CP_2": {
+      "room": "R03",
+      "day": 2,
+      "pos": [
+        -130,
+        0.5,
+        86
+      ]
+    },
+    "CP_3": {
+      "room": "R03",
+      "day": 3,
+      "pos": [
+        -128,
+        0.5,
+        86
+      ]
+    },
+    "CP_4": {
+      "room": "R03",
+      "day": 4,
+      "pos": [
+        -126,
+        0.5,
+        86
+      ]
+    },
+    "CP_5": {
+      "room": "R03",
+      "day": 5,
+      "pos": [
+        -130,
+        0.5,
+        84
+      ]
+    },
+    "CP_6": {
+      "room": "R03",
+      "day": 6,
+      "pos": [
+        -128,
+        0.5,
+        84
+      ]
+    },
+    "CP_7": {
+      "room": "R03",
+      "day": 7,
+      "pos": [
+        -126,
+        0.5,
+        84
+      ]
+    }
+  },
+  "entitySpawns": {
+    "Spawn_KakekGenji": {
+      "room": "R02",
+      "pos": [
+        -164,
+        3,
+        68
+      ],
+      "lookAt": [
+        -144,
+        3,
+        64
+      ]
+    },
+    "Spawn_TurisRina": {
+      "room": "R02",
+      "pos": [
+        -178,
+        3,
+        76
+      ],
+      "lookAt": [
+        -164,
+        3,
+        68
+      ],
+      "day6Pos": [
+        28,
+        3,
+        116
+      ]
+    },
+    "Spawn_PenjagaBayangan": {
+      "room": "R06",
+      "pos": [
+        -58,
+        3,
+        30
+      ],
+      "lookAt": [
+        -112,
+        3,
+        30
+      ]
+    },
+    "Spawn_WargaBerkabut": {
+      "room": "R12",
+      "pos": [
+        16,
+        3,
+        112
+      ],
+      "lookAt": [
+        38,
+        3,
+        112
+      ]
+    },
+    "Spawn_ManifestasiSOS": {
+      "room": "R07",
+      "pos": [
+        -73,
+        3,
+        6
+      ],
+      "lookAt": [
+        -73,
+        3,
+        20
+      ]
+    },
+    "Spawn_SesepuhInunaki": {
+      "room": "R19",
+      "pos": [
+        122,
+        3,
+        -88
+      ],
+      "lookAt": [
+        122,
+        3,
+        -60
+      ]
+    }
+  },
+  "patrolWaypoints": {
+    "Patrol_A_R02_Gate": [
+      -170,
+      2,
+      70
+    ],
+    "Patrol_A_R05_Yard": [
+      -160,
+      2,
+      30
+    ],
+    "Patrol_A_R04_Lane": [
+      -209,
+      2,
+      74
+    ],
+    "Patrol_B_R06_West": [
+      -114,
+      2,
+      30
+    ],
+    "Patrol_B_R06_Mid": [
+      -73,
+      2,
+      30
+    ],
+    "Patrol_B_R06_East": [
+      -46,
+      2,
+      30
+    ],
+    "Patrol_B_R07_SOS": [
+      -73,
+      2,
+      9
+    ],
+    "Patrol_B_R08_Pump": [
+      -66,
+      2,
+      58
+    ],
+    "Patrol_C_WestLoop_N": [
+      -28,
+      2,
+      -45
+    ],
+    "Patrol_C_WestLoop_Mid": [
+      -28,
+      2,
+      30
+    ],
+    "Patrol_C_WestLoop_S": [
+      -28,
+      2,
+      113
+    ],
+    "Patrol_C_R09_West": [
+      -2,
+      2,
+      -45
+    ],
+    "Patrol_C_R09_Mid": [
+      24,
+      2,
+      -45
+    ],
+    "Patrol_C_R09_East": [
+      52,
+      2,
+      -45
+    ],
+    "Patrol_C_EastLoop_N": [
+      76,
+      2,
+      -45
+    ],
+    "Patrol_C_EastLoop_Mid": [
+      76,
+      2,
+      30
+    ],
+    "Patrol_C_EastLoop_S": [
+      76,
+      2,
+      113
+    ],
+    "Patrol_C_Spine_Mid": [
+      24,
+      2,
+      30
+    ],
+    "Patrol_C_R10_Rail": [
+      24,
+      2,
+      -5
+    ],
+    "Patrol_C_R11_Archive": [
+      24,
+      2,
+      57
+    ],
+    "Patrol_C_R12_West": [
+      6,
+      2,
+      113
+    ],
+    "Patrol_C_R12_Center": [
+      24,
+      2,
+      104
+    ],
+    "Patrol_C_R12_East": [
+      46,
+      2,
+      108
+    ],
+    "Patrol_D_R13_Seal": [
+      108,
+      2,
+      30
+    ],
+    "Patrol_D_R14_Shrine": [
+      152,
+      2,
+      30
+    ],
+    "Patrol_D_R15_Sub": [
+      127,
+      2,
+      82
+    ],
+    "Patrol_D_R16_Bunker": [
+      127,
+      2,
+      110
+    ],
+    "Patrol_E_R17_Gate": [
+      113,
+      2,
+      -21
+    ],
+    "Patrol_E_R18_House": [
+      176,
+      2,
+      -41
+    ],
+    "Patrol_E_R19_South": [
+      122,
+      2,
+      -50
+    ],
+    "Patrol_E_R19_West": [
+      102,
+      2,
+      -72
+    ],
+    "Patrol_E_R19_East": [
+      142,
+      2,
+      -72
+    ],
+    "Patrol_E_R19_North": [
+      122,
+      2,
+      -94
+    ],
+    "Patrol_E_R20_Cliff": [
+      129,
+      2,
+      -120
+    ]
+  },
+  "cutsceneCams": {
+    "CS01_Start": {
+      "pos": [
+        -194,
+        12,
+        84
+      ],
+      "lookAt": [
+        -160,
+        6,
+        34
+      ]
+    },
+    "CS01_End": {
+      "pos": [
+        -148,
+        8,
+        48
+      ],
+      "lookAt": [
+        -130,
+        5,
+        64
+      ]
+    },
+    "CS02_Start": {
+      "pos": [
+        -120,
+        7,
+        32
+      ],
+      "lookAt": [
+        -67,
+        5,
+        30
+      ]
+    },
+    "CS02_End": {
+      "pos": [
+        -80,
+        6,
+        26
+      ],
+      "lookAt": [
+        -52,
+        5,
+        30
+      ]
+    },
+    "CS03_Start": {
+      "pos": [
+        104,
+        7,
+        40
+      ],
+      "lookAt": [
+        108,
+        6,
+        14
+      ]
+    },
+    "CS03_End": {
+      "pos": [
+        108,
+        9,
+        8
+      ],
+      "lookAt": [
+        113,
+        8,
+        -26
+      ]
+    },
+    "CS04_Start": {
+      "pos": [
+        104,
+        10,
+        -54
+      ],
+      "lookAt": [
+        122,
+        5,
+        -72
+      ]
+    },
+    "CS04_End": {
+      "pos": [
+        146,
+        12,
+        -136
+      ],
+      "lookAt": [
+        120,
+        6,
+        -118
+      ]
+    }
+  },
+  "specialProps": {
+    "CCTV_01": {
+      "room": "R05",
+      "pos": [
+        -142,
+        12,
+        44
+      ]
+    },
+    "Rubble_1": {
+      "room": "R06",
+      "pos": [
+        -110,
+        1.5,
+        37
+      ]
+    },
+    "Rubble_2": {
+      "room": "R06",
+      "pos": [
+        -84,
+        1.5,
+        23
+      ]
+    },
+    "Rubble_3": {
+      "room": "R06",
+      "pos": [
+        -56,
+        1.5,
+        37
+      ]
+    },
+    "Valve_1": {
+      "room": "R08",
+      "pos": [
+        -72,
+        4,
+        54
+      ]
+    },
+    "Valve_2": {
+      "room": "R08",
+      "pos": [
+        -64,
+        4,
+        54
+      ]
+    },
+    "Door_R11": {
+      "room": "R11",
+      "pos": [
+        24,
+        5,
+        41
+      ]
+    },
+    "SealWall_Breakable": {
+      "room": "R13",
+      "pos": [
+        108,
+        7,
+        14
+      ]
+    },
+    "SealGate_NormalEnding": {
+      "room": "R13",
+      "pos": [
+        108,
+        6,
+        16.5
+      ]
+    },
+    "Bell_ShrineR14": {
+      "room": "R14",
+      "pos": [
+        167,
+        8.5,
+        30
+      ]
+    },
+    "Door_R15": {
+      "room": "R15",
+      "pos": [
+        104,
+        5,
+        82
+      ]
+    },
+    "Door_R16": {
+      "room": "R16",
+      "pos": [
+        127,
+        5,
+        100
+      ]
+    },
+    "Well_Center": {
+      "room": "R19",
+      "pos": [
+        122,
+        2.5,
+        -72
+      ]
+    },
+    "CliffGate_R20": {
+      "room": "R20",
+      "pos": [
+        129,
+        8,
+        -104
+      ]
+    },
+    "EvacTruck_R20": {
+      "room": "R20",
+      "pos": [
+        124,
+        3,
+        -126
+      ]
+    }
+  }
+}

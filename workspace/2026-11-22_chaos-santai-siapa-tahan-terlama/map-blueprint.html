@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Chaos Santai: Siapa Tahan Terlama · Map blueprint</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container">
+<div class="eyebrow">Chaos Santai: Siapa Tahan Terlama</div>
+<h1>Map blueprint</h1>
+<p class="subtitle">Single map for the game: one soft pastel sky island, 6×6 grid of rounded tiles, over void, with a floating star ball. Chaos events (wave, tilts, wind, ball) are server-driven and never touch the tile parts — tiles dim/break visually on the client. Spawn: center of the island. One safe zone: the central 2×2 tiles never break.</p>
+
+<h2>Island layout (top-down, studs)</h2>
+<table class="table">
+<tr><th>Point</th><th>Coords (X, Y)</th><th>Notes</th></tr>
+<tr><td>Island center / safe zone</td><td>(0, 0)</td><td>Central 2×2 tiles — never break, always bright; "Chill Safe Zone"</td></tr>
+<tr><td>Spawn (player spawn point)</td><td>(0, 0)</td><td>Player spawns here at round start</td></tr>
+<tr><td>Island center top vertex</td><td>~6 studs above (0,0)</td><td>Chaos meter glow dial floats here ("the mixer")</td></tr>
+<tr><td>Tile grid edge (west)</td><td>x = -22 to -17, y = -3 to 3</td><td>Wave comes from one edge (random at game start each round) — wave moves toward center</td></tr>
+<tr><td>Tile grid edge (east)</td><td>x = 17 to 22, y = -3 to 3</td><td>Same wave; wave is centered along the moving edge</td></tr>
+<tr><td>Tile grid edge (north)</td><td>x = -3 to 3, y = 17 to 22</td><td>Same wave; wave centered along the moving edge</td></tr>
+<tr><td>Tile grid edge (south)</td><td>x = -3 to 3, y = -22 to -17</td><td>Same wave; wave centered along the moving edge</td></tr>
+<tr><td>Ball path (one of 3)</td><td>Circle, radius 16 studs around center, radius shrinks over rounds (20 → 8) at 1 stud per 12 s, starts offset randomly per round</td><td>Ball rolls with a soft glow; hit = soft push, falls</td></tr>
+<tr><td>Tilt pivot</td><td>Same as island center / safe zone</td><td>Island rotates 3° during Tilt, 2.5 s, gravity tilts locally</td></tr>
+<tr><td>Wind source points (2 per round, random)</td><td>Random positions on the island edge, radius 15 studs</td><td>Soft push toward inside edge; during chaos meters, wind <strong>pushes away</strong></td></tr>
+<tr><td>Shake check points (2)</td><td>Random positions, radius 6 studs</td><td>Island shakes ±1.5° — the shake is island-wide, so check points are visual decay hotspots</td></tr>
+<tr><td>Dark zone growth</td><td>Starts at the wave edge, grows inward at 0.35%/s; at 12 → whole island collapses in 8 s</td><td>Visible as greenish-dark tint spreading, tiles pulse darker as touched</td></tr></table>
+
+<h2>Tile specs</h2>
+<ul>
+<li><strong>Grid:</strong> 6×6, tile size 6 studs (large, dominant), gap 1 stud — island perimeter: 3×6+2×5... total ~36 studs across. Island sits centered on (0, 0), floating over void (no ground).</li>
+<li><strong>Tiles:</strong> Unions with rounded corners, soft gradient light-gray → white glow at top edge, height 2 studs, so they read as floating "platforms" — no physics floor.</li>
+<li><strong>Darkening:</strong> When a tile is touched (server-side flag, broadcast), the client adds a dark greenish overlay (subtle, dims tile 10% → 80% over 1.5 s); when the wave/dark zone touches the tile, tile goes "cold" — glows dim, and stays dark if still there; collapse = tile deletes (visualized by glow flash + vanishing).</li>
+<li><strong>Ball:</strong> Star shape, radius 1 stud, soft glow color per cosmetic pack (default: white). Only rolls around center; if a player touches it, soft knock-back + 2 s invulnerable bounce-back (clamp to safe zone).</li>
+<li><strong>Sky:</strong> Soft pastel gradient (blue top, pink bottom, light cream center glow); glow dial for the chaos meter floats near the island center — fills as chaos grows.</li>
+<li><strong>Camera:</strong> Default Roblox third-person, pulls back 10 studs above/behind, following all players on the island (no micro-jump issues).</li>
+<li><strong>Light:</strong> Soft white directional light from above the island with low angle, cast soft shadow of the island, gentle ambient. No sun/moon. Ceiling light large, warm tint.</li>
+</ul>
+
+<h2>Chaos meter glow dial (top-center above island)</h2>
+<ul>
+<li>Floats 10 studs above island center. Size 2 studs. Always visible during round.</li>
+<li>Interior color: pastel blue → grows to orange-ish as it fills.</li>
+<li>Fills up when chaos meter hits 100% → starts expanding green across the island (signature mechanic visual — the field itself is turning chaotic).</li>
+<li>At 12 the expansion covers the whole island, a dark end-game pulse, round ends in 4 s (winner = last standing).</li>
+</ul>
+
+<h2>NPCs / props (none — this is a chill map)</h2>
+<ul><li>No NPCs, no weapons, no other geometry (only the island + ball). No enemy spawns. This is why it's chill and calm.</li>
+<li>If asked later: spawns of chaotic shakes, optional decorative flowers (simple PlaceParts), no gameplay impact — admin command "Set Chaos Colors" switches palette (pink-teal, mint-yellow, etc.).</li></ul>
+
+<h2>Chaos event wiring (server-authoritative, simple state machine)</h2>
+<ul><li>Round start (reset): island = full bright tiles, wave none, ball at random offset, stand time reset per player, chaos meter 0.</li>
+<li>Timeline: baseline ~0.5%/s + 1%/s during chaos ≥ 3 + 2%/s during chaos ≥ 6. Wave when meter ≥ 5 (wave speed 2 studs/s from edge inward).</li><li>Events: Wave (meter ≥ 5, starts on a random edge, grows over ~10 s), Tilt (meter ≥ 8, 1 in 3 waves), Shake (meter ≥ 3, every 5 s, 2 s), Wind (every 4–6 s during chaos, 1 in 2), Ball (meter ≥ 4, 1 in 4, radius shrinks 1%/4 s).</li>
+<li>Dark zone expansion: starts when wave starts, speeds up as meter rises; at meter 12 expands to full island.</li>
+<li>Grace: when meter hits 12, after 4 s round ends; standing players get stand time credit.</li></ul>
+
+<h2>Spawn &amp; round rules (from GDD)</h2>
+<ul><li>Everyone spawns at center of island at round start. No lobby — player is playing the moment they join.</li>
+<li>Touch detection: humanoid touches an island part (ServerScript on the island parts, server-authoritative). Players that fall: wait 2 s (respawn only if standing is safe; the safe zone never breaks).</li>
+<li>Stand time: count time between touches of any safe island tile; when player falls, stand time is recorded and game ends when the island fully darkens (final chaos end). Winner = max stand time (longest); ties: last standing when the field collapses.</li></ul>
+
+<h2>Unique IDs</h2>
+<ul><li>Map: island union, 6 tiles, wave zone (BrickColor-dark + expand script), tilt pivot (RemoteEvent Tilt), wind random source parts (2), ball (Model).</li>
+<li>Critical for placeholder parity (Clash of Clans style, scale 4× base grid — N/A).</li>
+<li>Stable numbers: tiles from x=-21.5 to +21.5, y=-21.5 to +21.5, z=0 (floating), rounded 6×6 with radius 1.5, gaps 1 stud, island is one Model.</li></ul>
+</main></body></html>

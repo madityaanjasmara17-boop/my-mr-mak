@@ -1,0 +1,598 @@
+{
+  "_notes": [
+    "C088 ELS: room clamps 13.8m -> 5.1m, lens 35 -> 18",
+    "C092 LS: room clamps 8.6m -> 5.1m, lens 35 -> 20.5",
+    "C097 LS: room clamps 8.6m -> 5.1m, lens 35 -> 20.5",
+    "C100 ELS: room clamps 13.8m -> 5.1m, lens 35 -> 18",
+    "C101 MS: room clamps 5.4m -> 5.1m, lens 50 -> 47"
+  ],
+  "scene": "tabi_e01_s02c",
+  "fps": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "room": {
+    "name": "roadside_camp_north",
+    "label": "a flat stone shelf beside the road at night, a small fire, the plains below",
+    "shape": "box",
+    "size": [
+      12,
+      12,
+      8
+    ],
+    "ceiling": false,
+    "props": [
+      {
+        "name": "campfire",
+        "shape": "cylinder",
+        "size": [
+          0.8,
+          0.8,
+          0.5
+        ],
+        "location": [
+          0,
+          0,
+          0.3
+        ],
+        "important": true
+      },
+      {
+        "name": "pack_on_ground",
+        "shape": "box",
+        "size": [
+          0.7,
+          0.5,
+          0.6
+        ],
+        "location": [
+          1.4,
+          0.4,
+          0.3
+        ]
+      },
+      {
+        "name": "flat_stone",
+        "shape": "box",
+        "size": [
+          8,
+          6,
+          0.3
+        ],
+        "location": [
+          0,
+          0,
+          0.15
+        ]
+      }
+    ]
+  },
+  "look": {},
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0.4,
+            0.6
+          ],
+          "facing": 200
+        },
+        {
+          "frame": 2232,
+          "location": [
+            0.4,
+            0.6
+          ],
+          "facing": 200
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "C088",
+      "seconds": 8,
+      "lens": 18,
+      "camera_move": "ELS low fix",
+      "action": "A stone shelf above the dark plains, a small fire, stars thick overhead",
+      "must_see": [],
+      "path": [
+        [
+          -5.1,
+          0,
+          0.4
+        ],
+        [
+          -5.1,
+          0,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C089",
+      "seconds": 6,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "Elia sits cross-legged by the fire with bread and hard cheese on a cloth",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -5.032098765432099,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -5.032098765432099,
+          0.6,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C090",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU high fix",
+      "action": "Bread torn by hand; the knife resting on the cloth",
+      "must_see": [],
+      "path": [
+        [
+          -2.9382716049382713,
+          0,
+          2.7
+        ],
+        [
+          -2.9382716049382713,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C091",
+      "seconds": 6,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "She chews, looking at nothing, and lets herself smile",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -3.7728395061728395,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -3.7728395061728395,
+          0.6,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C092",
+      "seconds": 7,
+      "lens": 20.5,
+      "camera_move": "LS low tilt_up",
+      "action": "Up from the fire to the whole star field; a satellite moves across it",
+      "must_see": [],
+      "path": [
+        [
+          -5.1,
+          0,
+          0.4
+        ],
+        [
+          -5.1,
+          0,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          2.25
+        ]
+      ]
+    },
+    {
+      "id": "C093",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Elia's eyes moving across the sky, mouthing a name",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -2.5382716049382714,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -2.5382716049382714,
+          0.6,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C094",
+      "seconds": 6,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "She says it to the fire, then rubs her face",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -3.7728395061728395,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -3.7728395061728395,
+          0.6,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C095",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "ECU high fix",
+      "action": "The hourglass in the firelight: silver sand, and nothing else",
+      "must_see": [],
+      "path": [
+        [
+          -1.4691358024691357,
+          0,
+          2.7
+        ],
+        [
+          -1.4691358024691357,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C096",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia lifts her head; her hand stops over the bread",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -3.7728395061728395,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -3.7728395061728395,
+          0.6,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C097",
+      "seconds": 5,
+      "lens": 20.5,
+      "camera_move": "LS eye pan_r",
+      "action": "The fire's light edge: grass moving, then nothing",
+      "must_see": [],
+      "path": [
+        [
+          -5.1,
+          0,
+          2.7
+        ],
+        [
+          -5.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          1.2,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C098",
+      "seconds": 6,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia exhales, sets the bread down, and puts the staff across her knees",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -3.7728395061728395,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -3.7728395061728395,
+          0.6,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C099",
+      "seconds": 7,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "She sits with the staff and the small fire, awake, until the frame fades",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -5.032098765432099,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -5.032098765432099,
+          0.6,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C100",
+      "seconds": 8,
+      "lens": 18,
+      "camera_move": "ELS high fix",
+      "action": "The same shelf at dawn, the fire in white ash, Elia asleep sitting up",
+      "must_see": [],
+      "path": [
+        [
+          -5.1,
+          0,
+          2.7
+        ],
+        [
+          -5.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C101",
+      "seconds": 7,
+      "lens": 47,
+      "camera_move": "MS high fix",
+      "action": "Elia asleep sitting up, the white ash of the fire beside her boot",
+      "must_see": [],
+      "path": [
+        [
+          -5.1,
+          0,
+          2.7
+        ],
+        [
+          -5.1,
+          0,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C102",
+      "seconds": 6,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "She stretches, packs the cloth, kicks out the ash",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -5.032098765432099,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -5.032098765432099,
+          0.6,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          0.4,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    }
+  ]
+}

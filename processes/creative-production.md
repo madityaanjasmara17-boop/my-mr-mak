@@ -5,9 +5,16 @@ Flow for images in the user's signed-in AdFree Browser, ElevenLabs for songs,
 music and sound effects through its API only (`npm run voices`,
 [elevenlabs-api](../.agents/skills/elevenlabs-api/SKILL.md)), and the MiniMax Audio
 website in AdFree Browser for every character voice
-([game-audio-workflow](../.agents/skills/game-audio-workflow/SKILL.md));
-Blender for every model and animation, by hand; `scripts/roblox-upload.mjs` and
-Roblox Studio for the game. Choose
+([game-audio-workflow](../.agents/skills/game-audio-workflow/SKILL.md)). A film or
+anime made in Google Vids keeps its own Vids sound while generating, then its
+final stage cleans the joined film's voices on Cleanvoice, converts every
+character with a line to its own sample with Seed-VC in the
+Colab notebook and puts every line back, with the
+cast tab in the Workspace card ([film-voice-cast](../.agents/skills/film-voice-cast/SKILL.md));
+**Roblox Studio ONLY** for every Roblox game asset, NPC, animation, prop, and
+map ([roblox-npc-only](../.agents/skills/roblox-npc-only/SKILL.md)); Blender
+for non-Roblox 3D models and non-Roblox hand-keyed animation only; `scripts/roblox-upload.mjs`
+for Open Cloud 2D/audio uploads to Roblox Studio. Choose
 another provider only when the user asks. On a blocker, reply `BLOCKED:` with
 the reason and stop.
 

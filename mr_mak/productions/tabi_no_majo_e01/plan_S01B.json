@@ -1,0 +1,520 @@
+{
+  "_notes": [
+    "C045 ELS: room clamps 13.8m -> 1.6m, lens 35 -> 18",
+    "C046 MS: room clamps 5.4m -> 1.6m, lens 50 -> 18",
+    "C047 CU: room clamps 2.9m -> 1.6m, lens 85 -> 46.5",
+    "C048 MCU: room clamps 4.2m -> 1.6m, lens 65 -> 25",
+    "C049 CU: room clamps 2.9m -> 1.6m, lens 85 -> 46.5",
+    "C050 MCU: room clamps 4.2m -> 1.6m, lens 65 -> 25",
+    "C051 MS: room clamps 5.4m -> 1.6m, lens 50 -> 18",
+    "C052 LS: room clamps 8.6m -> 1.6m, lens 35 -> 18",
+    "C053 MCU: room clamps 4.2m -> 1.6m, lens 65 -> 25",
+    "C054 CU: room clamps 2.9m -> 1.6m, lens 85 -> 46.5",
+    "C055 MS: room clamps 5.4m -> 1.6m, lens 50 -> 18",
+    "C056 ELS: room clamps 13.8m -> 1.6m, lens 35 -> 18"
+  ],
+  "scene": "tabi_e01_s01b",
+  "fps": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "room": {
+    "name": "aethelgard_dormitory_cell",
+    "label": "Elia's small dormitory room at the top of the tower, one arched window",
+    "shape": "box",
+    "size": [
+      5,
+      5,
+      3.2
+    ],
+    "ceiling": false,
+    "props": [
+      {
+        "name": "bed",
+        "shape": "box",
+        "size": [
+          1.2,
+          2.2,
+          0.5
+        ],
+        "location": [
+          -1.6,
+          -1,
+          0.25
+        ]
+      },
+      {
+        "name": "desk",
+        "shape": "box",
+        "size": [
+          1.6,
+          0.7,
+          0.8
+        ],
+        "location": [
+          1.4,
+          0.6,
+          0.4
+        ],
+        "important": true
+      },
+      {
+        "name": "open_window",
+        "shape": "box",
+        "size": [
+          1.4,
+          0.3,
+          2.2
+        ],
+        "location": [
+          0,
+          2.4,
+          1.6
+        ]
+      },
+      {
+        "name": "travel_pack",
+        "shape": "box",
+        "size": [
+          0.7,
+          0.5,
+          0.6
+        ],
+        "location": [
+          1.2,
+          0.2,
+          1.2
+        ],
+        "important": true
+      }
+    ]
+  },
+  "look": {},
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0,
+            0
+          ],
+          "facing": 0
+        },
+        {
+          "frame": 1704,
+          "location": [
+            0,
+            0
+          ],
+          "facing": 0
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "C045",
+      "seconds": 7,
+      "lens": 18,
+      "camera_move": "ELS eye fix",
+      "action": "A small cell at dawn: made bed, one window, a pack open on the desk",
+      "must_see": [],
+      "path": [
+        [
+          -1.6,
+          0,
+          2.5
+        ],
+        [
+          -1.6,
+          0,
+          2.5
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C046",
+      "seconds": 6,
+      "lens": 18,
+      "camera_move": "MS eye fix",
+      "action": "Elia stands at the desk in her travelling coat, hood down at her back",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ],
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.4220000000000002
+        ],
+        [
+          0,
+          0,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C047",
+      "seconds": 5,
+      "lens": 46.5,
+      "camera_move": "CU high fix",
+      "action": "On the desk: seven years of notebooks, a dried flower, a brass compass",
+      "must_see": [],
+      "path": [
+        [
+          -1.6,
+          0,
+          2.5
+        ],
+        [
+          -1.6,
+          0,
+          2.5
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C048",
+      "seconds": 6,
+      "lens": 25,
+      "camera_move": "MCU eye fix",
+      "action": "Elia picks up the compass, weighs it, puts it back",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ],
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.4220000000000002
+        ],
+        [
+          0,
+          0,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C049",
+      "seconds": 5,
+      "lens": 46.5,
+      "camera_move": "CU eye fix",
+      "action": "The dried flower from the tower garden, pressed flat, stem broken",
+      "must_see": [],
+      "path": [
+        [
+          -1.6,
+          0,
+          2.5
+        ],
+        [
+          -1.6,
+          0,
+          2.5
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C050",
+      "seconds": 5,
+      "lens": 25,
+      "camera_move": "MCU eye fix",
+      "action": "Her fingers close on it; she sets it down again, carefully",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ],
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.4220000000000002
+        ],
+        [
+          0,
+          0,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C051",
+      "seconds": 6,
+      "lens": 18,
+      "camera_move": "MS eye fix",
+      "action": "She closes the pack on the compass and the notebooks only",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ],
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.4220000000000002
+        ],
+        [
+          0,
+          0,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C052",
+      "seconds": 5,
+      "lens": 18,
+      "camera_move": "LS high fix",
+      "action": "The bed, still made; the flower on the desk; the empty chair where the pack was",
+      "must_see": [],
+      "path": [
+        [
+          -1.6,
+          0,
+          2.5
+        ],
+        [
+          -1.6,
+          0,
+          2.5
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C053",
+      "seconds": 6,
+      "lens": 25,
+      "camera_move": "MCU eye fix",
+      "action": "Elia draws the hood up over her hair and settles it with both hands",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ],
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.4220000000000002
+        ],
+        [
+          0,
+          0,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C054",
+      "seconds": 5,
+      "lens": 46.5,
+      "camera_move": "CU eye fix",
+      "action": "She hangs the hourglass at her belt and lets it settle",
+      "must_see": [],
+      "path": [
+        [
+          -1.6,
+          0,
+          2.5
+        ],
+        [
+          -1.6,
+          0,
+          2.5
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C055",
+      "seconds": 6,
+      "lens": 18,
+      "camera_move": "MS eye fix",
+      "action": "She shoulders the pack and looks at the room once",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ],
+        [
+          -1.6,
+          0,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.4220000000000002
+        ],
+        [
+          0,
+          0,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C056",
+      "seconds": 9,
+      "lens": 18,
+      "camera_move": "ELS high fix",
+      "action": "The door closes; the dried flower on the desk; the window light moving",
+      "must_see": [],
+      "path": [
+        [
+          -1.6,
+          0,
+          2.5
+        ],
+        [
+          -1.6,
+          0,
+          2.5
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    }
+  ]
+}

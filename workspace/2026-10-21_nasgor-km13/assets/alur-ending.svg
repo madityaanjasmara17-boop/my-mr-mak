@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" font-family="Segoe UI, Roboto, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#161d2f"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c9c2b0"/>
+    </marker>
+    <style>
+      .h{fill:#f1ead8;font-size:24px;font-weight:700}
+      .s{fill:#aab3c5;font-size:13px}
+      .bt{fill:#f1ead8;font-size:15px;font-weight:700}
+      .bs{fill:#c3c9d6;font-size:12px}
+      .et{fill:#ffffff;font-size:15px;font-weight:700}
+      .es{fill:#f4f1ea;font-size:12px}
+      .al{fill:#e6dcc4;font-size:12px}
+      .box{fill:#1d2638;stroke:#4a5675;stroke-width:1.5}
+      .night7{fill:#2a1d2c;stroke:#8a4d7a;stroke-width:1.5}
+      .line{stroke:#c9c2b0;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="820" fill="url(#bg)"/>
+  <text x="40" y="44" class="h">Alur 7 Ending — Nasi Goreng KM 13</text>
+  <text x="40" y="68" class="s">Kiri: alur permainan. Kanan: ending. Teks pada panah = syarat. Tanda di-reset tiap malam; Catatan dan Kebaikan tersimpan sepanjang run.</text>
+
+  <!-- Flow column -->
+  <rect x="40" y="96" width="380" height="46" rx="8" class="box"/>
+  <text x="58" y="125" class="bt">MULAI · Prolog cutscene</text>
+
+  <line x1="230" y1="142" x2="230" y2="164" class="line" marker-end="url(#arrow)"/>
+  <rect x="40" y="166" width="380" height="104" rx="8" class="box"/>
+  <text x="58" y="192" class="bt">MALAM 1–6 · shift 22:00–04:30</text>
+  <text x="58" y="214" class="bs">Layani pembeli normal, Tutup Warung saat anomali.</text>
+  <text x="58" y="232" class="bs">Kumpulkan 1 Catatan Bapak per malam (maks. 7).</text>
+  <text x="58" y="250" class="bs">Beri makan Ucup gratis (M2, M4, M6) = Kebaikan +1.</text>
+
+  <line x1="230" y1="270" x2="230" y2="304" class="line" marker-end="url(#arrow)"/>
+  <text x="240" y="292" class="al">lolos Malam 6</text>
+  <rect x="40" y="306" width="380" height="46" rx="8" class="night7"/>
+  <text x="58" y="335" class="bt">MALAM 7 · Malam Satu Suro</text>
+
+  <line x1="230" y1="352" x2="230" y2="374" class="line" marker-end="url(#arrow)"/>
+  <rect x="40" y="376" width="380" height="58" rx="8" class="night7"/>
+  <text x="58" y="400" class="bt">02:30 · "Bapak" datang</text>
+  <text x="58" y="420" class="bs">"Le... eh, Dimas. Nasi goreng seperti biasa."</text>
+
+  <line x1="230" y1="434" x2="230" y2="470" class="line" marker-end="url(#arrow)"/>
+  <text x="240" y="457" class="al">Tutup Warung</text>
+  <rect x="40" y="472" width="380" height="58" rx="8" class="night7"/>
+  <text x="58" y="496" class="bt">03:00 · Tawaran Mbah Beringin</text>
+  <text x="58" y="516" class="bs">"Teruskan perjanjian bapakmu, dan dia kulepas."</text>
+
+  <line x1="230" y1="530" x2="230" y2="566" class="line" marker-end="url(#arrow)"/>
+  <text x="240" y="553" class="al">Tolak</text>
+  <rect x="40" y="568" width="380" height="58" rx="8" class="night7"/>
+  <text x="58" y="592" class="bt">03:00–04:15 · Pengepungan</text>
+  <text x="58" y="612" class="bs">Jaga api kompor &amp; terpal; bertahan sampai subuh.</text>
+
+  <line x1="230" y1="626" x2="230" y2="662" class="line" marker-end="url(#arrow)"/>
+  <text x="240" y="649" class="al">bertahan</text>
+  <rect x="40" y="664" width="380" height="58" rx="8" class="night7"/>
+  <text x="58" y="688" class="bt">04:15 · Pilihan terakhir</text>
+  <text x="58" y="708" class="bs">Opsi muncul sesuai Catatan &amp; Kebaikan.</text>
+
+  <!-- Endings column -->
+  <rect x="760" y="150" width="400" height="50" rx="25" fill="#7a1f24"/>
+  <text x="784" y="172" class="et">E1 · Pelanggan Terakhir</text>
+  <text x="784" y="190" class="es">mati · bisa terjadi di malam mana pun</text>
+
+  <rect x="760" y="214" width="400" height="50" rx="25" fill="#4b4f58"/>
+  <text x="784" y="236" class="et">E2 · Gulung Tikar</text>
+  <text x="784" y="254" class="es">bangkrut · gerobak disita rentenir</text>
+
+  <rect x="760" y="278" width="400" height="50" rx="25" fill="#4a2f78"/>
+  <text x="784" y="300" class="et">E3 · Jalan Tanpa Ujung</text>
+  <text x="784" y="318" class="es">rahasia · terjebak di jalan yang berulang</text>
+
+  <rect x="760" y="380" width="400" height="50" rx="25" fill="#5c1a33"/>
+  <text x="784" y="402" class="et">E4 · Wajah Bapak</text>
+  <text x="784" y="420" class="es">buruk · Dimas digantikan</text>
+
+  <rect x="760" y="476" width="400" height="50" rx="25" fill="#8a6414"/>
+  <text x="784" y="498" class="et">E5 · Laris Manis</text>
+  <text x="784" y="516" class="es">kelam · pesugihan diteruskan ke anak Dimas</text>
+
+  <rect x="760" y="640" width="400" height="50" rx="25" fill="#1f4f7a"/>
+  <text x="784" y="662" class="et">E6 · Penjaga KM 13</text>
+  <text x="784" y="680" class="es">pahit-manis · Dimas menggantikan Bapak</text>
+
+  <rect x="760" y="712" width="400" height="56" rx="28" fill="#1f6b45" stroke="#7fe0a8" stroke-width="2"/>
+  <text x="784" y="736" class="et">E7 · Bapak Pulang (TRUE ENDING)</text>
+  <text x="784" y="755" class="es">perjanjian putus · subuh pertama yang tenang</text>
+
+  <!-- Arrows: nights 1-6 -->
+  <path d="M420 190 C 560 190, 620 175, 756 175" class="line" marker-end="url(#arrow)"/>
+  <text x="440" y="180" class="al">3 Tanda dalam satu malam</text>
+  <path d="M420 222 C 560 222, 620 239, 756 239" class="line" marker-end="url(#arrow)"/>
+  <text x="440" y="214" class="al">gagal setoran untuk ke-2 kali</text>
+  <path d="M420 254 C 560 254, 620 303, 756 303" class="line" marker-end="url(#arrow)"/>
+  <text x="440" y="270" class="al">lewat Patok KM 13 setelah 02:00,</text>
+  <text x="440" y="285" class="al">jalan terus 3 putaran</text>
+
+  <!-- Arrows: night 7 -->
+  <path d="M420 405 L756 405" class="line" marker-end="url(#arrow)"/>
+  <text x="440" y="397" class="al">Layani "Bapak"</text>
+  <path d="M420 501 L756 501" class="line" marker-end="url(#arrow)"/>
+  <text x="440" y="493" class="al">Terima perjanjian</text>
+
+  <path d="M420 597 L600 597" class="line" marker-end="url(#arrow)"/>
+  <rect x="604" y="582" width="132" height="30" rx="15" fill="#7a1f24"/>
+  <text x="620" y="602" class="es">→ E1 (gagal)</text>
+  <text x="440" y="589" class="al">3 Tanda / tidak bertahan</text>
+
+  <path d="M420 680 C 560 680, 620 665, 756 665" class="line" marker-end="url(#arrow)"/>
+  <text x="440" y="660" class="al">Tukar Nyawa · syarat ≥ 4 Catatan</text>
+  <path d="M420 700 C 560 700, 620 740, 756 740" class="line" marker-end="url(#arrow)"/>
+  <text x="440" y="730" class="al">Masak Nasi Goreng Penebus</text>
+  <text x="440" y="745" class="al">syarat 7 Catatan + Kebaikan ≥ 2</text>
+  <path d="M230 722 L230 784 L600 784" class="line" marker-end="url(#arrow)"/>
+  <text x="240" y="776" class="al">Lari ke jalan (selalu tersedia)</text>
+  <rect x="604" y="769" width="132" height="30" rx="15" fill="#4a2f78"/>
+  <text x="620" y="789" class="es">→ E3</text>
+</svg>

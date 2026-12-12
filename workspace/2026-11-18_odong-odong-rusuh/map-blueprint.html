@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Odong-Odong Rusuh · Blueprint Peta</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.plan{overflow-x:auto;border:1px solid #ffffff14;border-radius:12px;background:#0f1210;margin:18px 0}
+.plan svg{display:block;width:100%;min-width:720px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 2px;font-size:12.5px;color:#a9a693}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:10px;border-radius:2px;display:inline-block}
+.tight td,.tight th{padding:7px 9px}
+.tight th{white-space:normal}
+.num td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.note{border-left:3px solid #8fcbb2;padding:8px 14px;background:#8fcbb208;border-radius:0 8px 8px 0}
+</style></head>
+<body><main class="container"><div class="eyebrow">Odong-Odong Rusuh · Roblox</div><h1>Blueprint Peta: Kampung Sukaria</h1>
+<p class="subtitle">Satu dunia terbuka tanpa loading seluas 1.200 × 1.200 stud. Rute trayek lingkar kampung menghubungkan alun-alun santai, gang sempit pasar senggol, tanjakan bukit berliku, jembatan gantung goyang, dan pesisir pantai kelapa. Seluruh ukuran dalam satuan stud Roblox (tinggi karakter R15 = 5 stud).</p>
+
+<div class="stats">
+<div><strong>1.200 × 1.200</strong><small>stud total luas peta dunia terbuka</small></div>
+<div><strong>3.400</strong><small>stud panjang total lintasan jalan beraspal &amp; tanah</small></div>
+<div><strong>5</strong><small>zona unik dengan karakteristik fisika berbeda</small></div>
+<div><strong>12</strong><small>slot spawn mandiri pemain di Halte Alun-Alun</small></div>
+</div>
+
+<section><h2>1. Peta Denah Atas (Top-Down Blueprint)</h2>
+<div class="plan"><svg viewBox="0 0 920 800" role="img" aria-label="Denah atas peta Kampung Sukaria dengan zona, rute jalan lingkar, halte, polisi tidur, dan penempatan NPC." font-family="Inter,Segoe UI,sans-serif">
+<rect width="920" height="800" fill="#0d110e"/>
+
+<!-- Water / Coastline South -->
+<path d="M 40 680 Q 460 620 880 690 L 880 770 L 40 770 Z" fill="#142c38" stroke="#1d485e" stroke-width="2"/>
+<text x="460" y="735" fill="#589abf" font-size="12" text-anchor="middle" font-weight="600">PESISIR PANTAI KELAPA MELAYANG (LAUT JAWA)</text>
+
+<!-- River Cutting Middle -->
+<path d="M 80 340 Q 300 370 460 350 T 840 370" fill="none" stroke="#173647" stroke-width="36"/>
+<path d="M 80 340 Q 300 370 460 350 T 840 370" fill="none" stroke="#2c5c78" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="210" y="335" fill="#4d82a1" font-size="10">Sungai Ceria (Lebar 36 stud)</text>
+
+<!-- Outer Main Road Loop -->
+<path d="M 200 180 L 720 180 Q 780 180 780 240 L 780 580 Q 780 640 720 640 L 200 640 Q 140 640 140 580 L 140 240 Q 140 180 200 180 Z" fill="none" stroke="#252922" stroke-width="32"/>
+<path d="M 200 180 L 720 180 Q 780 180 780 240 L 780 580 Q 780 640 720 640 L 200 640 Q 140 640 140 580 L 140 240 Q 140 180 200 180 Z" fill="none" stroke="#d8c48a" stroke-width="1.5" stroke-dasharray="10 8"/>
+
+<!-- Center Alun-Alun Plaza -->
+<circle cx="460" cy="240" r="90" fill="#182019" stroke="#688a64" stroke-width="2"/>
+<circle cx="460" cy="240" r="28" fill="#2d3d28" stroke="#8fa886" stroke-width="1.5"/>
+<text x="460" y="238" fill="#e2ecd8" font-size="11" text-anchor="middle" font-weight="600">POHON BERINGIN</text>
+<text x="460" y="252" fill="#9dbf93" font-size="9" text-anchor="middle">Titik Temu Santai</text>
+
+<!-- 12 Spawn Slots at Alun-Alun -->
+<g fill="#f0c060" stroke="#000" stroke-width="0.8">
+<circle cx="390" cy="210" r="5"/><circle cx="410" cy="190" r="5"/><circle cx="440" cy="175" r="5"/><circle cx="480" cy="175" r="5"/><circle cx="510" cy="190" r="5"/><circle cx="530" cy="210" r="5"/>
+<circle cx="530" cy="270" r="5"/><circle cx="510" cy="290" r="5"/><circle cx="480" cy="305" r="5"/><circle cx="440" cy="305" r="5"/><circle cx="410" cy="290" r="5"/><circle cx="390" cy="270" r="5"/>
+</g>
+<text x="460" y="160" fill="#f0c060" font-size="10" text-anchor="middle">12 SLOT SPAWN MASINIS (P1–P12)</text>
+
+<!-- Zone 2: Bukit Bambu (North-West) -->
+<rect x="70" y="70" width="220" height="150" rx="10" fill="#152117" stroke="#4d7045" stroke-width="1.5"/>
+<text x="180" y="95" fill="#a4d499" font-size="12" text-anchor="middle" font-weight="600">ZONA 2: BUKIT BAMBU</text>
+<text x="180" y="112" fill="#759c6c" font-size="9.5" text-anchor="middle">Elevasi +35 stud · Polisi Tidur Bertingkat</text>
+<!-- Speedbumps icon -->
+<rect x="125" y="140" width="110" height="6" fill="#e06a3b" rx="2"/>
+<rect x="125" y="160" width="110" height="6" fill="#e06a3b" rx="2"/>
+<rect x="125" y="180" width="110" height="6" fill="#e06a3b" rx="2"/>
+<text x="180" y="174" fill="#ffb494" font-size="8.5" text-anchor="middle">3x POLISI TIDUR KARET (BOING COMBO)</text>
+
+<!-- Zone 3: Pasar Senggol (North-East) -->
+<rect x="630" y="70" width="220" height="150" rx="10" fill="#241e17" stroke="#876846" stroke-width="1.5"/>
+<text x="740" y="95" fill="#ecc695" font-size="12" text-anchor="middle" font-weight="600">ZONA 3: PASAR SENGGOL</text>
+<text x="740" y="112" fill="#a88865" font-size="9.5" text-anchor="middle">Gang Sempit 14 stud · Kanopi Membal</text>
+<!-- Stalls along road -->
+<g fill="#423425" stroke="#f0c060">
+<rect x="645" y="130" width="30" height="24" rx="2"/><rect x="685" y="130" width="30" height="24" rx="2"/><rect x="725" y="130" width="30" height="24" rx="2"/><rect x="765" y="130" width="30" height="24" rx="2"/><rect x="805" y="130" width="30" height="24" rx="2"/>
+</g>
+<text x="740" y="172" fill="#f0c060" font-size="9" text-anchor="middle">Warung Makan &amp; Blek Kerupuk</text>
+
+<!-- Zone 4: Jembatan Gantung (Center Cross) -->
+<rect x="420" y="325" width="80" height="50" rx="4" fill="#38291a" stroke="#d8c48a" stroke-width="2"/>
+<text x="460" y="348" fill="#f1ead8" font-size="9.5" text-anchor="middle" font-weight="600">JEMBATAN GANTUNG</text>
+<text x="460" y="362" fill="#d8c48a" font-size="8" text-anchor="middle">Fisika Ayunan Tali (80 stud)</text>
+
+<!-- Zone 5: Pesisir Kelapa (South) -->
+<rect x="240" y="520" width="440" height="90" rx="10" fill="#1b251d" stroke="#538260" stroke-width="1.5"/>
+<text x="460" y="545" fill="#aee0bc" font-size="12" text-anchor="middle" font-weight="600">ZONA 5: TRAMPOLIN KELAPA PESISIR</text>
+<text x="460" y="562" fill="#7fa88f" font-size="9.5" text-anchor="middle">Jalan Pasir Membal · Pohon Kelapa Miring · Spot Sunset</text>
+
+<!-- Bengkel Mas Bro -->
+<rect x="580" y="270" width="90" height="55" rx="6" fill="#1f232b" stroke="#7ea1c4" stroke-width="2"/>
+<text x="625" y="295" fill="#cfdfef" font-size="10" text-anchor="middle" font-weight="600">BENGKEL MAS BRO</text>
+<text x="625" y="312" fill="#8cb1d8" font-size="8.5" text-anchor="middle">Toko Gerbong &amp; Modif</text>
+
+<!-- Legend Box -->
+<g transform="translate(60, 680)">
+<rect width="280" height="85" rx="6" fill="#141812" stroke="#ffffff15"/>
+<text x="14" y="20" fill="#cfc7a8" font-size="10" font-weight="600">LEGENDA BLUEPRINT:</text>
+<circle cx="20" cy="35" r="4" fill="#f0c060"/><text x="32" y="38" fill="#b0aba0" font-size="9">Slot Muncul Pemain (Spawn)</text>
+<rect x="15" y="46" width="10" height="4" fill="#e06a3b"/><text x="32" y="52" fill="#b0aba0" font-size="9">Polisi Tidur Karet Super</text>
+<rect x="15" y="60" width="10" height="8" fill="#38291a" stroke="#d8c48a"/><text x="32" y="68" fill="#b0aba0" font-size="9">Jembatan Gantung Goyang</text>
+</g>
+
+</svg></div>
+</section>
+
+<section><h2>2. Rincian Koordinat &amp; Ukuran Zona</h2>
+<table class="tight"><thead><tr><th>Nama Zona</th><th>Koordinat Stud (X, Y, Z)</th><th>Luas Area</th><th>Fungsi Utama &amp; Karakteristik Fisika</th></tr></thead><tbody>
+<tr><td><strong>Zona 1: Alun-Alun Kampung</strong></td><td>X: -100 s/d 100, Z: 140 s/d 340, Y: 0</td><td>200 × 200 stud</td><td>Pusat kemunculan 12 pemain, pohon beringin peneduh, warung kopi Kakek Somad. Bebas rintangan ekstrim untuk adaptasi awal.</td></tr>
+<tr><td><strong>Zona 2: Tanjakan Bukit Bambu</strong></td><td>X: -450 s/d -150, Z: 50 s/d 300, Y: 0 s/d 35</td><td>300 × 250 stud</td><td>Kontur menanjak elevasi +35 stud. Terdapat 3 polisi tidur karet berurutan yang memicu ayunan melambung tinggi (Boing Combo).</td></tr>
+<tr><td><strong>Zona 3: Gang Pasar Senggol</strong></td><td>X: 150 s/d 450, Z: 50 s/d 300, Y: 0</td><td>300 × 250 stud</td><td>Jalur sempit selebar 14 stud diapit kanopi toko kain dan warung makan. Kanopi terpal memiliki elastisitas pantul 100% (Bouncy Canopies).</td></tr>
+<tr><td><strong>Zona 4: Jembatan Gantung</strong></td><td>X: -50 s/d 50, Z: 320 s/d 400, Y: 15</td><td>100 × 80 stud</td><td>Jembatan bambu gantung berlantai papan kayu di atas sungai. Rangkaian gerbong yang melintas memicu goyangan gelombang naik-turun.</td></tr>
+<tr><td><strong>Zona 5: Pesisir Kelapa Melayang</strong></td><td>X: -300 s/d 300, Z: 500 s/d 660, Y: 2</td><td>600 × 160 stud</td><td>Pesisir pantai dengan pasir elastis. Terdapat spot pemandangan senja yang melipatgandakan pengisian Santai Meter +3% per detik.</td></tr>
+<tr><td><strong>Bengkel Modif Mas Bro</strong></td><td>X: 120 s/d 180, Z: 260 s/d 320, Y: 0</td><td>60 × 60 stud</td><td>Pit-stop perakitan gerbong baru, penggantian warna cat bodi, dan pemasangan lampu neon warna-warni.</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>3. Penempatan Halte &amp; Titik Kumpul NPC</h2>
+<table class="tight"><thead><tr><th>ID Halte</th><th>Lokasi Stud</th><th>Nama Halte</th><th>NPC Khas yang Menunggu</th><th>Trayek Penumpang</th></tr></thead><tbody>
+<tr><td><strong>H-01</strong></td><td>(0, 0, 160)</td><td>Halte Utama Alun-Alun</td><td>Adik Kiki &amp; Anak-Anak Sekolah</td><td>Menuju Zona 5 (Pantai untuk bermain)</td></tr>
+<tr><td><strong>H-02</strong></td><td>(-320, 30, 210)</td><td>Halte Bukit Bambu Atas</td><td>Kakek Somad (bawa termos kopi)</td><td>Menuju Halte Utama Alun-Alun</td></tr>
+<tr><td><strong>H-03</strong></td><td>(320, 0, 210)</td><td>Halte Pasar Ikan &amp; Sayur</td><td>Bu RT Warsih (bawa kaleng kerupuk)</td><td>Menuju Halte Bukit Bambu</td></tr>
+<tr><td><strong>H-04</strong></td><td>(0, 2, 600)</td><td>Halte Pantai Kelapa</td><td>Mas Oki &amp; Kucing Oyen Gemuk</td><td>Menuju Pasar Senggol</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>4. Properti Fisika Interaktif (Interactive Playground Props)</h2>
+<ul>
+<li><strong>Polisi Tidur Karet (Rubber Speedbumps):</strong> Part bertekstur karet oranye terang dengan <code>CustomPhysicalProperties</code> (Elasticity = 0.95, Friction = 0.4). Melintas dengan kecepatan tinggi menghasilkan lonjakan vertikal instan pada gerbong.</li>
+<li><strong>Kanopi Warung Membal (Bouncy Awnings):</strong> Mesh kanopi terpal di tikungan sempit pasar. Jika tersenggol gerbong, memberikan impulse dorongan pegas balik tanpa merusak bodi kendaraan.</li>
+<li><strong>Tumpukan Kaleng Kerupuk (Kerupuk Tower):</strong> Kumpulan 10 part silinder ringan tidak di-anchor (Anchored = false) di pinggir tikungan. Menabraknya memunculkan efek ledakan bowling yang menghamburkan koin tip bonus.</li>
+<li><strong>Tali Jembatan Gantung:</strong> Rangkaian part papan jembatan yang disatukan dengan <code>HingeConstraint</code> berseri, memberikan efek lentur saat dilindas rangkaian odong-odong bermuatan penuh.</li>
+</ul>
+</section>
+
+<section><h2>5. Distrik Baru (Perluasan Dunia · sesi 20 Nov 2026)</h2>
+<p>Perluasan dunia di luar Kampung Sukaria: terrain datar baru, 505 pohon scenery lama dihapus, dan 7 distrik baru yang dihubungkan oleh <strong>JalanBaru</strong> (outer loop + causeway + jembatan).</p>
+<table class="tight"><thead><tr><th>Distrik</th><th>Isi Utama</th><th>Fungsi Gameplay</th></tr></thead><tbody>
+<tr><td><strong>KotaBaru</strong></td><td>Ruko, hotel, pasar, taman, terminal, masjid, alun-alun</td><td>Area perkotaan padat, penumpang &amp; coin pickup</td></tr>
+<tr><td><strong>HutanSukaria</strong></td><td>Hutan lebat, pohon, jalur tanah</td><td>Eksplorasi &amp; misi drive-distance</td></tr>
+<tr><td><strong>DesaSawah</strong></td><td>Sawah, kanal, saung</td><td>Zona desa (watcher quest zona desa)</td></tr>
+<tr><td><strong>TamanAtraksi</strong></td><td>Stunt pad, mega jump, bus jump</td><td>Stunt (air time + flip) &amp; race practice</td></tr>
+<tr><td><strong>PantaiBaru</strong></td><td>Pantai, pasir, payung, perahu</td><td>Coin pickup &amp; Santai Meter</td></tr>
+<tr><td><strong>GerbangBalap</strong></td><td>8 gate balapan</td><td>RaceManager: 8 checkpoint, countdown 3-2-1, reward 150 + 100 rekor</td></tr>
+<tr><td><strong>JalanBaru</strong></td><td>Outer loop, causeway, jembatan</td><td>Hub penghubung semua distrik</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Roda bulat:</strong> hapus CylinderMesh, tambah hub cap + grip; speed bump jadi silinder bulat dengan 3 band kuning.</li>
+<li><strong>VehicleManager:</strong> <code>SummonVehicle</code> (panggil odong 16 stud di depan, cooldown 4s), radius reset 520, <code>_G.ActiveOdongVehicles</code>.</li>
+<li><strong>QuestManager:</strong> 6 misi utama + 3 misi harian, reset per hari UTC, <code>_G.QuestReport</code>, remotes QuestUpdate/DailyUpdate/ClaimDaily/QuestToast, watcher drive-distance + zona desa.</li>
+<li><strong>RaceManager:</strong> 8 checkpoint, countdown 3-2-1, teleport ke start, reward 150 + 100 jika rekor, lapor quest.</li>
+<li><strong>StuntManager:</strong> air time + flip, reward koin, lapor quest air.</li>
+<li><strong>CoinPickupManager:</strong> 48 koin tersebar per distrik, spin, collect radius 9, respawn 25s, popup.</li>
+<li><strong>Hook:</strong> <code>_G.QuestReport</code> ke bump (EconomyAndSantai) dan penumpang naik (PassengerManager).</li>
+<li><strong>QuestClient UI:</strong> kartu misi gaya tiket, PANGGIL ODONG (G), MULAI BALAP + MISI HARIAN (M), HUD balapan, countdown, popup stunt, toast, panel harian.</li>
+</ul>
+</section>
+
+</main></body></html>

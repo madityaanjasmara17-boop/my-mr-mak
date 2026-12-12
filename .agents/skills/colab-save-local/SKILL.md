@@ -1,6 +1,7 @@
 ---
 name: colab-save-local
 description: 'Mandatory whenever a Google Colab notebook is written or changed through the colab-mcp tools (add_code_cell, update_cell, run_code_cell and so on), even when the user does not ask. After every change, after a failure or disconnect (GPU time used up, runtime gone, tab closed) and before stopping, the notebook''s code is saved as a .ipynb in the AI Colab folder tools/colab/<name>/<name>.ipynb with save-colab.mjs. A hook enforces it. Never overwrites: a new AI always gets a new file, even with the same name as an older one; an existing file is changed only when the user asks for it to be edited and gives its location. Only the code is copied - never model weights, downloads, outputs or generated files. Also use for "salin dari colab", "simpan notebook colab", "masukkan ke folder ai colab".'
+card-type: any
 ---
 
 # Always keep the Colab notebook saved in the AI Colab folder

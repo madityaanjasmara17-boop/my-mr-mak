@@ -1,9 +1,12 @@
 ---
 name: fal-ai-generation
 description: Generate and edit images, create video, audio, 3D assets or material maps through fal.ai MCP or the Python queue client. Use for fal model discovery, reference uploads, generation, recovery and local delivery.
+card-type: any
 ---
 
 # fal.ai generation
+
+**Mr. Mak:** optional provider — use only when the user explicitly asks for fal.ai (`processes/mandatory-workflow.md`).
 
 Turn the user's brief and supplied references into downloaded, reviewed assets.
 Use the connected fal.ai MCP when available. The included Python helper handles

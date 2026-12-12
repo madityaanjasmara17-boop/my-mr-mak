@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Odong-Odong Rusuh · Dokumen Desain Game</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#14180f;margin:16px 0}
+.diagram svg{display:block;width:100%;min-width:680px;height:auto}
+.tight td,.tight th{padding:8px 10px}
+.tight th{white-space:normal}
+.num td:not(:first-child),.num th:not(:first-child){text-align:center}
+.lamp{border-left:3px solid #f0c060;padding:10px 16px;background:#f0c06008;border-radius:0 8px 8px 0}
+.mono{font-variant-numeric:tabular-nums}
+@media (max-width:650px){table.tight{display:block;overflow-x:auto;white-space:nowrap}}
+</style></head>
+<body><main class="container"><div class="eyebrow">Odong-Odong Rusuh · Roblox</div><h1>Dokumen Desain Game</h1>
+<p class="subtitle">Game santai, seru, dan chaos di Roblox: kendarai odong-odong kereta kelinci dengan rangkaian gerbong fisika elastis yang meliuk liar di jalanan kampung. Nikmati musik santai sore hari, angkut penumpang kocak, libas polisi tidur membal, dan ciptakan aksi komedi slapstick tanpa game over!</p>
+
+<section><h2>1. Identitas Game</h2>
+<table class="tight"><tbody>
+<tr><th>Judul game</th><td><strong>Odong-Odong Rusuh</strong> (The Chaotic Wobbly Train)</td></tr>
+<tr><th>Genre</th><td>Casual Physics Driving / Slapstick Sandbox Simulation</td></tr>
+<tr><th>Platform</th><td>Roblox — Mobile (HP &amp; Tablet), PC / Mac, Gamepad</td></tr>
+<tr><th>Kapasitas server</th><td>12 pemain per server; 1 pemain cukup untuk menjalankan 100% sistem tanpa menunggu siapa pun</td></tr>
+<tr><th>Durasi satu sesi</th><td>Sesi terbuka (drop-in drop-out santai); rata-rata putaran trayek keliling 3–5 menit</td></tr>
+<tr><th>Target pemain</th><td>7–18 tahun dan penggemar game fisika kasual (Ragdoll, Sandbox, Funny Driving)</td></tr>
+<tr><th>Rating usia</th><td>Semua Umur (All Ages); tanpa kekerasan berdarah, ragdoll aman komedi slapstick kartun</td></tr>
+<tr><th>Gaya visual</th><td>Roblox-native blocky aesthetic, warna pastel hangat (senja keemasan / neon malam cerah), lampu kelap-kelip dinamis</td></tr>
+<tr><th>Bahasa game</th><td>Indonesia untuk teks utama dan suara vokal; Inggris untuk locale global</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>2. Pitch</h2>
+<p>Di sore hari yang tenang di Kampung Sukaria, suara jernih klakson <em>"toet-toet!"</em> dan irama koplo-akustik santai terdengar dari kejauhan. Pemain adalah masinis odong-odong kereta kelinci legendaris. Dimulai dari motor bebek penarik bergaya bebek kuning dengan satu gerbong ayun, pemain berkeliling kampung mengangkut anak-anak pembawa balon, kakek pecinta kopi, ibu-ibu berbelanja sayur, hingga kucing gemuk.</p>
+<p>Yang membuat game ini sangat seru dan chaos: seluruh rangkaian odong-odong digerakkan oleh <strong>fisika sendi elastis asli (Spring &amp; BallSocket Constraints)</strong>! Gerbong odong-odong tidak kaku seperti kereta biasa, melainkan meliuk lentur layaknya ular naga. Menikmati pemandangan dan menjaga musik tetap berirama mengisi <em>Santai Meter</em> yang melipatgandakan tip koin. Namun saat pemain melibas polisi tidur karet, jembatan gantung bambu, atau bersenggolan dengan odong-odong pemain lain, gerbong akan terpental membal, berputar 360 derajat di udara, dan melontarkan penumpang ke atas kanopi warung empuk!</p>
+<p>Tidak ada yang rusak, tidak ada yang mati, dan tidak ada stres timer. Penumpang yang terlempar akan mendarat empuk sambil bersorak tawa, lalu ditarik kembali oleh tali balon elastis ke kursinya. Ini adalah perpaduan sempurna antara rasa santai menikmati angin sore dan tawa lepas kekacauan fisika yang tak terduga.</p>
+</section>
+
+<section><h2>3. Pembeda (The Differentiator)</h2>
+<p>Referensi genre: game angkutan / driving santai di Roblox seperti <em>Taxi Boss</em>, <em>Car Dealership</em>, <em>Deliveries</em>, dan game fisika seperti <em>Ragdoll Engine</em>. Dianalisis menggunakan framework <em>creative-edge</em>.</p>
+
+<h3>DNA Referensi</h3>
+<ul>
+<li><strong>Yang disukai pemain genre ini:</strong> sensasi menjelajahi peta terbuka, mengantar penumpang/barang untuk mendapatkan upah, lalu meng-upgrade kendaraan agar tampil makin keren dan unik.</li>
+<li><strong>Kebiasaan generik yang dilarang (Banned Defaults):</strong> balapan kompetitif sweaty, kendaraan kaku tanpa reaksi fisika, penalti tabrakan yang merusak mobil/mengurangi uang, menu lobby sebelum main, sistem timer panik "antarkan dalam 30 detik", serta baseplate kosong dengan tombol "Buy Speed +1".</li>
+</ul>
+
+<h3>Dipertahankan / Diubah / Pembeda</h3>
+<table class="tight"><thead><tr><th>Elemen</th><th>Referensi Biasa</th><th>Odong-Odong Rusuh</th><th>Alasan Desain</th></tr></thead><tbody>
+<tr><td>Dipertahankan (DNA)</td><td>Mobil/Truk mengantar penumpang &amp; dapat koin</td><td>Odong-odong mengantar penumpang kampung &amp; dapat tip</td><td>Inti kepuasan bermain tetap familiar</td></tr>
+<tr><td>Dipertahankan (DNA)</td><td>Kustomisasi &amp; upgrade kendaraan</td><td>Menambah panjang gerbong, lampu kelap-kelip, speaker musik, &amp; tema kepala</td><td>Progresi visual yang membanggakan</td></tr>
+<tr><td>Diubah</td><td>Bodi kendaraan kaku / hitbox kotak statis</td><td>Rangkaian gerbong fisika multi-sendi elastis yang meliuk bebas (wobbly physics)</td><td>Menciptakan momen komedi emergent di setiap tikungan</td></tr>
+<tr><td>Diubah</td><td>Tabrakan = mobil penyok / game over / pengurangan koin</td><td>Tabrakan = senggolan membal bumper-car, lentingan trampolin, &amp; hujan koin bonus</td><td>Menghilangkan stres, mengubah tabrakan jadi hiburan</td></tr>
+<tr><td>Diubah</td><td>Mengejar kecepatan tinggi lurus (top speed)</td><td>Keseimbangan antara melaju kencang &amp; menjaga harmoni ayunan gerbong</td><td>Gameplay lebih kaya taktik dan tawa</td></tr>
+<tr><td>Pembeda Utama</td><td>—</td><td><strong>Sistem Fisika Ular Goyang (Snake-Physics) &amp; Santai Meter:</strong> mengangkut penumpang dengan gerbong berantai yang makin panjang makin liar ayunannya, di mana bersantai melipatgandakan koin, dan kekacauan tabrakan menghasilkan momen slapstick akrobatik tanpa hukuman!</td><td>Pembeda nyata yang langsung dirasakan detik ke-2</td></tr>
+</tbody></table>
+
+<h3>Jarak dari Referensi (Clone Distance)</h3>
+<table class="tight"><thead><tr><th>Sumbu</th><th>Referensi Genre</th><th>Odong-Odong Rusuh</th><th>Beda?</th></tr></thead><tbody>
+<tr><td>Latar Dunia</td><td>Kota modern / jalan tol balap</td><td>Perkampungan ceria bernuansa senja, gang sempit, jembatan gantung, &amp; pasar senggol</td><td>Ya</td></tr>
+<tr><td>Kata Kerja Inti</td><td>Ngebut lurus, hindari tabrakan, rem tepat waktu</td><td>Liuk-liukkan gerbong, jaga alunan santai, senggol rintangan membal</td><td><strong>Ya — Aturan Inti</strong></td></tr>
+<tr><td>Tujuan Utama</td><td>Mencapai garis finish / mengumpulkan speed tertinggi</td><td>Membangun rangkaian gerbong terpanjang &amp; menghibur seluruh warga kampung</td><td><strong>Ya — Aturan Inti</strong></td></tr>
+<tr><td>Kondisi Kalah / Gagal</td><td>Mobil meledak / timer habis / restart dari awal</td><td><strong>Tidak ada kekalahan:</strong> gerbong terbalik otomatis membal balik, penumpang terlempar dapat parasut balon lucu</td><td><strong>Ya — Aturan Inti</strong></td></tr>
+<tr><td>Progresi</td><td>Beli mobil baru di dealer statis</td><td>Rakit gerbong modular di bengkel pinggir jalan, buka lagu odong-odong baru</td><td>Ya</td></tr>
+<tr><td>Mekanik Khas</td><td>Nitrous booster lurus</td><td><em>Wobble Wave (Goyang Ombak)</em>: meliukkan stir kiri-kanan menghasilkan gaya dorong pegas dan denting koin</td><td><strong>Ya — Aturan Inti</strong></td></tr>
+<tr><td>Gaya Visual</td><td>Mobil sport realistis / plastik licin</td><td>Roblox-native blocky, lampu LED neon berjalan, cat warna-warni, hiasan kincir angin</td><td>Ya</td></tr>
+<tr><td>Monetisasi</td><td>Pay-to-win speed pass &amp; unlock mobil instan</td><td>Gerbong kosmetik unik (Gerbong Kasur Busa, Naga Emas), klakson lucu, efek lampu disko</td><td>Tidak — familiar &amp; adil</td></tr>
+</tbody></table>
+<p>Hasil evaluasi: <strong>7 dari 8 sumbu berbeda, dengan 4 aturan inti yang berbeda mutlak</strong>. Lolos standar <em>creative-edge</em>.</p>
+
+<h3>Evaluasi Satu Pembeda (5 Fs)</h3>
+<p class="lamp"><strong>Satu Pembeda:</strong> "Game simulasi keliling kampung yang sangat santai, tetapi kendaraan pemain adalah Odong-Odong Ular Gandeng dengan fisika gerbong elastis yang meliuk liar: semakin santai penumpangnya menikmati lagu, semakin tinggi koinnya, tetapi semakin panjang gerbongnya, semakin liar ayunan komedi slapstick saat bermanuver di gang sempit!"</p>
+<ul>
+<li><strong>Fresh (5/5):</strong> Belum pernah ada game simulator odong-odong dengan sendi multi-gerbong fisika elastis di Roblox.</li>
+<li><strong>Felt (5/5):</strong> Dirasakan sejak detik pertama stir digerakkan; gerbong belakang langsung berayun membal.</li>
+<li><strong>Fit (5/5):</strong> Sangat cocok untuk pasar Roblox yang mencintai kendaraan unik, fisika ragdoll, dan seru-seruan bareng teman.</li>
+<li><strong>Feasible (5/5):</strong> Dibangun murni menggunakan <em>SpringConstraint</em>, <em>BallSocketConstraint</em>, dan <em>CylindricalConstraint</em> bawaan Roblox Physics engine tanpa beban komputasi berlebih.</li>
+<li><strong>Fun (5/5):</strong> Menghasilkan tawa emergent saat gerbong belakang melontarkan teman ke atap warung makan bakso!</li>
+</ul>
+<p>Total Nilai: <strong>25 / 25</strong>.</p>
+
+<h3>Default yang Dilarang Keras</h3>
+<p>Lobby tunggu sebelum masuk game · tombol "Click to Play" · layar loading statis yang menunggu konfirmasi · sistem bensin habis yang menghentikan mobil · polisi lalu lintas yang menilang / mendenda pemain · tabrakan yang memunculkan tulisan "Wasted" atau "Game Over" · musik techno keras tanpa opsi santai · game pass "Instant Rebirth 10x".</p>
+
+<h3>Ide yang Disimpan untuk Update Nanti</h3>
+<p>Rute malam hari festival lampion terapung · gerbong bioskop layar tancap mini · kompetisi tarik tambang antar dua odong-odong · rute pantai selancar air odong-odong terapung. Ide-ide ini disimpan dan tidak dimasukkan ke versi rilis perdana.</p>
+</section>
+
+<section><h2>4. Pemain dan Pengalaman</h2>
+<p>Target pemain adalah anak-anak hingga remaja (7–18 tahun) yang menyukai game santai, simulator pekerjaan ringan, dan fisika komedi bersama teman. Game ini dirancang agar pemain dapat masuk kapan saja (jump in) selama 2 menit untuk tersenyum, atau bermain selama 1 jam bersama teman-teman.</p>
+<p>Tiga pilar emosi yang dijamin oleh aturan desain:</p>
+<ul>
+<li><strong>"Aku Rileks &amp; Bahagia":</strong> Warna visual hangat keemasan sore hari, musik akustik koplo lo-fi yang menenangkan, serta suara tawa riang anak-anak di gerbong menghilangkan penat seketika.</li>
+<li><strong>"Aku Tertawa Lepas (Pure Slapstick)":</strong> Setiap senggolan dan ayunan ekstrem menghasilkan animasi elastis yang kocak. Pemain tidak takut salah karena tidak ada penalti gagal.</li>
+<li><strong>"Karyaku Bergerak Bersamaku":</strong> Setiap gerbong yang dibeli benar-benar tersambung di belakang, menambah panjang rangkaian fisik kendaraan yang bisa dinaiki teman lain.</li>
+</ul>
+
+<h3>Satu Pemain Cukup (Solo-Friendly)</h3>
+<p>Meskipun seru dimainkan 12 orang bersama-sama, game ini 100% berjalan mandiri jika pemain sendirian di private server atau sepi pemain. Warga kampung NPC (anak-anak, ibu-ibu, kakek-kakek) selalu bertebaran di halte dan pinggir jalan, menunggu odong-odong melintas dengan balon pikiran masing-masing. Tidak ada ready-check, tidak ada kuorum minimal, dan tidak ada sistem voting.</p>
+<p>Jika ada pemain lain, mereka dapat menaiki kursi gerbong pemain lain secara gratis (nebeng jalan-jalan), memberikan multiplier santai +20% bagi si masinis!</p>
+</section>
+
+<section><h2>5. Sepuluh Detik Pertama (Join-to-Play Instant)</h2>
+<p>Sesuai hukum mutlak <em>roblox-gdd-ship</em>: <strong>tidak ada lobi, tidak ada menu utama, tidak ada tombol Play, dan tidak ada cutscene pembuka</strong>. Pemain langsung duduk di kursi kemudi odong-odong di detik ke-0.</p>
+<table class="tight"><thead><tr><th>Detik</th><th>Pengalaman Pemain &amp; Aksi Fisik</th></tr></thead><tbody>
+<tr><td><strong>0</strong></td><td>Pemain spawn langsung duduk di jok kemudi <em>Odong-Odong Bebek Kuning</em> di Halte Alun-Alun Kampung. Cuaca sore cerah, lampu neon kecil di atap odong-odong berkedip ceria. Musik santai mulai berdentang pelan.</td></tr>
+<tr><td><strong>1</strong></td><td>Kontrol kemudi aktif seketika (WASD di PC, virtual joypad di HP). Karakter bisa menoleh bebas dengan kamera orang ketiga yang nyaman.</td></tr>
+<tr><td><strong>2</strong></td><td>HUD minimalis muncul di pojok atas (<em>Koin: 0 · Gerbong: 1 · Santai: 100%</em>). Adik Kiki (NPC anak kecil ceria) sudah duduk di gerbong belakang memegang balon merah.</td></tr>
+<tr><td><strong>3–5</strong></td><td>Teks tutorial pertama muncul di atas setir: <em>"Injak Gas (W / TAP GAS) &amp; Jalan-Jalan!"</em>. Pemain menekan gas; motor bebek berderit gembira dan melaju maju.</td></tr>
+<tr><td><strong>6–8</strong></td><td>Odong-odong melibas polisi tidur karet pertama. Roda depan membal halus, tapi gerbong belakang terangkat tinggi di udara dengan efek suara <em>"BOING!"</em>. Adik Kiki tertawa terbahak-bahak dan melempar koin tip pertamanya!</td></tr>
+<tr><td><strong>9–10</strong></td><td>Koin otomatis terhisap ke tabung koin odong-odong dengan bunyi denting <em>"KLINK!"</em> (+10 Koin). Teks tutorial kedua mengalir: <em>"Klakson warga (SPASI / KLAKSON) untuk ajak naik!"</em>. Pemain sudah asyik bermain tanpa jeda!</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>6. Alur Permainan (Core Loop)</h2>
+<div class="diagram"><svg viewBox="0 0 940 300" role="img" aria-label="Alur inti: Angkut, Ayun & Goyang, Senggol Asik, Antar & Tip, Rakit Gerbong." font-family="Inter,Segoe UI,sans-serif">
+<defs><marker id="od-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#f0c060"/></marker></defs>
+<g fill="#1a1d14" stroke="#f0c060" stroke-width="1.5">
+<rect x="20" y="85" width="160" height="65" rx="10"/>
+<rect x="210" y="85" width="160" height="65" rx="10"/>
+<rect x="400" y="85" width="160" height="65" rx="10"/>
+<rect x="590" y="85" width="160" height="65" rx="10"/>
+<rect x="780" y="85" width="140" height="65" rx="10" stroke="#8fcbb2"/>
+<rect x="400" y="205" width="160" height="60" rx="10" stroke="#8fcbb2"/>
+</g>
+<g fill="#f1ead8" font-size="14" text-anchor="middle" font-weight="600">
+<text x="100" y="112">1. Angkut</text>
+<text x="290" y="112">2. Ayun &amp; Goyang</text>
+<text x="480" y="112">3. Senggol Asik</text>
+<text x="670" y="112">4. Antar &amp; Tip</text>
+<text x="850" y="112">5. Rakit Baru</text>
+<text x="480" y="230">Koleksi &amp; Ekspansi</text>
+</g>
+<g fill="#a8a48d" font-size="11" text-anchor="middle">
+<text x="100" y="132">bunyikan klakson halte</text>
+<text x="290" y="132">liukan gerbong elastis</text>
+<text x="480" y="132">libas polisi tidur &amp; per</text>
+<text x="670" y="132">turunkan &amp; panen koin</text>
+<text x="850" y="132">beli gerbong modular</text>
+<text x="480" y="248">buka trayek rute baru</text>
+</g>
+<g stroke="#f0c060" stroke-width="1.6" fill="none" marker-end="url(#od-arrow)">
+<path d="M180 117h30"/>
+<path d="M370 117h30"/>
+<path d="M560 117h30"/>
+<path d="M750 117h30"/>
+<path d="M850 150v55H560v-3"/>
+<path d="M400 235H100V150"/>
+</g>
+<text x="470" y="45" fill="#a8a48d" font-size="11.5" text-anchor="middle">Satu putaran trayek = 3–5 menit · Semakin panjang rangkaian, semakin dahsyat goyangannya!</text>
+<text x="470" y="65" fill="#8fcbb2" font-size="11.5" text-anchor="middle">Tidak ada game over · Semua tabrakan menghasilkan keseruan fisika</text>
+</svg></div>
+
+<table class="tight"><thead><tr><th>Tahap</th><th>Durasi</th><th>Aktivitas Utama Pemain</th><th>Pemicu Transisi</th></tr></thead><tbody>
+<tr><td><strong>1. Angkut</strong></td><td>20–30 dtk</td><td>Berkeliling mendekati halte atau pejalan kaki, tekan klakson <em>"Toet!"</em>. Penumpang naik otomatis mengisi kursi gerbong yang kosong.</td><td>Kursi terisi penuh atau pemain memilih langsung tancap gas.</td></tr>
+<tr><td><strong>2. Ayun &amp; Goyang</strong></td><td>1–2 mnt</td><td>Mengarungi rute jalanan kampung. Menggerakkan setir kiri-kanan secara berirama memicu <em>Wobble Momentum</em>; musik odong-odong makin meriah dan Santai Meter terisi.</td><td>Memasuki zona rintangan (tanjakan bukit / pasar senggol).</td></tr>
+<tr><td><strong>3. Senggol Asik</strong></td><td>30–45 dtk</td><td>Melibas polisi tidur karet, trampolin terpal warung, dan jembatan tali. Gerbong membal ke udara, koin berterbangan ke tabung.</td><td>Mencapai area pemukiman tujuan penumpang.</td></tr>
+<tr><td><strong>4. Antar &amp; Tip</strong></td><td>15–20 dtk</td><td>Berhenti di halte tujuan atau membunyikan bel rem. Penumpang melompat turun dengan gembira sambil meninggalkan tumpukan koin tip &amp; stempel keramahan.</td><td>Semua penumpang turun.</td></tr>
+<tr><td><strong>5. Rakit Baru</strong></td><td>Kapan saja</td><td>Mampir ke Bengkel Mas Bro di pinggir jalan untuk menyambung gerbong baru, mengganti warna lampu neon, atau memilih kaset lagu baru.</td><td>Melanjutkan putaran berikutnya dengan rangkaian yang lebih panjang!</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>7. Mekanik Inti (Core Mechanics)</h2>
+
+<h3>7.1 Sistem Fisika Gerbong Ular (Wobbly Multi-Joint Physics)</h3>
+<p>Setiap gerbong dihubungkan menggunakan sistem <em>Physics Constraints</em> Roblox:</p>
+<ul>
+<li><strong>Batang Penarik (Hitch):</strong> Menggunakan kombinasi <code>BallSocketConstraint</code> untuk kebebasan rotasi 3-sumbu dan <code>SpringConstraint</code> dengan tingkat kekakuan (stiffness) sedang dan redaman (damping) rendah.</li>
+<li><strong>Efek Ayunan Ular (Whip Effect):</strong> Gerbong ke-1 bergerak relatif stabil di belakang motor. Namun gerbong ke-3 hingga ke-6 menerima akumulasi momentum sentrifugal. Saat motor berbelok tajam 90 derajat, gerbong paling belakang akan melontar ke samping seperti ekor naga yang mengibaskan kegembiraan!</li>
+<li><strong>Anti-Jackknife Cerdas:</strong> Batang penarik memiliki sudut batas (LimitsEnabled = true, UpperLimit = 75°) agar gerbong tidak menabrak motor pemain sendiri atau terbelit patah.</li>
+<li><strong>Self-Righting Torque:</strong> Jika gerbong terlempar salto akibat polisi tidur super, <code>AlignOrientation</code> dengan batas torsi halus akan membalikkan gerbong ke posisi tegak secara otomatis dalam 0,8 detik. Tidak ada istilah terjebak terbalik!</li>
+</ul>
+
+<h3>7.2 Santai Meter &amp; Multiplier Koin</h3>
+<table class="tight"><thead><tr><th>Kondisi Mengemudi</th><th>Pengaruh pada Santai Meter</th><th>Efek Gameplay</th></tr></thead><tbody>
+<tr><td>Musik dinyalakan (Speaker On)</td><td>+1% per detik</td><td>Lampu LED berkedip sinkron dengan beat lagu</td></tr>
+<tr><td>Melintas di zona pemandangan (Pohon rindang / Sawah)</td><td>+2% per detik</td><td>Partikel daun gugur &amp; kupu-kupu terbang di sekitar gerbong</td></tr>
+<tr><td>Ada pemain lain yang nebeng</td><td>+3% per detik</td><td>Kedua pemain mendapat buff koin kemitraan</td></tr>
+<tr><td>Melibas rintangan membal dengan sukses</td><td>Bonus instan +15%</td><td>Penumpang bersorak dan melempar koin bonus ke udara</td></tr>
+<tr><td>Menabrak dinding kaku tanpa per</td><td>-10% (tidak pernah di bawah 0)</td><td>Suara kaleng jatuh konyol (<em>"Klonang!"</em>), tanpa penalti uang</td></tr>
+</tbody></table>
+<p>Ketika <em>Santai Meter</em> terisi penuh (100%), odong-odong memasuki mode <strong>Goyang Akbar</strong> selama 15 detik: kaset lagu berubah ke tempo ceria maksimal, roda memancarkan jejak pelangi, dan seluruh koin tip yang didapat bernilai 2× lipat!</p>
+
+<h3>7.3 Penumpang Warga Kampung &amp; Keunikan Masing-Masing</h3>
+<table class="tight"><thead><tr><th>Karakter Warga</th><th>Ciri &amp; Barang Bawaan</th><th>Sifat Ayunan Favorit</th><th>Hadiah Saat Turun</th></tr></thead><tbody>
+<tr><td><strong>Adik Kiki</strong></td><td>Anak kecil berkaos garis, bawa balon merah</td><td>Suka ayunan liar &amp; lompat polisi tidur</td><td>Koin receh melimpah + Balon gas warna-warni</td></tr>
+<tr><td><strong>Kakek Somad</strong></td><td>Kakek bersarung &amp; peci, memegang cangkir kopi</td><td>Suka berkendara santai di pinggir sawah</td><td>Koin emas besar jika cangkir kopinya tidak tumpah</td></tr>
+<tr><td><strong>Bu RT Warsih</strong></td><td>Ibu bercelemek daster batik, bawa kerupuk blek</td><td>Suka kecepatan sedang &amp; musik lagu dangdut</td><td>Kaleng Kerupuk Berkah (membuka akses belanja bengkel)</td></tr>
+<tr><td><strong>Mas Oki</strong></td><td>Remaja gaul bertopi miring, bawa speaker bluetooth</td><td>Suka senggolan bumper antar odong-odong</td><td>Kaset Musik Baru untuk speaker odong-odong</td></tr>
+<tr><td><strong>Kucing Oyen Gemuk</strong></td><td>Kucing kampung oranye yang suka tidur di gerbong</td><td>Suka gerbong yang bergoyang pelan berirama</td><td>Buff Keberuntungan (koin x1.2 selama 3 menit)</td></tr>
+</tbody></table>
+
+<h3>7.4 Rintangan Fisika Bersahabat (Playful Hazards)</h3>
+<ul>
+<li><strong>Polisi Tidur Karet Super:</strong> Garis karet elastis setinggi 1 stud di jalanan. Melintasinya di kecepatan tinggi melontarkan gerbong ke udara.</li>
+<li><strong>Kanopi Warung Bouncy:</strong> Terpal warung di tikungan gang sempit yang memiliki koefisien pantul (Elasticity = 1.0). Jika gerbong menyenggol kanopi, ia akan terpental balik dengan suara drum rebana lucu.</li>
+<li><strong>Jembatan Gantung Goyang:</strong> Jembatan bambu sepanjang 80 stud di atas sungai yang bergoyang naik-turun mengikuti beban gerbong yang melintas.</li>
+<li><strong>Tumpukan Blek Kerupuk:</strong> Rintangan dekoratif di tepi jalan. Jika tersenggol, kaleng kerupuk kaleng berhamburan seperti pin bowling, menghasilkan koin instan untuk siapa pun yang menabraknya!</li>
+</ul>
+</section>
+
+<section><h2>8. Tutorial Pemain Baru (Di Dalam Game Langsung)</h2>
+<p>Tutorial terjadi secara alami di dunia nyata tanpa memotong permainan atau memisahkan pemain ke map lain. Data tersimpan di <code>DataStore</code> per akun. Pemain lama tidak pernah melihat teks tutorial lagi.</p>
+<table class="tight"><thead><tr><th>#</th><th>Aksi Nyata Pemain</th><th>Input PC / Mac</th><th>Input Mobile (HP)</th><th>Syarat Lulus</th></tr></thead><tbody>
+<tr><td><strong>1</strong></td><td>Injak gas dan gerakkan odong-odong maju</td><td>Tahan <strong>W</strong></td><td>Tap tombol <strong>GAS</strong></td><td>Kendaraan melaju sejauh 20 stud</td></tr>
+<tr><td><strong>2</strong></td><td>Belokkan setir melibas polisi tidur pertama</td><td>Tekan <strong>A / D</strong></td><td>Geser joystick kiri</td><td>Gerbong melompat dan mendarat mulus</td></tr>
+<tr><td><strong>3</strong></td><td>Bunyikan klakson saat melintasi Halte Alun-Alun</td><td>Tekan <strong>SPASI</strong></td><td>Tap tombol <strong>KLAKSON</strong></td><td>Klakson berbunyi &amp; 1 penumpang baru naik</td></tr>
+<tr><td><strong>4</strong></td><td>Nyalakan lampu musik kelap-kelip</td><td>Tekan <strong>F</strong></td><td>Tap ikon <strong>MUSIK/LAMPU</strong></td><td>Lagu berputar &amp; lampu neon menyala</td></tr>
+<tr><td><strong>5</strong></td><td>Lakukan liukan setir kiri-kanan (Wobble Wave)</td><td>Goyangkan <strong>A</strong> dan <strong>D</strong> bergantian</td><td>Goyang joystick kiri-kanan</td><td>Santai Meter terisi +15%</td></tr>
+<tr><td><strong>6</strong></td><td>Antarkan penumpang ke Halte Balai Desa</td><td>Dekati halte &amp; tekan <strong>S / REM</strong></td><td>Tap tombol <strong>REM</strong> di halte</td><td>Penumpang turun &amp; koin tip terkumpul</td></tr>
+<tr><td><strong>7</strong></td><td>Kunjungi Bengkel Mas Bro untuk cek gerbong</td><td>Parkir di area bengkel (lingkaran kuning)</td><td>Sentuh lingkaran bengkel</td><td>UI modif terbuka, tutorial selesai!</td></tr>
+</tbody></table>
+<p><strong>Desain Anti-Buntuk:</strong> Jika pemain melompati langkah atau langsung menuju ke bengkel sebelum langkah 6, sistem langsung meloloskan langkah-langkah sebelumnya secara otomatis tanpa menahan kebebasan pemain.</p>
+</section>
+
+<section><h2>9. Progresi</h2>
+<table class="tight"><thead><tr><th>Tingkat</th><th>Syarat Koin &amp; Level Goyang</th><th>Kendaraan / Kapasitas Gerbong</th><th>Fitur Baru yang Terbuka</th></tr></thead><tbody>
+<tr><td><strong>Tingkat 1: Bebek Pemula</strong></td><td>Awal main (Gratis)</td><td>Motor Bebek 110cc + 1 Gerbong Keranjang</td><td>Rute Alun-Alun &amp; Jalan Mawar</td></tr>
+<tr><td><strong>Tingkat 2: Kelinci Ceria</strong></td><td>500 Koin</td><td>Motor Matic Retro + 2 Gerbong Kelinci Bergoyang</td><td>Akses Rute Tanjakan Bukit Bambu</td></tr>
+<tr><td><strong>Tingkat 3: Naga Pasar</strong></td><td>1.800 Koin + Level 5</td><td>Becak Motor Custom + 3 Gerbong Naga Bersisik Neon</td><td>Lampu LED Chasing + Klakson Telolet Santai</td></tr>
+<tr><td><strong>Tingkat 4: Kereta Wisata</strong></td><td>5.000 Koin + Level 10</td><td>Traktor Mini Antik + 4 Gerbong Campur (Pesawat &amp; Gajah)</td><td>Akses Rute Jembatan Gantung &amp; Pesisir Pantai</td></tr>
+<tr><td><strong>Tingkat 5: Sultan Keliling</strong></td><td>15.000 Koin + Level 20</td><td>Lokomotif Uap Mini Klasik + 6 Gerbong Mewah Kasur Busa</td><td>Kembang Api Buntut + Mode Goyang Akbar Permanen x2</td></tr>
+</tbody></table>
+<p>Tidak ada sistem <em>Rebirth</em> yang mereset gerbong pemain ke nol. Kepuasan pemain datang dari mengoleksi aneka ragam bentuk gerbong unik dan merangkainya sesuka hati!</p>
+</section>
+
+<section><h2>10. Ekonomi</h2>
+<table class="tight"><thead><tr><th>Pemasukan Koin</th><th>Nilai</th><th>Pengeluaran Koin</th><th>Nilai</th></tr></thead><tbody>
+<tr><td>Ongkos Penumpang Anak (Adik Kiki)</td><td>10–15 Koin per halte</td><td>Beli Gerbong Baru (Tingkat 2–5)</td><td>350–12.000 Koin</td></tr>
+<tr><td>Ongkos Penumpang Dewasa (Bu RT)</td><td>25–35 Koin per halte</td><td>Cat Warna Gerbong &amp; Motif Batik</td><td>150 Koin per bagian</td></tr>
+<tr><td>Koin Bonus Ayunan Liar (Per Polisi Tidur)</td><td>5–10 Koin melayang</td><td>Kaset Lagu Baru (Dangdut Koplo, Keroncong, Chiptune)</td><td>250 Koin per kaset</td></tr>
+<tr><td>Koin Tabrakan Senggol Bumper Antar Pemain</td><td>20 Koin terbagi rata</td><td>Aksesoris Atap (Kincir, Boneka Goyang, Toa Masjid)</td><td>300–1.500 Koin</td></tr>
+<tr><td>Bonus Penumpang Teman (Nebeng)</td><td>+25% tip koin</td><td>Efek Partikel Knalpot (Gelembung Sabun, Pelangi)</td><td>500–2.000 Koin</td></tr>
+</tbody></table>
+<p><strong>Kalkulasi Putaran Pertama:</strong> Pemain mengangkut 2 penumpang dalam 3 menit = ~40 koin dari ongkos + 20 koin dari polisi tidur = 60 koin. Dalam 15 menit bermain santai, pemain sudah bisa membeli gerbong keduanya (Gerbong Kelinci seharga 350 koin) dan langsung merasakan pertambahan panjang kendaraannya.</p>
+</section>
+
+<section><h2>11. Kontrol (Responsif di Semua Perangkat)</h2>
+<table class="tight"><thead><tr><th>Fungsi</th><th>Keyboard &amp; Mouse (PC)</th><th>Gamepad (Xbox / PS)</th><th>Layar Sentuh (Mobile HP &amp; Tablet)</th></tr></thead><tbody>
+<tr><td>Gas (Maju)</td><td><strong>W</strong> / Panah Atas</td><td><strong>RT</strong> (Right Trigger)</td><td>Tombol Virtual <strong>GAS</strong> (Kanan Bawah)</td></tr>
+<tr><td>Rem &amp; Mundur</td><td><strong>S</strong> / Panah Bawah</td><td><strong>LT</strong> (Left Trigger)</td><td>Tombol Virtual <strong>REM</strong> (Kanan Bawah)</td></tr>
+<tr><td>Kemudi Belok</td><td><strong>A / D</strong></td><td>Thumbstick Kiri</td><td>Thumbstick Dinamis (Kiri Bawah)</td></tr>
+<tr><td>Klakson Ceria (Toet!)</td><td><strong>SPASI</strong></td><td>Tombol <strong>A</strong></td><td>Tombol <strong>KLAKSON</strong> (Ikon Terompet)</td></tr>
+<tr><td>Nyalakan Musik &amp; Lampu</td><td><strong>F</strong></td><td>Tombol <strong>Y</strong></td><td>Tombol Ikon <strong>MUSIK/LAMPU</strong></td></tr>
+<tr><td>Lepas Kursi / Berdiri</td><td><strong>LOMPAT (Spasi saat berhenti)</strong></td><td>Tombol <strong>B</strong></td><td>Tombol <strong>LEPAS / TURUN</strong></td></tr>
+<tr><td>Putar Kamera</td><td>Geser Mouse Kanan</td><td>Thumbstick Kanan</td><td>Sentuh &amp; Usap Layar Bebas</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>12. Desain Antarmuka (UI &amp; HUD)</h2>
+<p>Antarmuka mengusung prinsip <em>ui-taste</em>: bersih, berbobot, ramah sentuhan, tanpa pop-up mengganggu, dan menyatu harmonis dengan suasana hangat permainan.</p>
+<ul>
+<li><strong>Strip Status Pojok Kiri Atas:</strong> Tabung Koin berbahan kaca transparan dengan koin emas yang bertumpuk naik, disertai teks angka tebal dan jelas.</li>
+<li><strong>Santai Meter (Pojok Tengah Atas):</strong> Indikator melengkung bergambar wajah matahari tersenyum. Jika odong-odong bergoyang riang, sinar matahari berputar dan memancarkan pendar emas hangat.</li>
+<li><strong>Rangkaian Gerbong HUD (Bawah Tengah):</strong> Mini-ikon yang menampilkan rangkaian odong-odong pemain (contoh: [Bebek]—[Kelinci]—[Naga]). Kursi yang terisi penumpang menampilkan kepala kartun kecil yang bergoyang mengikuti irama lagu.</li>
+<li><strong>Tombol Aksi Mobile (Pojok Kanan Bawah):</strong> Dua pedal bulat empuk (Pedal Gas Hijau Semangka &amp; Pedal Rem Merah Stroberi) dengan jarak ergonomis untuk jempol.</li>
+<li><strong>Tombol Toko Santai (Pojok Kanan Atas):</strong> Ikon gerobak kayu kecil berukuran kompak. Mengetuknya membuka jendela toko samping tanpa mem-pause game atau menutupi stir kemudi.</li>
+</ul>
+</section>
+
+<section><h2>13. Arah Audio (Soundscape &amp; Musik)</h2>
+<table class="tight"><thead><tr><th>Kategori Audio</th><th>Karakter Bunyi</th><th>Sumber &amp; Teknologi</th></tr></thead><tbody>
+<tr><td><strong>Musik Odong-Odong</strong></td><td>Jingel lagu anak ceria di-remix gaya akustik keroncong lo-fi &amp; koplo santai bertempo riang (95–110 BPM)</td><td>Audio track ceria bebas lisensi / ElevenLabs API</td></tr>
+<tr><td><strong>Derit Suspensi Per</strong></td><td>Suara <em>"Kriek-kriek-boing!"</em> yang khas saat gerbong berayun dan melibas jalan bergelombang</td><td>ElevenLabs API Sound Effects</td></tr>
+<tr><td><strong>Klakson Telolet Santai</strong></td><td>Nada klakson toet-toet bernada melodis yang ramah dan bikin tertawa</td><td>ElevenLabs API Sound Effects</td></tr>
+<tr><td><strong>Suara Warga (Barks)</strong></td><td>Seruan tawa dan celetukan lokal: <em>"Awas nabrak, Mas!", "Asik goyangnya!", "Kopiku jangan tumpah ya!"</em></td><td>MiniMax Audio Website (Karakter Indonesia)</td></tr>
+<tr><td><strong>Ambience Kampung</strong></td><td>Kicau burung gereja, desir angin pepohonan bambu, dan riuh tawa anak-anak di kejauhan</td><td>Stereo looping ambient background</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>14. Monetisasi yang Adil &amp; Menyenangkan</h2>
+<p>Seluruh sistem gameplay inti dan peta 100% gratis. Toko hanya menyediakan kenyamanan bermain dan ekspresi kosmetik lucu tanpa elemen pay-to-win. Harga dihitung otomatis melalui <em>MarketplaceService</em> untuk regional pricing yang adil.</p>
+<table class="tight"><thead><tr><th>Nama Item Toko</th><th>Tipe Item</th><th>Manfaat yang Diberikan</th><th>Harga (Robux)</th><th>Prompt Ikon (Flow)</th></tr></thead><tbody>
+<tr><td><strong>Gerbong Kasur Busa Sultan</strong></td><td>Game Pass</td><td>Gerbong ekstra berlapis kasur busa membal; siapa pun yang duduk bisa melompat 2x lebih tinggi ke udara</td><td>149</td><td>ikon gerbong odong-odong bentuk kasur empuk warna ungu, bintang emas, latar putih.</td></tr>
+<tr><td><strong>Klakson Telolet Melodi Emas</strong></td><td>Game Pass</td><td>Membuka 8 variasi suara klakson unik nan lucu yang bisa diganti kapan saja</td><td>99</td><td>ikon terompet klakson emas berputar, not musik ceria, latar putih.</td></tr>
+<tr><td><strong>Lampu Disko Pelangi Spektakuler</strong></td><td>Game Pass</td><td>Semua gerbong memancarkan lampu LED warna-warni yang menyinari aspal jalanan secara dinamis</td><td>79</td><td>ikon bola disko kecil di atap odong-odong, pendar pelangi, latar putih.</td></tr>
+<tr><td><strong>Koin Koper Mas Bro (Instan)</strong></td><td>Developer Product</td><td>3.000 Koin instan untuk merakit gerbong impian lebih cepat</td><td>45</td><td>ikon tumpukan koin emas di koper kayu antik terbuka, latar putih.</td></tr>
+<tr><td><strong>Kembang Api Pesta Malam</strong></td><td>Developer Product</td><td>Satu pack 5 kembang api yang ditembakkan dari knalpot odong-odong saat melaju</td><td>20</td><td>ikon kembang api roket kartun warna-warni, percikan api lucu, latar putih.</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>15. Catatan Teknis &amp; Arsitektur Sistem</h2>
+<ul>
+<li><strong>Satu Tempat Tanpa Teleportasi (Single Place):</strong> Seluruh peta seluas 1.200 × 1.200 stud berada di satu server tanpa tempat tunggu atau loading terpisah.</li>
+<li><strong>Otoritas Fisika Berimbang (Network Ownership):</strong> Kendaraan utama (motor penarik) diberikan <code>SetNetworkOwner(player)</code> kepada masinis untuk memastikan kendali stir tanpa latensi (zero lag). Rangkaian gerbong dipantau oleh server menggunakan batas regangan spring untuk mencegah desinkronisasi.</li>
+<li><strong>Optimasi Part &amp; Streaming:</strong> Mengaktifkan <code>StreamingEnabled</code> dengan mode <em>Opportunistic</em>. Model jalanan dan rumah warga dibuat dari Part modular low-poly hemat memori. Target kinerja stabil 60 FPS di ponsel spek menengah (RAM 3GB+).</li>
+<li><strong>Pencegahan Ejeksi Nyasar:</strong> Penumpang NPC dan pemain memiliki <code>Attachment</code> pengaman elastis tak terlihat; jika gerbong terpelanting sejauh &gt; 60 stud dari badan jalan, tubuh otomatis tertarik membal kembali ke kursi dalam 1,5 detik.</li>
+</ul>
+
+<h3>15.1 Panel Admin (Khusus Studio — Tidak Ikut Rilis)</h3>
+<p>Sesuai protokol <em>roblox-gdd-ship</em>, sistem dilengkapi panel admin khusus Studio di <code>projects/odong-odong-rusuh/studio-only/</code> untuk menguji seluruh fungsi tanpa merusak data produksi. Panel aktif dengan menekan tombol <strong>F2</strong> saat di Studio dan otomatis terhapus saat publish ke live.</p>
+<table class="tight"><thead><tr><th>Perintah Console / Admin</th><th>Fungsi Pengujian Nyata</th></tr></thead><tbody>
+<tr><td><code>givecoins &lt;jumlah&gt;</code></td><td>Menambah koin pemain melalui fungsi wallet resmi server</td></tr>
+<tr><td><code>addcart &lt;tipe&gt;</code></td><td>Menyambungkan gerbong baru ke rangkaian untuk uji tarik fisika</td></tr>
+<tr><td><code>setsantai &lt;nilai&gt;</code></td><td>Mengatur persentase Santai Meter (0–100%) secara instan</td></tr>
+<tr><td><code>spawnwarga &lt;id&gt;</code></td><td>Memunculkan NPC tertentu di halte terdekat</td></tr>
+<tr><td><code>wobbleboost &lt;faktor&gt;</code></td><td>Melipatgandakan gaya pegas gerbong untuk stress test kekacauan ayunan</td></tr>
+<tr><td><code>resettutorial</code></td><td>Mereset status data tutorial pemain untuk pengujian pemain baru</td></tr>
+<tr><td><code>testpass &lt;pass_id&gt;</code></td><td>Mensimulasikan pembelian Game Pass secara lokal di Studio</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>16. Halaman Rilis (Roblox Experience Page)</h2>
+<table class="tight"><tbody>
+<tr><th>Judul Pengalaman</th><td>ODONG-ODONG RUSUH 🦆 Kereta Goyang Kampung!</td></tr>
+<tr><th>Tagline Singkat</th><td>Santai lagunya, liar goyangnya, penuh tawa chaos-nya!</td></tr>
+<tr><th>Genre Game</th><td>Simulation / Physics / Funny Driving</td></tr>
+<tr><th>Dukungan Perangkat</th><td>Ponsel (HP), Tablet, Komputer (PC / Mac), Console / Gamepad</td></tr>
+<tr><th>Maksimal Pemain</th><td>12 Pemain per Server (Rekomendasi bermain bersama teman!)</td></tr>
+<tr><th>Rating Usia</th><td>All Ages (Semua Umur) — Ramah anak &amp; keluarga</td></tr>
+</tbody></table>
+<p><strong>Deskripsi Resmi Toko:</strong><br/>
+"Selamat datang di ODONG-ODONG RUSUH! 🦆✨<br/>
+Pernahkah kamu membayangkan mengendarai kereta odong-odong kelinci dengan gerbong yang meliuk-liuk seperti ular naga? Di sini kamu bisa bersantai menikmati alunan musik sore, mengantar warga kampung yang lucu, melompati polisi tidur karet raksasa, dan tertawa lepas saat gerbongmu terpental membal ke udara tanpa ada yang terluka!<br/>
+🛠️ Rakit dan sambung gerbongmu hingga panjang berkilo-kilo meter!<br/>
+🎶 Putar lagu favoritmu dan buat seluruh kampung bergoyang gembira!<br/>
+👥 Ajak teman-temanmu nebeng di gerbong belakang dan nikmati keseruan bersama!"</p>
+
+<p><strong>Daftar Prompt Visual Materi Rilis (Google Flow):</strong><br/>
+• <strong>Prompt Ikon Game:</strong> <em>ikon game roblox odong-odong bebek kuning dengan lampu neon berkedip, latar desa senja ceria, sudut miring 3d.</em><br/>
+• <strong>Prompt Thumbnail 1 (Aksi Goyang):</strong> <em>thumbnail roblox odong-odong kereta kelinci melompat di atas polisi tidur, gerbong meliuk di udara, anak-anak tertawa, sore hari.</em><br/>
+• <strong>Prompt Thumbnail 2 (Suasana Santai):</strong> <em>thumbnail roblox odong-odong berjalan santai di tepi sawah kampung, lampu kelap-kelip menyala, langit senja oranye hangat.</em><br/>
+• <strong>Prompt Thumbnail 3 (Keseruan Chaos):</strong> <em>thumbnail roblox tabrakan membal dua odong-odong di pasar malam, koin melayang di udara, balon warna-warni, seru dan lucu.</em></p>
+</section>
+
+<section><h2>17. Fitur yang Tidak Ada Kecuali Kamu Minta (Out of Scope)</h2>
+<p>Demi menjaga esensi santai dan seru tanpa kerumitan yang merusak jiwa game, hal-hal berikut <strong>TIDAK dimasukkan</strong> ke dalam game: sistem senjata / tembak-menembak; bensin habis yang mogok dan menyiksa pemain; sistem tilang / denda polisi; mekanik balapan timer sempit yang membuat stres; kematian karakter atau darah; battle pass bulanan yang memaksa grinding harian; serta sistem lootbox gacha probabilitas rendah.</p>
+</section>
+
+<section><h2>18. Perluasan Dunia &amp; Sistem Gameplay (Update 20 Nov 2026)</h2>
+<p>Update besar: perluasan dunia di luar Kampung Sukaria dengan 7 distrik baru yang dihubungkan oleh JalanBaru (outer loop + causeway + jembatan), plus sistem gameplay baru (quest, race, stunt, coin pickup) dan UI klien.</p>
+
+<h3>18.1 Distrik Baru</h3>
+<ul>
+<li><strong>KotaBaru:</strong> ruko, hotel, pasar, taman, terminal, masjid, alun-alun.</li>
+<li><strong>HutanSukaria:</strong> hutan lebat &amp; jalur tanah.</li>
+<li><strong>DesaSawah:</strong> sawah, kanal, saung (zona desa untuk quest).</li>
+<li><strong>TamanAtraksi:</strong> stunt pad, mega jump, bus jump.</li>
+<li><strong>PantaiBaru:</strong> pantai, pasir, payung, perahu.</li>
+<li><strong>GerbangBalap:</strong> 8 gate balapan.</li>
+<li><strong>JalanBaru:</strong> outer loop, causeway, jembatan (hub penghubung).</li>
+</ul>
+
+<h3>18.2 Sistem Gameplay Baru (Server)</h3>
+<ul>
+<li><strong>QuestManager:</strong> 6 misi utama + 3 misi harian, reset per hari UTC, <code>_G.QuestReport</code>, remotes QuestUpdate/DailyUpdate/ClaimDaily/QuestToast, watcher drive-distance + zona desa.</li>
+<li><strong>RaceManager:</strong> 8 checkpoint, countdown 3-2-1, teleport ke start, reward 150 + 100 jika rekor, lapor quest.</li>
+<li><strong>StuntManager:</strong> air time + flip, reward koin, lapor quest air.</li>
+<li><strong>CoinPickupManager:</strong> 48 koin tersebar per distrik, spin, collect radius 9, respawn 25s, popup.</li>
+<li><strong>VehicleManager:</strong> <code>SummonVehicle</code> (panggil odong 16 stud di depan, cooldown 4s), radius reset 520, <code>_G.ActiveOdongVehicles</code>.</li>
+<li><strong>Hook:</strong> <code>_G.QuestReport</code> ke bump (EconomyAndSantai) dan penumpang naik (PassengerManager).</li>
+</ul>
+
+<h3>18.3 UI Klien (QuestClient)</h3>
+<ul>
+<li>Kartu misi gaya tiket (kiri aksen kuning, perforasi, stub reward), progress bar.</li>
+<li>Tombol PANGGIL ODONG (G) kiri bawah; MULAI BALAP + MISI HARIAN (M) kanan atas.</li>
+<li>HUD balapan (checkpoint, nama, timer live), countdown besar, popup stunt, toast.</li>
+<li>Panel misi harian modal dengan bar progress &amp; tombol AMBIL.</li>
+</ul>
+
+<h3>18.4 Visual &amp; Fisika</h3>
+<ul>
+<li>Roda bulat: hapus CylinderMesh, tambah hub cap + grip.</li>
+<li>Speed bump jadi silinder bulat dengan 3 band kuning.</li>
+<li>Terrain datar untuk distrik baru; 505 pohon scenery dihapus.</li>
+</ul>
+</section>
+
+</main></body></html>

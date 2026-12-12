@@ -29,6 +29,20 @@
       "command": "node",
       "args": [
         "scripts/adfree-bridge/mcp.mjs"
+      ],
+      "enabled": true
+    },
+    "roblox-studio": {
+      "command": "node",
+      "args": [
+        "scripts/roblox-studio-mcp.mjs"
+      ],
+      "enabled": true
+    },
+    "blender": {
+      "command": "node",
+      "args": [
+        "scripts/blender-mcp.mjs"
       ]
     },
     "colab-mcp": {
@@ -44,9 +58,8 @@
       ],
       "timeout": 90000
     },
-    "kaggle": {
-      "type": "http",
-      "url": "https://www.kaggle.com/mcp"
+    "hyper3d": {
+      "url": "https://api.hyper3d.com/api/mcp"
     }
   }
 }

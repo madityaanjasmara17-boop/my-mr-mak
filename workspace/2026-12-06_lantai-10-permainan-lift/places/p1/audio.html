@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lantai 10: Permainan Lift · P1 · Audio &amp; SFX</title>
+<link href="../../../_shared/report.css" rel="stylesheet"/>
+<link href="../../../_shared/examples.css" rel="stylesheet"/>
+<script defer src="../../../_shared/report.js"></script>
+<style>
+.zip-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 26px}
+.zip-stat{padding:12px 14px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.zip-stat strong{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--mak-accent)}
+.zip-stat span{display:block;margin-top:4px;font-size:12px;color:var(--mak-muted)}
+.audio-list{display:flex;flex-direction:column;gap:12px;margin:14px 0 28px}
+.audio-row{padding:14px 16px;border:1px solid var(--mak-border);border-radius:11px;background:var(--mak-surface);display:grid;grid-template-columns:minmax(240px,1fr) minmax(240px,1.1fr);gap:14px;align-items:center}
+.audio-info strong{display:block;font-size:14px;margin-bottom:4px}
+.audio-info small{display:block;font-size:11px;color:var(--mak-muted);word-break:break-all;margin-top:4px}
+.audio-spec{font-size:12px;color:var(--mak-muted);margin-top:4px}
+.audio-player audio{width:100%;height:36px}
+.tag-pill{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--mak-border);font-size:11px;color:var(--mak-muted);margin-right:6px}
+.table-wrap{overflow-x:auto;margin:14px 0 24px}
+@media(max-width:720px){.audio-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>P1 · Lobby Menara Cakra · Audio &amp; SFX</h1>
+<p class="subtitle">Start Place (<code>MenaraCakra_Lobby</code>) — 8 aset audio identik 100% di bundel V4 (seluruh 8 <code>Roblox SoundId</code> live tetap berlaku untuk Edisi V2).</p>
+<div class="zip-stats">
+  <div class="zip-stat"><strong>8</strong><span>Berkas audio P1</span></div>
+  <div class="zip-stat"><strong>1</strong><span>Trek BGM</span></div>
+  <div class="zip-stat"><strong>2</strong><span>Suara NPC/PA</span></div>
+  <div class="zip-stat"><strong>5</strong><span>Efek SFX</span></div>
+</div>
+
+<h2>Background Music (1)</h2>
+<div class="audio-list">
+<article class="audio-row">
+  <div class="audio-info">
+    <strong>Lobby Menara Cakra BGM</strong>
+    <span class="tag-pill">MP3</span><span class="tag-pill">Vol 0.35</span><span class="tag-pill">Looped · 2D</span>
+    <div class="audio-spec">Berputar kontinu di Start Place; fade-out 1,5 detik saat teleport outbound ke P2.</div>
+    <small><code>audio/bgm/bgm_p1_lobby_menara_cakra.mp3</code></small>
+  </div>
+  <div class="audio-player"><audio controls preload="metadata" src="../../bundle/audio/bgm/bgm_p1_lobby_menara_cakra.mp3"></audio></div>
+</article>
+</div>
+
+<h2>Suara NPC &amp; Announcer (2)</h2>
+<div class="audio-list">
+<article class="audio-row">
+  <div class="audio-info">
+    <strong>Pak Darma (Resepsionis)</strong>
+    <span class="tag-pill">WAV</span><span class="tag-pill">Vol 0.85</span><span class="tag-pill">3D InverseTapered · 25 stud</span>
+    <div class="audio-spec">Aktif saat interaksi di Meja Resepsionis (briefing onboarding Langkah 1 &amp; Buku Lore 20/20).</div>
+    <small><code>audio/voices/voice_p1_pak_darma_en.wav</code></small>
+  </div>
+  <div class="audio-player"><audio controls preload="metadata" src="../../bundle/audio/voices/voice_p1_pak_darma_en.wav"></audio></div>
+</article>
+<article class="audio-row">
+  <div class="audio-info">
+    <strong>Elevator Announcer</strong>
+    <span class="tag-pill">WAV</span><span class="tag-pill">Vol 0.80</span><span class="tag-pill">PA Broadcast · 2,4 dtk sinkron</span>
+    <div class="audio-spec">Pengumuman boarding kabin lift &amp; keberangkatan ritual (Mulai Baru atau Resume Checkpoint Babak 1–5).</div>
+    <small><code>audio/voices/voice_p1_elevator_announcer_en.wav</code></small>
+  </div>
+  <div class="audio-player"><audio controls preload="metadata" src="../../bundle/audio/voices/voice_p1_elevator_announcer_en.wav"></audio></div>
+</article>
+</div>
+
+<h2>Efek Suara (5)</h2>
+<div class="audio-list">
+<article class="audio-row">
+  <div class="audio-info">
+    <strong>Elevator Ding</strong>
+    <span class="tag-pill">WAV</span><span class="tag-pill">Vol 0.70</span><span class="tag-pill">3D Kabin Lift</span>
+    <div class="audio-spec">Dentingan pintu lift kuningan &amp; interaksi Teknisi Hadi (pilihan Mode &amp; Checkpoint).</div>
+    <small><code>audio/sfx/sfx_p1_elevator_ding.wav</code></small>
+  </div>
+  <div class="audio-player"><audio controls preload="metadata" src="../../bundle/audio/sfx/sfx_p1_elevator_ding.wav"></audio></div>
+</article>
+<article class="audio-row">
+  <div class="audio-info">
+    <strong>Queue Ready</strong>
+    <span class="tag-pill">WAV</span><span class="tag-pill">Vol 0.60</span><span class="tag-pill">2D Party</span>
+    <div class="audio-spec">Berbunyi saat pad antrean party mencapai kesiapan berangkat / hitung mundur akhir 5 detik.</div>
+    <small><code>audio/sfx/sfx_p1_queue_ready.wav</code></small>
+  </div>
+  <div class="audio-player"><audio controls preload="metadata" src="../../bundle/audio/sfx/sfx_p1_queue_ready.wav"></audio></div>
+</article>
+<article class="audio-row">
+  <div class="audio-info">
+    <strong>Shop Purchase</strong>
+    <span class="tag-pill">WAV</span><span class="tag-pill">Vol 0.65</span><span class="tag-pill">2D UI</span>
+    <div class="audio-spec">Konfirmasi klaim Senter Kuningan gratis atau transaksi di Kafe &amp; Toko Alat Mbak Rina.</div>
+    <small><code>audio/sfx/sfx_p1_shop_purchase.wav</code></small>
+  </div>
+  <div class="audio-player"><audio controls preload="metadata" src="../../bundle/audio/sfx/sfx_p1_shop_purchase.wav"></audio></div>
+</article>
+<article class="audio-row">
+  <div class="audio-info">
+    <strong>Teleport Whoosh</strong>
+    <span class="tag-pill">WAV</span><span class="tag-pill">Vol 0.65</span><span class="tag-pill">2D Transisi</span>
+    <div class="audio-spec">Berbunyi saat <code>CustomLoadingGui</code> tampil selama teleport <code>ReserveServer</code> menuju P2.</div>
+    <small><code>audio/sfx/sfx_p1_teleport_whoosh.wav</code></small>
+  </div>
+  <div class="audio-player"><audio controls preload="metadata" src="../../bundle/audio/sfx/sfx_p1_teleport_whoosh.wav"></audio></div>
+</article>
+<article class="audio-row">
+  <div class="audio-info">
+    <strong>UI Click</strong>
+    <span class="tag-pill">WAV</span><span class="tag-pill">Vol 0.45</span><span class="tag-pill">2D UI</span>
+    <div class="audio-spec">Klik tombol HUD, tombol gratis <code>[H] Bantuan Lobi</code>, bel meja Pak Darma, dan papan Bima.</div>
+    <small><code>audio/sfx/sfx_p1_ui_click.wav</code></small>
+  </div>
+  <div class="audio-player"><audio controls preload="metadata" src="../../bundle/audio/sfx/sfx_p1_ui_click.wav"></audio></div>
+</article>
+</div>
+
+<h2>Tabel Sound Roblox Studio (P1)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Berkas</th><th>Volume</th><th>Mode / Spasial</th><th>Pemicu</th><th>Roblox SoundId</th></tr></thead>
+<tbody>
+<tr><td><code>bgm_p1_lobby_menara_cakra.mp3</code></td><td>0.35</td><td>2D · Looped</td><td>Loop ambient Lobi (fade-out 1,5 dtk saat teleport)</td><td><code>rbxassetid://101892858292439</code></td></tr>
+<tr><td><code>voice_p1_pak_darma_en.wav</code></td><td>0.85</td><td>3D · InverseTapered 25 stud</td><td>Dialog Resepsionis Pak Darma &amp; Buku Lore 20/20</td><td><code>rbxassetid://84965970925521</code></td></tr>
+<tr><td><code>voice_p1_elevator_announcer_en.wav</code></td><td>0.80</td><td>2D / Cabin PA</td><td>Boarding lift &amp; keberangkatan (sinkron 2,4 dtk)</td><td><code>rbxassetid://134450696979886</code></td></tr>
+<tr><td><code>sfx_p1_elevator_ding.wav</code></td><td>0.70</td><td>3D · Pintu Lift</td><td>Kedatangan lift &amp; interaksi Teknisi Hadi</td><td><code>rbxassetid://95301548115911</code></td></tr>
+<tr><td><code>sfx_p1_queue_ready.wav</code></td><td>0.60</td><td>2D</td><td>Hitung mundur siap berangkat pad antrean</td><td><code>rbxassetid://132895346622430</code></td></tr>
+<tr><td><code>sfx_p1_shop_purchase.wav</code></td><td>0.65</td><td>2D</td><td>Klaim Senter gratis &amp; pembelian Kafe/Toko</td><td><code>rbxassetid://75848556507744</code></td></tr>
+<tr><td><code>sfx_p1_teleport_whoosh.wav</code></td><td>0.65</td><td>2D</td><td>Transisi teleport outbound ReserveServer</td><td><code>rbxassetid://102610761037789</code></td></tr>
+<tr><td><code>sfx_p1_ui_click.wav</code></td><td>0.45</td><td>2D</td><td>Tombol UI, <code>[H] Bantuan Lobi</code>, bel meja, papan Bima</td><td><code>rbxassetid://125046740096502</code></td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,808 @@
+{
+  "_notes": [],
+  "scene": "tabi_e01_s05",
+  "fps": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "room": {
+    "name": "zephyria_windmill_valley",
+    "label": "white limestone terraces of Zephyria under dozens of canvas windmills",
+    "shape": "box",
+    "size": [
+      34,
+      34,
+      14
+    ],
+    "ceiling": false,
+    "props": [
+      {
+        "name": "stone_path",
+        "shape": "box",
+        "size": [
+          3,
+          34,
+          0.2
+        ],
+        "location": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      {
+        "name": "windmill_tower_7",
+        "shape": "cylinder",
+        "size": [
+          2.4,
+          2.4,
+          12
+        ],
+        "location": [
+          6,
+          4,
+          6
+        ],
+        "important": true
+      }
+    ]
+  },
+  "look": {},
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            -0.9,
+            0.6
+          ],
+          "facing": 90
+        },
+        {
+          "frame": 3096,
+          "location": [
+            -0.9,
+            0.6
+          ],
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "id": "fio",
+      "label": "フィオ (Fio)",
+      "role": "second",
+      "height": 1.52,
+      "description": "Windmill mechanic of Zephyria, a girl with brown hair in two short tails, a leather work apron.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_fio.webp",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0.9,
+            0.4
+          ],
+          "facing": 270
+        },
+        {
+          "frame": 3096,
+          "location": [
+            0.9,
+            0.4
+          ],
+          "facing": 270
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "C177",
+      "seconds": 7,
+      "lens": 35,
+      "camera_move": "LS eye fix",
+      "action": "The mill street at dusk, water in every channel, sails turning gold",
+      "must_see": [],
+      "path": [
+        [
+          0.9543465216344759,
+          8.589118694710287,
+          2.7
+        ],
+        [
+          0.9543465216344759,
+          8.589118694710287,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C178",
+      "seconds": 6,
+      "lens": 50,
+      "camera_move": "MS eye follow",
+      "action": "Fio leads Elia along the terrace, talking with both hands",
+      "must_see": [
+        "hero",
+        "fio"
+      ],
+      "path": [
+        [
+          -0.2946204047503006,
+          5.9982629815709725,
+          1.395
+        ],
+        [
+          1.4943703176622134,
+          5.799486234636248,
+          1.395
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8944953612062571,
+          0.5993883734673618,
+          1.395
+        ],
+        [
+          0.8944953612062571,
+          0.40061162653263815,
+          1.395
+        ]
+      ]
+    },
+    {
+      "id": "C179",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Fio mimes the spell badly, arms wide",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.3608130347320755,
+          4.547317312588682,
+          1.368
+        ],
+        [
+          1.3608130347320755,
+          4.547317312588682,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.4,
+          1.368
+        ],
+        [
+          0.9,
+          0.4,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C180",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia's smile does not reach her eyes",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.4391869652679245,
+          4.747317312588681,
+          1.4220000000000002
+        ],
+        [
+          -0.4391869652679245,
+          4.747317312588681,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C181",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "The hourglass at her belt: the bottom of the sand has begun to shine",
+      "must_see": [],
+      "path": [
+        [
+          -0.083,
+          2.148,
+          1
+        ],
+        [
+          -0.083,
+          2.148,
+          1
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          0.95
+        ],
+        [
+          -0.9,
+          0.6,
+          0.95
+        ]
+      ]
+    },
+    {
+      "id": "C182",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia stops mid-step; Fio keeps talking, two paces on",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.4391869652679245,
+          4.747317312588681,
+          1.4220000000000002
+        ],
+        [
+          -0.4391869652679245,
+          4.747317312588681,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C183",
+      "seconds": 7,
+      "lens": 85,
+      "camera_move": "ECU high dolly_in",
+      "action": "Inside the glass: one grain glowing gold like a coal among silver",
+      "must_see": [],
+      "path": [
+        [
+          -0.084,
+          1.261,
+          1.8
+        ],
+        [
+          -0.084,
+          1.261,
+          1.8
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          0.95
+        ],
+        [
+          -0.9,
+          0.6,
+          0.95
+        ]
+      ]
+    },
+    {
+      "id": "C184",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Elia's face, lit from below by the gold, and not happy",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.5755221826442782,
+          3.5203003562014974,
+          1.4220000000000002
+        ],
+        [
+          -0.5755221826442782,
+          3.5203003562014974,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C185",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Fio comes back a step, bread in one hand",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.3608130347320755,
+          4.547317312588682,
+          1.368
+        ],
+        [
+          1.3608130347320755,
+          4.547317312588682,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.4,
+          1.368
+        ],
+        [
+          0.9,
+          0.4,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C186",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia covers the glass with her palm",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.4391869652679245,
+          4.747317312588681,
+          1.4220000000000002
+        ],
+        [
+          -0.4391869652679245,
+          4.747317312588681,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C187",
+      "seconds": 6,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "Fio looks at the covered lantern, then at Elia's face",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.4998749564559564,
+          5.798874608103611,
+          1.368
+        ],
+        [
+          1.4998749564559564,
+          5.798874608103611,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.4,
+          1.368
+        ],
+        [
+          0.9,
+          0.4,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C188",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Elia looks at her; her mouth opens; nothing comes",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.5755221826442782,
+          3.5203003562014974,
+          1.4220000000000002
+        ],
+        [
+          -0.5755221826442782,
+          3.5203003562014974,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C189",
+      "seconds": 7,
+      "lens": 35,
+      "camera_move": "LS eye fix",
+      "action": "The street behind them: people carrying flour sacks, children running, the mills turning",
+      "must_see": [],
+      "path": [
+        [
+          0.9543465216344759,
+          8.589118694710287,
+          2.7
+        ],
+        [
+          0.9543465216344759,
+          8.589118694710287,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C190",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU high fix",
+      "action": "Fio pushes a warm flatbread into Elia's free hand",
+      "must_see": [],
+      "path": [
+        [
+          -0.083,
+          2.148,
+          1.9
+        ],
+        [
+          -0.083,
+          2.148,
+          1.9
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          1.05
+        ],
+        [
+          -0.9,
+          0.6,
+          1.05
+        ]
+      ]
+    },
+    {
+      "id": "C191",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Fio pushes it again when Elia hesitates",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.3608130347320755,
+          4.547317312588682,
+          1.368
+        ],
+        [
+          1.3608130347320755,
+          4.547317312588682,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.4,
+          1.368
+        ],
+        [
+          0.9,
+          0.4,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C192",
+      "seconds": 6,
+      "lens": 50,
+      "camera_move": "MS eye fix",
+      "action": "They stand at the channel rail, Fio eating, Elia holding bread and not eating",
+      "must_see": [
+        "hero",
+        "fio"
+      ],
+      "path": [
+        [
+          0.5998749564559565,
+          5.89887460810361,
+          1.395
+        ],
+        [
+          0.5998749564559565,
+          5.89887460810361,
+          1.395
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0.5,
+          1.395
+        ],
+        [
+          0,
+          0.5,
+          1.395
+        ]
+      ]
+    },
+    {
+      "id": "C193",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Elia's thumb finds the gold through the glass; she presses it, once",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.5755221826442782,
+          3.5203003562014974,
+          1.4220000000000002
+        ],
+        [
+          -0.5755221826442782,
+          3.5203003562014974,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C194",
+      "seconds": 8,
+      "lens": 35,
+      "camera_move": "ELS high fix",
+      "action": "The whole valley, sails turning red in the last light, one gold glint on a terrace",
+      "must_see": [],
+      "path": [
+        [
+          1.5269544346151616,
+          13.742589911536458,
+          2.7
+        ],
+        [
+          1.5269544346151616,
+          13.742589911536458,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C195",
+      "seconds": 7,
+      "lens": 35,
+      "camera_move": "LS eye fix",
+      "action": "Elia walks out of the mill street alone, hourglass in her hand",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          0.05434652163447584,
+          9.189118694710286,
+          1.4220000000000002
+        ],
+        [
+          0.05434652163447584,
+          9.189118694710286,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ],
+        [
+          -0.9,
+          0.6,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C196",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "ECU high fix",
+      "action": "The gold grain at the bottom of the glass, the silver sand waiting above it",
+      "must_see": [],
+      "path": [
+        [
+          -0.084,
+          1.261,
+          1.8
+        ],
+        [
+          -0.084,
+          1.261,
+          1.8
+        ]
+      ],
+      "target_path": [
+        [
+          -0.9,
+          0.6,
+          0.95
+        ],
+        [
+          -0.9,
+          0.6,
+          0.95
+        ]
+      ]
+    },
+    {
+      "id": "C197",
+      "seconds": 11,
+      "lens": 35,
+      "camera_move": "ELS high fix",
+      "action": "The ridge road in blue dusk, dust, one figure walking south-east",
+      "must_see": [],
+      "path": [
+        [
+          1.5269544346151616,
+          13.742589911536458,
+          2.7
+        ],
+        [
+          1.5269544346151616,
+          13.742589911536458,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    }
+  ]
+}

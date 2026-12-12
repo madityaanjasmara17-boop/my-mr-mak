@@ -1,0 +1,40 @@
+{
+  "card": "gothic-vampire-lolita-3d",
+  "assetDirs": [],
+  "assets": [
+    {
+      "id": "gothic_vampire_lolita",
+      "name": "Gothic Vampire Lolita",
+      "kind": "character",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "done",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-01_gothic-vampire-lolita-3d/3d/gothic_vampire_lolita.fbx",
+          "workspace/2026-11-01_gothic-vampire-lolita-3d/3d/gothic_vampire_lolita.glb",
+          "workspace/2026-11-01_gothic-vampire-lolita-3d/assets/blender/gothic_vampire_lolita.blend",
+          "workspace/2026-11-01_gothic-vampire-lolita-3d/assets/blender/gothic_vampire_lolita_v1_body.blend"
+        ],
+        "ref": [
+          "workspace/2026-11-01_gothic-vampire-lolita-3d/visuals/ref_back.png",
+          "workspace/2026-11-01_gothic-vampire-lolita-3d/visuals/ref_front.png",
+          "workspace/2026-11-01_gothic-vampire-lolita-3d/visuals/ref_side.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "thumb": "workspace/2026-11-01_gothic-vampire-lolita-3d/visuals/ref_front.png"
+    }
+  ],
+  "title": "Gothic Vampire Lolita 3D",
+  "folder": "2026-11-01_gothic-vampire-lolita-3d",
+  "scanned": "2026-11-25T08:06:31.879Z"
+}

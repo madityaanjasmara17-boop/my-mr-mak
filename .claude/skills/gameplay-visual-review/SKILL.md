@@ -1,6 +1,7 @@
 ---
 name: gameplay-visual-review
 description: Verify a visual game change using controlled native captures, targeted behavioral checks and a reviewable evidence record. Use for animation, VFX, HUD or scene changes whose appearance must be judged in the actual game.
+card-type: game
 ---
 
 # Gameplay visual review

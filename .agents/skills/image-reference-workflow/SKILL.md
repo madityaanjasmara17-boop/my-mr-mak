@@ -1,6 +1,7 @@
 ---
 name: image-reference-workflow
 description: Explore image concepts and make faithful edits of accepted references for 3D or creative production, with explicit model choices and visual review.
+card-type: any
 ---
 
 # Image references and faithful edits
@@ -21,6 +22,8 @@ Label candidates with stable names and keep each prompt. For an edit, identify
 what remains unchanged and the exact delta. Use the accepted image as input,
 not a reconstruction of it from text. A two-image merge must explain the role
 of each reference. Avoid injecting extra style adjectives that redesign the asset.
+Keep the prompt a short caption ([simple-image-prompts](../simple-image-prompts/SKILL.md)):
+name the subject and the delta, and let the attached reference carry identity.
 
 Choose the camera for the deliverable. A hero concept can use dramatic framing;
 a modeling sheet needs readable parts and neutral light. Do not force the same

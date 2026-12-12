@@ -1,0 +1,822 @@
+{
+  "scene": "drift_try",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frame_end": 168,
+  "segments": [
+    {
+      "index": 1,
+      "id": 1,
+      "start": 1,
+      "end": 168,
+      "seconds": 7.0,
+      "shots": [
+        1,
+        2,
+        3
+      ],
+      "opens_on_cut": true,
+      "first": {
+        "camera": {
+          "name": "CAM_01_start_line",
+          "location": [
+            0.0,
+            9.0,
+            1.1
+          ],
+          "target": [
+            0.0,
+            -3.0,
+            1.0
+          ],
+          "lens": 28.0
+        },
+        "characters": {
+          "hero_car": {
+            "location": [
+              -1.6,
+              0.0,
+              0.0
+            ],
+            "facing_deg": 0.0,
+            "screen_x": 0.638,
+            "screen_y": 0.47,
+            "distance_m": 9.15,
+            "in_frame": true,
+            "hidden_by": null
+          },
+          "rival_car": {
+            "location": [
+              1.6,
+              0.0,
+              0.0
+            ],
+            "facing_deg": 0.0,
+            "screen_x": 0.362,
+            "screen_y": 0.47,
+            "distance_m": 9.15,
+            "in_frame": true,
+            "hidden_by": null
+          },
+          "girl": {
+            "location": [
+              0.0,
+              -3.0,
+              0.0
+            ],
+            "facing_deg": 180.0,
+            "screen_x": 0.5,
+            "screen_y": 0.499,
+            "distance_m": 12.0,
+            "in_frame": true,
+            "hidden_by": null
+          }
+        },
+        "props": {
+          "bottle": {
+            "screen_x": 0.478,
+            "screen_y": 0.523,
+            "distance_m": 12.41,
+            "in_frame": true,
+            "hidden_by": null
+          }
+        }
+      },
+      "last": {
+        "camera": {
+          "name": "CAM_03_launch",
+          "location": [
+            0.0,
+            -13.8,
+            0.35
+          ],
+          "target": [
+            0.0,
+            -2.0,
+            0.6
+          ],
+          "lens": 24.0
+        },
+        "characters": {
+          "hero_car": {
+            "location": [
+              -1.6,
+              -11.0,
+              0.0
+            ],
+            "facing_deg": 0.0,
+            "screen_x": 0.12,
+            "screen_y": 0.677,
+            "distance_m": 3.26,
+            "in_frame": true,
+            "hidden_by": null
+          },
+          "rival_car": {
+            "location": [
+              1.6,
+              -9.5,
+              0.0
+            ],
+            "facing_deg": 0.0,
+            "screen_x": 0.748,
+            "screen_y": 0.607,
+            "distance_m": 4.61,
+            "in_frame": true,
+            "hidden_by": null
+          },
+          "girl": {
+            "location": [
+              0.0,
+              -3.0,
+              0.0
+            ],
+            "facing_deg": 180.0,
+            "screen_x": 0.5,
+            "screen_y": 0.545,
+            "distance_m": 10.82,
+            "in_frame": true,
+            "hidden_by": null
+          }
+        },
+        "props": {
+          "bottle": {
+            "screen_x": 0.522,
+            "screen_y": 0.572,
+            "distance_m": 10.44,
+            "in_frame": true,
+            "hidden_by": null
+          }
+        }
+      }
+    }
+  ],
+  "warnings": [],
+  "mapping": [
+    {
+      "id": "hero_car",
+      "label": "the hero car",
+      "role": "main",
+      "block": "BLACK",
+      "object": "CHAR_BLACK_hero_car"
+    },
+    {
+      "id": "rival_car",
+      "label": "the rival car",
+      "role": "second",
+      "block": "WHITE",
+      "object": "CHAR_WHITE_rival_car"
+    },
+    {
+      "id": "girl",
+      "label": "the starter girl",
+      "role": "npc",
+      "block": "YELLOW",
+      "object": "CHAR_YELLOW_girl"
+    }
+  ],
+  "shots": [
+    {
+      "index": 1,
+      "id": "start_line",
+      "start": 1,
+      "end": 60,
+      "seconds": 2.5,
+      "camera_name": "CAM_01_start_line",
+      "camera": "low camera behind both cars, slow push forward",
+      "action": "the two cars idle side by side, engines rumbling; the girl stands between their headlights facing them",
+      "samples": {
+        "first": {
+          "frame": 1,
+          "camera": {
+            "name": "CAM_01_start_line",
+            "location": [
+              0.0,
+              9.0,
+              1.1
+            ],
+            "target": [
+              0.0,
+              -3.0,
+              1.0
+            ],
+            "lens": 28.0
+          },
+          "characters": {
+            "hero_car": {
+              "location": [
+                -1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.638,
+              "screen_y": 0.47,
+              "distance_m": 9.15,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "rival_car": {
+              "location": [
+                1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.362,
+              "screen_y": 0.47,
+              "distance_m": 9.15,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "girl": {
+              "location": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "facing_deg": 180.0,
+              "screen_x": 0.5,
+              "screen_y": 0.499,
+              "distance_m": 12.0,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          },
+          "props": {
+            "bottle": {
+              "screen_x": 0.478,
+              "screen_y": 0.523,
+              "distance_m": 12.41,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          }
+        },
+        "mid": {
+          "frame": 30,
+          "camera": {
+            "name": "CAM_01_start_line",
+            "location": [
+              0.0,
+              8.269,
+              1.149
+            ],
+            "target": [
+              0.0,
+              -3.0,
+              1.0
+            ],
+            "lens": 28.0
+          },
+          "characters": {
+            "hero_car": {
+              "location": [
+                -1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.65,
+              "screen_y": 0.465,
+              "distance_m": 8.43,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "rival_car": {
+              "location": [
+                1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.35,
+              "screen_y": 0.465,
+              "distance_m": 8.43,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "girl": {
+              "location": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "facing_deg": 180.0,
+              "screen_x": 0.5,
+              "screen_y": 0.499,
+              "distance_m": 11.27,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          },
+          "props": {
+            "bottle": {
+              "screen_x": 0.477,
+              "screen_y": 0.524,
+              "distance_m": 11.67,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          }
+        },
+        "last": {
+          "frame": 60,
+          "camera": {
+            "name": "CAM_01_start_line",
+            "location": [
+              0.0,
+              7.5,
+              1.2
+            ],
+            "target": [
+              0.0,
+              -3.0,
+              1.0
+            ],
+            "lens": 28.0
+          },
+          "characters": {
+            "hero_car": {
+              "location": [
+                -1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.666,
+              "screen_y": 0.458,
+              "distance_m": 7.68,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "rival_car": {
+              "location": [
+                1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.334,
+              "screen_y": 0.458,
+              "distance_m": 7.68,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "girl": {
+              "location": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "facing_deg": 180.0,
+              "screen_x": 0.5,
+              "screen_y": 0.499,
+              "distance_m": 10.5,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          },
+          "props": {
+            "bottle": {
+              "screen_x": 0.475,
+              "screen_y": 0.526,
+              "distance_m": 10.91,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": "girl_close",
+      "start": 61,
+      "end": 96,
+      "seconds": 1.5,
+      "camera_name": "CAM_02_girl_close",
+      "camera": "static medium close-up on the girl from the front",
+      "action": "she raises the beer bottle as the start signal, the two cars' headlights glare behind her",
+      "samples": {
+        "first": {
+          "frame": 61,
+          "camera": {
+            "name": "CAM_02_girl_close",
+            "location": [
+              0.5,
+              -6.5,
+              1.5
+            ],
+            "target": [
+              0.0,
+              -3.0,
+              1.4
+            ],
+            "lens": 50.0
+          },
+          "characters": {
+            "hero_car": {
+              "location": [
+                -1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.261,
+              "screen_y": 0.324,
+              "distance_m": 6.86,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "rival_car": {
+              "location": [
+                1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.943,
+              "screen_y": 0.306,
+              "distance_m": 6.63,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "girl": {
+              "location": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "facing_deg": 180.0,
+              "screen_x": 0.5,
+              "screen_y": 0.215,
+              "distance_m": 3.57,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          },
+          "props": {
+            "bottle": {
+              "screen_x": 0.63,
+              "screen_y": 0.331,
+              "distance_m": 3.12,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          }
+        },
+        "mid": {
+          "frame": 78,
+          "camera": {
+            "name": "CAM_02_girl_close",
+            "location": [
+              0.452,
+              -6.404,
+              1.5
+            ],
+            "target": [
+              0.0,
+              -3.0,
+              1.4
+            ],
+            "lens": 50.0
+          },
+          "characters": {
+            "hero_car": {
+              "location": [
+                -1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.251,
+              "screen_y": 0.322,
+              "distance_m": 6.76,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "rival_car": {
+              "location": [
+                1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.943,
+              "screen_y": 0.305,
+              "distance_m": 6.54,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "girl": {
+              "location": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "facing_deg": 180.0,
+              "screen_x": 0.5,
+              "screen_y": 0.206,
+              "distance_m": 3.47,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          },
+          "props": {
+            "bottle": {
+              "screen_x": 0.636,
+              "screen_y": 0.325,
+              "distance_m": 3.02,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          }
+        },
+        "last": {
+          "frame": 96,
+          "camera": {
+            "name": "CAM_02_girl_close",
+            "location": [
+              0.4,
+              -6.3,
+              1.5
+            ],
+            "target": [
+              0.0,
+              -3.0,
+              1.4
+            ],
+            "lens": 50.0
+          },
+          "characters": {
+            "hero_car": {
+              "location": [
+                -1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.238,
+              "screen_y": 0.32,
+              "distance_m": 6.64,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "rival_car": {
+              "location": [
+                1.6,
+                0.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.942,
+              "screen_y": 0.304,
+              "distance_m": 6.45,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "girl": {
+              "location": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "facing_deg": 180.0,
+              "screen_x": 0.5,
+              "screen_y": 0.197,
+              "distance_m": 3.36,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          },
+          "props": {
+            "bottle": {
+              "screen_x": 0.644,
+              "screen_y": 0.318,
+              "distance_m": 2.92,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": "launch",
+      "start": 97,
+      "end": 168,
+      "seconds": 3.0,
+      "camera_name": "CAM_03_launch",
+      "camera": "ground-level camera in the middle of the road ahead, locked",
+      "action": "both cars launch, pass the girl on each side and rush at the lens, the hero car's flank sliding past within a metre",
+      "samples": {
+        "first": {
+          "frame": 97,
+          "camera": {
+            "name": "CAM_03_launch",
+            "location": [
+              0.0,
+              -14.0,
+              0.35
+            ],
+            "target": [
+              0.0,
+              -2.0,
+              0.6
+            ],
+            "lens": 24.0
+          },
+          "characters": {
+            "hero_car": {
+              "location": [
+                -1.6,
+                -0.006,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.424,
+              "screen_y": 0.516,
+              "distance_m": 14.09,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "rival_car": {
+              "location": [
+                1.6,
+                -0.005,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.576,
+              "screen_y": 0.516,
+              "distance_m": 14.09,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "girl": {
+              "location": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "facing_deg": 180.0,
+              "screen_x": 0.5,
+              "screen_y": 0.544,
+              "distance_m": 11.02,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          },
+          "props": {
+            "bottle": {
+              "screen_x": 0.522,
+              "screen_y": 0.57,
+              "distance_m": 10.64,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          }
+        },
+        "mid": {
+          "frame": 132,
+          "camera": {
+            "name": "CAM_03_launch",
+            "location": [
+              0.0,
+              -13.902,
+              0.35
+            ],
+            "target": [
+              0.0,
+              -2.0,
+              0.6
+            ],
+            "lens": 24.0
+          },
+          "characters": {
+            "hero_car": {
+              "location": [
+                -1.6,
+                -5.5,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.373,
+              "screen_y": 0.543,
+              "distance_m": 8.57,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "rival_car": {
+              "location": [
+                1.6,
+                -4.75,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.616,
+              "screen_y": 0.537,
+              "distance_m": 9.3,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "girl": {
+              "location": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "facing_deg": 180.0,
+              "screen_x": 0.5,
+              "screen_y": 0.545,
+              "distance_m": 10.92,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          },
+          "props": {
+            "bottle": {
+              "screen_x": 0.522,
+              "screen_y": 0.571,
+              "distance_m": 10.54,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          }
+        },
+        "last": {
+          "frame": 168,
+          "camera": {
+            "name": "CAM_03_launch",
+            "location": [
+              0.0,
+              -13.8,
+              0.35
+            ],
+            "target": [
+              0.0,
+              -2.0,
+              0.6
+            ],
+            "lens": 24.0
+          },
+          "characters": {
+            "hero_car": {
+              "location": [
+                -1.6,
+                -11.0,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.12,
+              "screen_y": 0.677,
+              "distance_m": 3.26,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "rival_car": {
+              "location": [
+                1.6,
+                -9.5,
+                0.0
+              ],
+              "facing_deg": 0.0,
+              "screen_x": 0.748,
+              "screen_y": 0.607,
+              "distance_m": 4.61,
+              "in_frame": true,
+              "hidden_by": null
+            },
+            "girl": {
+              "location": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "facing_deg": 180.0,
+              "screen_x": 0.5,
+              "screen_y": 0.545,
+              "distance_m": 10.82,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          },
+          "props": {
+            "bottle": {
+              "screen_x": 0.522,
+              "screen_y": 0.572,
+              "distance_m": 10.44,
+              "in_frame": true,
+              "hidden_by": null
+            }
+          }
+        }
+      }
+    }
+  ],
+  "visibility_problems": []
+}

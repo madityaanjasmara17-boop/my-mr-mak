@@ -1,0 +1,219 @@
+{
+ "scene": "hoshi_wo_musubu_c006",
+ "fps": 24,
+ "resolution": [
+  1920,
+  1080
+ ],
+ "room": {
+  "name": "bell_tower_top_city_night",
+  "label": "the open top of an old stone bell tower above a sleeping city at night",
+  "shape": "box",
+  "size": [
+   6,
+   6,
+   1.1
+  ],
+  "ceiling": false,
+  "props": [
+   {
+    "name": "parapet",
+    "shape": "box",
+    "size": [
+     6,
+     0.4,
+     1
+    ],
+    "location": [
+     0,
+     -2.8
+    ]
+   },
+   {
+    "name": "bell",
+    "shape": "cylinder",
+    "size": [
+     1.2,
+     1.2,
+     1.3
+    ],
+    "location": [
+     0,
+     2,
+     1.6
+    ]
+   },
+   {
+    "name": "hairpin",
+    "shape": "cylinder",
+    "size": [
+     0.08,
+     0.08,
+     0.08
+    ],
+    "location": [
+     0.27,
+     -1.6,
+     1.42
+    ],
+    "important": true
+   },
+   {
+    "name": "bell_post_l",
+    "shape": "box",
+    "size": [
+     0.25,
+     0.25,
+     2.6
+    ],
+    "location": [
+     -0.95,
+     2
+    ]
+   },
+   {
+    "name": "bell_post_r",
+    "shape": "box",
+    "size": [
+     0.25,
+     0.25,
+     2.6
+    ],
+    "location": [
+     0.95,
+     2
+    ]
+   },
+   {
+    "name": "bell_beam",
+    "shape": "box",
+    "size": [
+     2.2,
+     0.3,
+     0.25
+    ],
+    "location": [
+     0,
+     2,
+     2.5
+    ]
+   }
+  ],
+  "env_master": null
+ },
+ "look": {
+  "style": "2D Japanese anime, cel shading, clean fine line art, soft watercolour-like hand-painted background, sparkling light particles",
+  "architecture": "the top of an old stone bell tower above a sleeping European-style city of tiled roofs, low stone parapet, bronze bell behind her",
+  "key_light": "cool silver moonlight from camera left",
+  "fill_light": "faint warm glow from the city windows far below",
+  "time_of_day": "late night, almost starless sky",
+  "color_grade": "deep indigo and grey-violet shadows, gold and pale violet highlights",
+  "aspect": "16:9",
+  "lens_mm": 24
+ },
+ "environment_lock": "MASTER ENVIRONMENT & LIGHTING LOCK - copy verbatim, never change. Location: the open top of an old stone bell tower above a sleeping city at night, the top of an old stone bell tower above a sleeping European-style city of tiled roofs, low stone parapet, bronze bell behind her. Key light: cool silver moonlight from camera left. Fill and ambient light: faint warm glow from the city windows far below. Time of day: late night, almost starless sky. Colour grading: deep indigo and grey-violet shadows, gold and pale violet highlights. Lens: 24 mm (full-frame equivalent), 16:9. Style: 2D Japanese anime, cel shading, clean fine line art, soft watercolour-like hand-painted background, sparkling light particles. The room, every prop, the light direction and colour, the grading and the lens stay identical in every shot; nothing is added, removed or moved except the characters.",
+ "characters": [
+  {
+   "id": "shizuku",
+   "label": "Shizuku",
+   "role": "main",
+   "height": 1.6,
+   "description": "young woman, very long dark-brown hair with loose strands and side bangs, soft violet eyes, gold eight-point star hairpin with a violet-blue crystal on the left side of her head (screen right when she faces the camera) with gold chain tassels, long gold-and-crystal drop earrings, off-shoulder white lace bodice, high black sheer collar and long black sheer sleeves covered in gold thorn-vine ornaments with small crystals",
+   "sheet": null,
+   "keys": [
+    {
+     "frame": 1,
+     "location": [
+      0,
+      -1.6
+     ],
+     "facing": 0
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "lens": 24,
+  "path": [
+   [
+    0,
+    6.5,
+    0.4
+   ],
+   [
+    0.8,
+    6,
+    1.9
+   ],
+   [
+    1.3,
+    5.5,
+    3
+   ]
+  ],
+  "target_path": [
+   [
+    0,
+    -1.6,
+    1.3
+   ],
+   [
+    0.2,
+    -8,
+    3.2
+   ],
+   [
+    0.3,
+    -14,
+    4
+   ]
+  ],
+  "rail_keys": [
+   [
+    1,
+    0
+   ],
+   [
+    24,
+    0.05
+   ],
+   [
+    145,
+    1
+   ]
+  ],
+  "target_keys": [
+   [
+    1,
+    0
+   ],
+   [
+    24,
+    0.05
+   ],
+   [
+    145,
+    1
+   ]
+  ]
+ },
+ "segments": [
+  {
+   "seconds": 6,
+   "camera": "extreme long shot (the place dominates, people are tiny) of Shizuku, low angle looking up, crane up, rising into the final framing, 24 mm lens",
+   "action": "A thread of gold light runs from her raised hand to the faint star; the star flares bright, and then hundreds of stars bloom across the whole sky above the city. rays of light falling through leaves or a window, dust shimmering in them"
+  }
+ ],
+ "konte": {
+  "film": "hoshi_wo_musubu",
+  "scene": "S01",
+  "cut": "C006",
+  "seconds": 6,
+  "time": "6+0",
+  "trim": "use the whole take",
+  "transition": "cut",
+  "sfx": "bell rings once, sparkling chimes",
+  "music": "full theme",
+  "lines": []
+ }
+}

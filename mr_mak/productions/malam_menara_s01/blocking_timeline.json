@@ -1,0 +1,541 @@
+{
+  "scene": "malam_menara_s01",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frame_end": 1441,
+  "segments": [
+    {
+      "index": 1,
+      "id": 1,
+      "start": 1,
+      "end": 181,
+      "seconds": 7.5,
+      "first": {
+        "camera": {
+          "location": [
+            0.0,
+            -6.6,
+            0.35
+          ],
+          "target": [
+            0.0,
+            -2.5,
+            1.55
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              0.0,
+              -2.5,
+              0.0
+            ],
+            "facing_deg": 0.0,
+            "screen_x": 0.5,
+            "screen_y": 0.464,
+            "distance_m": 4.25,
+            "in_frame": true
+          }
+        }
+      },
+      "last": {
+        "camera": {
+          "location": [
+            0.6,
+            -5.2,
+            1.5
+          ],
+          "target": [
+            -0.0,
+            -2.5,
+            1.45
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              0.0,
+              -2.5,
+              0.0
+            ],
+            "facing_deg": 0.0,
+            "screen_x": 0.5,
+            "screen_y": 0.505,
+            "distance_m": 2.77,
+            "in_frame": true
+          }
+        }
+      }
+    },
+    {
+      "index": 2,
+      "id": 2,
+      "start": 181,
+      "end": 361,
+      "seconds": 7.5,
+      "first": {
+        "camera": {
+          "location": [
+            0.6,
+            -5.2,
+            1.5
+          ],
+          "target": [
+            -0.0,
+            -2.5,
+            1.45
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              0.0,
+              -2.5,
+              0.0
+            ],
+            "facing_deg": 0.0,
+            "screen_x": 0.5,
+            "screen_y": 0.505,
+            "distance_m": 2.77,
+            "in_frame": true
+          }
+        }
+      },
+      "last": {
+        "camera": {
+          "location": [
+            2.798,
+            -4.002,
+            1.55
+          ],
+          "target": [
+            0.299,
+            -2.201,
+            1.4
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              0.0,
+              -2.495,
+              0.0
+            ],
+            "facing_deg": 89.1,
+            "screen_x": 0.372,
+            "screen_y": 0.534,
+            "distance_m": 3.18,
+            "in_frame": true
+          }
+        }
+      }
+    },
+    {
+      "index": 3,
+      "id": 3,
+      "start": 361,
+      "end": 541,
+      "seconds": 7.5,
+      "first": {
+        "camera": {
+          "location": [
+            2.798,
+            -4.002,
+            1.55
+          ],
+          "target": [
+            0.299,
+            -2.201,
+            1.4
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              0.0,
+              -2.495,
+              0.0
+            ],
+            "facing_deg": 89.1,
+            "screen_x": 0.372,
+            "screen_y": 0.534,
+            "distance_m": 3.18,
+            "in_frame": true
+          }
+        }
+      },
+      "last": {
+        "camera": {
+          "location": [
+            4.201,
+            -1.201,
+            1.5
+          ],
+          "target": [
+            1.3,
+            0.2,
+            1.2
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.3,
+              0.15,
+              0.0
+            ],
+            "facing_deg": 68.3,
+            "screen_x": 0.486,
+            "screen_y": 0.638,
+            "distance_m": 3.2,
+            "in_frame": true
+          }
+        }
+      }
+    },
+    {
+      "index": 4,
+      "id": 4,
+      "start": 541,
+      "end": 721,
+      "seconds": 7.5,
+      "first": {
+        "camera": {
+          "location": [
+            4.201,
+            -1.201,
+            1.5
+          ],
+          "target": [
+            1.3,
+            0.2,
+            1.2
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.3,
+              0.15,
+              0.0
+            ],
+            "facing_deg": 68.3,
+            "screen_x": 0.486,
+            "screen_y": 0.638,
+            "distance_m": 3.2,
+            "in_frame": true
+          }
+        }
+      },
+      "last": {
+        "camera": {
+          "location": [
+            3.899,
+            -3.603,
+            1.499
+          ],
+          "target": [
+            1.66,
+            -2.031,
+            1.45
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.66,
+              -2.03,
+              0.0
+            ],
+            "facing_deg": 53.0,
+            "screen_x": 0.5,
+            "screen_y": 0.505,
+            "distance_m": 2.74,
+            "in_frame": true
+          }
+        }
+      }
+    },
+    {
+      "index": 5,
+      "id": 5,
+      "start": 721,
+      "end": 901,
+      "seconds": 7.5,
+      "first": {
+        "camera": {
+          "location": [
+            3.899,
+            -3.603,
+            1.499
+          ],
+          "target": [
+            1.66,
+            -2.031,
+            1.45
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.66,
+              -2.03,
+              0.0
+            ],
+            "facing_deg": 53.0,
+            "screen_x": 0.5,
+            "screen_y": 0.505,
+            "distance_m": 2.74,
+            "in_frame": true
+          }
+        }
+      },
+      "last": {
+        "camera": {
+          "location": [
+            3.596,
+            -3.899,
+            1.299
+          ],
+          "target": [
+            4.5,
+            -8.0,
+            8.0
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.66,
+              -2.03,
+              0.0
+            ],
+            "facing_deg": 53.0,
+            "screen_x": -0.869,
+            "screen_y": -2.747,
+            "distance_m": 2.7,
+            "in_frame": false
+          }
+        }
+      }
+    },
+    {
+      "index": 6,
+      "id": 6,
+      "start": 901,
+      "end": 1081,
+      "seconds": 7.5,
+      "first": {
+        "camera": {
+          "location": [
+            3.596,
+            -3.899,
+            1.299
+          ],
+          "target": [
+            4.5,
+            -8.0,
+            8.0
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.66,
+              -2.03,
+              0.0
+            ],
+            "facing_deg": 53.0,
+            "screen_x": -0.869,
+            "screen_y": -2.747,
+            "distance_m": 2.7,
+            "in_frame": false
+          }
+        }
+      },
+      "last": {
+        "camera": {
+          "location": [
+            2.447,
+            -2.746,
+            1.5
+          ],
+          "target": [
+            1.66,
+            -2.029,
+            1.467
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.66,
+              -2.03,
+              0.0
+            ],
+            "facing_deg": 53.0,
+            "screen_x": 0.5,
+            "screen_y": 0.486,
+            "distance_m": 1.06,
+            "in_frame": true
+          }
+        }
+      }
+    },
+    {
+      "index": 7,
+      "id": 7,
+      "start": 1081,
+      "end": 1261,
+      "seconds": 7.5,
+      "first": {
+        "camera": {
+          "location": [
+            2.447,
+            -2.746,
+            1.5
+          ],
+          "target": [
+            1.66,
+            -2.029,
+            1.467
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.66,
+              -2.03,
+              0.0
+            ],
+            "facing_deg": 53.0,
+            "screen_x": 0.5,
+            "screen_y": 0.486,
+            "distance_m": 1.06,
+            "in_frame": true
+          }
+        }
+      },
+      "last": {
+        "camera": {
+          "location": [
+            2.331,
+            -2.632,
+            1.502
+          ],
+          "target": [
+            1.658,
+            -2.028,
+            1.45
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.66,
+              -2.03,
+              0.0
+            ],
+            "facing_deg": 53.0,
+            "screen_x": 0.499,
+            "screen_y": 0.515,
+            "distance_m": 0.9,
+            "in_frame": true
+          }
+        }
+      }
+    },
+    {
+      "index": 8,
+      "id": 8,
+      "start": 1261,
+      "end": 1441,
+      "seconds": 7.5,
+      "first": {
+        "camera": {
+          "location": [
+            2.331,
+            -2.632,
+            1.502
+          ],
+          "target": [
+            1.658,
+            -2.028,
+            1.45
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.66,
+              -2.03,
+              0.0
+            ],
+            "facing_deg": 53.0,
+            "screen_x": 0.499,
+            "screen_y": 0.515,
+            "distance_m": 0.9,
+            "in_frame": true
+          }
+        }
+      },
+      "last": {
+        "camera": {
+          "location": [
+            9.0,
+            -12.0,
+            5.0
+          ],
+          "target": [
+            0.0,
+            0.0,
+            1.8
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "seren": {
+            "location": [
+              1.66,
+              -2.03,
+              0.0
+            ],
+            "facing_deg": 53.0,
+            "screen_x": 0.508,
+            "screen_y": 0.381,
+            "distance_m": 12.88,
+            "in_frame": true
+          }
+        }
+      }
+    }
+  ],
+  "warnings": [],
+  "mapping": [
+    {
+      "id": "seren",
+      "label": "Seren",
+      "role": "main",
+      "block": "BLACK",
+      "object": "CHAR_BLACK_seren"
+    }
+  ]
+}

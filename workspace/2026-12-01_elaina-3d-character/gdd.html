@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Elaina 3D Character · Specification</title>
+  <link href="../_shared/report.css" rel="stylesheet"/>
+  <link href="../_shared/examples.css" rel="stylesheet"/>
+  <script defer="" src="../_shared/report.js"></script>
+</head>
+<body>
+  <main class="container">
+    <div class="eyebrow">Elaina 3D Character</div>
+    <h1>Character Asset Specification</h1>
+    <p class="subtitle">Production-ready, modular 3D character build of Elaina from <code>3D Character Production Blueprint — Elaina.pdf</code> using Google Flow (missing turnaround views), Hyper3D Rodin MCP (base 3D silhouette), and live Blender MCP (modular garment split/fit, sculpted detail, 3D eyeballs &amp; eyelids, interior mouth with gums/teeth/tongue, facial blendshapes, full A-pose armature, and test animations).</p>
+
+    <h2>1. Project Scope &amp; Core Requirements</h2>
+    <ul>
+      <li><strong>Reference source:</strong> <code>C:\Users\Admin\Downloads\3D Character Production Blueprint — Elaina.pdf</code> (6 pages, 9 extracted reference figures).</li>
+      <li><strong>Modular assembly:</strong> Independent sub-meshes aligned to a shared A-pose origin (Z-up, facing -Y, +X = character's left, ~1.60 m height) so garments and attachments toggle without clipping.</li>
+      <li><strong>Mandatory 3D Eyes Rig:</strong> Almond Boolean eye sockets, measured/fitted sclera eyeballs, UV iris/pupil/catchlights, curved upper/lower eyelids + lash rims, <code>Eye_L</code>/<code>Eye_R</code> tracking <code>Eye_Target</code>, and animatable blink controls (<code>Eyelid_L</code>/<code>Eyelid_R</code> + blink drivers).</li>
+      <li><strong>Mandatory 3D Mouth &amp; Interior:</strong> Clean lip seam rip with extruded inner lip thickness, inward-normal <code>Mouth_Cavity</code>, upper and lower <code>Gums</code>, separate upper and lower <code>Teeth</code> arches, movable <code>Tongue</code>, <code>Jaw</code> bone with smooth elliptical cheek/corner weights, and facial/viseme shape keys (<code>vis_A/I/U/E/O</code>, smile, frown, wide, pucker).</li>
+      <li><strong>Toggleable Traveling Gear:</strong> <code>Witch_Hat</code> (with spring-bone pendant) and <code>Star_Brooch</code> mounted as separate socket attachments so Elaina switches cleanly between full traveling attire and indoor/hatless scenes.</li>
+    </ul>
+
+    <h2>2. Modular Asset Inventory &amp; Tool Routing</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Category</th>
+            <th>Tool Route</th>
+            <th>Rigging &amp; Physics</th>
+            <th>Key Modeling Focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Base Body</strong></td>
+            <td>Skinned Base Mesh</td>
+            <td>Hyper3D (Detail MCP) → Blender (<code>fixkit</code> loft/cleanup)</td>
+            <td>Full humanoid A-pose rig; covered torso faces hidden only in game export copy</td>
+            <td>Clean joint loops at shoulders, elbows, hips, knees; neutral A-pose 45° arms</td>
+          </tr>
+          <tr>
+            <td><strong>Head &amp; Hair</strong></td>
+            <td>Skinned + Dynamic</td>
+            <td>Hyper3D → Blender (3-tier hair refinement + UV repaint)</td>
+            <td>Head bone + spring bones on flowing back locks, side locks &amp; ahoge</td>
+            <td>Concentric eye/mouth loops; 3 hair tiers (scalp cap, mid-volume, outer strands + ahoge) so hat fits cleanly</td>
+          </tr>
+          <tr>
+            <td><strong>3D Eyes &amp; Mouth Interior</strong></td>
+            <td>Rigged Facial Anatomy</td>
+            <td>Blender (<code>blender-eyes-mouth</code> + <code>blender-facial-shapekeys</code>)</td>
+            <td><code>Eye_L/R</code>, <code>Eye_Target</code>, <code>Eyelid_L/R</code>, <code>Jaw</code>, <code>Tongue</code> + shape keys &amp; drivers</td>
+            <td>Almond Boolean cuts, fitted eyeballs, sclera/iris/catchlights, lip walls, cavity, gums, upper/lower teeth, tongue</td>
+          </tr>
+          <tr>
+            <td><strong>Blouse &amp; Bow</strong></td>
+            <td>Skinned Garment</td>
+            <td>Hyper3D → Blender split/clean/refit</td>
+            <td>Torso/arm weights + secondary bone on bow</td>
+            <td>Pointed collar, front placket, flared cuffs, ruffled lower hem, yellow ribbon bow</td>
+          </tr>
+          <tr>
+            <td><strong>Pleated Skirt</strong></td>
+            <td>Skinned + Cloth</td>
+            <td>Hyper3D → Blender clean/refit</td>
+            <td>Hip/thigh weights + skirt bone ring</td>
+            <td>Uniform knife pleats, pale-lavender bottom border, clean under-skirt interior</td>
+          </tr>
+          <tr>
+            <td><strong>Outer Witch Robe</strong></td>
+            <td>Skinned + Cloth Sim</td>
+            <td>Hyper3D → Blender clean/sculpt folds</td>
+            <td>Upper body skinned; lower tails &amp; cuffs dynamic</td>
+            <td>Wide bell sleeves, gathered lavender ruffled cuffs, dusty-plum lining, rear hem split, shoulder/waist clearance</td>
+          </tr>
+          <tr>
+            <td><strong>Ankle Boots</strong></td>
+            <td>Skinned Footwear</td>
+            <td>Hyper3D → Blender clean/refit</td>
+            <td>Foot, ankle &amp; toe weights</td>
+            <td>Folded lavender cuffs, dark edge trim, front eyelets &amp; laces, purple heel counter, sturdy block heel</td>
+          </tr>
+          <tr>
+            <td><strong>Witch Hat</strong></td>
+            <td>Rigid + Dynamic Tip</td>
+            <td>Blender modular part / Hyper3D clean + refit</td>
+            <td>Toggleable socket parented to <code>Head</code> + spring bone on gold pendant</td>
+            <td>Wide asymmetrical brim with left-front notch, dusty-pink underside, double-wrapped lavender band, dangling charm</td>
+          </tr>
+          <tr>
+            <td><strong>Star Brooch</strong></td>
+            <td>Rigid Prop</td>
+            <td>Blender precision part</td>
+            <td>Toggleable socket parented to <code>UpperChest</code> / robe lapel</td>
+            <td>Sharp beveled 5-point star on circular backing, metallic gold shader</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Material &amp; Shader Palette (PDF Page 5)</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Material Zone</th>
+            <th>Primary Color</th>
+            <th>Roughness</th>
+            <th>Shader / Surface Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Robe &amp; Hat Exterior</td><td><code>#342F3D</code> (Charcoal)</td><td>0.75 – 0.85</td><td>Matte wool/cloth; subtle fabric normal map; soft rim light</td></tr>
+          <tr><td>Robe Lining &amp; Hat Underside</td><td><code>#8C637C</code> (Dusty Plum)</td><td>0.70 – 0.80</td><td>Slightly smoother woven lining to catch warm bounce light</td></tr>
+          <tr><td>Cuffs &amp; Hat Ribbon</td><td><code>#B59EC4</code> (Soft Lavender)</td><td>0.65 – 0.75</td><td>Soft satin-cotton sheen along ruffled folds and band edges</td></tr>
+          <tr><td>Blouse Fabric</td><td><code>#F4F3F7</code> (Warm White)</td><td>0.70</td><td>Clean crisp cotton; cool-lavender shadow tint in crevices</td></tr>
+          <tr><td>Blouse Bow Ribbon</td><td><code>#D4B759</code> (Muted Gold)</td><td>0.55 – 0.65</td><td>Light silk/ribbon sheen drawing focus to collar area</td></tr>
+          <tr><td>Hair (Silver-White)</td><td><code>#DDE1EB</code> (Ashen Silver)</td><td>0.45 – 0.55</td><td>Anisotropic / stylized halo specular band across crown</td></tr>
+          <tr><td>Brooch &amp; Hat Pendant</td><td><code>#D9AF45</code> (Polished Gold)</td><td>0.20 – 0.30</td><td>Metallic 0.90–1.0; crisp beveled edges for specular catchlights</td></tr>
+          <tr><td>Ankle Boots</td><td><code>#7D626E</code> (Mauve Leather)</td><td>0.50 – 0.60</td><td>Semi-matte leather with darker scuffed sole and heel block</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Optimization &amp; QA Targets</h2>
+    <ul>
+      <li><strong>Lightweight Game Export Copy:</strong> <code>≤ 10,000–15,000</code> tris total hero body/outfit (hard ceiling <code>≤ 20,000</code> tris per mesh part), 1–2 consolidated material sets with baked Normal + Ambient Occlusion + Base Color maps (<code>≤ 1024×1024</code> to <code>2048×2048</code> max), and <code>≤ 4</code> normalized bone influences per vertex.</li>
+      <li><strong>Master Blender Source:</strong> Preserves untouched Hyper3D backup, high-detail source (<code>*_high</code>), modular collections, facial shape keys, control + export armature, and verification animations (idle, walk cycle, blink, eye look, mouth open/visemes).</li>
+    </ul>
+  </main>
+</body>
+</html>

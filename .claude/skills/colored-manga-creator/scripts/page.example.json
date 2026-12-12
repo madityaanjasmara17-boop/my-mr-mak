@@ -1,0 +1,70 @@
+{
+  "id": "p01",
+  "meta": { "title": "Example page", "chapter": "ch 01", "page": 1 },
+  "page": {
+    "size": "a4",
+    "reading": "rtl",
+    "background": "#ffffff",
+    "margin": 0.03,
+    "gutter": 0.011,
+    "border": 0.0022,
+    "borderColor": "#111111"
+  },
+  "rows": [
+    {
+      "height": 0.75,
+      "panels": [
+        { "src": "panels/p01-01.png", "span": 1, "focus": [0.5, 0.3] }
+      ]
+    },
+    {
+      "height": 1,
+      "panels": [
+        { "src": "panels/p01-02.png", "span": 1.1, "focus": [0.45, 0.4] },
+        { "src": "panels/p01-03.png", "span": 1, "focus": [0.55, 0.35] }
+      ]
+    },
+    {
+      "height": 1.35,
+      "panels": [
+        { "src": "panels/p01-04.png", "span": 2, "focus": [0.5, 0.45], "zoom": 1.05 }
+      ]
+    }
+  ],
+  "bubbles": [
+    {
+      "style": "narration",
+      "at": [0.045, 0.042, 0.29, 0.048],
+      "text": "Rooftop, 17:40.",
+      "size": 0.0132
+    },
+    {
+      "style": "speech",
+      "at": [0.54, 0.30, 0.28, 0.075],
+      "tail": [0.60, 0.385],
+      "text": "Kau yang ambil kuncinya?"
+    },
+    {
+      "style": "thought",
+      "at": [0.60, 0.55, 0.28, 0.07],
+      "tail": [0.57, 0.63],
+      "text": "Kalau aku jawab jujur, dia tidak akan percaya."
+    },
+    {
+      "style": "whisper",
+      "at": [0.10, 0.72, 0.22, 0.062],
+      "tail": [0.17, 0.79],
+      "text": "Dia mendengar."
+    }
+  ],
+  "sfx": [
+    {
+      "text": "BRAK!",
+      "at": [0.33, 0.655, 0.26, 0.085],
+      "size": 0.06,
+      "color": "#f2c14e",
+      "ink": "#141414",
+      "rotate": -7
+    }
+  ]
+}

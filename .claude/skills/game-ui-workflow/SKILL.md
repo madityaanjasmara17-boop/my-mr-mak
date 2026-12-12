@@ -1,6 +1,7 @@
 ---
 name: game-ui-workflow
 description: Design and implement game HUDs, menus, icons and portrait systems from visual proposals through reusable engine assets and input checks. Use when a game interface needs a coherent visual and behavior contract.
+card-type: game
 ---
 
 # Game UI workflow

@@ -58,3 +58,48 @@ tools/colab/.journal/
 
 # blender-flow-vids-director: disposable blocking renders and chain frames
 /mr_mak/temp_disposable/
+
+# Personal scratch folders and dumped files that stay on this machine only.
+/scratch/
+/scratchpad/
+/.simpan/
+/usage/
+/.my maskot/
+/$COMMANDCODE_SCRATCHPAD/
+/desktop.ini
+/m[1])
+/*.jpg
+/*.jpeg
+/*.png
+/*.pdf
+
+# Raw media projects and asset vaults: the repo keeps code, docs and small previews.
+/shorts/
+/assets/
+
+# Heavy media and generated 3D files (kept locally, never pushed).
+*.blend
+*.blend1
+*.glb
+*.fbx
+*.obj
+*.stl
+*.abc
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.zip
+*.tgz
+*.gz
+*.exe
+*.msi
+*.dmg
+*.dill
+*.wasm
+*.pack

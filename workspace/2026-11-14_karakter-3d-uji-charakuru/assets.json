@@ -1,0 +1,311 @@
+{
+  "card": "karakter-3d-uji-charakuru",
+  "assetDirs": [],
+  "assets": [
+    {
+      "id": "girl_character",
+      "name": "girl character",
+      "kind": "character",
+      "route": "hyper3d",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "todo",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "teeth",
+      "name": "teeth",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "tongue",
+      "name": "tongue",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "mouth_cavity",
+      "name": "mouth cavity",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "eyeballs",
+      "name": "eyeballs",
+      "kind": "prop",
+      "route": "blender",
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "body",
+      "name": "Body",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "fullbody",
+      "name": "Fullbody",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/fullbody/back.jpg",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/fullbody/front.jpg",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/fullbody/right.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/fullbody/front.jpg"
+    },
+    {
+      "id": "head",
+      "name": "Head",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "body_4k",
+      "name": "Body 4k",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "head_4k",
+      "name": "Head 4k",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {},
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "karakter_assembled",
+      "name": "Karakter Assembled",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/karakter_assembled.blend"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "karakter",
+      "name": "Karakter",
+      "kind": "character",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "done",
+        "check": "done",
+        "rig": "done",
+        "anim": "todo",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/body-4k.glb",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/head-4k.glb",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/karakter_final.blend",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/karakter_final.fbx",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/karakter_final.glb",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/karakter_rigged.blend",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/rig_zip/base.fbx",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/rig_zip/base_basic_pbr.fbx",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/rig_zip/base_basic_shaded.fbx"
+        ],
+        "rig": [
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/3d/karakter_rigged.blend"
+        ],
+        "check": [
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/asm_full.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/batch2-sheet.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/final_front.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/fix_back.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/fix_front.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/hair_back.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/hair_front.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/hair_left.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/motion_face_keyframes.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/neck_front10.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/raw_front.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_blink2.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_blink2_half.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_eye_left.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_eye_right.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_eye_up.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_jaw4.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_jaw5_closed.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_pose_front.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_pose_q34.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_pose_side.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/t_rest_face5.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/review/upper_front9.png"
+        ],
+        "ref": [
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/body/back.jpg",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/body/front.jpg",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/body/left.jpg",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/body/right-rejected-arm-forward.jpg",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/body/right.png",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/head/back.jpg",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/head/front.jpg",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/head/left.jpg",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/head/right.jpg",
+          "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/ref/source.webp"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-14_karakter-3d-uji-charakuru/visuals/body/front.jpg"
+    }
+  ],
+  "title": "Karakter 3D Uji Charakuru Hyper3D",
+  "folder": "2026-11-14_karakter-3d-uji-charakuru",
+  "scanned": "2026-11-25T08:06:31.698Z"
+}

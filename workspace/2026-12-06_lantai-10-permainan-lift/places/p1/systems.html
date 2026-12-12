@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Lantai 10: Permainan Lift · P1 · Lobby, NPCs &amp; Shop (V2)</title>
+<link href="../../../_shared/report.css" rel="stylesheet"/>
+<link href="../../../_shared/examples.css" rel="stylesheet"/>
+<script defer src="../../../_shared/report.js"></script>
+<style>
+.ref-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0 24px}
+.ref-box{border:1px solid var(--mak-border);border-radius:11px;overflow:hidden;background:var(--mak-surface)}
+.ref-box img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#0c0d11}
+.ref-box figcaption{padding:10px 12px;font-size:12px;color:var(--mak-muted)}
+.zone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0 24px}
+.zone-card{padding:14px 16px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.zone-card strong{display:block;font-size:14px;margin-bottom:4px;color:var(--mak-accent)}
+.zone-card p{margin:0;font-size:13px;line-height:1.5;color:var(--mak-muted)}
+.flow-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0 24px}
+.flow-step{padding:12px 14px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.flow-step code{font-size:11px}
+.flow-step strong{display:block;font-size:13px;margin:4px 0}
+.flow-step p{margin:0;font-size:12px;color:var(--mak-muted);line-height:1.45}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0 24px}
+.kpi-card{padding:12px 14px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.kpi-card strong{display:block;font-size:18px;color:var(--mak-accent);font-variant-numeric:tabular-nums}
+.kpi-card span{display:block;font-size:12px;color:var(--mak-muted);margin-top:4px}
+.table-wrap{overflow-x:auto;margin:14px 0 24px}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>P1 · Lobby Menara Cakra · Zona, NPC, Antrean Checkpoint &amp; Toko (V2)</h1>
+<p class="subtitle">Start Place (<code>MenaraCakra_Lobby</code> · PlaceId <code>74212063543693</code> · Universe <code>10781733170</code> · Target P2 <code>117437777191047</code>) · Public Main Server (1–24 pemain, Party 1–4) · Edisi Produksi V2 (Kampanye 2+ Jam &amp; 5 Checkpoint)</p>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><strong>&ge; 4,8%</strong><span>Target Discover CTR</span></div>
+  <div class="kpi-card"><strong>35–50 mnt</strong><span>Rata-rata Sesi (120–160 mnt Total)</span></div>
+  <div class="kpi-card"><strong>D1 &ge; 42% · D7 &ge; 18%</strong><span>Retensi Berkat 5 Checkpoint</span></div>
+  <div class="kpi-card"><strong>3,5–5,5%</strong><span>Konversi Monetisasi Non-P2W</span></div>
+</div>
+
+<div class="ref-strip">
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place1_lobby/P1_04_lobby_npcs_r6_lineup.jpg" alt="Lineup 4 NPC R6 Lobi Menara Cakra" data-mak-zoom/>
+    <figcaption>4 NPC R6 Lobi: Pak Darma, Mbak Rina, Bima, Teknisi Hadi (Anchored, Invulnerable, Anti-Glide R6)</figcaption>
+  </figure>
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place1_lobby/P1_08_peta_topdown_lobby_menara_cakra.jpg" alt="Peta Top-Down Lobby Menara Cakra 140x140 stud" data-mak-zoom/>
+    <figcaption>Denah simetris 140×140 stud dari 6 zona Lobby Menara Cakra</figcaption>
+  </figure>
+</div>
+
+<h2>Panel Objektif &amp; Bantuan Kanan Atas (<code>Lobby Onboarding Helper</code>)</h2>
+<p>Menggantikan tutorial 3 langkah lama menjadi rantai <strong>4 langkah onboarding</strong> yang selalu tampil ringkas di kanan atas, lengkap dengan tombol gratis <strong><code>[H] Bantuan Lobi</code></strong> (Gamepad <code>DPadUp</code>) yang menyalakan <em>Golden Waypoint Beam</em>. Setelah selesai sekali (<code>LobbyTutorialDone = true</code>), panel otomatis beralih menjadi <strong>Ringkasan Progres Kampanye</strong> (contoh: <code>Checkpoint Tersimpan: Babak 3 — Lantai 5 • Lore 9/20 • Ending 1/4</code>).</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Langkah</th><th>Rentang Waktu</th><th>Aksi Pemain</th><th>Syarat Lulus &amp; Hadiah</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>0–30 detik</td><td>Bicara dengan <strong>Pak Darma</strong> di Meja Resepsionis</td><td>Terima Briefing Legenda Urban &amp; Buku Lore kosong (<code>0/20</code>)</td></tr>
+<tr><td><strong>2</strong></td><td>30–75 detik</td><td>Periksa <strong>Papan Legenda Urban Bima</strong> di Pojok Urban Legend</td><td>Catat ritual <code>4-2-6-2-10-5</code> &amp; petunjuk arah paruh Origami Merah</td></tr>
+<tr><td><strong>3</strong></td><td>75–120 detik</td><td>Ambil <strong>Senter Kuningan</strong> gratis di Kafe <strong>Mbak Rina</strong></td><td>Uji sakelar senter <code>[F]</code> berhasil satu kali</td></tr>
+<tr><td><strong>4</strong></td><td>120–180 detik</td><td>Pilih Mode &amp; Checkpoint di <strong>Teknisi Hadi</strong> lalu masuk <strong>4 Lift Antrean</strong></td><td>Masuk antrean Solo atau Party 2–4 (+50 Koin Cakra onboarding)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Tabel Zona &amp; Objek Dunia (Denah Simetris 140×140 Stud)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Zona</th><th>Koordinat (X, Y, Z)</th><th>Objek Utama &amp; Interaksi</th><th>Catatan Aturan &amp; Audio</th></tr></thead>
+<tbody>
+<tr><td><strong>1. Spawn Utama</strong></td><td><code>(0, 4, 85)</code></td><td><code>RevolvingDoor_Main</code> (statis, Anchored) &amp; <code>BrassMat_1988</code></td><td>Menghadap utara lurus ke Pak Darma &amp; 4 Lift; hujan di luar kaca</td></tr>
+<tr><td><strong>2. Meja Resepsionis</strong></td><td><code>(-14, 4, 32)</code></td><td><code>DeskBell_Brass</code> &amp; <code>KeyRack_504Empty</code> (<code>ProximityPrompt [E]</code>, 8 stud)</td><td>Jam dinding membeku di <code>02:14</code> tiap 5 menit · <code>sfx_p1_ui_click.wav</code></td></tr>
+<tr><td><strong>3. Kafe &amp; Toko Alat</strong></td><td><code>(-44, 4, 24)</code></td><td><code>DisplayCase_Flashlights</code> &amp; <code>CoffeeCounter</code> (<code>ProximityPrompt [E]</code>, 8 stud)</td><td>Klaim Senter Kuningan gratis + etalase 3D Shop · <code>sfx_p1_shop_purchase.wav</code></td></tr>
+<tr><td><strong>4. Pojok Urban Legend</strong></td><td><code>(-42, 4, -24)</code></td><td><code>Corkboard_ElevatorMyth</code> &amp; <code>RedOrigami_Sample</code> (<code>ProximityPrompt [E]</code>, 7 stud)</td><td>Diagram ritual <code>4-2-6-2-10-5</code>, petunjuk 20 Lore &amp; 4 Ending</td></tr>
+<tr><td><strong>5. Galeri Ending</strong></td><td><code>(44, 4, 24)</code></td><td><code>TrophyPedestal_1..4</code> &amp; <code>LeaderboardWall</code> (<code>SurfaceGui</code> + <code>[E] Inspect</code>)</td><td>4 pedestal trofi Ending + papan rekor Lore &amp; escape tercepat</td></tr>
+<tr><td><strong>6. Zona 4 Lift Antrean</strong></td><td><code>(-24..24, 4, -52)</code></td><td><code>QueuePad_Lift1..4</code> &amp; <code>ElevatorCabin_1..4</code> (<code>ModelStreamingMode=Atomic</code>)</td><td>Pilih Sesi Baru / Resume Checkpoint Babak 1–5; pintu Tween · <code>sfx_p1_elevator_ding.wav</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>4 NPC R6 Lobi (Anti-Glide R6 &amp; Unpushable)</h2>
+<p>Keempat NPC memakai rig R6 Classic Blocky (<code>Anchored = true</code>, <code>Invulnerable</code>) dengan animasi <code>Animator</code> wajib sehingga tidak pernah meluncur kaku.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>NPC (R6)</th><th>Animasi Wajib (Anti-Glide)</th><th>Fungsi &amp; Interaksi</th><th>Audio Utama</th></tr></thead>
+<tbody>
+<tr><td><strong>Pak Darma</strong></td><td><code>R6_IdleBreathe</code>, <code>R6_PoliteNod</code>, <code>R6_GestureDesk</code></td><td>Briefing, Check-In Harian (+100 s.d. +600 Koin), Buku Lore <code>20/20</code></td><td><code>voice_p1_pak_darma_en.wav</code> (24 dtk · 3D 25 stud)</td></tr>
+<tr><td><strong>Mbak Rina</strong></td><td><code>R6_IdleCounter</code>, <code>R6_FriendlyWave</code>, <code>R6_PourCoffee</code></td><td>Senter Kuningan gratis (Step 3), Toko, Loadout 3D, &amp; Game Pass</td><td><code>sfx_p1_shop_purchase.wav</code> (2D · Vol 0.65)</td></tr>
+<tr><td><strong>Bima</strong></td><td><code>R6_ReadNotebook</code>, <code>R6_PointBoard</code>, <code>R6_ExcitedTalk</code></td><td>Panduan 6 Lore Visual (Origami, Lukisan, Jam 02:14), Quest Lore &amp; petunjuk 4 Ending</td><td><code>sfx_p1_ui_click.wav</code> (2D · Vol 0.45)</td></tr>
+<tr><td><strong>Teknisi Hadi</strong></td><td><code>R6_IdleWrench</code>, <code>R6_CheckPanel</code>, <code>R6_BeckonLift</code></td><td>Menu Party, Mulai Baru / Resume Checkpoint (Babak 1–5), sakelar <code>Cozy-Scare</code></td><td><code>sfx_p1_elevator_ding.wav</code> (3D · Vol 0.70)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Alur Teleport Outbound &amp; Resume Checkpoint (<code>ElevatorQueueManager.server.lua</code>)</h2>
+<div class="flow-list">
+  <div class="flow-step"><code>LANGKAH 1 · ANTREAN</code><strong>Leader Party &amp; Pilih Babak</strong><p>Pemain pertama menekan <code>[E]</code> di pintu lift (invisible wall) sebagai Leader, memilih <code>Random</code> / <code>Friend Only</code>, kuota <code>1–4</code> pemain, mode (<code>Story</code> / <code>Normal</code> / <code>Cozy-Scare</code>), serta <strong>(1) Mulai Investigasi Baru (Babak 1)</strong> atau <strong>(2) Lanjut Checkpoint Tersimpan (Babak 2–5)</strong> berdasarkan <code>HighestCheckpointAct</code> Leader. Tunggu 30 dtk (otomatis 5 dtk saat penuh) atau klik <code>MASUK LIFT</code>.</p></div>
+  <div class="flow-step"><code>LANGKAH 2 · RESERVE</code><strong>ReserveServer(P2)</strong><p>Server memanggil <code>TeleportService:ReserveServer(117437777191047)</code> dengan rate-limit klik 2 detik agar satu party mendapat 1 Reserved Private Server terisolasi di <code>MenaraSungsang_Gameplay</code>.</p></div>
+  <div class="flow-step"><code>LANGKAH 3 · HANDOFF</code><strong>Loading &amp; TeleportData</strong><p>Memasang <code>SetTeleportGui(CustomLoadingGui)</code> (<code>P1_07_custom_teleport_loading_screen.jpg</code>), fade-out BGM 1,5 dtk, sinkron <code>task.wait(2.4)</code> bersama pintu lift &amp; <code>voice_p1_elevator_announcer_en.wav</code>, mengirim <code>{ partyId, mode, cozyScare, startAct (1..5), expectedCount, fromPlaceId, playerLoadouts (incl. UseGameCharacter) }</code>.</p></div>
+  <div class="flow-step"><code>LANGKAH 4 · RETRY</code><strong>3× Exponential Backoff</strong><p>Menangani kegagalan teleport dengan 3 kali percobaan ulang (<code>2s</code>, <code>4s</code>, <code>8s</code>). Bila tetap gagal, pad dilepas bersih dengan notifikasi <code>"Lift sedang penuh, silakan coba lagi."</code></p></div>
+</div>
+
+<h2>3D Shop Showcase, Cermin Loadout &amp; Settings (Revisi v1.1 Dipertahankan)</h2>
+<ul>
+  <li><strong>Etalase 3D Art Deco (<code>CosmeticModels.luau</code>):</strong> Kelima item fisik tampil sebagai model 3D native Studio (VIP Kunci Master, Senter Lentera Antik, Tas Kolektor Lore, Kompas Emas, Skin Jaket Detektif), sedangkan <em>Party Lore Boost</em> memakai crest Art Deco.</li>
+  <li><strong>Cermin Loadout Karakter Pemain:</strong> <code>LOADOUT SAYA</code> merender model kloning karakter asli pemain memakai loadout aktif (4 slot mini 3D: <em>Aksesori / Tas / Skin / Senter</em>, pedestal marmer kuningan, rotasi klik-seret, preview coba langsung).</li>
+  <li><strong>Modal Settings (<code>⚙</code>):</strong> Sakelar persisten ON/OFF untuk <strong>Karakter Game (Penjelajah)</strong> — <strong>OFF (Default)</strong> mempertahankan avatar Roblox pemain; <strong>ON</strong> mengenakan karakter <em>Penjelajah</em> secara non-destruktif — bersama opsi default <code>Cozy-Scare</code> dan Audio Lobi.</li>
+</ul>
+
+<h2>Monetisasi &amp; Ekonomi Koin Cakra (Non-P2W · ID Live Universe <code>10781733170</code>)</h2>
+<p><strong>Koin Cakra</strong> adalah mata uang gratis dari Ending (+100 s.d. +450), Quest Lore Bima (+150 s.d. +800), Tutorial (+50), dan Check-In Harian Pak Darma (+100 s.d. +600) untuk menebus kosmetik tanpa Robux.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Item</th><th>Tipe</th><th>Harga</th><th>Roblox ID Live</th><th>Manfaat &amp; Pemicu Penawaran</th></tr></thead>
+<tbody>
+<tr><td><strong>VIP Kunci Master</strong></td><td>Game Pass (3D)</td><td>399 R$</td><td><code>2110837096</code></td><td>Tag emas <code>[VIP]</code>, +25% Koin Cakra, aura lentera hangat, charm kunci kuningan 3D, skin eksklusif <em>Classic Receptionist</em></td></tr>
+<tr><td><strong>Senter Lentera Antik</strong></td><td>Game Pass (3D)</td><td>149 R$</td><td><code>2111190941</code></td><td>Lentera kuningan antik 3D di pinggang dengan cahaya amber hangat &amp; partikel debu emas</td></tr>
+<tr><td><strong>Tas Kolektor Lore</strong></td><td>Game Pass (3D)</td><td>249 R$</td><td><code>2108247016</code></td><td>Tas detektif kulit 3D + chime lembut dekat <strong>1 dari 20 Lore</strong> belum dibaca (ditawarkan Bima saat &ge;5 Lore)</td></tr>
+<tr><td><strong>Skin Jaket Detektif</strong></td><td>Cosmetic / Dev Product</td><td>1.500 Koin / 199 R$</td><td><code>3740591345</code></td><td>Trenchcoat detektif retro 3D, dasi, sabuk &amp; topi fedora; dapat dibeli gratis dengan Koin Cakra</td></tr>
+<tr><td><strong>Kompas Emas</strong></td><td>Cosmetic / Dev Product</td><td>750 Koin / 100 R$</td><td><code>3740591355</code></td><td>Kompas saku kuningan Art Deco 3D di pinggang; dapat dibeli gratis dengan Koin Cakra</td></tr>
+<tr><td><strong>Party Coin / Lore Boost (1 Sesi)</strong></td><td>Dev Product</td><td>49 R$</td><td><code>3740591332</code></td><td>Bonus bersama +50% Koin Cakra untuk seluruh 1–4 anggota party pada akhir sesi berikutnya</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Spesifikasi Teknis Developer (Place 1 V2)</h2>
+<ul>
+  <li><strong>3Cs &amp; Kontrol:</strong> <code>WalkSpeed = 16</code>, <code>JumpPower = 50</code>, <code>FOV = 70</code>. PC (<code>WASD</code>, <code>E</code> interaksi, <code>H</code> bantuan), Mobile (<code>ContextActionService</code> tombol sentuh otomatis), Gamepad (<code>X</code> interaksi, <code>DPadUp</code> bantuan).</li>
+  <li><strong>Streaming &amp; Performa:</strong> <code>StreamingEnabled = true</code>, <code>StreamingMinRadius = 96</code>, <code>StreamingTargetRadius = 256</code>; seluruh 4 model lift memakai <code>ModelStreamingMode = Atomic</code> agar kabin tidak pernah terpotong saat boarding.</li>
+  <li><strong>Skema DataStore:</strong> <code>Coins</code>, <code>UnlockedLore[1..20]</code>, <code>UnlockedEndings[1..4]</code>, <code>HighestCheckpointAct (1..5)</code>, <code>OwnedCosmetics</code>, <code>EquippedLoadout</code>, <code>LobbyTutorialDone</code>, <code>UseGameCharacter</code>.</li>
+  <li><strong>Target QA Beban:</strong> Rate-limit klik lift 2 detik; lulus uji 24 pemain / 4 party teleport bersamaan ke 4 ReservedServer berbeda tanpa bentrok pad.</li>
+</ul>
+</main>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Midnight Mart: Tycoon Defense · Game design document</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#10202f;margin:16px 0}
+.diagram svg{display:block;width:100%;min-width:640px;height:auto}
+.tight td,.tight th{padding:8px 10px}
+.num td:not(:first-child),.num th:not(:first-child){text-align:center}
+@media (max-width:650px){table.tight{display:block;overflow-x:auto;white-space:nowrap}}
+</style></head>
+<body><main class="container"><div class="eyebrow">Midnight Mart: Tycoon Defense</div><h1>Game design document</h1>
+<p class="subtitle">A Roblox tycoon where the shop you build is the tower defense you play. Stock a neon 24-hour minimart by day, then defend every shelf you bought from the night crowd: shoplifters, raccoon packs, trolley pushers and zombie customers.</p>
+
+<div class="stats">
+<div><strong>20 waves</strong><small>one night, 20 to 30 minutes</small></div>
+<div><strong>4 plots</strong><small>one store each, solo play is enough</small></div>
+<div><strong>8 defenses</strong><small>placed on pads, upgraded all night</small></div>
+</div>
+
+<section><h2>1. Pitch</h2>
+<p><strong>Midnight Mart</strong> is a tycoon where the store is also the maze. You begin with one empty noodle shelf, a register and 300 cash. Customers walk in, buy, and leave money behind. You spend that money on more shelves, and on the things that keep the shelves yours after dark: a freezer fan that slows a crowd, a soda-can turret, a mop bucket that snaps shut on ankles, a security guard who has seen worse.</p>
+<p>The two halves feed each other. Every shelf you add earns more by day and becomes another thing to lose at night. Every tower you buy is money not spent on stock. A layout that serves customers fast is often a layout that lets thieves walk straight to the safe, so the player is always choosing between the shop and the siege.</p>
+<h3>Pillars</h3>
+<ul>
+<li><strong>Earn by day, defend by night.</strong> The shopping phase and the wave phase are the same store seen from two sides.</li>
+<li><strong>Your layout is your strategy.</strong> Shelves, pads and the one path through the store decide how the night goes. No two players build the same mart.</li>
+<li><strong>Comedy horror, never gore.</strong> Thieves trip over mops, raccoons ride trolleys, Karens demand the manager. Nothing bleeds.</li>
+<li><strong>A bad night costs a wave, never the store.</strong> Unlocks and layout stay. The player retries from the last checkpoint with less cash, not from zero.</li>
+</ul>
+</section>
+
+<section><h2>Differentiator</h2>
+<p>Reference: the top Roblox tycoons and tower defense games, the two genres this game's players already play (section 2). Checked with the creative-edge skill on 2026-11-14.</p>
+<h3>Reference DNA</h3>
+<ul>
+<li><strong>Loved by its players:</strong> tycoon - money flowing in and the place visibly growing; tower defense - placing and upgrading towers on a path, waves that build to a boss.</li>
+<li><strong>Just habit:</strong> droppers and conveyors, army or fantasy towers on a fixed map, a base that is separate from the path, "2x cash" in the store.</li>
+</ul>
+<h3>Kept / Changed / Pembeda</h3>
+<table class="tight"><thead><tr><th>Element</th><th>Reference does</th><th>We do</th><th>Why</th></tr></thead><tbody>
+<tr><td>Kept (DNA)</td><td>Buy to grow, earn while you build</td><td>Shelves, stock and the register earn by day</td><td>The tycoon pleasure stays whole</td></tr>
+<tr><td>Kept (DNA)</td><td>Waves on one path, towers on pads, a boss every few waves</td><td>20 waves, 8 defenses on pads, a boss every 5 waves</td><td>The TD pleasure stays whole</td></tr>
+<tr><td>Changed (twist)</td><td>Army or fantasy towers</td><td>Store objects as towers: freezer fan, soda-can turret, mop bucket, security guard</td><td>Every tower is something a minimart really has</td></tr>
+<tr><td>Changed (twist)</td><td>Monsters or soldiers</td><td>A comedy night crowd: shoplifters, raccoon packs, trolley pushers, Karen, the Inspector</td><td>Comedy horror, never gore</td></tr>
+<tr><td>Pembeda</td><td>-</td><td>The shop is the maze: every shelf earns by day and is a target at night; the layout that serves customers fastest is the one thieves walk through</td><td>One layout, two opposite goals, decided by the player</td></tr>
+</tbody></table>
+<h3>Clone distance</h3>
+<table class="tight"><thead><tr><th>Axis</th><th>Reference</th><th>Ours</th><th>Different?</th></tr></thead><tbody>
+<tr><td>Setting</td><td>Factories, bases, fantasy or army maps</td><td>A neon 24-hour minimart on a rainy street</td><td>yes</td></tr>
+<tr><td>Core verb</td><td>Tycoon: buy and collect. TD: place towers</td><td>Lay out shelves and pads that are both the shop and the maze</td><td>yes</td></tr>
+<tr><td>Goal</td><td>Grow the base, or survive the waves</td><td>Survive 20 waves with the store rating above zero, then the store goes up a tier</td><td>partly</td></tr>
+<tr><td>Fail state</td><td>Lives run out, start again</td><td>A bad night costs a wave and rating, never the store or the layout</td><td>partly</td></tr>
+<tr><td>Progression</td><td>Tiers and waves</td><td>Store tiers and waves</td><td>no</td></tr>
+<tr><td>Signature mechanic</td><td>-</td><td>Day profit against night safety in the same layout</td><td>yes</td></tr>
+<tr><td>Art direction</td><td>Bright plastic or military</td><td>Low-poly neon night, cyan and magenta outside, warm inside, comedy horror</td><td>yes</td></tr>
+<tr><td>Monetization</td><td>VIP, cash packs, 2x cash</td><td>VIP Card, cash packs, Double Shift, plus Auto-Stocker and Extra Build Pad</td><td>no</td></tr>
+</tbody></table>
+<p>Result: 4/8 axes differ, 2 of them core rules (core verb, signature mechanic). It passes. The weakest axis is the store: VIP, cash packs and a 2x timer are the genre's default.</p>
+<h3>Pembeda</h3>
+<p>Pembeda: it's a tycoon where your shop is the tower defense - every shelf you buy makes money by day and gets robbed at night.</p>
+<p>Five Fs: Fresh 4/5 · Felt 5/5 · Fit 5/5 · Feasible 4/5 · Fun 4/5</p>
+<p>Appears in: the name · the pillars ("Earn by day, defend by night", "Your layout is your strategy") · the first 10 seconds (the first shelf, stock and sale) · tutorial steps 2 to 7 (buy a shelf, then defend it on the same night) · every tower and enemy · the morning jingle and rating.</p>
+<p>Tutorial teaches it by: step 7, when the path lights up through the shelves the player just built and two shoplifters walk it.</p>
+<div class="callout"><strong>Suggestion, not applied.</strong> Store items that use the pembeda instead of the genre default, for the owner to accept or ignore: <em>Denah Malam</em> (game pass: while building by day, see tonight's thief path through your layout) and <em>Satpam Lembur</em> (developer product: the security guard works one more wave without going down). The current store stays as it is until the owner decides.</div>
+<h3>Banned defaults</h3>
+<p>Droppers and conveyors · army or fantasy towers · a base separate from the path · losing the whole store on a bad night · gore.</p>
+<h3>Not chosen (later)</h3>
+<p>The ideas in section 17 stay there; none of them enters the plan unless the owner asks.</p>
+</section>
+
+<section><h2>2. Players</h2>
+<p>Roblox players aged about 10 to 16 who already play tycoons and tower defense, on phone first and computer second. Sessions are short: one night is 20 to 30 minutes, and a player can leave after any wave. Player-facing text is Indonesian first with English for other locales; the store's own signs stay in Indonesian for flavour.</p>
+</section>
+
+<section><h2>3. First 10 seconds</h2>
+<p>Nothing is clicked to start. There is no lobby, menu, title screen or cutscene. The player spawns behind the register of their own plot and the night has already begun.</p>
+<table class="tight"><thead><tr><th>Second</th><th>What happens</th></tr></thead><tbody>
+<tr><td>0</td><td>Join. Roblox's own loading ends and the character stands at the register of a free plot. The plot is assigned and the run starts on the server.</td></tr>
+<tr><td>0 to 1</td><td>Fade in from a dark blue street. The player can already move and look. The shutter behind them is half open.</td></tr>
+<tr><td>1 to 2</td><td>The HUD appears: <em>Malam 1 · Gelombang 0/20 · Rating 100 · Rp300</em>. The street outside hums. A new player also gets tutorial step 1, an arrow pointing at the glowing noodle shelf 12 studs away.</td></tr>
+<tr><td>2 to 4</td><td>A customer walks in already, browsing the shelf the arrow points at. The player walks over.</td></tr>
+<tr><td>4 to 7</td><td><em>E: Beli rak</em> (or the tap button). The first shelf is free and slams into place. The customer takes a packet.</td></tr>
+<tr><td>7 to 10</td><td><em>E: Isi stok</em>. The player stocks it, the first <em>ka-ching</em> plays, and the first cash floats up. The build button pulses once. The first real decision is 10 seconds away.</td></tr>
+</tbody></table>
+<p>A returning player gets the same seconds without the tutorial text, with their saved layout and cash already in place.</p>
+<p><strong>Check in Studio:</strong> start Play and touch nothing. The character must be at a register, able to act, with the first tutorial step visible and a customer already in the store.</p>
+</section>
+
+<section><h2>4. One player is enough</h2>
+<p>The game is built for one player and never waits for another. Each server holds four separate store plots; a player joins, takes a free plot and starts their own night at wave 1, while everyone else plays their own. There is no shared cash, no vote to start and no ready check. Four players can be in the server and none of them affect each other's waves.</p>
+<p>Plots that are taken show a closed shutter. When a player leaves, the plot frees after 20 seconds so a rejoin restores the same plot and layout. Max players is 4.</p>
+</section>
+
+<section><h2>5. Core loop</h2>
+<div class="diagram"><svg viewBox="0 0 900 250" role="img" aria-label="Core loop: open the store, serve customers, stock shelves, spend cash on towers, survive the wave, upgrade the store and start the next day." font-family="Inter,Segoe UI,sans-serif">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#9fc3dc"/></marker></defs>
+<g fill="#16293a" stroke="#9fc3dc" stroke-width="1.5">
+<rect x="20" y="60" width="140" height="56" rx="8"/><rect x="200" y="60" width="140" height="56" rx="8"/><rect x="380" y="60" width="140" height="56" rx="8"/><rect x="560" y="60" width="140" height="56" rx="8"/><rect x="740" y="60" width="140" height="56" rx="8"/><rect x="380" y="170" width="140" height="56" rx="8" stroke="#ff6b6b"/><rect x="740" y="170" width="140" height="56" rx="8" stroke="#ffd34d"/>
+</g>
+<g fill="#dbe9f3" font-size="14" text-anchor="middle" font-weight="600">
+<text x="90" y="84">Open shop</text><text x="270" y="84">Serve</text><text x="450" y="84">Stock &amp; build</text><text x="630" y="84">Night wave</text><text x="810" y="84">Reward</text><text x="450" y="194">Rating 0</text><text x="810" y="194">Morning</text>
+</g>
+<g fill="#7f9db3" font-size="11.5" text-anchor="middle">
+<text x="90" y="103">40 s shopping phase</text><text x="270" y="103">customers pay</text><text x="450" y="103">spend the cash</text><text x="630" y="103">enemies walk the aisle</text><text x="810" y="103">cash + reputation</text><text x="450" y="213">retry last checkpoint</text><text x="810" y="213">Store Tier +1</text>
+</g>
+<g stroke="#9fc3dc" stroke-width="1.6" fill="none" marker-end="url(#a1)">
+<path d="M160 88h38"/><path d="M340 88h38"/><path d="M520 88h38"/><path d="M700 88h38"/><path d="M810 116v52"/><path d="M740 88h-40V40H90V58"/><path d="M450 116v52"/><path d="M380 198H90V118"/>
+</g>
+<text x="450" y="34" fill="#7f9db3" font-size="11.5" text-anchor="middle">next day, same store</text>
+<text x="740" y="148" fill="#7f9db3" font-size="11.5" text-anchor="middle">lose</text>
+<text x="276" y="148" fill="#7f9db3" font-size="11.5" text-anchor="middle">win</text>
+</svg></div>
+<p>A full night is 20 waves and takes 20 to 30 minutes with the shopping phases included. The first wave arrives 30 seconds after spawn, or sooner if the player presses <em>Buka</em>.</p>
+</section>
+
+<section><h2>6. A night</h2>
+<h3>Day phase: 30 seconds</h3>
+<p>The shutter is open, customers walk in every 3 seconds, pick a stocked shelf, queue at the register and pay. The player can restock, buy, upgrade, move nothing and start the wave early with <em>Buka</em> for a 50 cash bonus. The phase ends on its own when the timer runs out. A countdown shows above the register, not a full screen.</p>
+<h3>Night phase: 40 to 60 seconds</h3>
+<p>The shutter half-closes, the neon sign flickers and the wave walks in from the street. Enemies follow one fixed path through the aisles to the safe in the back room. Towers fire on their own. The player uses a broom and, from Store Tier 2, one emergency call. The wave ends when every enemy is down or has escaped. The next day phase starts after 4 seconds of quiet.</p>
+<h3>Wave table</h3>
+<table class="tight num"><thead><tr><th>Waves</th><th>Enemies</th><th>New thing</th></tr></thead><tbody>
+<tr><td>1 to 3</td><td>Shoplifters, 2 to 5 per wave</td><td>Learn the path, the broom, one tower</td></tr>
+<tr><td>4</td><td>Shoplifters and 2 raccoons</td><td>Fast enemies that go for shelves, not the safe</td></tr>
+<tr><td>5</td><td><strong>Masked Robber</strong> + 3 shoplifters</td><td>First boss. Ignores fear, hits the safe hard</td></tr>
+<tr><td>6 to 9</td><td>Adds trolley pushers</td><td>Barricade breakers, high rating damage</td></tr>
+<tr><td>10</td><td><strong>Karen</strong> + 4 shoplifters</td><td>Boss that buffs the crowd and stuns towers</td></tr>
+<tr><td>11 to 14</td><td>Adds zombie customers</td><td>Revive once at half health</td></tr>
+<tr><td>15</td><td><strong>Raccoon King</strong> + raccoon pack</td><td>Boss that keeps summoning</td></tr>
+<tr><td>16 to 19</td><td>Mixed waves, two directions</td><td>Some enemies enter through the staff door</td></tr>
+<tr><td>20</td><td><strong>The Inspector</strong> + all types</td><td>Final boss. Shields until its three clipboards die</td></tr>
+</tbody></table>
+<h3>Losing and winning</h3>
+<ul>
+<li><strong>Rating 0:</strong> the safe is emptied, the neon sign dies and the shutter slams. 5 seconds of <em>TOKO TUTUP</em>, then the night restarts at the last checkpoint wave (1, 6, 11 or 16). Layout, unlocks and shelves stay; 20% of cash is lost.</li>
+<li><strong>Wave 20 cleared:</strong> morning light, the street sweeps itself, <em>TOKO SELAMAT</em>. 8 seconds, then <strong>Store Tier +1</strong> and a new night begins at wave 1 with the same store and stronger enemies.</li>
+<li>Leaving mid-night saves the layout, cash, tier and the checkpoint. Rejoining offers <em>Lanjut</em> at the checkpoint; the run never silently loses the store.</li>
+</ul>
+</section>
+
+<section id="mechanics"><h2>7. Mechanics</h2>
+<h3>Customers and stock</h3>
+<p>Each shelf holds a number of units. A customer takes one to three units and pays the shelf's sale price per unit. Stock costs 40% of the sale price and is bought in one press at the shelf, with a 2 second restock animation the player can walk away from. An empty shelf still attracts customers, who leave angry and cost 1 rating; the HUD marks it red.</p>
+<table class="tight num"><thead><tr><th>Shelf</th><th>Unlock</th><th>Build cost</th><th>Stock</th><th>Unit cost</th><th>Sale</th><th>Profit per full restock</th></tr></thead><tbody>
+<tr><td>Instant noodle shelf</td><td>Tier 1</td><td>0</td><td>30</td><td>4</td><td>10</td><td>180</td></tr>
+<tr><td>Soda fridge</td><td>Tier 1</td><td>250</td><td>40</td><td>6</td><td>15</td><td>360</td></tr>
+<tr><td>Snack rack</td><td>Tier 2</td><td>600</td><td>50</td><td>8</td><td>20</td><td>600</td></tr>
+<tr><td>Ice cream freezer</td><td>Tier 3</td><td>1,200</td><td>60</td><td>10</td><td>28</td><td>1,080</td></tr>
+<tr><td>Magazine rack</td><td>Tier 4</td><td>2,000</td><td>80</td><td>12</td><td>36</td><td>1,920</td></tr>
+<tr><td>Hot food counter</td><td>Tier 5</td><td>3,500</td><td>100</td><td>15</td><td>50</td><td>3,500</td></tr>
+</tbody></table>
+<p>Each shelf upgrades to level 5: +25%, +50%, +80%, +120% stock and sale price, at 75% of its build cost per level, with a minimum of 100 cash for the free starter shelf. A shelf at level 5 also gets a small visual upgrade: a lit header, a second row, a spinning sign.</p>
+<h3>The path</h3>
+<p>Every plot has one fixed path from the street to the back-room safe. Enemies walk it in order and never choose another route, so the player learns it once. Barricades placed on a path pad make enemies stop and break them, which is the only way to change the flow. Towers and shelves cannot block the path. Some wave 16+ enemies enter by the staff door and join the path mid-store from a second direction.</p>
+<h3>Towers</h3>
+<table class="tight num"><thead><tr><th>Tower</th><th>Unlock</th><th>Cost</th><th>Damage</th><th>Range</th><th>Rate</th><th>Role</th></tr></thead><tbody>
+<tr><td>Mop bucket</td><td>Tier 1</td><td>120</td><td>10 on trigger</td><td>4</td><td>re-arms 8 s</td><td>Trap: stuns one enemy for 2 s</td></tr>
+<tr><td>Freezer fan</td><td>Tier 1</td><td>150</td><td>3 / s</td><td>10 cone</td><td>continuous</td><td>Slows 30% and chips small enemies</td></tr>
+<tr><td>Soda turret</td><td>Tier 2</td><td>200</td><td>12</td><td>22</td><td>1.2 / s</td><td>Single-target damage, the backbone</td></tr>
+<tr><td>Price scanner</td><td>Tier 3</td><td>250</td><td>none</td><td>18</td><td>marks 6 s</td><td>Marked enemies take 20% more damage</td></tr>
+<tr><td>Security guard</td><td>Tier 3</td><td>350</td><td>18</td><td>melee</td><td>1 / s</td><td>Blocks the path, 400 HP, back next wave</td></tr>
+<tr><td>PA speaker</td><td>Tier 4</td><td>400</td><td>25 pulse</td><td>14</td><td>1 / 3 s</td><td>Area damage and 5 studs of fear</td></tr>
+<tr><td>Cart barricade</td><td>Tier 1</td><td>100</td><td>none</td><td>path</td><td>none</td><td>500 HP wall, buys seconds</td></tr>
+<tr><td>Extra pad</td><td>Tier 5</td><td>2,500</td><td>none</td><td>none</td><td>none</td><td>Ninth pad; free at Tier 5 or early with the pass</td></tr>
+</tbody></table>
+<p>Towers upgrade to level 3 at 1.6x and 2.4x the build cost, each level +40% damage or effect and +10% range. A tower can be sold for 60% of what was spent on it.</p>
+<h3>The player</h3>
+<table class="tight"><thead><tr><th>Ability</th><th>Effect</th><th>Cooldown</th><th>When</th></tr></thead><tbody>
+<tr><td>Broom swing</td><td>20 damage, knocks one enemy back 6 studs. Works on bosses at half force.</td><td>4 s</td><td>Always</td></tr>
+<tr><td>Call the manager</td><td>Stuns every enemy in the store for 2 s and repairs 5 rating once per night.</td><td>90 s</td><td>Store Tier 2</td></tr>
+<tr><td>Scan</td><td>At the register, scans the next customer's basket. Without it, the customer waits at the counter and pays after 4 seconds instead of 1.5.</td><td>none</td><td>At the register</td></tr>
+</tbody></table>
+<h3>Status effects</h3>
+<table class="tight"><thead><tr><th>Effect</th><th>Source</th><th>What it does</th><th>Duration</th></tr></thead><tbody>
+<tr><td>Chilled</td><td>Freezer fan</td><td>-30% move speed</td><td>while in the cone + 1 s</td></tr>
+<tr><td>Stunned</td><td>Mop bucket, manager call</td><td>Cannot move or attack</td><td>2 s</td></tr>
+<tr><td>Marked</td><td>Price scanner</td><td>+20% damage taken, visible outline</td><td>6 s</td></tr>
+<tr><td>Feared</td><td>PA speaker</td><td>Walks 5 studs back, then continues</td><td>0.8 s</td></tr>
+<tr><td>Buffed</td><td>Karen</td><td>+30% move speed to enemies within 16 studs</td><td>while near her</td></tr>
+<tr><td>Disabled</td><td>Inspector</td><td>One tower stops firing</td><td>5 s</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>8. Enemies</h2>
+<table class="tight num"><thead><tr><th>Enemy</th><th>HP</th><th>Speed</th><th>Target</th><th>Leak damage</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Shoplifter</td><td>60</td><td>8</td><td>Nearest stocked shelf, then the safe</td><td>-8 rating, steals 40 cash</td><td>Soda turret or broom</td></tr>
+<tr><td>Raccoon</td><td>35</td><td>12</td><td>Nearest shelf</td><td>-3 rating, steals 2 stock</td><td>Freezer fan, mop bucket</td></tr>
+<tr><td>Trolley pusher</td><td>220</td><td>5</td><td>Barricades and the safe</td><td>-15 rating</td><td>Security guard, PA speaker</td></tr>
+<tr><td>Zombie customer</td><td>140</td><td>6</td><td>Safe, revives once at 70 HP</td><td>-10 rating</td><td>Marked turret focus, freezer fan</td></tr>
+<tr><td>Masked robber (boss)</td><td>900</td><td>7</td><td>Safe, ignores fear</td><td>-25 rating</td><td>Barricade + guard + broom knockback</td></tr>
+<tr><td>Karen (boss)</td><td>1,200</td><td>5</td><td>Safe, buffs the crowd</td><td>-25 rating + tower stun</td><td>Focus her first, spread towers</td></tr>
+<tr><td>Raccoon King (boss)</td><td>1,500</td><td>6</td><td>Safe, summons 4 raccoons every 8 s</td><td>-25 rating</td><td>PA speaker and area damage</td></tr>
+<tr><td>The Inspector (boss)</td><td>2,200</td><td>4</td><td>Safe, disables one tower every 6 s</td><td>-40 rating</td><td>Kill three clipboard adds to drop the shield</td></tr>
+</tbody></table>
+<p>Enemies target the closest valid thing, not the first thing in the path. A shoplifter turns into the nearest stocked shelf, takes a unit, and then runs for the exit; caught before it leaves, it drops the stolen cash. That is the moment the broom earns its cooldown.</p>
+<h3>Wave budget</h3>
+<p>A wave is a budget of threat points, spent on the enemy list of that wave. Threat grows 12% per wave and 15% per Store Tier. The wave director never sends a type before its introduction wave, and every wave has at least one cheap enemy so the player always has something to hit. Boss waves spend 40% of the budget on the boss and the rest on escorts.</p>
+</section>
+
+<section><h2>9. Progression and economy</h2>
+<h3>Inside a night</h3>
+<p>Cash is the only currency. Sales, wave rewards, stolen cash recovered with the broom, and the early-start bonus feed it. Wave rewards start at 150 and grow 20% per wave; a boss pays 3x a normal wave. The player spends on stock, shelves, towers, upgrades and barricades. Cash carries into the next night together with the store.</p>
+<h3>Between nights: Store Tier and reputation</h3>
+<p>Every wave gives 10 reputation, every boss 50. Reputation is permanent and unlocks content. Finishing wave 20 raises the Store Tier, which is the difficulty knob and the unlock gate at once.</p>
+<table class="tight"><thead><tr><th>Tier</th><th>Reputation</th><th>Unlocks</th><th>Night scaling</th></tr></thead><tbody>
+<tr><td>1</td><td>0</td><td>Noodle shelf, soda fridge, mop bucket, freezer fan, cart barricade</td><td>Base</td></tr>
+<tr><td>2</td><td>60</td><td>Snack rack, soda turret, manager call</td><td>+15% enemy HP</td></tr>
+<tr><td>3</td><td>180</td><td>Ice cream freezer, price scanner, security guard</td><td>+30%</td></tr>
+<tr><td>4</td><td>400</td><td>Magazine rack, PA speaker</td><td>+45%</td></tr>
+<tr><td>5</td><td>800</td><td>Hot food counter, extra build pad</td><td>+60%</td></tr>
+</tbody></table>
+<h3>What is saved</h3>
+<ul>
+<li>Cash, Store Tier, reputation, every shelf and tower with its level, the plot layout, the checkpoint wave.</li>
+<li>The tutorial step, once per player, after every step.</li>
+<li>Not saved: enemies, wave state, the 30 second timer, a customer's basket. Those restart on rejoin.</li>
+</ul>
+<h3>Balance targets</h3>
+<ul>
+<li>First night: 20 waves in 20 to 30 minutes, first boss reached by minute 6, win rate for a new player 45 to 60%.</li>
+<li>Night 3 and beyond: win rate 25 to 40%, with the player losing mainly to a bad layout or an empty shelf, not to a hidden rule.</li>
+<li>Cash at the start of wave 5: 1,200 to 2,000 for a player who restocks and upgrades in balance. Measured in playtest and tuned.</li>
+</ul>
+</section>
+
+<section><h2>10. Admin commands</h2>
+<div class="callout"><strong>The panel exists only in Roblox Studio and never ships.</strong> It lives in <code>projects/midnight-mart-tycoon-defense/studio-only/</code>, outside the game source, and the release gate removes it from the place before every publish. F2 or the ADMIN button opens it during Play. A live server has no panel, no remote and no way to reach it.</div>
+<p>Each command calls the game's own server function, so the panel tests the real code. Every use marks the player with <code>StudioAdminUsed</code>, and the save code skips those players, so panel testing never touches live data.</p>
+<table class="tight"><thead><tr><th>Group</th><th>Commands</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Cash</td><td><code>cash.give &lt;n&gt;</code>, <code>cash.set &lt;n&gt;</code>, <code>cash.show</code></td><td>Adds, sets or prints cash</td></tr>
+<tr><td>Waves</td><td><code>wave.start</code>, <code>wave.skip</code>, <code>wave.set &lt;n&gt;</code>, <code>wave.pause</code></td><td>Starts, skips or jumps to a wave, freezes the timer</td></tr>
+<tr><td>Enemies</td><td><code>enemy.spawn &lt;type&gt; &lt;count&gt;</code>, <code>enemy.clear</code>, <code>enemy.kill</code></td><td>Spawns any enemy, clears the store, kills all</td></tr>
+<tr><td>Rating</td><td><code>rating.set &lt;n&gt;</code>, <code>rating.refill</code></td><td>Sets or refills store rating</td></tr>
+<tr><td>Shelves</td><td><code>shelf.give &lt;id&gt;</code>, <code>shelf.stock</code>, <code>shelf.upgrade &lt;n&gt;</code>, <code>shelf.empty</code></td><td>Builds, stocks, upgrades or empties a shelf</td></tr>
+<tr><td>Towers</td><td><code>tower.give &lt;id&gt;</code>, <code>tower.upgrade &lt;n&gt;</code>, <code>tower.sell</code>, <code>tower.clear</code></td><td>Builds, upgrades, sells or removes towers</td></tr>
+<tr><td>Run</td><td><code>run.win</code>, <code>run.lose</code>, <code>run.restart</code>, <code>run.checkpoint &lt;n&gt;</code></td><td>Plays the ending, restarts, moves the checkpoint</td></tr>
+<tr><td>Tutorial</td><td><code>tutorial.restart</code>, <code>tutorial.step &lt;n&gt;</code>, <code>tutorial.finish</code></td><td>Restarts it, jumps to a step, marks it done</td></tr>
+<tr><td>Meta</td><td><code>tier.set &lt;n&gt;</code>, <code>rep.give &lt;n&gt;</code>, <code>save.wipe</code></td><td>Sets tier, grants reputation, wipes this plot's save</td></tr>
+<tr><td>Store</td><td><code>pass.grant &lt;id&gt;</code>, <code>product.grant &lt;id&gt;</code></td><td>Calls the same grant function as a real purchase</td></tr>
+<tr><td>Debug</td><td><code>debug.path</code>, <code>debug.range</code>, <code>debug.stats</code></td><td>Draws the enemy path, tower ranges, live wave telemetry</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>11. Tutorial</h2>
+<p>New players learn by doing, inside their real store, with the first customer already walking. There is no separate map or screen and nothing to click to begin. One short instruction shows at a time with an arrow or highlight on the target. The next step comes when the player has done the thing, and a step already done passes at once so a fast player is never held back.</p>
+<table class="tight"><thead><tr><th>Step</th><th>Instruction and target</th><th>To pass</th><th>Keyboard</th><th>Touch</th></tr></thead><tbody>
+<tr><td>1. Move</td><td><em>Jalan ke rak mie yang menyala.</em> Arrow on the free shelf.</td><td>Within 6 studs</td><td>WASD, mouse</td><td>Left stick, drag</td></tr>
+<tr><td>2. Buy</td><td><em>Beli rak pertama. Gratis.</em></td><td>Shelf built</td><td>E</td><td>Beli button</td></tr>
+<tr><td>3. Stock</td><td><em>Isi stok supaya bisa dijual.</em></td><td>Stock above 0</td><td>E</td><td>Isi button</td></tr>
+<tr><td>4. Sell</td><td><em>Pelanggan bayar di kasir. Scan barangnya.</em> Arrow on the register.</td><td>First sale scanned</td><td>E at register</td><td>Scan button</td></tr>
+<tr><td>5. Cash</td><td><em>Uang masuk. Buka menu Bangun.</em> The build button pulses.</td><td>Build menu opened</td><td>B</td><td>Bangun button</td></tr>
+<tr><td>6. Defend</td><td><em>Pasang Kipas Freezer di pad hijau.</em> Only the freezer fan is shown.</td><td>Tower built on the highlighted pad</td><td>Click pad, choose tower</td><td>Tap pad, tap tower</td></tr>
+<tr><td>7. First wave</td><td><em>Malam datang. Pencuri lewat sini.</em> The path lights up and wave 1 starts with 2 slow shoplifters.</td><td>Wave 1 cleared</td><td>Q to swing the broom</td><td>Sapu button</td></tr>
+<tr><td>8. The safe</td><td><em>Rating toko turun kalau mereka sampai ke brankas. Habis: toko tutup.</em> The rating bar flashes.</td><td>Shown 5 seconds while playing</td><td>None</td><td>None</td></tr>
+<tr><td>9. Upgrade</td><td><em>Naikkan rak jadi level 2.</em> The shelf glows.</td><td>Shelf at level 2</td><td>E at shelf</td><td>Upgrade button</td></tr>
+<tr><td>10. The goal</td><td><em>Bertahan 20 gelombang. Bos tiap 5. Selesai: Toko naik tingkat.</em></td><td>Shown 6 seconds, tutorial finished</td><td>None</td><td>None</td></tr>
+</tbody></table>
+<ul>
+<li><strong>New players only.</strong> Progress is saved per player in the game's data after every step. A returning player never sees it again.</li>
+<li><strong>Safe to learn in.</strong> Until step 7 the wave timer is paused and only scripted customers walk in. Wave 1 has two slow shoplifters that cannot drop rating below 40, so the first lesson cannot end the night.</li>
+<li><strong>No dead ends.</strong> Leaving, rejoining or a closed store continues at the same step in a fresh wave. A step not passed in 90 seconds moves on by itself.</li>
+<li><strong>It never sells.</strong> The Store button appears only after step 10.</li>
+<li><strong>If the save cannot be read,</strong> the player plays without the tutorial that session and nothing is overwritten.</li>
+</ul>
+<h3>Hints after the tutorial</h3>
+<table class="tight"><thead><tr><th>When</th><th>Hint</th></tr></thead><tbody>
+<tr><td>First empty shelf</td><td><em>Rak kosong. Pelanggan marah kalau kosong.</em></td></tr>
+<tr><td>First raccoon</td><td><em>Rakun cepat. Kipas freezer memperlambat mereka.</em></td></tr>
+<tr><td>First barricade broken</td><td><em>Troli besar merusak barikade. Taruh satpam di belakangnya.</em></td></tr>
+<tr><td>First boss</td><td><em>Bos tidak takut. Fokus satu target.</em></td></tr>
+<tr><td>Rating below 30</td><td><em>Rating rendah. Panggil manajer?</em> (once per night)</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>12. Controls and UI</h2>
+<table class="tight"><thead><tr><th>Action</th><th>Computer</th><th>Phone and tablet</th></tr></thead><tbody>
+<tr><td>Move, look</td><td>WASD, mouse (third person, shoulder camera)</td><td>Left stick, drag on the right</td></tr>
+<tr><td>Interact: buy, stock, upgrade, scan</td><td>E</td><td>Context button that appears</td></tr>
+<tr><td>Build menu</td><td>B</td><td>Bangun button</td></tr>
+<tr><td>Place a tower</td><td>Click a green pad, then a tower</td><td>Tap a pad, then a tower</td></tr>
+<tr><td>Broom swing</td><td>Q</td><td>Sapu button</td></tr>
+<tr><td>Call the manager</td><td>R</td><td>Manajer button, after Tier 2</td></tr>
+<tr><td>Start the wave early</td><td>Space at the register</td><td>Buka button</td></tr>
+</tbody></table>
+<h3>HUD</h3>
+<ul>
+<li>Top left: <em>Malam 1 · Gelombang 3/20</em>, cash with a rupiah coin, and the rating bar with a small safe icon.</li>
+<li>Top centre during the day: a thin 30 second bar and the <em>Buka</em> prompt. During a wave: the wave progress and enemies left.</li>
+<li>Bottom left: <em>Bangun</em>. Bottom right: broom, manager.</li>
+<li>Top right: a small STORE button, after the tutorial. It opens a panel beside the play area and never opens by itself. The game keeps running behind it.</li>
+<li>Above the register: the customer queue, at most 6 icons, and the scan prompt.</li>
+</ul>
+<p>Build mode is not a separate screen: the camera lifts 8 studs, pads glow, and the shop keeps running. Choosing a tower shows its range circle and price. Cancelling is instant. Sound and sensitivity use Roblox's own Esc menu, so the game needs no settings screen. Reset is disabled while a wave is running.</p>
+</section>
+
+<section><h2>13. Art and audio direction</h2>
+<h3>Art</h3>
+<p>Stylized low-poly 3D with chunky shapes and hand-painted textures, lit like a neon night: cyan and magenta signs outside, warm yellow inside, cold blue in the freezer aisle. Characters have big silhouettes and readable colours: the shoplifter's striped hoodie, the raccoon's bandit mask, the trolley pusher's orange vest, Karen's immaculate bob. Horror is played for comedy; no blood, no gore. Every image and prompt is on the Visuals tab.</p>
+<h3>Animation clips, keyed by hand in Blender</h3>
+<table class="tight"><thead><tr><th>Character</th><th>Clips</th></tr></thead><tbody>
+<tr><td>Store owner (player)</td><td>idle, walk, run, scan, restock, broom swing, manager call, place tower, celebrate</td></tr>
+<tr><td>Customer</td><td>idle browse, pick item, carry basket, queue, pay, leave happy, leave angry</td></tr>
+<tr><td>Shoplifter</td><td>sneak walk, grab, run, caught, drop cash</td></tr>
+<tr><td>Raccoon</td><td>scurry, climb shelf, grab, hiss, flee</td></tr>
+<tr><td>Trolley pusher</td><td>push, ram barricade, stagger, fall</td></tr>
+<tr><td>Zombie customer</td><td>shamble, lunge, revive, collapse</td></tr>
+<tr><td>Masked robber</td><td>walk, bag grab, safe hit, stagger</td></tr>
+<tr><td>Karen</td><td>walk, point, scream, manager stun, defeat</td></tr>
+<tr><td>Raccoon King</td><td>walk, summon, swipe, roar, defeat</td></tr>
+<tr><td>The Inspector</td><td>walk, clipboard raise, tower disable, shield break, defeat</td></tr>
+<tr><td>Security guard</td><td>idle, patrol, punch, block, down, return</td></tr>
+<tr><td>Stocker NPC</td><td>walk, carry box, restock, cheer</td></tr>
+</tbody></table>
+<h3>Audio</h3>
+<p>Generated in ElevenLabs. Sound carries information: every enemy type has a signature sound before it is visible.</p>
+<ul>
+<li><strong>Shop:</strong> shutter rolling, door chime, freezer hum, fluorescent buzz, register ka-ching, scanner beep, cardboard box, shelf thump, coins.</li>
+<li><strong>Enemies:</strong> sneakers on tile, raccoon chitter, trolley rattle, zombie groan, Karen's heels and screech, Inspector's clipboard click.</li>
+<li><strong>Combat:</strong> broom whoosh, mop snap, soda can pop, freezer fan whir, PA feedback squeal, barricade crack.</li>
+<li><strong>Street:</strong> distant traffic, rain on the awning, a scooter passing, the neon sign ticking.</li>
+<li><strong>Music:</strong> lo-fi bossa during the day, a rising synthwave loop at night, a heavier track for bosses, a short morning jingle on a win. All original.</li>
+</ul>
+</section>
+
+<section><h2>14. Store</h2>
+<p>A small STORE button on the HUD, nothing else, shown once the tutorial is finished. Nothing is required to win, and no purchase appears during the tutorial. Prices on screen come from <code>MarketplaceService</code>, never fixed numbers, so regional prices show correctly.</p>
+<table class="tight"><thead><tr><th>Item</th><th>Type</th><th>What it gives</th><th>Robux</th><th>Why this price</th></tr></thead><tbody>
+<tr><td>VIP Card</td><td>Game pass</td><td>+25% cash from every sale, gold name tag, a gold register skin</td><td>149</td><td>Permanent and felt every night, so the highest price</td></tr>
+<tr><td>Auto-Stocker</td><td>Game pass</td><td>Shelves restock themselves at 20% stock for the normal cost</td><td>99</td><td>Quality of life, not power</td></tr>
+<tr><td>Extra Build Pad</td><td>Game pass</td><td>Unlocks the ninth tower pad early; free at Store Tier 5</td><td>199</td><td>Early layout choice, not extra power</td></tr>
+<tr><td>Pocket Cash</td><td>Developer product</td><td>1,000 cash, once per purchase</td><td>25</td><td>Small, repeatable, useful at any tier</td></tr>
+<tr><td>Cash Crate</td><td>Developer product</td><td>6,000 cash</td><td>99</td><td>For a player who wants one big night</td></tr>
+<tr><td>Emergency Repair</td><td>Developer product</td><td>+50 rating during a wave</td><td>15</td><td>Bought in a tense moment, cheap</td></tr>
+<tr><td>Double Shift</td><td>Developer product</td><td>2x cash for 10 minutes</td><td>35</td><td>Time-boxed, stacks with VIP</td></tr>
+</tbody></table>
+<p>Icon prompts are on the Visuals tab, group "Store and release art": <code>pass_vip</code>, <code>pass_stocker</code>, <code>pass_pad</code>, <code>product_cash</code>, <code>product_crate</code>, <code>product_repair</code>, <code>product_double</code>.</p>
+</section>
+
+<section><h2>15. Technical notes</h2>
+<ul>
+<li><strong>Layout:</strong> <code>projects/midnight-mart-tycoon-defense/src/shared</code>, <code>src/server</code>, <code>src/client</code>, synced to Studio with the project's sync tool. <code>studio-only/</code> holds the admin panel, outside the source.</li>
+<li><strong>Map from data:</strong> <code>source/map-data.mjs</code> becomes <code>MartData.luau</code>. A builder makes the four plots, walls, shelves, pads, path and signs from it.</li>
+<li><strong>Server modules:</strong> Plot (assign, free, restore), Economy (cash, sales, purchases), Shelves (stock, upgrade, restock), Waves (budget, director, checkpoints), Enemies (state, path, targeting), Towers (fire, upgrade, sell), Rating, Tutorial, Profile, Store.</li>
+<li><strong>Client modules:</strong> Camera, BuildUi, Hud, ShopUi, Broom, Audio, Fx, Lang.</li>
+<li><strong>Saved data:</strong> one DataStore per player holding cash, tier, reputation, layout, tutorial step and checkpoint. Saved on leaving, on wave clear and after every tutorial step, with <code>pcall</code> and a retry. Skipped for players marked <code>StudioAdminUsed</code>.</li>
+<li><strong>Plots:</strong> four fixed plots per server. A joining player takes the lowest free index; leaving frees it after 20 seconds. Each plot owns its own cash, waves and save.</li>
+<li><strong>Enemy movement:</strong> fixed waypoint lists per plot, no PathfindingService. Enemies are pooled, at most 40 alive, simple humanoids with one collision box. Towers pick targets by distance and mark priority.</li>
+<li><strong>Server authority:</strong> cash, purchases, tower placement, wave state and rating are decided on the server. The client only asks. A movement check catches speed beyond 1.5x.</li>
+<li><strong>Purchases:</strong> <code>ProcessReceipt</code> grants first, then returns <code>PurchaseGranted</code>. Regional pricing is on for all seven items and read back from Roblox.</li>
+<li><strong>Performance:</strong> phones are the target. Streaming off, static parts anchored, at most 12 towers firing at once, particles capped, no dynamic lights beyond 80 studs. Four plots share one skybox and one street.</li>
+<li><strong>Measures to read in playtests:</strong> wave reached, cash at each boss, shelves empty at wave start, towers per plot, win rate by tier.</li>
+</ul>
+</section>
+
+<section><h2>16. Release page</h2>
+<table class="tight"><tbody>
+<tr><th>Name</th><td>Midnight Mart: Tycoon Defense</td></tr>
+<tr><th>Description</th><td>Bangun minimarket 24 jam, jual mie dan soda ke pelanggan, lalu pertahankan tokomu setiap malam dari pencuri, rakun, troli besar, dan pelanggan zombie. Setiap rak yang kamu beli jadi sasaran. Setiap uang yang kamu hasilkan jadi menara. Bertahan 20 gelombang, kalahkan bos tiap 5 gelombang, dan naikkan tingkat tokomu. Main sendiri atau lihat toko pemain lain di sebelahmu.</td></tr>
+<tr><th>Genre</th><td>Tycoon</td></tr>
+<tr><th>Devices</th><td>Computer, phone, tablet</td></tr>
+<tr><th>Max players</th><td>4 (four independent plots)</td></tr>
+<tr><th>Private servers</th><td>Off</td></tr>
+<tr><th>Maturity questionnaire</th><td>Comedy cartoon threat, no blood or gore, purchases present, no chat requirement.</td></tr>
+<tr><th>Icon</th><td>Visuals tab, <code>icon</code>, 512 x 512</td></tr>
+<tr><th>Thumbnails</th><td>Visuals tab, <code>thumb1</code>, <code>thumb2</code>, <code>thumb3</code>, 1920 x 1080</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>17. Not in this game unless you ask</h2>
+<ul>
+<li>Trading or visiting another player's store to help defend it.</li>
+<li>Co-op waves on one plot, or shared cash.</li>
+<li>Pets, cosmetic hats, or a character select.</li>
+<li>Prestige that resets the store for a multiplier.</li>
+<li>Seasonal events, limited-time bosses, or a battle pass.</li>
+<li>Ads, sponsorships, or paid currency.</li>
+<li>A story campaign or a named villain behind the night crowd.</li>
+<li>Voice chat, custom emotes, or a photo mode.</li>
+<li>More than four plots per server, or a second floor.</li>
+<li>Leaderboards and badges.</li>
+</ul>
+</section>
+</main></body></html>

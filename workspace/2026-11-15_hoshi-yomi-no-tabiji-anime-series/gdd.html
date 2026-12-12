@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Hoshi Yomi no Tabiji — Series design document</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Hoshi Yomi no Tabiji (Anime Series)</div><h1>Series design document — 星詠みの旅路 金と黒の砂時計</h1>
+<p class="subtitle">A Japanese-language anime series. Six episodes of exactly 21:00 for Arc A1, plus an opening and an ending of 90 s each. This is not a game: the game sections are answered for a series — there is no player, so "core loop" becomes the episode loop, "economy" becomes the cost of help, and "monetization" becomes delivery.</p>
+
+<h2>Pitch</h2>
+<p><strong>星詠みの旅路 — The Star-Reader's Journey.</strong> A seventeen-year-old witch walks from city to city carrying a cracked glass hourglass. The sand in it records one thing only: whether the help she gave that city <em>saved</em> it (gold) or <em>ruined</em> it (black). It never records what she meant. It never turns black back to gold. Every episode ends with the verdict, and she has to walk to the next city carrying it.</p>
+<ul>
+<li><strong>Logline.</strong> A girl who can do anything with magic is given a lantern that grades her kindness, and the first city she helps is graded gold — which is worse, because now she knows the system works.</li>
+<li><strong>Theme.</strong> 善意は、結果にしか残らない — good intent survives only in its result.</li>
+<li><strong>Format.</strong> 6 × 21:00 (TV), OP/ED 90 s, 16:9, 24 fps, Japanese dialogue with English subtitles.</li>
+<li><strong>Genre.</strong> Fantasy travel drama, morally grey slice-of-life.</li>
+</ul>
+
+<h2>The one differentiator</h2>
+<p>The obvious default for this brief — a witch travels, each city has a problem, she solves it and learns a lesson — is <em>Wandering Witch</em> / <em>Kino's Journey</em> with the teeth pulled out. Banned here: no guaranteed solve, no lesson per episode, no villain.</p>
+<p><strong>The differentiator: the two-outcome ledger.</strong> Each city ends in one of two ways — resolved or made worse — and the choice is not hers to make by intending well. The hourglass grades the <em>result</em>, days later, in front of her. The audience learns the verdict with her, from a close-up of sand, and the series' real question is not "will she fix it" but "is it right to help at all when you cannot know". The ledger accumulates across the season: by the end of A1 she is one-third gold, two black grains and one grain that is both.</p>
+<table><thead><tr><th>Reference</th><th>Kept</th><th>Changed</th><th>Clone distance</th></tr></thead><tbody>
+<tr><td>Kino's Journey</td><td>One city = one idea, taken seriously; the traveller leaves the city as it is</td><td>Elia is not neutral: her intervention is judged and recorded, so she cannot be a detached observer</td><td>Far — Kino has no ledger and no guilt</td></tr>
+<tr><td>Mushishi</td><td>Patient framing, the supernatural as weather, no monster to defeat</td><td>Ginko never damages a village; Elia does, and the show says so</td><td>Far — different moral engine</td></tr>
+<tr><td>Wandering Witch: Elaina</td><td>Young witch, travelogue, beautiful cities, a hat</td><td>Elaina is episodic and amoral by design; Elia is trapped by consequence</td><td>Medium — same genre furniture, opposite spine</td></tr>
+</tbody></table>
+
+<h2>The episode loop (this series' "core loop")</h2>
+<ol>
+<li><strong>Arrival</strong> (jo, ~4 min): a city, a custom, one wrong thing, shown before anyone explains it.</li>
+<li><strong>The person</strong> (~4 min): someone inside the problem, who wants something specific.</li>
+<li><strong>The offer</strong> (~4 min): Elia can solve it. The camera stays on the person's hands while she decides.</li>
+<li><strong>The act</strong> (~4 min): the spell or the refusal. The episode's most expensive image.</li>
+<li><strong>The verdict</strong> (~3 min): gold, black, or both. She writes it in the notebook. She leaves. The last image is the next city's weather.</li>
+</ol>
+<p>Not every city gets a spell: in Nivalis (A2) the correct act is doing nothing, which the series treats as a full act.</p>
+
+<h2>Cast (the bible of faces)</h2>
+<table><thead><tr><th>id</th><th>Name</th><th>Role</th><th>One thing people recognise</th><th>Voice (used word-for-word in every Vids prompt)</th></tr></thead><tbody>
+<tr><td>hero</td><td>エリア・ヴェスペラ (Elia Vespera)</td><td>main</td><td>Silver-blue hair, midnight-blue hat and robe, the glass hourglass at her belt</td><td>clear, calm young female voice, speaking Japanese, thoughtful and slightly formal, warm underneath</td></tr>
+<tr><td>livia</td><td>リヴィア (Livia)</td><td>supporting</td><td>White-and-gold robe, hands folded behind her back, never embraces</td><td>mature, low, unhurried female voice, speaking Japanese, dry and maternal at once</td></tr>
+<tr><td>fio</td><td>フィオ (Fio)</td><td>supporting</td><td>Grease on one cheek, oversized wrench, boots too big</td><td>bright, fast, stubborn teenage female voice, speaking Japanese, blunt</td></tr>
+<tr><td>toto</td><td>トト (Toto)</td><td>npc</td><td>Bowl cut, bare feet, one blue lotus in a clay pot</td><td>small, clear boy's voice, speaking Japanese, hoarse from crying, very direct</td></tr>
+<tr><td>olga</td><td>オルガ (Olga)</td><td>npc</td><td>Oilskin coat, brass boat-hook, ledger under one arm</td><td>hard, carrying female voice, speaking Japanese, a shout that reaches the end of a quay</td></tr>
+<tr><td>albert</td><td>アルバート (Albert)</td><td>npc</td><td>Double lens on his forehead, fingers curled by age</td><td>gentle, dry, elderly male voice, speaking Japanese, long pauses before the true sentence</td></tr>
+<tr><td>mina</td><td>ミナ (Mina)</td><td>npc</td><td>Freckles, soot on her nose, a lamp bigger than her head</td><td>quick, breathless girl's voice, speaking Japanese, cheerful and precise about machines</td></tr>
+<tr><td>selena</td><td>セレナ (Selena)</td><td>npc</td><td>Lavender silk across her eyes, hands inside a cold furnace</td><td>soft, even, low female voice, speaking Japanese, absolutely calm</td></tr>
+<tr><td>noa</td><td>ノア (Noa)</td><td>second (A2)</td><td>Charcoal fingers, sketchbook, hair over one eye; mute</td><td>no spoken dialogue: breath, small gasps, and the scratch of charcoal only</td></tr>
+<tr><td>karl</td><td>カール (Karl)</td><td>supporting (A2)</td><td>Red raw hands, apron stiff with frost, ice chisel</td><td>rough, low, patient male voice, speaking Japanese, speaks in short sentences</td></tr>
+</tbody></table>
+
+<h2>Episodes of Arc A1 (風の街、黒い砂)</h2>
+<table><thead><tr><th>#</th><th>Title</th><th>Novel</th><th>Promise → payoff</th><th>Status</th></tr></thead><tbody>
+<tr><td>E01</td><td>風の旅立ちと星詠みの砂時計</td><td>ch. 1–2</td><td>A girl who can do anything → a grain of sand she cannot argue with, and it is gold</td><td>boarded (211 cuts, 21:00)</td></tr>
+<tr><td>E02</td><td>水の市場と黒い粒</td><td>ch. 3</td><td>A rescue that costs nothing → the bill arrives from a direction she never looked</td><td>planned</td></tr>
+<tr><td>E03</td><td>黒い砂</td><td>ch. 4</td><td>She tries to fix what she broke → a nine-year-old understands her better than she does</td><td>planned</td></tr>
+<tr><td>E04</td><td>時計の街の問い</td><td>ch. 5</td><td>An old man asks for a miracle → the whole tension is whether she speaks before she casts</td><td>planned</td></tr>
+<tr><td>E05</td><td>硝子の街の夜明け</td><td>ch. 6–7</td><td>Two gold grains and an unwashed black one → the truth at dawn, paid for by noon</td><td>planned</td></tr>
+<tr><td>E06</td><td>鐘の谷の名前</td><td>ch. 8</td><td>She signs her worst act in public → snow in summer, the next arc arriving early</td><td>planned</td></tr>
+</tbody></table>
+
+<h2>Directing rules (how every episode is judged)</h2>
+<ul>
+<li>Japanese dialogue only, spoken inside the Google Vids clip; no voice swap during generation.</li>
+<li>The camera changes in under 15 s, always. Average cut 3–5 s in action, longer in quiet drama (E01: 211 cuts, 6.0 s average).</li>
+<li>Jo-ha-kyu per scene, kishōtenketsu per arc, five acts per episode with a turn near 5:00, 10:00 and 15:00.</li>
+<li>Feelings without words: hands, feet, sky, silence. One signature device per episode, never three times in a scene.</li>
+<li>The verdict is always shown as an insert of sand — never explained in dialogue.</li>
+</ul>
+
+<h2>Look</h2>
+<ul>
+<li><strong>Palette.</strong> Aethelgard: cool silver-blue, one warm gold accent. Zephyria: bleached white limestone, hard sun, canvas white. Caelum: copper, garnet, violet dusk. Chronos: brass and steam. Lumeria: coloured glass at night. Nivalis: grey-blue ice and grey snow.</li>
+<li><strong>Style.</strong> 2D Japanese anime, cel shading, clean line art, hand-painted backgrounds, muted palette with one warm accent per scene.</li>
+<li><strong>Lenses.</strong> 35 mm for places, 50 mm for two-shots, 85 mm for faces. Wide and still by default; moves only for realisation (push in) or isolation (pull back).</li>
+<li><strong>References.</strong> Kino's Journey (a city is one idea), Mushishi (patient framing, supernatural as weather), Frieren (long holds, small gestures carrying grief).</li>
+</ul>
+
+<h2>Audio direction</h2>
+<ul>
+<li><strong>Dialogue:</strong> Japanese, generated inside each Vids take and kept through the join. Each character's fixed voice line is pasted into every prompt.</li>
+<li><strong>Final voice stage:</strong> the joined episode goes to Cleanvoice, one track per character with 3 s between cuts, Seed-VC in Colab converts each track to the character's sample, lines go back at their original times.</li>
+<li><strong>OP/ED songs:</strong> ElevenLabs API only (<code>npm run voices -- music</code>), 90 s each, Japanese lyrics, at least two takes each.</li>
+<li><strong>SFX/ambience:</strong> ElevenLabs API; the wind of Zephyria and the tick of Chronos are series motifs.</li>
+</ul>
+
+<h2>Delivery (instead of monetization)</h2>
+<p>Each episode: <code>final_renders/tabi_no_majo_eNN_final.mp4</code>, 1920×1080, 24 fps, stereo, 21:00 exactly. The Workspace card holds the film, the e-konte, the character sheets and the cast tab with playable voice samples.</p>
+
+<h2>Technical notes</h2>
+<ul>
+<li>Series bible: <code>mr_mak/series/tabi_no_majo/series.json</code>; novels <code>novel/A1.md</code>, <code>A2.md</code>; the anime adapts only what is written.</li>
+<li>E-konte: <code>mr_mak/productions/tabi_no_majo_eNN/konte.json</code>, checked by <code>konte.mjs check</code>; one director plan per cut via <code>konte.mjs plans</code>.</li>
+<li>Per cut: Blender blocking → Flow reference photos → Google Vids Omni (1080p, Lanskap, duration = the cut) → take checked against the blocking → accepted into <code>segments/</code>.</li>
+<li>Join: <code>vse_edit.py</code>, crossfade 0, durations from each <code>trim</code>, then the voice cast stage.</li>
+<li>Checks that must be green: <code>series.mjs check</code> and <code>konte.mjs check</code>.</li>
+</ul>
+</main></body></html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pos Jaga: Terowongan Inunaki · P2 · 20 Rooms &amp; 28 Objectives</title>
+<link href="../../../_shared/report.css" rel="stylesheet"/>
+<link href="../../../_shared/examples.css" rel="stylesheet"/>
+<script defer src="../../../_shared/report.js"></script>
+<style>
+.zip-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 26px}
+.zip-stat{padding:12px 14px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.zip-stat strong{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--mak-accent)}
+.zip-stat span{display:block;margin-top:4px;font-size:12px;color:var(--mak-muted)}
+.ref-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:14px 0 24px}
+.ref-box{border:1px solid var(--mak-border);border-radius:11px;overflow:hidden;background:var(--mak-surface)}
+.ref-box img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#0c0d11}
+.ref-box figcaption{padding:10px 12px;font-size:12px;color:var(--mak-muted);line-height:1.45}
+.rule-banner{padding:14px 16px;border:1px solid color-mix(in srgb,var(--mak-accent) 42%,transparent);border-radius:10px;background:color-mix(in srgb,var(--mak-accent) 8%,transparent);margin:14px 0 22px;font-size:13px;line-height:1.55}
+.sector-band{margin:24px 0 10px;padding:10px 14px;border-radius:10px;border:1px solid var(--mak-border);background:var(--mak-surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.sector-band strong{font-size:15px;color:var(--mak-accent)}
+.sector-band span{font-size:12px;color:var(--mak-muted)}
+.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:10px 0 24px}
+.room-card{border:1px solid var(--mak-border);border-radius:11px;overflow:hidden;background:var(--mak-surface);display:flex;flex-direction:column}
+.room-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0c0d11}
+.room-body{padding:11px 13px;display:flex;flex-direction:column;gap:5px;flex:1}
+.room-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.room-code{font:700 11px/1 ui-monospace,Consolas,monospace;padding:4px 7px;border-radius:6px;background:color-mix(in srgb,var(--mak-accent) 14%,transparent);color:var(--mak-accent)}
+.room-size{font:500 11px/1 ui-monospace,Consolas,monospace;color:var(--mak-muted)}
+.room-title{font-weight:700;font-size:14px;line-height:1.3}
+.room-desc{margin:0;font-size:12px;line-height:1.5;color:var(--mak-muted)}
+.room-meta{margin-top:auto;padding-top:6px;border-top:1px solid var(--mak-border);font-size:11px;color:var(--mak-muted)}
+.table-wrap{overflow-x:auto;margin:14px 0 26px}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>P2 · Kompleks Terowongan Lama Inunaki · 20 Ruangan &amp; 28 Objektif</h1>
+<p class="subtitle">Sub-Place · Private Reserved Server (1–4 Pemain Co-Op) · Map Resmi <code>460 × 360 Studs</code> (20 Ruangan <code>R01–R20</code> dalam 5 Sektor A–E) · 28 Objektif Berantai (<code>155 Menit</code>) · 7 Auto-Save Checkpoints (<code>CP-1..CP-7</code>)</p>
+
+<div class="zip-stats">
+  <div class="zip-stat"><strong>460 × 360</strong><span>Ukuran Map (Studs)</span></div>
+  <div class="zip-stat"><strong>20</strong><span>Ruangan (<code>R01–R20</code>)</span></div>
+  <div class="zip-stat"><strong>5</strong><span>Sektor (A–E · Anti Dead-End)</span></div>
+  <div class="zip-stat"><strong>28</strong><span>Objektif (<code>OBJ-01..28</code>)</span></div>
+  <div class="zip-stat"><strong>155 mnt</strong><span>Total Pacing 7 Hari</span></div>
+  <div class="zip-stat"><strong>7 CP</strong><span>Auto-Save di Ranjang R03</span></div>
+</div>
+
+<div class="ref-strip">
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place2_karakter_ui_peta/p2_00_mega_master_map_resmi.jpg" alt="Peta Master Top-Down Resmi Place 2: 20 Ruangan R01-R20 dalam 5 Sektor" data-mak-zoom/>
+    <figcaption><strong>Satu-satunya Peta Master Resmi Place 2 (460×360 studs):</strong> 20 ruangan <code>R01–R20</code> dalam 5 sektor berwarna; koridor lebar <code>18–26 studs</code> dengan jalur rotasi melingkar lewat <code>R09</code> &amp; <code>R12</code> (zero dead-end traps).</figcaption>
+  </figure>
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place2_karakter_ui_peta/p2_ui_top_right_helper_hud.jpg" alt="Mockup Panel Objektif dan Bantuan Kanan Atas dengan Kompas Emas 3D [H]" data-mak-zoom/>
+    <figcaption><strong>Panel Objektif &amp; Bantuan Kanan Atas:</strong> Header Hari &amp; CP, counter numerik, checklist live, tips kontekstual, &amp; tombol gratis <code>[H] BANTUAN PETUNJUK</code> (kompas emas 3D 10 dtk, cooldown 12 dtk).</figcaption>
+  </figure>
+</div>
+
+<div class="rule-banner">
+  <strong>Kontrak HUD Bantuan Kanan Atas (Wajib):</strong> Selalu tampil di pojok kanan atas selama permainan di Place 2. Tombol <strong><code>[H] BANTUAN PETUNJUK</code></strong> (Gamepad <code>Y</code> / tombol kompas mobile) memunculkan panah kompas emas 3D ke ruangan target selama <strong>10 detik</strong> (cooldown 12 detik, <strong>100% gratis</strong>, tidak pernah dikunci Robux).
+</div>
+
+<h2>Katalog 20 Ruangan Place 2 (`R01–R20`) per Sektor</h2>
+
+<div class="sector-band">
+  <strong>Sektor A (Biru) — Kompleks Pos Jaga &amp; Gerbang Luar</strong>
+  <span><code>R01–R04</code> · Markas shift 7 hari, Kakek Genji, Auto-Save Ranjang <code>R03</code>, &amp; Genset <code>R04</code></span>
+</div>
+<div class="room-grid">
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R01_pos_jaga_utama.jpg" alt="R01 Pos Jaga Utama Guardhouse HQ" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R01</span><span class="room-size">28×24×14 stud</span></div>
+      <div class="room-title">Pos Jaga Utama (Guardhouse HQ)</div>
+      <p class="room-desc">Markas utama shift 7 hari: monitor CCTV 4-Ch, pengisi walkie-talkie, papan tugas harian, dan tombol verifikasi radio Saluran 4.</p>
+      <div class="room-meta">Koneksi: <code>R02, R03, R05</code> · Sembunyi: Loker Besi Sudut</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R02_gerbang_pom_bensin.jpg" alt="R02 Gerbang Palang dan Pos Pom Bensin Tua" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R02</span><span class="room-size">56×40×20 stud</span></div>
+      <div class="room-title">Gerbang Palang &amp; Pos Pom Bensin Tua</div>
+      <p class="room-desc">Lokasi <strong>Kakek Genji</strong> (Hari 1–7), palang jalan masuk, tempat kemunculan <strong>Turis Rina</strong> Hari 2, titik evakuasi Rina (Hari 6), dan rute Normal Ending.</p>
+      <div class="room-meta">Koneksi: <code>R01, R04, R05</code> · Sembunyi: Kios Pom Bensin</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R03_mess_petugas.jpg" alt="R03 Ruang Istirahat dan Mess Petugas" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R03</span><span class="room-size">24×20×12 stud</span></div>
+      <div class="room-title">Ruang Istirahat &amp; Mess Petugas</div>
+      <p class="room-desc">Ranjang tidur <code>Bed_AdvanceDay</code> untuk menutup malam &amp; memicu <strong>Auto-Save Checkpoint Hari 1→7</strong>; lemari P3K &amp; Buku Harian Petugas Lama (kode <code>0417</code>).</p>
+      <div class="room-meta">Koneksi: <code>R01</code> · Sembunyi: Kolong Ranjang</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R04_gudang_genset.jpg" alt="R04 Gudang Genset dan Bengkel Peralatan" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R04</span><span class="room-size">32×28×16 stud</span></div>
+      <div class="room-title">Gudang Genset &amp; Bengkel Peralatan</div>
+      <p class="room-desc">Genset diesel 3-fase <code>Gen_MainDiesel</code>, kotak sekering utama, jeriken BBM cadangan, dan kunci pas untuk tugas perbaikan Hari 2 (<code>OBJ-05</code>).</p>
+      <div class="room-meta">Koneksi: <code>R02, R05</code> · Sembunyi: Balik Rak Kabel</div>
+    </div>
+  </article>
+</div>
+
+<div class="sector-band">
+  <strong>Sektor B (Amber) — Mulut Terowongan &amp; Koridor Barat</strong>
+  <span><code>R05–R08</code> · Papan larangan ikonik, puing Hari 2, Telepon SOS <code>R07</code> (CS-02), &amp; Brankas <code>0417</code></span>
+</div>
+<div class="room-grid">
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R05_mulut_terowongan.jpg" alt="R05 Pelataran Mulut Terowongan dan Rambu Larangan" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R05</span><span class="room-size">64×44×24 stud</span></div>
+      <div class="room-title">Pelataran Mulut Terowongan &amp; Rambu Larangan</div>
+      <p class="room-desc">Gerbang masuk Terowongan Lama Inunaki, papan peringatan ikonik, kamera <code>CCTV-01</code>, dan titik transisi cuaca/kabut.</p>
+      <div class="room-meta">Koneksi: <code>R01, R02, R04, R06</code> · Sembunyi: Balik Penghalang Beton</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R06_koridor_barat_1.jpg" alt="R06 Koridor Terowongan Barat Segmen 1" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R06</span><span class="room-size">90×26×18 stud</span></div>
+      <div class="room-title">Koridor Terowongan Barat — Segmen 1</div>
+      <p class="room-desc">Koridor utama lebar dengan lampu natrium berkedip, panel listrik B1, dan 3 tumpukan puing longsoran (tugas Hari 2 <code>OBJ-07</code>).</p>
+      <div class="room-meta">Koneksi: <code>R05, R07, R08, R09</code> · Sembunyi: Celah Dinding B1</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R07_bilik_telepon_sos.jpg" alt="R07 Bilik Telepon Darurat SOS" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R07</span><span class="room-size">22×20×14 stud</span></div>
+      <div class="room-title">Bilik Telepon Darurat SOS</div>
+      <p class="room-desc">Telepon SOS merah berkabel putus <code>Phone_SOSBooth</code> yang berdering jam 02:00 Hari 4; pemicu <strong>Cutscene CS-02</strong> &amp; <em>Manifestasi SOS</em> jika tanpa <code>Card_SOSVerify</code>.</p>
+      <div class="room-meta">Koneksi: <code>R06, R08</code> · Sembunyi: Pojok Gelap Bilik</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R08_ruang_pompa_kontrol.jpg" alt="R08 Ruang Panel Kontrol dan Pompa Drainase" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R08</span><span class="room-size">36×30×16 stud</span></div>
+      <div class="room-title">Ruang Panel Kontrol &amp; Pompa Drainase</div>
+      <p class="room-desc">Pompa air bawah tanah, 2 katup tekanan, dan <code>Safe_PumpRoom</code> kode <code>0417</code> berisi <code>Key_ArchiveR11</code> (Kunci Ruang Arsip 1988).</p>
+      <div class="room-meta">Koneksi: <code>R06, R07, R11</code> · Sembunyi: Balik Pompa Hijau</div>
+    </div>
+  </article>
+</div>
+
+<div class="sector-band">
+  <strong>Sektor C (Hijau) — Lorong Servis, Rel Mati, Arsip 1988 &amp; Simpang Tiga</strong>
+  <span><code>R09–R12</code> · Jalur rotasi anti-stuck, Tuas <code>1↑ 2↓ 3↑</code>, Brankas <code>1988</code>, &amp; Bagasi <code>7392</code> (Ofuda #1)</span>
+</div>
+<div class="room-grid">
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R09_terowongan_servis.jpg" alt="R09 Terowongan Servis Samping" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R09</span><span class="room-size">84×18×14 stud</span></div>
+      <div class="room-title">Terowongan Servis Samping</div>
+      <p class="room-desc">Lorong rotasi cepat berpipa uap bocor untuk menghindari kejaran entitas tanpa terjebak jalan buntu; suara langkah jauh muncul di Hari 2.</p>
+      <div class="room-meta">Koneksi: <code>R06, R10, R12, R13</code> · Sembunyi: 3 Loker Servis</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R10_pos_sinyal_rel.jpg" alt="R10 Pos Sinyal Rel Kereta Mati" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R10</span><span class="room-size">32×26×16 stud</span></div>
+      <div class="room-title">Pos Sinyal Rel Kereta Mati</div>
+      <p class="room-desc">Tuas wesel rel tua <code>Levers_RailSignal</code> (<code>ATAS-BAWAH-ATAS</code>) pembuka jalur Sektor D &amp; Buku Jadwal Gerbong Hantu (petunjuk kode bagasi <code>7392</code>).</p>
+      <div class="room-meta">Koneksi: <code>R09, R11, R12</code> · Sembunyi: Bawah Meja Besi</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R11_ruang_arsip_1988.jpg" alt="R11 Ruang Arsip Proyek 1988" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R11</span><span class="room-size">34×28×14 stud</span></div>
+      <div class="room-title">Ruang Arsip Proyek 1988</div>
+      <p class="room-desc">Cetak biru asli 1988 (petunjuk sakelar <code>2-1-3</code>), foto pekerja hilang, dan <code>Safe_Archive1988</code> kode <code>1988</code> berisi <code>Card_SOSVerify</code> &amp; Peta Kuil R14.</p>
+      <div class="room-meta">Koneksi: <code>R08, R10, R12</code> · Sembunyi: Balik Lemari Arsip</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R12_simpang_mobil_tua.jpg" alt="R12 Simpang Tiga Terowongan dan Mobil Terbengkalai" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R12</span><span class="room-size">68×48×20 stud</span></div>
+      <div class="room-title">Simpang Tiga Terowongan &amp; Mobil Terbengkalai</div>
+      <p class="room-desc">Simpang rotasi lebar anti-stuck; sedan putih 1980-an dengan bagasi kode <code>7392</code> berisi <strong>Jimat Ofuda #1</strong> &amp; lokasi evakuasi Rina (Hari 6, Secret Ending).</p>
+      <div class="room-meta">Koneksi: <code>R09, R10, R11, R13, R15</code> · Sembunyi: Belakang Mobil Sedan</div>
+    </div>
+  </article>
+</div>
+
+<div class="sector-band">
+  <strong>Sektor D (Merah Bata) — Dinding Segel, Kuil Shinto, Gardu Listrik &amp; Bunker Medis</strong>
+  <span><code>R13–R16</code> · Dinding jebol <code>CS-03</code>, Ofuda #2 &amp; #3, Sakelar <code>2→1→3</code>, &amp; Kaset Dokter 1988</span>
+</div>
+<div class="room-grid">
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R13_dinding_segel_lama.jpg" alt="R13 Dinding Beton Segel Lama" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R13</span><span class="room-size">44×32×18 stud</span></div>
+      <div class="room-title">Dinding Beton Segel Lama</div>
+      <p class="room-desc">Tembok pembatas Desa Inunaki; retak di Hari 4 (<code>CS-02</code>), jebol di Hari 6 (<code>CS-03</code>) membuka Sektor E, dan titik segel baja untuk <strong>Normal Ending</strong>.</p>
+      <div class="room-meta">Koneksi: <code>R09, R12, R14, R17</code> · Sembunyi: Balik Perancah Besi</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R14_kuil_shinto_hutan.jpg" alt="R14 Kuil Shinto Pinggir Hutan" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R14</span><span class="room-size">52×44×24 stud</span></div>
+      <div class="room-title">Kuil Shinto Pinggir Hutan</div>
+      <p class="room-desc">Kuil berlumut tempat <code>Box_ShrineOffering</code> berisi <strong>Jimat Ofuda #2</strong>, <code>Key_BunkerR16</code>, dan lonceng pengusir sementara (stun 8 dtk Penjaga Bayangan).</p>
+      <div class="room-meta">Koneksi: <code>R13, R15</code> · Sembunyi: Balik Tiang Torii</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R15_gardu_listrik_bawah_tanah.jpg" alt="R15 Ruang Gardu Listrik Bawah Tanah" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R15</span><span class="room-size">46×36×18 stud</span></div>
+      <div class="room-title">Ruang Gardu Listrik Bawah Tanah</div>
+      <p class="room-desc">3 sakelar daya utama <code>Breakers_VaultR15</code> (<code>DAYA 1</code>, <code>DAYA 2</code>, <code>DAYA 3</code>) dengan urutan aktivasi <code>2 → 1 → 3</code> untuk lampu terowongan &amp; gerbang segel (<code>OBJ-25</code>).</p>
+      <div class="room-meta">Koneksi: <code>R12, R14, R16</code> · Sembunyi: Balik Trafo Baja</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R16_bunker_isolasi_medis.jpg" alt="R16 Kamar Mayat Darurat dan Bunker Isolasi" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R16</span><span class="room-size">34×26×14 stud</span></div>
+      <div class="room-title">Kamar Mayat Darurat / Bunker Isolasi</div>
+      <p class="room-desc">Bunker proyek 1988 (dibuka via <code>Key_BunkerR16</code>) berisi <strong>Kaset Dokter 1988</strong>, <strong>Jimat Ofuda #3</strong>, dan bukti medis penguburan hidup-hidup.</p>
+      <div class="room-meta">Koneksi: <code>R15</code> · Sembunyi: Balik Tirai Medis</div>
+    </div>
+  </article>
+</div>
+
+<div class="sector-band">
+  <strong>Sektor E (Ungu Krimson) — Desa Terlarang Inunaki &amp; Tebing Keluar</strong>
+  <span><code>R17–R20</code> · Wilayah patroli Boss <em>Sesepuh Inunaki</em>, Dokumen 1988, Ritual 4 Pedestal Sumur <code>R19</code>, &amp; Fajar <code>R20</code></span>
+</div>
+<div class="room-grid">
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R17_gerbang_desa_inunaki.jpg" alt="R17 Gerbang Kayu Desa Inunaki" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R17</span><span class="room-size">54×38×24 stud</span></div>
+      <div class="room-title">Gerbang Kayu Desa Inunaki</div>
+      <p class="room-desc">Pintu masuk Desa Terlarang berkabut merah dengan papan ikonik <em>'Hukum Tidak Berlaku'</em>; wilayah patroli awal <strong>Sesepuh Inunaki (Boss)</strong>.</p>
+      <div class="room-meta">Koneksi: <code>R13, R18, R19</code> · Sembunyi: Balik Pilar Kayu</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R18_rumah_kepala_desa.jpg" alt="R18 Rumah Kepala Desa Tua" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R18</span><span class="room-size">40×34×16 stud</span></div>
+      <div class="room-title">Rumah Kepala Desa Tua</div>
+      <p class="room-desc">Altar leluhur <code>Box_HeadmanAltar</code> menyimpan <strong>Dokumen Tragedi 1988</strong> (<code>Lore_Doc1988</code> — syarat True Ending) dan <strong>Kunci Gerbang Tebing Utara</strong> (<code>Key_CliffGateR20</code>).</p>
+      <div class="room-meta">Koneksi: <code>R17, R19</code> · Sembunyi: Lemari Tatami</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R19_sumur_lapangan_ritual.jpg" alt="R19 Sumur Batu dan Lapangan Ritual" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R19</span><span class="room-size">72×64×26 stud</span></div>
+      <div class="room-title">Sumur Batu &amp; Lapangan Ritual</div>
+      <p class="room-desc">Arena klimaks Hari 7: sumur berantai dengan 4 pedestal batu segel <code>Pedestals_WellR19</code> untuk ritual penyegelan permanen Sesepuh Inunaki (True/Secret Ending).</p>
+      <div class="room-meta">Koneksi: <code>R17, R18, R20</code> · Sembunyi: 4 Pilar Eaves</div>
+    </div>
+  </article>
+  <article class="room-card">
+    <img src="../../bundle/foto/place2_20_ruangan/R20_jalur_keluar_tebing.jpg" alt="R20 Jalur Keluar Darurat Tebing Utara" loading="lazy" data-mak-zoom/>
+    <div class="room-body">
+      <div class="room-head"><span class="room-code">R20</span><span class="room-size">58×40×24 stud</span></div>
+      <div class="room-title">Jalur Keluar Darurat Tebing Utara</div>
+      <p class="room-desc">Gerbang baja tebing utara dengan sinar fajar Hari 7 &amp; truk evakuasi; zona trigger <strong>Cutscene CS-04</strong> untuk True Ending &amp; Secret Ending.</p>
+      <div class="room-meta">Koneksi: <code>R19</code> · Sembunyi: Truk Evakuasi</div>
+    </div>
+  </article>
+</div>
+
+<h2>Tabel 28 Objektif Berantai (`OBJ-01..OBJ-28` · Total 155 Menit)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>ID &amp; Hari</th><th>Rute</th><th>Teks HUD Kanan Atas Persis</th><th>Aksi Konkret Pemain</th><th>Isi Bantuan <code>[H]</code> Gratis</th></tr></thead>
+<tbody>
+<tr><td><strong>OBJ-01</strong> (4 mnt)<br/>H1 · CP-1</td><td><code>R01 → R01</code></td><td><code>DENGARKAN BRIEFING RADIO MANDOR KENJI (0/1)</code></td><td>Ambil Walkie-Talkie di meja R01, dengarkan briefing Saluran 4 (en-US + subtitle ID), &amp; cek 4 layar CCTV.</td><td>Walkie-talkie berkedip hijau di meja kayu sebelah lampu R01.</td></tr>
+<tr><td><strong>OBJ-02</strong> (5 mnt)<br/>H1 · CP-1</td><td><code>R01 → R02</code></td><td><code>TEMUI KAKEK GENJI DI POS POM BENSIN (0/1)</code></td><td>Keluar ke R02, turunkan palang jalan malam, dan ngobrol santai dengan Kakek Genji (tanpa hantu).</td><td>Keluar pintu depan R01 menuju pos pom bensin berlampu neon di R02.</td></tr>
+<tr><td><strong>OBJ-03</strong> (5 mnt)<br/>H1 · CP-1</td><td><code>R02 → R05 → R06</code></td><td><code>PATROLI AWAL MULUT TEROWONGAN &amp; CATAT PLAT (0/2)</code></td><td>Periksa CCTV-01 di R05, lalu jalan 40 stud ke R06 untuk mencatat anomali mobil tak tercatat di buku shift.</td><td>Ikuti jalur aspal menuju mulut terowongan R05, lalu cek panel B1 di R06.</td></tr>
+<tr><td><strong>OBJ-04</strong> (4 mnt)<br/>H1 · CP-1</td><td><code>R06 → R01 → R03</code></td><td><code>LAPOR SHIFT MALAM &amp; ISTIRAHAT HARI 1 (0/2)</code></td><td>Kirim laporan aman via radio R01, lalu tidur di ranjang R03 untuk memicu Auto-Save Checkpoint Hari 2.</td><td>Masuk pintu samping dari R01 ke Mess Petugas R03 dan tekan [E] di ranjang.</td></tr>
+<tr><td><strong>OBJ-05</strong> (5 mnt)<br/>H2 · CP-2</td><td><code>R03 → R04</code></td><td><code>ISI BAHAN BAKAR &amp; GANTI SEKERING GENSET (0/2)</code></td><td>Ambil jeriken merah di R04, tuang ke genset kuning, &amp; pasang Sekering Cadangan dari meja kerja ke panel.</td><td>Gudang Genset R04 berada di sisi kanan belakang Pos Pom Bensin R02.</td></tr>
+<tr><td><strong>OBJ-06</strong> (5 mnt)<br/>H2 · CP-2</td><td><code>R04 → R02</code></td><td><code>BANTU TURIS RINA YANG TERSESAT DI GERBANG (0/1)</code></td><td>Temui Turis Rina di R02; terima potongan Peta Lama 1988 &amp; dengarkan kesaksiannya soal suara terowongan.</td><td>Turis Rina berdiri dekat palang merah-putih di R02 membawa kamera.</td></tr>
+<tr><td><strong>OBJ-07</strong> (5 mnt)<br/>H2 · CP-2</td><td><code>R02 → R06 → R08</code></td><td><code>BERSIHKAN PUING R06 &amp; CEK POMPA DRAINASE (0/2)</code></td><td>Singkirkan 3 batu longsoran di R06, lalu masuk R08 untuk memutar 2 katup tekanan pompa hingga jarum hijau.</td><td>Pintu menuju Ruang Pompa R08 ada di dinding selatan Koridor Barat R06.</td></tr>
+<tr><td><strong>OBJ-08</strong> (5 mnt)<br/>H2 · CP-2</td><td><code>R08 → R09 → R03</code></td><td><code>SELIDIKI SUARA LANGKAH R09 &amp; TUTUP HARI 2 (0/2)</code></td><td>Periksa pintu lorong servis R09 (suara langkah menjauh, belum kejaran), lapor Kakek Genji, lalu tidur di R03.</td><td>Cek pintu besi bertanda 'SERVIS' di sisi utara R06, lalu kembali ke R03.</td></tr>
+<tr><td><strong>OBJ-09</strong> (5 mnt)<br/>H3 · CP-3</td><td><code>R03 → R01 → R08</code></td><td><code>BUKA BRANKAS RUANG POMPA KODE 0417 (0/1)</code></td><td>Baca tanggal insiden di Buku Harian R03 (04/17), masukkan <code>0417</code> di brankas R08 untuk <code>Key_ArchiveR11</code>.</td><td>Kode brankas R08 tertera di halaman terakhir buku harian meja R03: 0417.</td></tr>
+<tr><td><strong>OBJ-10</strong> (6 mnt)<br/>H3 · CP-3</td><td><code>R08 → R11</code></td><td><code>MASUK RUANG ARSIP 1988 &amp; AMBIL CETAK BIRU (0/2)</code></td><td>Buka R11 dengan kunci, periksa Cetak Biru Terowongan di meja gambar, &amp; foto pekerja hilang tahun 1988.</td><td>Ruang Arsip R11 terhubung langsung dari pintu timur Ruang Pompa R08.</td></tr>
+<tr><td><strong>OBJ-11</strong> (6 mnt)<br/>H3 · CP-3</td><td><code>R11 → R12</code></td><td><code>PERIKSA MOBIL TERBENGKALAI DI SIMPANG R12 (0/1)</code></td><td>Jalan ke Simpang Tiga R12, periksa sedan putih berlampu hazard; picu soft-scare pertama bayangan di pilar beton.</td><td>Ikuti koridor dari R11 ke selatan menuju Simpang Tiga R12.</td></tr>
+<tr><td><strong>OBJ-12</strong> (5 mnt)<br/>H3 · CP-3</td><td><code>R12 → R01 → R03</code></td><td><code>KONFIRMASI RADIO MANDOR KENJI &amp; TUTUP HARI 3 (0/2)</code></td><td>Mandor Kenji gugup melarang mendekati R13. Kunci pintu R01 dan istirahat di R03.</td><td>Kembali ke R01 lewat R09/R06, tekan [E] pada radio, lalu tidur di R03.</td></tr>
+<tr><td><strong>OBJ-13</strong> (5 mnt)<br/>H4 · CP-4</td><td><code>R03 → R01 → R02</code></td><td><code>DENGARKAN PERINGATAN KAKEK GENJI &amp; 3 ATURAN (0/1)</code></td><td>Jam 01:30 badai kabut turun. Temui Kakek Genji di R02 (en-US) untuk mempelajari 3 Aturan Bertahan Inunaki.</td><td>Kakek Genji menunggu di bawah lampu neon kios Pom Bensin R02.</td></tr>
+<tr><td><strong>OBJ-14</strong> (6 mnt)<br/>H4 · CP-4</td><td><code>R02 → R11</code></td><td><code>BUKA BRANKAS UTAMA 1988 &amp; AMBIL KODE SOS (0/1)</code></td><td>Masukkan kode <code>1988</code> di brankas besar R11 untuk mengambil <code>Card_SOSVerify</code> (kode <code>7392</code>) &amp; Peta Kuil R14.</td><td>Brankas besar R11 memakai tahun tragedi proyek: 1988.</td></tr>
+<tr><td><strong>OBJ-15</strong> (6 mnt)<br/>H4 · CP-4</td><td><code>R11 → R07</code></td><td><code>JAWAB TELEPON SOS R07 &amp; PICU CUTSCENE CS-02 (0/1)</code></td><td>Tepat jam 02:00 telepon R07 berdering meski kabel putus. Verifikasi kartu, dengarkan bisikan (en-US), picu <code>CS-02</code>.</td><td>Bilik Telepon R07 berada di ceruk utara Koridor Barat R06.</td></tr>
+<tr><td><strong>OBJ-16</strong> (5 mnt)<br/>H4 · CP-4</td><td><code>R07 → R13 → R03</code></td><td><code>PERIKSA RETAKAN DINDING SEGEL R13 &amp; HINDARI PATROLI (0/2)</code></td><td>Cek retakan berasap hitam di R13 saat <em>Penjaga Bayangan</em> mulai patroli. Sembunyi di loker R09 lalu tidur di R03.</td><td>Dinding Segel R13 ada di ujung timur R09/R12. Matikan senter saat sembunyi.</td></tr>
+<tr><td><strong>OBJ-17</strong> (6 mnt)<br/>H5 · CP-5</td><td><code>R03 → R10</code></td><td><code>TARIK TUAS WESEL REL R10 UNTUK AKSES GARDU (0/1)</code></td><td>Baca urutan tuas di buku jadwal R10 (<code>1-Atas, 2-Bawah, 3-Atas</code>) untuk membuka pintu baja ke Sektor D &amp; R15.</td><td>Pos Sinyal R10 terletak di sisi utara Ruang Arsip R11.</td></tr>
+<tr><td><strong>OBJ-18</strong> (6 mnt)<br/>H5 · CP-5</td><td><code>R10 → R14</code></td><td><code>KUNJUNGI KUIL SHINTO R14 &amp; AMBIL JIMAT #2 + KUNCI (0/2)</code></td><td>Susuri jalur hutan samping dari R13 ke Kuil R14, bunyikan lonceng 1×, ambil <strong>Jimat Ofuda #2</strong> &amp; <code>Key_BunkerR16</code>.</td><td>Pintu jalur hutan ke Kuil R14 berada di sisi utara Dinding Segel R13.</td></tr>
+<tr><td><strong>OBJ-19</strong> (6 mnt)<br/>H5 · CP-5</td><td><code>R14 → R16</code></td><td><code>MASUK BUNKER ISOLASI R16 &amp; PUTAR KASET 1988 (0/2)</code></td><td>Buka Bunker R16, dengarkan Kaset Dokter 1988 di meja besi, &amp; ambil <strong>Jimat Ofuda #3</strong> sambil hindari <em>Warga Berkabut</em>.</td><td>Bunker R16 terhubung dari pintu selatan Ruang Gardu R15.</td></tr>
+<tr><td><strong>OBJ-20</strong> (6 mnt)<br/>H5 · CP-5</td><td><code>R16 → R12 → R03</code></td><td><code>AMBIL JIMAT #1 DI BAGASI R12 &amp; ABAIKAN RADIO PALSU (0/2)</code></td><td>Buka bagasi sedan R12 (kode <code>7392</code>) untuk <strong>Jimat Ofuda #1</strong>. Abaikan panggilan radio palsu tiruan Mandor Kenji, lalu tidur di R03.</td><td>Kunci bagasi R12 memakai kode 7392 dari buku jadwal R10.</td></tr>
+<tr><td><strong>OBJ-21</strong> (5 mnt)<br/>H6 · CP-6</td><td><code>R03 → R13 → R17</code></td><td><code>SAKSIKAN DINDING JEBOL (CS-03) &amp; MASUKI R17 (0/1)</code></td><td>Dinding R13 runtuh memicu <code>CS-03</code> (suara <em>Sesepuh Inunaki</em> en-US). Melangkah masuk melewati Gerbang Kayu Desa R17.</td><td>Menuju R13 di Sektor D; celah beton kini terbuka lebar ke Sektor E.</td></tr>
+<tr><td><strong>OBJ-22</strong> (6 mnt)<br/>H6 · CP-6</td><td><code>R17 → R18</code></td><td><code>SUSUPI RUMAH KEPALA DESA R18 (STEALTH BOSS) (0/1)</code></td><td>Menyelinap melewati patroli Sesepuh Inunaki di R17–R18; gunakan lemari tatami saat suara tongkat besi mendekat.</td><td>Rumah Kepala Desa R18 berada di sisi timur laut Gerbang Desa R17.</td></tr>
+<tr><td><strong>OBJ-23</strong> (7 mnt)<br/>H6 · CP-6</td><td><code>R18 → R18</code></td><td><code>AMBIL DOKUMEN TRAGEDI 1988 &amp; KUNCI TEBING R20 (0/2)</code></td><td>Buka kotak kayu bervernis di altar R18 untuk <code>Lore_Doc1988</code> (syarat True Ending) &amp; <code>Key_CliffGateR20</code>.</td><td>Kotak kayu berada di meja rendah depan altar berlilin merah R18.</td></tr>
+<tr><td><strong>OBJ-24</strong> (6 mnt)<br/>H6 · CP-6</td><td><code>R18 → R02 → R03</code></td><td><code>EVAKUASI RINA (OPSIONAL SECRET) &amp; TUTUP HARI 6 (0/2)</code></td><td>Arahkan Turis Rina yang terjebak di R12 kembali aman ke Kakek Genji di R02 (syarat Secret Ending), lalu tidur terakhir di R03.</td><td>Temui Rina di balik mobil R12 sebelum kembali ke Sektor A R03.</td></tr>
+<tr><td><strong>OBJ-25</strong> (6 mnt)<br/>H7 · CP-7</td><td><code>R03 → R15</code></td><td><code>AKTIFKAN 3 SAKELAR GARDU R15 (URUTAN 2-1-3) (0/3)</code></td><td>Badai merah malam terakhir! Masuk Gardu R15 dan tarik tuas daya berurutan: <code>DAYA 2 → DAYA 1 → DAYA 3</code>.</td><td>Urutan sakelar tercetak di cetak biru R11: DAYA 2, lalu DAYA 1, terakhir DAYA 3.</td></tr>
+<tr><td><strong>OBJ-26</strong> (6 mnt)<br/>H7 · CP-7</td><td><code>R15 → R13 / R19</code></td><td><code>PILIH JALUR AKHIR: SEGEL R13 ATAU RITUAL SUMUR R19 (0/1)</code></td><td><strong>Normal:</strong> pasang segel baja R13 lalu kabur ke R02. <strong>True/Secret:</strong> bawa 3 Jimat Ofuda ke Lapangan Ritual Sumur R19.</td><td>Gunakan R13 untuk Normal Ending, atau lanjut ke R19 untuk True/Secret Ending.</td></tr>
+<tr><td><strong>OBJ-27</strong> (7 mnt)<br/>H7 · CP-7</td><td><code>R19 → R19</code></td><td><code>PASANG 4 BATU SEGEL DI SUMUR R19 (BOSS CLIMAX) (0/4)</code></td><td>Aktifkan 4 pedestal batu mengelilingi sumur R19 sambil hindari kejaran fase final Sesepuh Inunaki (senter UV / lonceng).</td><td>4 pedestal bercahaya merah mengelilingi sumur berantai di tengah R19.</td></tr>
+<tr><td><strong>OBJ-28</strong> (6 mnt)<br/>H7 · CP-7</td><td><code>R19 → R20</code></td><td><code>BUKA GERBANG TEBING UTARA R20 &amp; PICU ENDING CS-04 (0/1)</code></td><td>Gunakan <code>Key_CliffGateR20</code> untuk membuka gerbang baja, naik truk evakuasi di sinar fajar, &amp; saksikan <code>CS-04</code>.</td><td>Gerbang baja R20 berada di ujung utara Lapangan Ritual R19.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Kontrak Objek Dunia &amp; Kode Puzzle Anti-Tebak (<code>PuzzleManager.server.lua</code>)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>InstanceName</th><th>Ruang &amp; Spot</th><th>Kode / Solusi</th><th>Sumber Petunjuk (Zero Guessing)</th><th>ProximityPrompt</th><th>Target Unlock / Hadiah</th></tr></thead>
+<tbody>
+<tr><td><code>Radio_ShiftDesk</code></td><td>R01 (Meja Utama)</td><td><code>Channel 4</code></td><td>Menyala hijau awal hari + HUD kanan atas</td><td>"Gunakan Radio" (Hold 0s, Dist 7)</td><td>Briefing Mandor Kenji &amp; update objektif harian</td></tr>
+<tr><td><code>Bed_AdvanceDay</code></td><td>R03 (Ranjang Bawah)</td><td>Task Hari Selesai</td><td>Checklist HUD tampilkan "Tidur di R03"</td><td>"Istirahat &amp; Simpan Hari" (Hold 1.5s)</td><td>Transisi malam → Hari berikutnya + Auto-Save DataStore</td></tr>
+<tr><td><code>Gen_MainDiesel</code></td><td>R04 (Tengah)</td><td>1 Jeriken + 1 Sekering</td><td>Jeriken lantai R04; Sekering meja kerja R04</td><td>"Isi BBM / Pasang Sekering" (Hold 2s)</td><td>Listrik stabil Sektor A &amp; B (<code>OBJ-05</code>)</td></tr>
+<tr><td><code>Safe_PumpRoom</code></td><td>R08 (Meja Besi)</td><td><code>0417</code></td><td>Buku Harian Petugas Lama R03 (17 April)</td><td>"Buka Keypad Brankas" (Hold 0s)</td><td><code>Key_ArchiveR11</code> (Kunci Ruang Arsip 1988)</td></tr>
+<tr><td><code>Safe_Archive1988</code></td><td>R11 (Sudut Kanan)</td><td><code>1988</code></td><td>Foto Proyek &amp; Cetak Biru "INSIDEN 1988" R11</td><td>"Buka Brankas Arsip" (Hold 0s)</td><td><code>Card_SOSVerify</code> &amp; Peta Kuil Shinto R14</td></tr>
+<tr><td><code>Phone_SOSBooth</code></td><td>R07 (Bilik Kaca)</td><td><code>Card_SOSVerify</code></td><td>Brankas R11 sebelum angkat gagang Hari 4</td><td>"Verifikasi &amp; Angkat SOS" (Hold 1s)</td><td>Picu <code>CS-02</code> &amp; voice en-US (tanpa kartu = <em>Manifestasi SOS</em>)</td></tr>
+<tr><td><code>Levers_RailSignal</code></td><td>R10 (Sisi Kiri)</td><td><code>ATAS-BAWAH-ATAS</code></td><td>Buku Jadwal Rel meja R10 (<code>1↑, 2↓, 3↑</code>)</td><td>3× "Tarik Tuas" (Hold 0.5s)</td><td>Buka pintu baja otomatis menuju Gardu R15 &amp; Sektor D</td></tr>
+<tr><td><code>Trunk_OldSedan</code></td><td>R12 (Bagasi Sedan)</td><td><code>7392</code></td><td>Nomor gerbong dilingkari merah di Buku Jadwal R10</td><td>"Buka Kunci Bagasi" (Hold 0s)</td><td><code>Item_Ofuda_1</code> (Jimat Segel #1)</td></tr>
+<tr><td><code>Box_ShrineOffering</code></td><td>R14 (Altar Kuil)</td><td>Bunyikan Lonceng 1×</td><td>Prasasti kayu depan gerbang Torii R14</td><td>"Ambil Jimat &amp; Kunci" (Hold 1s)</td><td><code>Item_Ofuda_2</code> &amp; <code>Key_BunkerR16</code></td></tr>
+<tr><td><code>Tray_MedicalCassette</code></td><td>R16 (Troli Medis)</td><td><code>Key_BunkerR16</code></td><td>Diambil dari Kotak Persembahan Kuil R14</td><td>"Putar Kaset &amp; Ambil Jimat" (Hold 1s)</td><td>Lore Kaset Dokter 1988 &amp; <code>Item_Ofuda_3</code></td></tr>
+<tr><td><code>Breakers_VaultR15</code></td><td>R15 (Panel Kanan)</td><td>Urutan <code>2 → 1 → 3</code></td><td>Diagram kelistrikan Cetak Biru R11 ("Nyalakan 2-1-3")</td><td>3× "Tarik Sakelar Daya" (Hold 1.5s)</td><td>Daya penuh Lampu Segel R13 &amp; Gerbang R20 (<code>OBJ-25</code>)</td></tr>
+<tr><td><code>Box_HeadmanAltar</code></td><td>R18 (Altar Tatami)</td><td>Akses Hari 6–7</td><td>Dinding R13 jebol setelah <code>CS-03</code></td><td>"Ambil Dokumen &amp; Kunci" (Hold 1.5s)</td><td><code>Lore_Doc1988</code> (True Ending) &amp; <code>Key_CliffGateR20</code></td></tr>
+<tr><td><code>Pedestals_WellR19</code></td><td>R19 (4 Sisi Sumur)</td><td>3 Jimat + 1 Segel Pusat</td><td>Bisikan Telepon SOS R07 &amp; Dokumen Tragedi R18</td><td>4× "Pasang Segel Ritual" (Hold 2s)</td><td>Segel permanen Sesepuh Inunaki &amp; buka True/Secret Ending</td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</body>
+</html>

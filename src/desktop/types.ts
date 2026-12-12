@@ -12,7 +12,8 @@ export interface ChatSession {
 }
 export interface ContextUsage { used: number; window: number; percent: number }
 export interface ApiKey { name: string; label: string; note: string; plain: boolean; configured: boolean; hint: string | null }
-export interface CardCheck { id: string; folder: string; missing: string[]; unfinished: string[]; plan: { path: string; done: number; total: number; next: string | null } | null; log: string | null; complete: boolean }
+export type CardType = 'game' | 'animation' | 'other'
+export interface CardCheck { id: string; folder: string; type: CardType; flexible?: boolean; label: string; total: number; totalTabs?: number; placesCount?: number; done: number; missing: string[]; unfinished: string[]; plan: { path: string; done: number; total: number; next: string | null } | null; log: string | null; lastLog?: { time: string; duration: string; trigger: string; done: string } | null; complete: boolean }
 export interface RecentProject { path: string; name: string; sources: ('workspace' | 'mrmak' | 'claude' | 'codex')[]; pinned: boolean; lastUsedAt: string | null }
 export interface Handoff { status: 'summarizing' | 'opening' | 'done' | 'failed'; error?: string | null; sessionId?: string | null; file?: string | null; at: string }
 export interface Notice { id: string; sessionId: string; name: string; kind: string; text: string; at: string }
@@ -33,5 +34,5 @@ export interface DesktopState {
 export interface ServiceEvent {
   type: string; id?: string; data?: string; sequence?: number; session?: ChatSession; sessions?: ChatSession[]
   selectedId?: string; sessionId?: string; state?: string; error?: string; notice?: Notice
-  operation?: Operation; settings?: Settings; owner?: VoiceOwner | null; window?: string; route?: string; preview?: Preview; handoff?: Handoff
+  operation?: Operation; settings?: Settings; owner?: VoiceOwner | null; window?: string; route?: string; preview?: Preview; handoff?: Handoff; path?: string
 }

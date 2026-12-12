@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Hoshi Yomi no Tabiji (Anime Series) · Map blueprint</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Hoshi Yomi no Tabiji (Anime Series)</div><h1>Map blueprint — the route and the rooms</h1>
+<p class="subtitle">An anime has no spawn points, so two maps do the same job. First the <strong>route</strong>: where Elia is in Arc A1, how far apart the cities are, and how many days she spends walking — this is what the "next city's weather" ending of every episode shows. Second the <strong>rooms</strong>: a top-down plan of each location, with the metres, the axis, and where each character stands, taken straight from <code>konte.json</code> so the blocking in Blender and the framing in Vids agree.</p>
+
+<h2>The route of Arc A1</h2>
+<p>One continent, six stops, walked in one direction. Elia never goes back; the hourglass makes going back pointless. Distances are walking days, because the number of days is what the season's calendar is built on — the summer snow of Episode 6 has to fall on a specific date.</p>
+
+<table><thead><tr><th>#</th><th>City</th><th>Ep.</th><th>From previous</th><th>Days</th><th>Season on arrival</th><th>What the walk looks like</th></tr></thead><tbody>
+<tr><td>0</td><td>Aethelgard — the tower</td><td>E01</td><td>—</td><td>0</td><td>late spring, clear</td><td>Start. A tower on a ridge above cloud, one road out.</td></tr>
+<tr><td>1</td><td>Zephyria — the windmill terraces</td><td>E01</td><td>north, downhill</td><td>6</td><td>early summer, hard sun</td><td>Grass highway on a ridge, then white limestone terraces with dozens of sails turning.</td></tr>
+<tr><td>2</td><td>Caelum — the canal city</td><td>E02–E04</td><td>east, across the plain</td><td>9</td><td>high summer, still air</td><td>Flat farmland, then a city of bridges where the water is the road.</td></tr>
+<tr><td>3</td><td>Chronos — the clock city</td><td>E04–E05</td><td>north-east, uphill</td><td>7</td><td>late summer, brass heat</td><td>A valley full of chimneys; you hear the ticking before you see the walls.</td></tr>
+<tr><td>4</td><td>Lumeria — the glass city</td><td>E05</td><td>south, along a river</td><td>4</td><td>late summer, violet dusk</td><td>A river road at night; the city glows before its shape is visible.</td></tr>
+<tr><td>5</td><td>The Bell Valley</td><td>E06</td><td>west, into the hills</td><td>8</td><td>summer, but cold</td><td>A single road between black pines, one tower with a bell, no city wall.</td></tr>
+</tbody></table>
+
+<p><strong>Calendar check.</strong> 34 walking days plus 27 days inside cities = 61 days from the first episode to the last. Episode 1 starts on the 4th of the 5th month; Episode 6 ends on the 4th of the 7th. Snow in the Bell Valley on that date is the anomaly the whole series hangs on, and the season must not drift while episodes are produced.</p>
+
+<h2>Rooms of Episode 1</h2>
+<p>Eight rooms, each with a shape, a size in metres, a fixed camera side, and the props that matter. Coordinates come from <code>konte.json</code>; a room cannot be built or shot with different numbers than the ones written here.</p>
+
+<h3>S01 · Aethelgard round library <span class="status">cylinder 12 × 12 × 7 m · axis hero/livia · camera on the left</span></h3>
+<pre>
+                 crystal dome (dawn light, stained glass)
+        ┌──────────────────────────────────────────┐
+        │            arched window 3×4.5           │
+        │                 y=+5.6                   │
+        │   shelf 10×3.2                ● livia    │
+        │   (curved wall)              (-1.6, 3.2) │
+        │                     ┌──────────┐         │
+        │                     │  round   │         │
+        │        tall door →  │  marble  │         │
+        │        1.8×3        │  table   │         │
+        │                     │  ⌀2.2    │         │
+        │                     └──────────┘         │
+        │                              ● hero      │
+        │                             (1.2,-1.4)   │
+        └──────────────────────────────────────────┘
+  camera: left of axis, 35 mm for the room, 50 mm for the two-shot
+</pre>
+<ul>
+<li><strong>Blocking.</strong> Livia at the window with her back half-turned; Elia at the table, both hands on it. The table is the border between them and is never crossed.</li>
+<li><strong>Why this room.</strong> It is the only warm-lit interior in the episode. Every later room is weather.</li>
+</ul>
+
+<h3>S01B · Elia's dormitory cell <span class="status">box 5 × 5 × 3.2 m · camera on the left</span></h3>
+<pre>
+        ┌─────────────────────┐
+        │  open window 1.4×2.2 │
+        │        y=+2.4        │
+        │ ┌────┐      ┌─────┐ │
+        │ │ bed│      │desk │ │
+        │ └────┘      └─────┘ │
+        │           pack ▣    │
+        └─────────────────────┘
+  camera: door side, 35 mm; the window is the only light source
+</pre>
+<ul>
+<li><strong>Blocking.</strong> She packs in the order the episode needs: hat last, and the hook stays empty in the final frame of the room.</li>
+<li><strong>Continuity.</strong> The hat hook is visible in three cuts. After Caelum (E02–E03) that hook is the callback.</li>
+</ul>
+
+<h3>S02 · Aethelgard tower gate <span class="status">box 14 × 10 × 8 m · camera inside the yard</span></h3>
+<pre>
+        ══════════ iron gate 5×4 (open) ══════════
+              │                     │
+              │      yard, wet       │
+              │      cobbles         │
+              │   ● hero   ● livia   │
+        ──────┴─────────────────────┴──────
+                 tower wall 14×8
+  camera: from the wall side, low, 35 mm; the gate frames the plains
+</pre>
+<ul>
+<li><strong>Blocking.</strong> Livia stops at the gate line and does not step past it. Elia walks through and turns once.</li>
+<li><strong>Light.</strong> One warm band of morning light across the yard; everything else cool grey.</li>
+</ul>
+
+<h3>S02C · Roadside camp, first night <span class="status">box 12 × 12 × 8 m · 360°</span></h3>
+<pre>
+        ┌───────────────────────┐
+        │        flat stone      │
+        │   ▣ pack    ▲ fire     │
+        │              ● hero    │
+        │                       │
+        │   the plains below, stars │
+        └───────────────────────┘
+  camera: 35 mm wide and still; one push-in on the hourglass only
+</pre>
+<ul>
+<li><strong>Blocking.</strong> She sits with the fire on her right, the hourglass on the stone in front of her, and does not touch it.</li>
+<li><strong>Sound.</strong> Wind, one night bird, the fire. No score until the last eight seconds.</li>
+</ul>
+
+<h3>S03 · Zephyria windmill valley <span class="status">box 34 × 34 × 14 m · camera west of the path</span></h3>
+<pre>
+        ╔═══════════════════════════════╗
+        ║  terraces, sails, hard sun     ║
+        ║        ║ path 3 m ║            ║
+        ║        ║          ║   ◉ mill 7 ║
+        ║        ║          ║   (6,4) 12m║
+        ║   ● fio║          ║            ║
+        ║        ║   ● hero ║            ║
+        ╚═══════════════════════════════╝
+  camera: west, 35 mm for the valley, 50 mm when they walk together
+</pre>
+<ul>
+<li><strong>Blocking.</strong> Fio is always uphill of Elia at first, and level with her by the end of the scene — the staging states the power shift without a line.</li>
+<li><strong>Scale.</strong> Windmill No. 7 is 12 m tall; the platform is 8 m square at 12 m. A fall is survivable and terrifying, which is exactly the stake needed.</li>
+</ul>
+
+<h3>S03B · Dry water channel <span class="status">box 22 × 16 × 8 m · camera east</span></h3>
+<pre>
+        ┌──────────────────────────────┐
+        │ dry channel 22 m × 1.6 wide   │
+        │ ▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭          │
+        │                    ◎ well 1.2 │
+        │                  ▯▯ buckets   │
+        └──────────────────────────────┘
+  camera: east, 35 mm; the cracked mud is the foreground in every cut
+</pre>
+<ul>
+<li><strong>Blocking.</strong> The empty channel sits between the two women for the whole scene, and neither crosses it.</li>
+</ul>
+
+<h3>S04 / S05B · Windmill No. 7 platform <span class="status">box 8 × 8 × 5 m · at 12 m height</span></h3>
+<pre>
+        ┌──────────────────┐
+        │ rail 8×0.9        │
+        │      ● fio       │
+        │   ═══ axle ═══   │  ← jammed gear at centre
+        │      ● hero      │
+        │        sail frame │
+        └──────────────────┘
+        12 m of air on three sides
+  camera: on the platform, never off it; 35 mm, one 85 mm on hands
+</pre>
+<ul>
+<li><strong>Blocking.</strong> The axle is between them. Elia works on the near side, Fio on the far side, so the gear is always in frame between two faces.</li>
+<li><strong>Danger.</strong> One sail sweeps past the right edge every 11 s. Every cut that lasts longer than 11 s must include it.</li>
+</ul>
+
+<h3>S03 (interior) · Miller's barn <span class="status">box 10 × 10 × 4 m · camera south</span></h3>
+<pre>
+        ┌──────────────────┐
+        │  ▣ hay    ▭ bed  │
+        │        ◉ lantern │
+        └──────────────────┘
+  camera: south wall, 35 mm, warm lamp only
+</pre>
+<ul>
+<li><strong>Blocking.</strong> The lantern hangs at 2.6 m between them; whoever is under it is the one being honest.</li>
+</ul>
+
+<h2>Continuity rules that the map enforces</h2>
+<ul>
+<li><strong>Light direction never flips inside a city.</strong> Aethelgard: dawn from the east (behind the window, camera left). Zephyria: hard noon sun from above-right. Caelum: flat overcast, no shadows. Chronos: brass interior light, no windows. Lumeria: violet dusk from the west. Bell Valley: grey, no sun at all.</li>
+<li><strong>One warm accent per room.</strong> Library: the table edge. Mill top: Fio's grease rag. Barn: the lantern. Camp: the fire.</li>
+<li><strong>The hourglass is always in the same place on her belt</strong> — left hip, brass loop forward. In close-ups it is the only object allowed to break the 180° line, because the insert is objective, not someone's view.</li>
+<li><strong>Heights are fixed</strong>: Elia 1.58, Livia 1.68, Fio 1.52. Every two-shot is blocked to those numbers so the eyelines match between separately generated cuts.</li>
+</ul>
+
+<h2>What this map is not</h2>
+<p>There is no player, so there is no spawn, no pathfinding, no play area. The cities of Episodes 2–6 get their own room tables when their konte is written; Caelum's canal grid and Chronos's sluice works are the two that will need real plans, because both episodes turn on water moving through a built structure.</p>
+</main></body></html>

@@ -1,0 +1,79 @@
+======================================================================
+ASSET MANIFEST — POS JAGA: TEROWONGAN INUNAKI (ROBLOX GDD BUNDLE)
+======================================================================
+Total PDF       : 2 File (Place 1 Lobby + Place 2 Gameplay 20 Ruangan)
+Total Foto      : 40 File (12 Place 1 + 20 Ruangan R01..R20 + 8 Peta/Karakter/UI)
+Total Audio     : 16 File (2 BGM Instrumental + 4 Suara NPC/Boss en-US + 10 SFX)
+Peta Resmi      : Tepat 1 Peta Master Top-Down per Place (Nol Peta Ganda/Konflik)
+
+--- [1] DOKUMEN GDD PDF (pdfs/) ---
+pdfs/GDD_Place1_Lobby_PosJaga_TerowonganInunaki.pdf
+pdfs/GDD_Place2_Gameplay_PosJaga_TerowonganInunaki.pdf
+
+--- [2] FOTO PLACE 1 LOBBY (foto/place1_lobby/) ---
+foto/place1_lobby/p1_01_thumbnail_key_art.jpg  (838,037 bytes)
+foto/place1_lobby/p1_02_master_map_lobby_resmi.jpg  (644,820 bytes)
+foto/place1_lobby/p1_03_lobby_overview.jpg  (792,796 bytes)
+foto/place1_lobby/p1_04_zona_z1_kedatangan.jpg  (682,480 bytes)
+foto/place1_lobby/p1_05_zona_z2_briefing_checkpoint.jpg  (820,493 bytes)
+foto/place1_lobby/p1_06_zona_z3_gudang_loadout.jpg  (888,201 bytes)
+foto/place1_lobby/p1_07_zona_z4_garasi_teleport.jpg  (701,747 bytes)
+foto/place1_lobby/p1_08_zona_z5_arsip_ending.jpg  (714,882 bytes)
+foto/place1_lobby/p1_09_npc_lobby_r6.jpg  (505,647 bytes)
+foto/place1_lobby/p1_10_ui_lobby_hud_party.jpg  (643,353 bytes)
+foto/place1_lobby/p1_11_ui_shop_loadout.jpg  (764,645 bytes)
+foto/place1_lobby/p1_12_ui_teleport_loading.jpg  (750,680 bytes)
+
+--- [3] FOTO 20 RUANGAN PLACE 2 (R01..R20) (foto/place2_20_ruangan/) ---
+foto/place2_20_ruangan/R01_pos_jaga_utama.jpg  (767,076 bytes)
+foto/place2_20_ruangan/R02_gerbang_pom_bensin.jpg  (674,417 bytes)
+foto/place2_20_ruangan/R03_mess_petugas.jpg  (739,509 bytes)
+foto/place2_20_ruangan/R04_gudang_genset.jpg  (748,824 bytes)
+foto/place2_20_ruangan/R05_mulut_terowongan.jpg  (697,870 bytes)
+foto/place2_20_ruangan/R06_koridor_barat_1.jpg  (743,891 bytes)
+foto/place2_20_ruangan/R07_bilik_telepon_sos.jpg  (733,938 bytes)
+foto/place2_20_ruangan/R08_ruang_pompa_kontrol.jpg  (732,223 bytes)
+foto/place2_20_ruangan/R09_terowongan_servis.jpg  (688,679 bytes)
+foto/place2_20_ruangan/R10_pos_sinyal_rel.jpg  (771,167 bytes)
+foto/place2_20_ruangan/R11_ruang_arsip_1988.jpg  (758,021 bytes)
+foto/place2_20_ruangan/R12_simpang_mobil_tua.jpg  (795,688 bytes)
+foto/place2_20_ruangan/R13_dinding_segel_lama.jpg  (853,572 bytes)
+foto/place2_20_ruangan/R14_kuil_shinto_hutan.jpg  (694,255 bytes)
+foto/place2_20_ruangan/R15_gardu_listrik_bawah_tanah.jpg  (735,864 bytes)
+foto/place2_20_ruangan/R16_bunker_isolasi_medis.jpg  (801,100 bytes)
+foto/place2_20_ruangan/R17_gerbang_desa_inunaki.jpg  (739,421 bytes)
+foto/place2_20_ruangan/R18_rumah_kepala_desa.jpg  (689,850 bytes)
+foto/place2_20_ruangan/R19_sumur_lapangan_ritual.jpg  (759,613 bytes)
+foto/place2_20_ruangan/R20_jalur_keluar_tebing.jpg  (765,145 bytes)
+
+--- [4] FOTO PETA MASTER, KARAKTER R6, ENTITAS, PROPS & UI PLACE 2 (foto/place2_karakter_ui_peta/) ---
+foto/place2_karakter_ui_peta/p2_00_mega_master_map_resmi.jpg  (788,649 bytes)
+foto/place2_karakter_ui_peta/p2_char_protagonist_r6.jpg  (540,744 bytes)
+foto/place2_karakter_ui_peta/p2_entities_horror_boss_r6.jpg  (658,009 bytes)
+foto/place2_karakter_ui_peta/p2_npc_friendly_r6.jpg  (576,887 bytes)
+foto/place2_karakter_ui_peta/p2_props_equipment_lore.jpg  (765,049 bytes)
+foto/place2_karakter_ui_peta/p2_ui_exploration_hud.jpg  (674,246 bytes)
+foto/place2_karakter_ui_peta/p2_ui_lore_keypad_ending.jpg  (787,855 bytes)
+foto/place2_karakter_ui_peta/p2_ui_top_right_helper_hud.jpg  (672,191 bytes)
+
+--- [5] AUDIO BGM INSTRUMENTAL (audio/bgm/) ---
+audio/bgm/bgm_place1_lobby.wav  (10,584,164 bytes)
+audio/bgm/bgm_place2_tunnel_horror.wav  (10,584,174 bytes)
+
+--- [6] AUDIO SUARA NPC & BOSS (ENGLISH en-US + SUBTITLE ID) (audio/voices/) ---
+audio/voices/voice_kakek_genji_warning.wav  (1,829,324 bytes)
+audio/voices/voice_mandor_kenji_briefing.wav  (1,549,004 bytes)
+audio/voices/voice_sesepuh_inunaki_boss.wav  (1,285,004 bytes)
+audio/voices/voice_sos_phone_whisper.wav  (1,271,564 bytes)
+
+--- [7] AUDIO EFEK SUARA (SFX) (audio/sfx/) ---
+audio/sfx/sfx_ending_chime.wav  (194,084 bytes)
+audio/sfx/sfx_flashlight_toggle.wav  (8,864 bytes)
+audio/sfx/sfx_hint_ping.wav  (70,604 bytes)
+audio/sfx/sfx_jumpscare_sting.wav  (123,522 bytes)
+audio/sfx/sfx_lore_pickup.wav  (44,144 bytes)
+audio/sfx/sfx_queue_ready.wav  (52,964 bytes)
+audio/sfx/sfx_sos_phone_ring.wav  (176,444 bytes)
+audio/sfx/sfx_teleport_whoosh.wav  (132,344 bytes)
+audio/sfx/sfx_ui_click.wav  (7,100 bytes)
+audio/sfx/sfx_walkie_static.wav  (39,734 bytes)

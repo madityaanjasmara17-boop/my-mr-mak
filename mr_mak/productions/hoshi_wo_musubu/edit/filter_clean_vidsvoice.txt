@@ -1,0 +1,17 @@
+[0:v]trim=0:5,setpts=PTS-STARTPTS,format=yuv420p[v1];
+[1:v]trim=0:5,setpts=PTS-STARTPTS,format=yuv420p[v2];
+[2:v]trim=0.6:4.6,setpts=PTS-STARTPTS,scale=1536:864,crop=1280:720:128:30,format=yuv420p[v3];
+[3:v]trim=2:5,setpts=PTS-STARTPTS,format=yuv420p[v4];
+[4:v]trim=0:5,setpts=PTS-STARTPTS,format=yuv420p[v5];
+[5:v]trim=0:6,setpts=PTS-STARTPTS,format=yuv420p[v6];
+[6:v]trim=0:5.5,setpts=PTS-STARTPTS,format=yuv420p[v7];
+[v1][v2][v3][v4][v5][v6][v7]concat=n=7:v=1:a=0,fade=t=in:st=0:d=0.6,fade=t=out:st=32.7:d=0.8[vout];
+[2:a]atrim=0.6:4.6,asetpts=PTS-STARTPTS,adelay=10000|10000,volume=1.0[d1];
+[6:a]atrim=0:5.5,asetpts=PTS-STARTPTS,adelay=28000|28000,volume=1.0[d2];
+[7:a]volume=0.45[w1];
+[7:a]volume=0.25,adelay=10000|10000[w2];
+[8:a]volume=0.6,adelay=1000|1000[bf];
+[9:a]volume=0.8,adelay=14200|14200[cc];
+[10:a]volume=0.8,adelay=17300|17300[mr];
+[11:a]volume=0.9,adelay=22600|22600[bs];
+[d1][d2][w1][w2][bf][cc][mr][bs]amix=inputs=8:normalize=0:duration=longest,atrim=0:33.5,afade=t=out:st=32.5:d=1,alimiter=limit=0.9[aout]

@@ -1,6 +1,7 @@
 ---
 name: game-animation-integration
 description: Integrate approved character clips into a game's movement and combat systems, including turn compensation, gait phase, event timing and interruptions. Use after animation authoring or to repair runtime transitions.
+card-type: game
 ---
 
 # Game animation integration

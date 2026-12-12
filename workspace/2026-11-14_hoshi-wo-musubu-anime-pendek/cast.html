@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-mak-report="document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoshi wo Musubu (The One Who Ties the Stars) — cast &amp; voices</title>
+  <link rel="stylesheet" href="../_shared/report.css">
+  <script defer src="../_shared/report.js"></script>
+  <style>
+    .cast-intro{color:var(--text-dim);max-width:62ch;margin:0 0 28px}
+    .cast-list{display:grid;gap:18px}
+    .cast-card{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:22px;padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+    .cast-card.lead{border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+    .cast-photo{margin:0}.cast-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:10px;display:block;cursor:zoom-in}
+    .cast-nophoto{aspect-ratio:3/4;border:1px dashed var(--border);border-radius:10px;display:grid;place-items:center;color:var(--text-muted);font-size:13px}
+    .cast-rank{margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+    .cast-rank span{font-variant-numeric:tabular-nums;margin-right:10px;color:var(--text-muted)}
+    .cast-body h2{margin:0 0 10px;font-size:1.6rem;line-height:1.15}
+    .cast-desc{margin:0 0 14px;color:var(--text-dim)}
+    .cast-facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0 0 16px;font-size:14px}
+    .cast-facts dt{color:var(--text-muted)}.cast-facts dd{margin:0}
+    .cast-voice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px}
+    .cast-voice audio{width:min(100%,340px)}.cast-voice a{font-size:13px}.cast-voice small{flex-basis:100%;color:var(--text-muted)}
+    .cast-voice-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);flex-basis:100%}
+    .cast-ref{margin-top:2px;padding-top:10px;border-top:1px dashed var(--border)}
+    .cast-ref audio{width:min(100%,280px);height:34px}.cast-ref .cast-voice-label{color:var(--text-muted)}
+    .cast-todo{color:var(--text-muted);font-style:italic}
+    .cast-body details{font-size:14px}.cast-body ol{margin:8px 0 0;padding-left:20px}.cast-body li{margin:4px 0}
+    .cast-skip{margin-top:28px;font-size:13px;color:var(--text-muted)}
+    @media (max-width:640px){.cast-card{grid-template-columns:1fr;padding:14px}.cast-photo img,.cast-nophoto{aspect-ratio:4/3;object-position:center 15%}}
+  </style>
+</head>
+<body><main class="container">
+  <h1>Cast &amp; voices</h1>
+  <p class="cast-intro">Ordered by importance in the story. The first player is the character's saved voice sample; once the final stage has run it is the converted voice heard in the film. The anchor beside it is the sample every line was converted to with Seed-VC, so the voice stays the same in every cut.</p>
+  <section class="cast-list">
+    <article class="cast-card lead">
+      <figure class="cast-photo"><img src="cast/01_shizuku/photo.png" alt="Shizuku" loading="lazy"></figure>
+      <div class="cast-body">
+        <p class="cast-rank"><span>01</span>Main character</p>
+        <h2>Shizuku</h2>
+        <p class="cast-desc">young woman, very long dark-brown hair with loose strands and side bangs, soft violet eyes, gold eight-point star hairpin with a violet-blue crystal on the left side of her head (screen right when she faces the camera) with gold chain tassels, long gold-and-crystal drop earrings, off-shoulder white lace bodice, high black sheer collar and long black sheer sleeves covered in gold thorn-vine ornaments with small crystals</p>
+        <dl class="cast-facts">
+          <dt>Personality</dt><dd>quiet and tender, with a quiet resolve; keeps a small light alive even when she is alone</dd>
+          <dt>Voice</dt><dd>Japanese · soft, clear young female voice</dd>
+          <dt>On screen</dt><dd>1 scene, 7 cuts, 2 lines</dd>
+        </dl>
+        <div class="cast-voice"><span class="cast-voice-label">Voice sample</span><audio controls preload="none" src="cast/01_shizuku/voice_sample.wav"></audio><a href="cast/01_shizuku/voice_sample.wav" download>Download sample</a><small>reference sample</small></div>
+        <details><summary>Lines</summary><ol><li><b>C003</b> …まだ、消えないで。 <i>— ...Don't go out yet.</i></li><li><b>C007</b> おかえり。 <i>— Welcome back.</i></li></ol></details>
+      </div>
+    </article>
+  </section>
+  
+  <p class="cast-skip">Voice anchor: the user's sample when there is one, else the voice kept from an earlier film, else the character's first line in this film.</p>
+</main></body>
+</html>

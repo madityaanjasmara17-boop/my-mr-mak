@@ -1,0 +1,384 @@
+{
+  "card": "gadis-rambut-perak-turnaround",
+  "assetDirs": [],
+  "assets": [
+    {
+      "id": "boots",
+      "name": "Boots",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/boots-pbr.glb",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/boots-shaded.glb"
+        ],
+        "ref": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/boots/back-v1-rejected-tall.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/boots/back.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/boots/front.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/boots/side-v1-rejected-tall.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/boots/side.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/boots/front.jpg"
+    },
+    {
+      "id": "character",
+      "name": "Character",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/character-pbr.glb",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/character-shaded.glb"
+        ],
+        "ref": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/character/back-v1-rejected-heels.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/character/back.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/character/front.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/character/side.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/ref/character.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/character/front.jpg"
+    },
+    {
+      "id": "coat",
+      "name": "Coat",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/coat-pbr.glb",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/coat-shaded.glb"
+        ],
+        "ref": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/coat/back.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/coat/front.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/coat/side.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/ref/coat.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/coat/front.jpg"
+    },
+    {
+      "id": "no_boots",
+      "name": "No Boots",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/no-boots/back.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/no-boots/front.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/no-boots/side.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/no-boots/front.jpg"
+    },
+    {
+      "id": "raw",
+      "name": "Raw",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/0.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/1.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/2.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/3.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/4.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/5.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/6.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/7.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/8.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/b2_0.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/b2_1.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/b2_2.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/b3_0.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/b3_1.jpg",
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/b3_2.jpg"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-14_gadis-rambut-perak-turnaround/visuals/raw/0.jpg"
+    },
+    {
+      "id": "gadis_00_before_fix",
+      "name": "Gadis 00 Before Fix",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/gadis_00_before_fix.blend"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "gadis_01_before_physics",
+      "name": "Gadis 01 Before Physics",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/gadis_01_before_physics.blend"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "gadis_assembled",
+      "name": "Gadis Assembled",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/gadis_assembled.blend"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "gadis_fixed",
+      "name": "Gadis Fixed",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/gadis_fixed.blend"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "untitled",
+      "name": "Untitled",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/Untitled.blend"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "untitled_00_before_fix",
+      "name": "Untitled 00 Before Fix",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/Untitled_00_before_fix.blend"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "untitled_01_crotch",
+      "name": "Untitled 01 Crotch",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/Untitled_01_crotch.blend"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "untitled_02_face_bra",
+      "name": "Untitled 02 Face Bra",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/Untitled_02_face_bra.blend"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    },
+    {
+      "id": "untitled_03_polish",
+      "name": "Untitled 03 Polish",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "todo",
+        "model": "done",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "model": [
+          "workspace/2026-11-14_gadis-rambut-perak-turnaround/3d/Untitled_03_polish.blend"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": null
+    }
+  ],
+  "title": "Gadis Rambut Perak Turnaround",
+  "folder": "2026-11-14_gadis-rambut-perak-turnaround",
+  "scanned": "2026-11-25T08:06:31.677Z"
+}

@@ -1,0 +1,256 @@
+{
+  "film": "hoshi_wo_musubu",
+  "title": "Hoshi wo Musubu (The One Who Ties the Stars)",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "logline": "On the night the last star over a sleeping city is about to go out, a young star-sorceress climbs the old bell tower alone to tie it back to the sky.",
+  "theme": "keeping a small light alive",
+  "style_refs": [
+    "Shinkai: sky, light and stars as emotion, pillow shots",
+    "Yamada: hands carry the feeling (hairpin, raised hand)",
+    "Miyazaki: ma, a breath before the magic"
+  ],
+  "look": {
+    "style": "2D Japanese anime, cel shading, clean fine line art, soft watercolour-like hand-painted background, sparkling light particles",
+    "architecture": "the top of an old stone bell tower above a sleeping European-style city of tiled roofs, low stone parapet, bronze bell behind her",
+    "key_light": "cool silver moonlight from camera left",
+    "fill_light": "faint warm glow from the city windows far below",
+    "time_of_day": "late night, almost starless sky",
+    "color_grade": "deep indigo and grey-violet shadows, gold and pale violet highlights",
+    "aspect": "16:9"
+  },
+  "environment_lock": "",
+  "characters": [
+    {
+      "id": "shizuku",
+      "label": "Shizuku",
+      "role": "main",
+      "height": 1.6,
+      "description": "young woman, very long dark-brown hair with loose strands and side bangs, soft violet eyes, gold eight-point star hairpin with a violet-blue crystal on the left side of her head (screen right when she faces the camera) with gold chain tassels, long gold-and-crystal drop earrings, off-shoulder white lace bodice, high black sheer collar and long black sheer sleeves covered in gold thorn-vine ornaments with small crystals",
+      "personality": "quiet and tender, with a quiet resolve; keeps a small light alive even when she is alone",
+      "sheet": null,
+      "voice": {
+        "site": "minimax",
+        "language": "Japanese",
+        "description": "soft, clear young female voice"
+      }
+    }
+  ],
+  "rooms": {
+    "tower": {
+      "name": "bell_tower_top",
+      "label": "the open top of an old stone bell tower above a sleeping city at night",
+      "shape": "box",
+      "size": [
+        6,
+        6,
+        1.1
+      ],
+      "ceiling": false,
+      "props": [
+        {
+          "name": "parapet",
+          "shape": "box",
+          "size": [
+            6,
+            0.4,
+            1
+          ],
+          "location": [
+            0,
+            -2.8
+          ]
+        },
+        {
+          "name": "bell",
+          "shape": "cylinder",
+          "size": [
+            1.2,
+            1.2,
+            1.3
+          ],
+          "location": [
+            0,
+            2,
+            1.6
+          ]
+        },
+        {
+          "name": "hairpin",
+          "shape": "cylinder",
+          "size": [
+            0.08,
+            0.08,
+            0.08
+          ],
+          "location": [
+            0.12,
+            -1.6,
+            1.55
+          ],
+          "important": true
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "The last star",
+      "room": "tower",
+      "purpose": "she rekindles the last star alone, and the whole sky answers",
+      "emotion": "loneliness and worry -> wonder -> quiet joy",
+      "axis": [
+        "shizuku",
+        "bell"
+      ],
+      "side": "left",
+      "staging": {
+        "shizuku": {
+          "location": [
+            0,
+            -1.6
+          ],
+          "facing": 0
+        }
+      },
+      "cuts": [
+        {
+          "id": "C001",
+          "seconds": "5+0",
+          "beat": "jo",
+          "size": "ELS",
+          "angle": "low",
+          "subject": "room",
+          "move": "tilt_down",
+          "bg": "city_night",
+          "devices": [
+            "pillow_shot"
+          ],
+          "purpose": "place and mood: an almost starless sky with one faint star flickering, then down to the dark tower",
+          "action": "Empty night sky with a single faint star flickering; the camera tilts down to the silhouette of the bell tower above sleeping roofs",
+          "sfx": "night wind, one distant bell toll"
+        },
+        {
+          "id": "C002",
+          "seconds": "5+0",
+          "beat": "jo",
+          "size": "FS",
+          "angle": "eye",
+          "view": "back",
+          "subject": "shizuku",
+          "move": "fix",
+          "bg": "tower_top",
+          "devices": [
+            "ma"
+          ],
+          "purpose": "she is alone up here; a silent breath before anything happens",
+          "action": "Shizuku stands at the parapet seen from behind, her long hair and black sleeves moving in the wind, looking up at the faint star",
+          "sfx": "wind"
+        },
+        {
+          "id": "C003",
+          "seconds": "4+0",
+          "beat": "ha",
+          "size": "CU",
+          "angle": "low",
+          "view": "front",
+          "subject": "shizuku",
+          "move": "fix",
+          "bg": "tower_top",
+          "purpose": "her worry: the star is nearly gone",
+          "action": "Close-up of her face looking up, the faint star reflected in her violet eyes",
+          "acting": "brows slightly drawn, lips parted",
+          "dialogue": [
+            {
+              "who": "shizuku",
+              "ja": "…まだ、消えないで。",
+              "en": "...Don't go out yet.",
+              "delivery": "whisper, worried"
+            }
+          ]
+        },
+        {
+          "id": "C004",
+          "seconds": "3+0",
+          "beat": "ha",
+          "size": "ECU",
+          "angle": "eye",
+          "view": "free",
+          "yaw": 60,
+          "subject": "shizuku",
+          "move": "fix",
+          "bg": "tower_top",
+          "devices": [
+            "insert"
+          ],
+          "purpose": "the decision, told by her hand",
+          "action": "Her fingers touch the crystal of the gold star hairpin; the crystal lights up violet-gold",
+          "sfx": "soft crystal chime"
+        },
+        {
+          "id": "C005",
+          "seconds": "5+0",
+          "beat": "ha",
+          "size": "MS",
+          "angle": "low",
+          "view": "front",
+          "subject": "shizuku",
+          "move": "dolly_in",
+          "bg": "tower_top",
+          "purpose": "the magic: power and resolve",
+          "action": "She raises her right hand to the sky; a thin gold magic circle unfolds behind her and her hair lifts in the rising light",
+          "sfx": "rising shimmer",
+          "music": "strings swell in"
+        },
+        {
+          "id": "C006",
+          "seconds": "6+0",
+          "beat": "kyu",
+          "size": "ELS",
+          "angle": "low",
+          "view": "back",
+          "subject": "shizuku",
+          "move": "crane_up",
+          "bg": "city_night",
+          "devices": [
+            "light_rays"
+          ],
+          "purpose": "the climax: one thread of light ties her to the star and the whole sky answers",
+          "action": "A thread of gold light runs from her raised hand to the faint star; the star flares bright, and then hundreds of stars bloom across the whole sky above the city",
+          "sfx": "bell rings once, sparkling chimes",
+          "music": "full theme"
+        },
+        {
+          "id": "C007",
+          "seconds": "5+12",
+          "beat": "kyu",
+          "size": "MCU",
+          "angle": "eye",
+          "view": "front",
+          "subject": "shizuku",
+          "move": "fix",
+          "bg": "tower_top",
+          "devices": [
+            "hold"
+          ],
+          "purpose": "release: quiet joy, held",
+          "action": "Under the full starry sky she lowers her hand and rests her chin on her fingers, smiling softly; starlight sparkles in her eyes",
+          "acting": "small warm smile, eyes half-closed",
+          "dialogue": [
+            {
+              "who": "shizuku",
+              "ja": "おかえり。",
+              "en": "Welcome back.",
+              "delivery": "soft, warm smile"
+            }
+          ],
+          "music": "theme resolves, piano"
+        }
+      ]
+    }
+  ]
+}

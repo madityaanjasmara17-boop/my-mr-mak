@@ -1,0 +1,944 @@
+{
+  "_notes": [
+    "C153 LS: room clamps 8.6m -> 3.1m, lens 35 -> 18",
+    "C154 MS: room clamps 5.4m -> 2.8m, lens 50 -> 26",
+    "C155 MCU: room clamps 4.2m -> 2.7m, lens 65 -> 42.5",
+    "C157 MCU: room clamps 4.2m -> 2.9m, lens 65 -> 45.5",
+    "C158 CU: room clamps 2.9m -> 2.7m, lens 85 -> 78.5",
+    "C159 MCU: room clamps 4.2m -> 2.7m, lens 65 -> 42.5",
+    "C160 CU: room clamps 2.9m -> 2.7m, lens 85 -> 78.5",
+    "C162 LS: room clamps 8.6m -> 3.1m, lens 35 -> 18",
+    "C163 MCU: room clamps 4.2m -> 2.9m, lens 65 -> 45.5",
+    "C165 LS: room clamps 8.6m -> 3.1m, lens 35 -> 18",
+    "C166 MS: room clamps 5.4m -> 2.8m, lens 50 -> 26",
+    "C167 CU: room clamps 2.9m -> 2.9m, lens 85 -> 84.5",
+    "C168 LS: room clamps 8.6m -> 3.1m, lens 35 -> 18",
+    "C169 MLS: room clamps 6.3m -> 3.1m, lens 40 -> 20",
+    "C170 MCU: room clamps 4.2m -> 2.7m, lens 65 -> 42.5",
+    "C171 MS: room clamps 5.4m -> 2.9m, lens 50 -> 27",
+    "C172 MCU: room clamps 4.2m -> 2.7m, lens 65 -> 42.5",
+    "C173 CU: room clamps 2.9m -> 2.7m, lens 85 -> 78.5",
+    "C174 MCU: room clamps 4.2m -> 2.9m, lens 65 -> 45.5",
+    "C175 CU: room clamps 2.9m -> 2.7m, lens 85 -> 78.5",
+    "C176 LS: room clamps 8.6m -> 3.1m, lens 35 -> 18"
+  ],
+  "scene": "tabi_e01_s04",
+  "fps": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "room": {
+    "name": "windmill_no7_platform",
+    "label": "the wooden top platform of Windmill No. 7 beside the jammed drive axle",
+    "shape": "box",
+    "size": [
+      8,
+      8,
+      5
+    ],
+    "ceiling": false,
+    "props": [
+      {
+        "name": "gear_axle",
+        "shape": "cylinder",
+        "size": [
+          0.8,
+          0.8,
+          3.4
+        ],
+        "location": [
+          0,
+          1.2,
+          1.7
+        ],
+        "important": true
+      },
+      {
+        "name": "sail_frame",
+        "shape": "box",
+        "size": [
+          6,
+          0.3,
+          0.3
+        ],
+        "location": [
+          0,
+          -2.5,
+          2.6
+        ]
+      },
+      {
+        "name": "platform_rail",
+        "shape": "box",
+        "size": [
+          8,
+          0.2,
+          0.9
+        ],
+        "location": [
+          0,
+          3.6,
+          0.45
+        ]
+      }
+    ]
+  },
+  "look": {},
+  "characters": [
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            -0.8,
+            0.4
+          ],
+          "facing": 90
+        },
+        {
+          "frame": 3288,
+          "location": [
+            -0.8,
+            0.4
+          ],
+          "facing": 90
+        }
+      ]
+    },
+    {
+      "id": "fio",
+      "label": "フィオ (Fio)",
+      "role": "second",
+      "height": 1.52,
+      "description": "Windmill mechanic of Zephyria, a girl with brown hair in two short tails, a leather work apron.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_fio.webp",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            0.9,
+            0.2
+          ],
+          "facing": 270
+        },
+        {
+          "frame": 3288,
+          "location": [
+            0.9,
+            0.2
+          ],
+          "facing": 270
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "C153",
+      "seconds": 6,
+      "lens": 18,
+      "camera_move": "LS eye fix",
+      "action": "The platform: axle housing, tool box, coil of rope, sky on three sides",
+      "must_see": [],
+      "path": [
+        [
+          0.36470588235294116,
+          3.1,
+          2.7
+        ],
+        [
+          0.36470588235294116,
+          3.1,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C154",
+      "seconds": 6,
+      "lens": 26,
+      "camera_move": "MS eye fix",
+      "action": "Elia kneels at the housing; Fio stands behind her, arms folded",
+      "must_see": [
+        "hero",
+        "fio"
+      ],
+      "path": [
+        [
+          0.3794117647058823,
+          3.0999999999999996,
+          1.395
+        ],
+        [
+          0.3794117647058823,
+          3.0999999999999996,
+          1.395
+        ]
+      ],
+      "target_path": [
+        [
+          0.04999999999999999,
+          0.30000000000000004,
+          1.395
+        ],
+        [
+          0.04999999999999999,
+          0.30000000000000004,
+          1.395
+        ]
+      ]
+    },
+    {
+      "id": "C155",
+      "seconds": 5,
+      "lens": 42.5,
+      "camera_move": "MCU high fix",
+      "action": "Elia lays the starwood staff across her knees and puts both palms on the housing",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          3.322
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          3.322
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C156",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Her palms on cold iron; the seam hums under them",
+      "must_see": [],
+      "path": [
+        [
+          0.343311320012846,
+          2.9181462201091914,
+          2.7
+        ],
+        [
+          0.343311320012846,
+          2.9181462201091914,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C157",
+      "seconds": 5,
+      "lens": 45.5,
+      "camera_move": "MCU eye fix",
+      "action": "Fio's arms come unfolded; she hears the hum",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ],
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.2,
+          1.368
+        ],
+        [
+          0.9,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C158",
+      "seconds": 5,
+      "lens": 78.5,
+      "camera_move": "CU eye fix",
+      "action": "Elia closes her eyes; the wind drops around the platform",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C159",
+      "seconds": 7,
+      "lens": 42.5,
+      "camera_move": "MCU low fix",
+      "action": "Light gathers at the seam of the axle, thin and silver",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          0.4
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C160",
+      "seconds": 6,
+      "lens": 78.5,
+      "camera_move": "CU eye fix",
+      "action": "Her eyes open; they are full of small stars",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C161",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "ECU eye fix",
+      "action": "The seam splits with gold light; a thread of wind shoots out and up",
+      "must_see": [],
+      "path": [
+        [
+          -0.09,
+          1.174,
+          1.2
+        ],
+        [
+          -0.09,
+          1.174,
+          1.2
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.15
+        ],
+        [
+          -0.8,
+          0.4,
+          1.15
+        ]
+      ]
+    },
+    {
+      "id": "C162",
+      "seconds": 6,
+      "lens": 18,
+      "camera_move": "LS low tilt_up",
+      "action": "The released wind spirit spirals up past the sails, visible as a ribbon of light in dust",
+      "must_see": [],
+      "path": [
+        [
+          0.36470588235294116,
+          3.1,
+          0.4
+        ],
+        [
+          0.36470588235294116,
+          3.1,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          2.25
+        ]
+      ]
+    },
+    {
+      "id": "C163",
+      "seconds": 5,
+      "lens": 45.5,
+      "camera_move": "MCU eye fix",
+      "action": "Fio's mouth open; her hair blown straight up",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ],
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.2,
+          1.368
+        ],
+        [
+          0.9,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C164",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "The gear teeth catch, shiver, and mesh",
+      "must_see": [],
+      "path": [
+        [
+          0.343311320012846,
+          2.9181462201091914,
+          2.7
+        ],
+        [
+          0.343311320012846,
+          2.9181462201091914,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C165",
+      "seconds": 7,
+      "lens": 18,
+      "camera_move": "LS low crane_up",
+      "action": "The four sails sweep past the camera and the platform shudders",
+      "must_see": [],
+      "path": [
+        [
+          0.36470588235294116,
+          3.1,
+          0.4
+        ],
+        [
+          0.36470588235294116,
+          3.1,
+          1.7999999999999998
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C166",
+      "seconds": 5,
+      "lens": 26,
+      "camera_move": "MS eye handheld",
+      "action": "Elia and Fio both grab the rail as the platform shakes; Fio is shouting something",
+      "must_see": [
+        "hero",
+        "fio"
+      ],
+      "path": [
+        [
+          0.3794117647058823,
+          3.0999999999999996,
+          1.395
+        ],
+        [
+          0.4494117647058823,
+          3.05,
+          1.435
+        ]
+      ],
+      "target_path": [
+        [
+          0.04999999999999999,
+          0.30000000000000004,
+          1.395
+        ],
+        [
+          0.04999999999999999,
+          0.30000000000000004,
+          1.395
+        ]
+      ]
+    },
+    {
+      "id": "C167",
+      "seconds": 5,
+      "lens": 84.5,
+      "camera_move": "CU eye fix",
+      "action": "Fio leans over the rail, shouting down at the city",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ],
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.2,
+          1.368
+        ],
+        [
+          0.9,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C168",
+      "seconds": 6,
+      "lens": 18,
+      "camera_move": "LS high fix",
+      "action": "Below, sluice gates bang open one after another; white water runs down the channels",
+      "must_see": [],
+      "path": [
+        [
+          0.36470588235294116,
+          3.1,
+          2.7
+        ],
+        [
+          0.36470588235294116,
+          3.1,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C169",
+      "seconds": 5,
+      "lens": 20,
+      "camera_move": "MLS eye pan_l",
+      "action": "People running along the terraces, pointing up at No. 7",
+      "must_see": [],
+      "path": [
+        [
+          0.36470588235294116,
+          3.1,
+          2.7
+        ],
+        [
+          0.36470588235294116,
+          3.1,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          -1.1917807251874513,
+          0.1402094970808766,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C170",
+      "seconds": 5,
+      "lens": 42.5,
+      "camera_move": "MCU eye fix",
+      "action": "Elia watches the crowd, not the sails",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C171",
+      "seconds": 6,
+      "lens": 27,
+      "camera_move": "MS eye fix",
+      "action": "Fio grabs Elia's sleeve with a greasy hand",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ],
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.2,
+          1.368
+        ],
+        [
+          0.9,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C172",
+      "seconds": 5,
+      "lens": 42.5,
+      "camera_move": "MCU eye fix",
+      "action": "Elia smiles for the first time since the tower",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C173",
+      "seconds": 6,
+      "lens": 78.5,
+      "camera_move": "CU high fix",
+      "action": "Elia asks it while looking down at the crowd",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          3.322
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          3.322
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C174",
+      "seconds": 6,
+      "lens": 45.5,
+      "camera_move": "MCU eye fix",
+      "action": "Fio thumps the rail as if the answer were obvious",
+      "must_see": [
+        "fio"
+      ],
+      "path": [
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ],
+        [
+          1.2411764705882353,
+          3.1,
+          1.368
+        ]
+      ],
+      "target_path": [
+        [
+          0.9,
+          0.2,
+          1.368
+        ],
+        [
+          0.9,
+          0.2,
+          1.368
+        ]
+      ]
+    },
+    {
+      "id": "C175",
+      "seconds": 5,
+      "lens": 78.5,
+      "camera_move": "CU eye fix",
+      "action": "Elia nods, slowly, and looks away",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ],
+        [
+          -0.48235294117647065,
+          3.1,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ],
+        [
+          -0.8,
+          0.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C176",
+      "seconds": 9,
+      "lens": 18,
+      "camera_move": "LS eye fix",
+      "action": "The two of them on the platform, the sails turning behind them, the city loud below",
+      "must_see": [],
+      "path": [
+        [
+          0.36470588235294116,
+          3.1,
+          2.7
+        ],
+        [
+          0.36470588235294116,
+          3.1,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    }
+  ]
+}

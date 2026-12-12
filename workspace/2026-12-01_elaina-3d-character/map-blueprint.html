@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Elaina 3D Character · Spatial &amp; Rig Blueprint</title>
+  <link href="../_shared/report.css" rel="stylesheet"/>
+  <link href="../_shared/examples.css" rel="stylesheet"/>
+  <script defer="" src="../_shared/report.js"></script>
+</head>
+<body>
+  <main class="container">
+    <div class="eyebrow">Elaina 3D Character</div>
+    <h1>Character Spatial, Hierarchy &amp; Rig Blueprint</h1>
+    <p class="subtitle">Coordinate space, modular collection layout, bone hierarchy, facial anatomy coordinates, and showcase stage layout for the Elaina 3D character project (no game world map is requested; this document records the 3D scene and skeletal architecture).</p>
+
+    <h2>1. Blender Scene &amp; Coordinate Contract</h2>
+    <ul>
+      <li><strong>Units &amp; Orientation:</strong> Metric (1 Blender unit = 1 m), Z-up, character facing <code>-Y</code>, <code>+X</code> = character's left, origin <code>(0, 0, 0)</code> placed between the boot soles on the floor plane (<code>Z = 0</code>).</li>
+      <li><strong>Target Height:</strong> ~<code>1.60 m</code> crown of head (excluding witch hat); ~<code>1.85 m</code> top of witch hat tip.</li>
+      <li><strong>Modular Collections:</strong>
+        <ul>
+          <li><code>00_References</code> — Orthographic front/back/left/right backdrop &amp; side-by-side detail plates.</li>
+          <li><code>01_Elaina_High</code> — High-detail modular source parts: <code>Base_Body</code>, <code>Underwear</code>, <code>Head</code>, <code>Eye_L/R</code>, <code>Eyelid_L/R</code>, <code>Mouth_Cavity</code>, <code>Gums_Upper/Lower</code>, <code>Teeth_Upper/Lower</code>, <code>Tongue</code>, <code>Hair_Scalp/Mid/Outer/Ahoge</code>, <code>Blouse</code>, <code>Bow</code>, <code>Pleated_Skirt</code>, <code>Witch_Robe</code>, <code>Boot_L/R</code>, <code>Witch_Hat</code>, <code>Star_Brooch</code>.</li>
+          <li><code>02_Elaina_Game</code> — Baked &amp; optimized lightweight meshes (<code>≤ 15k</code> tris, 1–2 materials, <code>≤ 4</code> bone influences/vertex).</li>
+          <li><code>03_Rig</code> — Main armature (<code>Elaina_Rig</code>) with body, toggleable hat/brooch sockets, hair/robe spring chains, and complete facial controls.</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2>2. Facial Rig &amp; Interior Mouth Architecture</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Subsystem</th>
+            <th>Objects / Geometry</th>
+            <th>Bones / Shape Keys</th>
+            <th>Animation Controls</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Eyes &amp; Lids</strong></td>
+            <td>Almond Boolean socket cutouts + extruded rim walls (top lash / bottom skin), fitted <code>Eye_L</code>/<code>Eye_R</code> sclera + UV iris/pupil/catchlights, curved shell <code>Eyelid_L</code>/<code>Eyelid_R</code></td>
+            <td><code>Eye_L</code>, <code>Eye_R</code>, <code>Eye_Target</code> (Damped Track Y), <code>Eyelid_L</code>, <code>Eyelid_R</code></td>
+            <td>Rig props <code>blink</code>, <code>blink_L</code>, <code>blink_R</code> + bone rotation/target translation for gaze</td>
+          </tr>
+          <tr>
+            <td><strong>Mouth &amp; Interior</strong></td>
+            <td>Lip seam rip + 8–12 mm inner lip walls, inward-normal <code>Mouth_Cavity</code>, <code>Gums_Upper/Lower</code>, 8+8 <code>Teeth_Upper/Lower</code> arches, <code>Tongue</code></td>
+            <td><code>Jaw</code> (elliptical lower-lip weight falloff), <code>Tongue_01/02</code> + shape keys: <code>Mouth_Smile</code>, <code>Mouth_Frown</code>, <code>Mouth_Wide</code>, <code>Mouth_Pucker</code>, <code>Mouth_UpperLipUp</code></td>
+            <td>Rig props <code>mouth_open</code>, <code>vis_A/I/U/E/O</code>, <code>smile</code>, <code>frown</code> driving jaw + blendshapes cleanly</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. Attachment &amp; Showcase Layout</h2>
+    <ul>
+      <li><strong>Toggleable Sockets:</strong> <code>Socket_WitchHat</code> (child of <code>Head</code>, holds <code>Witch_Hat</code> + <code>Hat_Pendant</code> spring chain) and <code>Socket_StarBrooch</code> (child of <code>UpperChest</code>/lapel, holds <code>Star_Brooch</code>).</li>
+      <li><strong>Lookdev &amp; QA Review Stage:</strong> Neutral mid-grey studio backdrop + 3-point soft anime lighting for orthographic comparison sheets and turntable/expression tests.</li>
+    </ul>
+  </main>
+</body>
+</html>

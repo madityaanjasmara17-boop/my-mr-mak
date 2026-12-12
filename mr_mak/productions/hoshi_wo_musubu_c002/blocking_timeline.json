@@ -1,0 +1,109 @@
+{
+  "scene": "hoshi_wo_musubu_c002",
+  "fps": 24,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frame_end": 121,
+  "segments": [
+    {
+      "index": 1,
+      "id": 1,
+      "start": 1,
+      "end": 121,
+      "seconds": 5.0,
+      "first": {
+        "camera": {
+          "name": "CAM_Blocking.001",
+          "location": [
+            0.0,
+            1.86,
+            0.88
+          ],
+          "target": [
+            0.0,
+            -1.6,
+            0.88
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "shizuku": {
+            "location": [
+              0.0,
+              -1.6,
+              0.0
+            ],
+            "facing_deg": 0.0,
+            "screen_x": 0.5,
+            "screen_y": 0.78,
+            "distance_m": 3.51,
+            "in_frame": true,
+            "hidden_by": null
+          }
+        },
+        "props": {
+          "hairpin": {
+            "screen_x": 0.424,
+            "screen_y": 0.79,
+            "distance_m": 3.52,
+            "in_frame": true,
+            "hidden_by": null
+          }
+        }
+      },
+      "last": {
+        "camera": {
+          "name": "CAM_Blocking.001",
+          "location": [
+            0.0,
+            1.86,
+            0.88
+          ],
+          "target": [
+            0.0,
+            -1.6,
+            0.88
+          ],
+          "lens": 35.0
+        },
+        "characters": {
+          "shizuku": {
+            "location": [
+              0.0,
+              -1.6,
+              0.0
+            ],
+            "facing_deg": 0.0,
+            "screen_x": 0.5,
+            "screen_y": 0.78,
+            "distance_m": 3.51,
+            "in_frame": true,
+            "hidden_by": null
+          }
+        },
+        "props": {
+          "hairpin": {
+            "screen_x": 0.424,
+            "screen_y": 0.79,
+            "distance_m": 3.52,
+            "in_frame": true,
+            "hidden_by": null
+          }
+        }
+      }
+    }
+  ],
+  "warnings": [],
+  "mapping": [
+    {
+      "id": "shizuku",
+      "label": "Shizuku",
+      "role": "main",
+      "block": "BLACK",
+      "object": "CHAR_BLACK_shizuku.001"
+    }
+  ],
+  "visibility_problems": []
+}

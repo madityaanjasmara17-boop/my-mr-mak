@@ -1,0 +1,187 @@
+{
+  "rooms": {
+    "cell": {
+      "name": "aethelgard_dormitory_cell",
+      "label": "Elia's small dormitory room at the top of the tower, one arched window",
+      "shape": "box",
+      "size": [5, 5, 3.2],
+      "props": [
+        { "name": "bed", "shape": "box", "size": [1.2, 2.2, 0.5], "location": [-1.6, -1, 0.25] },
+        { "name": "desk", "shape": "box", "size": [1.6, 0.7, 0.8], "location": [1.4, 0.6, 0.4], "important": true },
+        { "name": "open_window", "shape": "box", "size": [1.4, 0.3, 2.2], "location": [0, 2.4, 1.6] },
+        { "name": "travel_pack", "shape": "box", "size": [0.7, 0.5, 0.6], "location": [1.2, 0.2, 0.85], "important": true }
+      ]
+    },
+    "camp": {
+      "name": "roadside_camp_north",
+      "label": "a flat stone shelf beside the road at night, a small fire, the plains below",
+      "shape": "box",
+      "size": [12, 12, 8],
+      "props": [
+        { "name": "campfire", "shape": "cylinder", "size": [0.8, 0.8, 0.5], "location": [0, 0, 0.25], "important": true },
+        { "name": "pack_on_ground", "shape": "box", "size": [0.7, 0.5, 0.6], "location": [1.4, 0.4, 0.3] },
+        { "name": "flat_stone", "shape": "box", "size": [8, 6, 0.3], "location": [0, 0, 0.15] }
+      ]
+    },
+    "channel": {
+      "name": "zephyria_water_channel",
+      "label": "a dry stone water channel between two mill terraces, a public well, waiting buckets",
+      "shape": "box",
+      "size": [22, 16, 8],
+      "props": [
+        { "name": "dry_channel", "shape": "box", "size": [22, 1.6, 0.8], "location": [0, 0, -0.4], "important": true },
+        { "name": "public_well", "shape": "cylinder", "size": [1.2, 1.2, 1], "location": [4, 4, 0.5] },
+        { "name": "bucket_row", "shape": "box", "size": [0.4, 2.6, 0.4], "location": [5.6, 4.2, 0.2] }
+      ]
+    },
+    "barn": {
+      "name": "zephyria_miller_barn",
+      "label": "a warm hay barn under Windmill No. 7, one hanging lantern, a plank bed",
+      "shape": "box",
+      "size": [10, 10, 4],
+      "props": [
+        { "name": "hay_bale", "shape": "box", "size": [2.4, 1.4, 1], "location": [1.6, 1.4, 0.5] },
+        { "name": "plank_bed", "shape": "box", "size": [1.2, 2, 0.4], "location": [-2, 0, 0.2] },
+        { "name": "hanging_lantern", "shape": "box", "size": [0.3, 0.3, 0.5], "location": [0, 0, 2.6], "important": true }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "S01B",
+      "insertAfter": "S01",
+      "title": "持っていくもの (What I take)",
+      "room": "cell",
+      "purpose": "One private minute before she is a traveller: she chooses what to carry and what to leave",
+      "emotion": "practical -> quietly bereft",
+      "axis": ["hero", "livia"],
+      "side": "left",
+      "staging": { "hero": { "location": [0, 0], "facing": 0 } },
+      "cuts": [
+        { "id": "X001", "seconds": 7, "beat": "jo", "size": "ELS", "angle": "eye", "subject": "room", "move": "fix", "devices": ["pillow_shot"], "purpose": "her room, which is already not hers", "action": "A small cell at dawn: made bed, one window, a pack open on the desk", "sfx": "morning birds, a distant bell" },
+        { "id": "X002", "seconds": 6, "beat": "jo", "size": "MS", "angle": "eye", "view": "back", "subject": "hero", "move": "fix", "purpose": "she is already dressed for outside", "action": "Elia stands at the desk in her travelling robe, hat on the bed", "sfx": "room tone" },
+        { "id": "X003", "seconds": 5, "beat": "jo", "size": "CU", "angle": "high", "subject": "room", "move": "fix", "devices": ["insert"], "purpose": "the things a student owns", "action": "On the desk: seven years of notebooks, a dried flower, a brass compass", "sfx": "paper" },
+        { "id": "X004", "seconds": 6, "beat": "jo", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "she chooses like a soldier, not a girl", "action": "Elia picks up the compass, weighs it, puts it back", "sfx": "brass click" },
+        { "id": "X005", "seconds": 5, "beat": "jo", "size": "CU", "angle": "eye", "subject": "room", "move": "fix", "devices": ["insert"], "purpose": "the only sentimental object", "action": "The dried flower from the tower garden, pressed flat, stem broken", "sfx": "paper, dry petal" },
+        { "id": "X006", "seconds": 5, "beat": "jo", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "devices": ["ma"], "purpose": "she takes it, then does not", "action": "Her fingers close on it; she sets it down again, carefully", "sfx": "a small dry sound" },
+        { "id": "X007", "seconds": 6, "beat": "jo", "size": "MS", "angle": "eye", "view": "single", "subject": "hero", "dialogue": [{ "who": "hero", "ja": "持っていくのは、これだけ", "en": "This is all I'm taking.", "delivery": "even, decided" }], "purpose": "she says the rule out loud to make it true", "action": "She closes the pack on the compass and the notebooks only", "sfx": "buckle, canvas" },
+        { "id": "X008", "seconds": 5, "beat": "ha", "size": "LS", "angle": "high", "subject": "room", "move": "fix", "purpose": "the room after the choice: emptier than it should be", "action": "The bed, still made; the flower on the desk; the hat waiting", "sfx": "room tone" },
+        { "id": "X009", "seconds": 6, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "the hat is the last ceremony", "action": "Elia puts the hat on and pins the ribbon with both hands", "sfx": "silk, a pin" },
+        { "id": "X010", "seconds": 5, "beat": "ha", "size": "CU", "angle": "eye", "subject": "room", "move": "fix", "devices": ["insert"], "purpose": "the hourglass is not packed; it is worn", "action": "She hangs the hourglass at her belt and lets it settle", "sfx": "glass chime" },
+        { "id": "X011", "seconds": 6, "beat": "ha", "size": "MS", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "the door, again", "action": "She shoulders the pack and looks at the room once", "sfx": "canvas, floorboard" },
+        { "id": "X012", "seconds": 9, "beat": "ha", "size": "ELS", "angle": "high", "subject": "room", "move": "fix", "devices": ["ma"], "purpose": "the empty room holds the frame a beat too long", "action": "The door closes; the dried flower on the desk; the window light moving", "sfx": "door latch, birds" }
+      ]
+    },
+    {
+      "id": "S02C",
+      "insertAfter": "S02",
+      "title": "最初の夜 (The first night)",
+      "room": "camp",
+      "purpose": "Freedom turns into fear in the dark; the thousand cities become a number she has to sleep with",
+      "emotion": "excitement -> smallness",
+      "axis": ["hero", "livia"],
+      "side": "left",
+      "staging": { "hero": { "location": [0.4, 0.6], "facing": 200 } },
+      "cuts": [
+        { "id": "X013", "seconds": 8, "beat": "jo", "size": "ELS", "angle": "low", "subject": "room", "move": "fix", "devices": ["pillow_shot"], "purpose": "night on the road, one small fire in a large world", "action": "A stone shelf above the dark plains, a small fire, stars thick overhead", "sfx": "crickets, fire crackle, far wind" },
+        { "id": "X014", "seconds": 6, "beat": "jo", "size": "MS", "angle": "eye", "view": "profile", "subject": "hero", "move": "fix", "purpose": "she eats her first meal as a traveller", "action": "Elia sits cross-legged by the fire with bread and hard cheese on a cloth", "sfx": "fire" },
+        { "id": "X015", "seconds": 5, "beat": "jo", "size": "CU", "angle": "high", "subject": "room", "move": "fix", "devices": ["insert"], "purpose": "the practical reality of leaving: one knife, one cloth", "action": "Bread torn by hand; the knife resting on the cloth", "sfx": "crust, fire" },
+        { "id": "X016", "seconds": 6, "beat": "jo", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "her first unguarded face of the night", "action": "She chews, looking at nothing, and lets herself smile", "sfx": "fire, crickets" },
+        { "id": "X017", "seconds": 7, "beat": "jo", "size": "LS", "angle": "low", "subject": "room", "move": "tilt_up", "devices": ["pillow_shot"], "purpose": "the sky as the only company", "action": "Up from the fire to the whole star field; a satellite moves across it", "sfx": "crickets, wind" },
+        { "id": "X018", "seconds": 5, "beat": "ha", "size": "CU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "she looks for her constellation", "action": "Elia's eyes moving across the sky, mouthing a name", "sfx": "fire" },
+        { "id": "X019", "seconds": 6, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "dialogue": [{ "who": "hero", "ja": "千の街。……多いな", "en": "A thousand cities. ...That's a lot.", "delivery": "half a laugh, then not" }], "purpose": "the number becomes real for the first time", "action": "She says it to the fire, then rubs her face", "sfx": "fire" },
+        { "id": "X020", "seconds": 6, "beat": "ha", "size": "ECU", "angle": "high", "subject": "room", "move": "fix", "devices": ["insert"], "purpose": "the record she has to fill", "action": "The hourglass in the firelight: silver sand, and nothing else", "sfx": "faint glass hum" },
+        { "id": "X021", "seconds": 5, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "devices": ["ma"], "purpose": "she hears something that is not an animal", "action": "Elia lifts her head; her hand stops over the bread", "sfx": "a branch breaking, far off" },
+        { "id": "X022", "seconds": 5, "beat": "ha", "size": "LS", "angle": "eye", "subject": "room", "move": "pan_r", "purpose": "the dark is full of ordinary things she now has to check", "action": "The fire's light edge: grass moving, then nothing", "sfx": "wind, crickets hold their breath" },
+        { "id": "X023", "seconds": 6, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "she chooses to be calm", "action": "Elia exhales, sets the bread down, and puts the staff across her knees", "sfx": "fire, wood" },
+        { "id": "X024", "seconds": 7, "beat": "ha", "size": "MS", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "the first night sets the tone of the whole series: she is alone and choosing it", "action": "She sits with the staff and the small fire, awake, until the frame fades", "sfx": "fire, a night bird" },
+        { "id": "X025", "seconds": 9, "beat": "kyu", "size": "ELS", "angle": "high", "subject": "room", "move": "fix", "devices": ["hold"], "purpose": "dawn; the plain is enormous and she is in it", "action": "The same shelf at dawn, the fire in white ash, Elia asleep sitting up", "sfx": "dawn birds, wind" },
+        { "id": "X026", "seconds": 6, "beat": "kyu", "size": "MS", "angle": "eye", "view": "profile", "subject": "hero", "move": "fix", "purpose": "she wakes and gets up: the only skill she needs", "action": "She stretches, packs the cloth, kicks out the ash", "sfx": "canvas, boots, ash" }
+      ]
+    },
+    {
+      "id": "S03B",
+      "insertAfter": "S03",
+      "title": "水の来ない道 (The channel with no water)",
+      "room": "channel",
+      "purpose": "Show what a stopped mill means to ordinary people before she fixes it, so the fix has a price",
+      "emotion": "curiosity -> shame at how easy it will be",
+      "axis": ["hero", "fio"],
+      "side": "right",
+      "staging": { "hero": { "location": [-1, 0], "facing": 0 } },
+      "cuts": [
+        { "id": "X027", "seconds": 7, "beat": "jo", "size": "ELS", "angle": "eye", "subject": "room", "move": "fix", "devices": ["pillow_shot"], "purpose": "the dry channel as a wound in a working city", "action": "A stone channel between terraces, dry, with white mineral lines marking where water used to be", "sfx": "wind, a hollow echo" },
+        { "id": "X028", "seconds": 6, "beat": "jo", "size": "LS", "angle": "eye", "subject": "room", "move": "pan_l", "purpose": "the queue is the human cost", "action": "A line of women and children at the public well with buckets, not talking", "sfx": "buckets, a rope creak" },
+        { "id": "X029", "seconds": 5, "beat": "jo", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "Elia reads the queue correctly", "action": "Elia counts the buckets with her eyes, then the people", "sfx": "well rope" },
+        { "id": "X030", "seconds": 6, "beat": "jo", "size": "CU", "angle": "high", "subject": "room", "move": "fix", "devices": ["insert"], "purpose": "a child's bucket, too big for her", "action": "A girl of six holding a bucket nearly her height; the handle cuts into her palm", "sfx": "bucket rim on stone" },
+        { "id": "X031", "seconds": 5, "beat": "jo", "size": "MS", "angle": "eye", "view": "two", "subject": ["hero", "fio"], "move": "fix", "purpose": "Fio appears where Elia least expects a child", "action": "Fio comes down the steps with a wrench over her shoulder, sees Elia, stops", "sfx": "boots" },
+        { "id": "X032", "seconds": 5, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "fio", "dialogue": [{ "who": "fio", "ja": "何、見てるの", "en": "What are you looking at?", "delivery": "defensive" }], "purpose": "she mistakes pity for inspection", "action": "Fio shifts the wrench to her other shoulder", "sfx": "metal" },
+        { "id": "X033", "seconds": 5, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "dialogue": [{ "who": "hero", "ja": "水の来ない道。……この街の人が、待ってる", "en": "A channel with no water. ...And the city is waiting in line.", "delivery": "quiet, not accusing" }], "purpose": "she names the thing without blame", "action": "Elia looks at the channel, then back at Fio", "sfx": "wind" },
+        { "id": "X034", "seconds": 6, "beat": "ha", "size": "CU", "angle": "eye", "view": "single", "subject": "fio", "move": "fix", "devices": ["ma"], "purpose": "Fio's guard comes down a little", "action": "Fio looks away, jaw tight; she has been alone with this for weeks", "sfx": "buckets, wind" },
+        { "id": "X035", "seconds": 5, "beat": "ha", "size": "MS", "angle": "eye", "view": "single", "subject": "fio", "dialogue": [{ "who": "fio", "ja": "七番が止まってから、ずっとこう", "en": "It's been like this since No. 7 stopped.", "delivery": "flat, factual" }], "purpose": "the causal chain, stated plainly", "action": "Fio jerks her chin at the dry channel", "sfx": "wind" },
+        { "id": "X036", "seconds": 5, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "Elia decides, still without asking permission", "action": "Elia looks up at the dead sails above them", "sfx": "wind, a slack canvas flap" },
+        { "id": "X037", "seconds": 7, "beat": "kyu", "size": "ELS", "angle": "low", "subject": "room", "move": "tilt_up", "devices": ["pillow_shot"], "purpose": "the climb waits in one image", "action": "From the dry channel up the tower to the still sails and the tiny platform", "sfx": "wind" }
+      ]
+    },
+    {
+      "id": "S04A",
+      "insertAfter": "S03B",
+      "title": "一度目 (The first attempt)",
+      "room": "milltop",
+      "purpose": "The spell fails and she tries again without asking: the worst instinct in the episode",
+      "emotion": "confidence -> strain -> the wrong lesson",
+      "axis": ["hero", "fio"],
+      "side": "left",
+      "staging": {
+        "hero": { "location": [-0.8, 0.4], "facing": 90 },
+        "fio": { "location": [0.9, 0.2], "facing": 270 }
+      },
+      "cuts": [
+        { "id": "X038", "seconds": 6, "beat": "jo", "size": "MS", "angle": "eye", "view": "two", "subject": ["hero", "fio"], "move": "fix", "purpose": "the two of them at the housing, the wrench on the planks", "action": "Elia with both palms on the axle housing; Fio behind her with her arms folded", "sfx": "wind" },
+        { "id": "X039", "seconds": 6, "beat": "jo", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "dialogue": [{ "who": "hero", "ja": "星よ、風の結び目を解いて", "en": "Stars, untie the knot of wind.", "delivery": "steady, practised" }], "purpose": "the same words as the success, spoken too early", "action": "Elia's eyes close; silver light runs under the paint of the housing", "sfx": "rising glass tone" },
+        { "id": "X040", "seconds": 5, "beat": "jo", "size": "ECU", "angle": "eye", "subject": "room", "move": "fix", "purpose": "the light does not get in", "action": "The silver light hits the seam and skids off along the metal", "sfx": "tone bends, sour" },
+        { "id": "X041", "seconds": 5, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "surprise: this has never happened", "action": "Elia's eyes open; her hands lift off the metal", "sfx": "wind returns" },
+        { "id": "X042", "seconds": 5, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "fio", "dialogue": [{ "who": "fio", "ja": "おい、できてないぞ", "en": "Hey. It's not working.", "delivery": "flat, worried" }], "purpose": "the local says the obvious thing", "action": "Fio leans in, hands on her knees", "sfx": "wind" },
+        { "id": "X043", "seconds": 6, "beat": "ha", "size": "CU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "devices": ["ma"], "purpose": "the sting: she is not as good as she was told", "action": "Elia looks at her own palms as if they belonged to someone else", "sfx": "wind" },
+        { "id": "X044", "seconds": 6, "beat": "ha", "size": "CU", "angle": "eye", "subject": "room", "move": "fix", "devices": ["insert"], "purpose": "the spirit is not a lock; it is a creature that does not trust her", "action": "Through the seam: a thin whistling that rises when her hand comes near", "sfx": "sharp whistling, like a bird warning" },
+        { "id": "X045", "seconds": 5, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "dialogue": [{ "who": "hero", "ja": "……もう一度", "en": "...Once more.", "delivery": "low, jaw set" }], "purpose": "she does not ask; she doubles down", "action": "Elia plants both hands flat and leans her weight in", "sfx": "metal tick, wind" },
+        { "id": "X046", "seconds": 6, "beat": "ha", "size": "LS", "angle": "low", "subject": "room", "move": "dolly_in", "purpose": "the second attempt is bigger and uglier", "action": "Silver light floods out of her hands and wraps the whole housing; the platform shakes", "sfx": "tone rising, wood groaning" },
+        { "id": "X047", "seconds": 5, "beat": "ha", "size": "CU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "strain, not grace", "action": "Elia's face tight: teeth, sweat at her temple, hair lifting", "sfx": "tone, wind" },
+        { "id": "X048", "seconds": 5, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "fio", "dialogue": [{ "who": "fio", "ja": "やめろ! 梁が鳴ってる!", "en": "Stop! The beam's screaming!", "delivery": "shouting, scared" }], "purpose": "someone else names the danger she is ignoring", "action": "Fio grabs the back of Elia's robe with both hands", "sfx": "wood cracking, wind" },
+        { "id": "X049", "seconds": 5, "beat": "kyu", "size": "ECU", "angle": "high", "subject": "room", "move": "fix", "devices": ["impact_frame"], "purpose": "the failed spell snaps back", "action": "The light collapses into the seam with a hard white flash; a bolt jumps out", "sfx": "sharp crack, metal ping" },
+        { "id": "X050", "seconds": 6, "beat": "kyu", "size": "MS", "angle": "eye", "view": "two", "subject": ["hero", "fio"], "move": "handheld", "purpose": "both of them on the planks, alive and shaken", "action": "Fio pulls Elia back; they both sit down hard; dust falls", "sfx": "boards, dust, wind" },
+        { "id": "X051", "seconds": 6, "beat": "kyu", "size": "CU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "devices": ["ma"], "purpose": "the silence where the spell should have worked", "action": "Elia on the planks, breathing hard, staring at the housing", "sfx": "wind, her breath" },
+        { "id": "X052", "seconds": 5, "beat": "kyu", "size": "MCU", "angle": "eye", "view": "single", "subject": "fio", "move": "fix", "purpose": "Fio does not comfort her; she measures her", "action": "Fio looks at Elia sideways, then at the loose bolt in her own hand", "sfx": "wind" }
+      ]
+    },
+    {
+      "id": "S05B",
+      "insertAfter": "S05",
+      "title": "風車の下で (Under the windmill)",
+      "room": "barn",
+      "purpose": "The night after the win: the record, the bread, the promise, and the moment the gold grain is written down",
+      "emotion": "relief -> a private, cold accounting",
+      "axis": ["hero", "fio"],
+      "side": "left",
+      "staging": {
+        "hero": { "location": [-0.6, 0.4], "facing": 90 },
+        "fio": { "location": [1.2, 0.2], "facing": 270 }
+      },
+      "cuts": [
+        { "id": "X053", "seconds": 7, "beat": "jo", "size": "ELS", "angle": "eye", "subject": "room", "move": "fix", "devices": ["pillow_shot"], "purpose": "a warm barn after a cold platform", "action": "The hay barn under No. 7, one lantern, the mill's new turning noise coming through the ceiling", "sfx": "hay, mill creak above, wind" },
+        { "id": "X054", "seconds": 6, "beat": "jo", "size": "MS", "angle": "eye", "view": "two", "subject": ["hero", "fio"], "move": "fix", "purpose": "Fio makes her a bed out of hay", "action": "Fio kicks a hay bale flat and drops a blanket on it", "sfx": "hay, cloth" },
+        { "id": "X055", "seconds": 5, "beat": "jo", "size": "MCU", "angle": "eye", "view": "single", "subject": "fio", "dialogue": [{ "who": "fio", "ja": "泊まれよ。床なら、ある", "en": "Stay. There's a floor.", "delivery": "gruff, not looking at her" }], "purpose": "the north's hospitality has no ceremony", "action": "Fio thumps the flattened hay", "sfx": "hay" },
+        { "id": "X056", "seconds": 5, "beat": "jo", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "dialogue": [{ "who": "hero", "ja": "……ありがとう", "en": "...Thank you.", "delivery": "small, tired" }], "purpose": "she accepts help, badly", "action": "Elia sits on the hay and takes off her hat", "sfx": "hay" },
+        { "id": "X057", "seconds": 6, "beat": "jo", "size": "CU", "angle": "high", "subject": "room", "move": "fix", "devices": ["insert"], "purpose": "the hat, off, is the closest she gets to undressing", "action": "Her hat on the hay, ribbon loose, dust on the brim", "sfx": "cloth" },
+        { "id": "X058", "seconds": 6, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "fio", "dialogue": [{ "who": "fio", "ja": "名前、忘れないでよ", "en": "Don't forget my name.", "delivery": "quick, embarrassed" }], "purpose": "she is already preparing to be left", "action": "Fio is halfway up the ladder, not turning round", "sfx": "ladder, hay" },
+        { "id": "X059", "seconds": 5, "beat": "ha", "size": "MCU", "angle": "eye", "view": "single", "subject": "hero", "dialogue": [{ "who": "hero", "ja": "忘れない", "en": "I won't.", "delivery": "clear, formal" }], "purpose": "a promise she will keep, unlike most", "action": "Elia looks up at her", "sfx": "wind" },
+        { "id": "X060", "seconds": 5, "beat": "ha", "size": "LS", "angle": "eye", "subject": "room", "move": "fix", "purpose": "Fio leaves; Elia is alone with the record", "action": "Fio climbs the ladder and the hatch closes; the lantern swings", "sfx": "hatch thump, wind" },
+        { "id": "X061", "seconds": 6, "beat": "ha", "size": "MS", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "purpose": "she does the accounting she was told to do", "action": "Elia takes a small notebook from her pack and opens it on her knee", "sfx": "paper, pencil" },
+        { "id": "X062", "seconds": 5, "beat": "ha", "size": "CU", "angle": "high", "subject": "room", "move": "fix", "devices": ["insert"], "purpose": "the writing is the series' other record", "action": "Her pencil writes: ZEPHYRIA — 金 1 (Zephyria — gold 1)", "sfx": "pencil" },
+        { "id": "X063", "seconds": 5, "beat": "ha", "size": "ECU", "angle": "eye", "subject": "room", "move": "fix", "devices": ["insert"], "purpose": "the gold grain, seen as a thing she owns and does not understand", "action": "The hourglass on the hay, the gold grain burning low like a coal", "sfx": "glass hum" },
+        { "id": "X064", "seconds": 6, "beat": "kyu", "size": "CU", "angle": "eye", "view": "single", "subject": "hero", "move": "fix", "devices": ["hold"], "purpose": "the question she cannot answer yet", "action": "Elia looks from the glass to the notebook and back", "sfx": "wind, mill creak" },
+        { "id": "X065", "seconds": 9, "beat": "kyu", "size": "ELS", "angle": "high", "subject": "room", "move": "fix", "devices": ["ma"], "purpose": "release: a girl asleep in a barn with a lantern that keeps score", "action": "The lantern dims; Elia asleep sitting against the hay, notebook open on her chest", "sfx": "wind, mill, a far bell" }
+      ]
+    }
+  ]
+}

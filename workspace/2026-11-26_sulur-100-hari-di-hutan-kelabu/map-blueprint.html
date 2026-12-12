@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>SULUR: 100 Hari di Hutan Kelabu · Blueprint peta</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#111510;margin:16px 0}
+.diagram svg{display:block;width:100%;min-width:720px;height:auto}
+.tight td,.tight th{padding:8px 10px}
+.tight th{white-space:normal}
+.lamp{border-left:3px solid #f0c060;padding:10px 16px;background:#f0c06008;border-radius:0 8px 8px 0;margin:14px 0}
+@media (max-width:650px){table.tight{display:block;overflow-x:auto;white-space:nowrap}}
+</style></head>
+<body><main class="container"><div class="eyebrow">SULUR: 100 Hari di Hutan Kelabu · Skala Studio &amp; Streaming Sel 50×50</div><h1>Blueprint peta</h1>
+<p class="subtitle">Cetak biru spasial untuk dunia <strong>Random Seed</strong> 2.000×2.000 stud (dapat diperluas ke Mode Ribuan / Ekspedisi 2.500–4.000 stud), dibangun bertahap dari sel 50×50 stud di balik Dinding Awan putih sesuai level Genset Lv1–Lv8, dengan satu-satunya jangkar tetap yaitu <strong>Base Awal 200×200 stud</strong> di pusat koordinat <code>(0, 0)</code>.</p>
+
+<section><h2>1. Arsitektur Dunia Random Seed (2.000×2.000 stud)</h2>
+<p>Sesuai GDD, <strong>tidak ada lokasi biome, Zona Kunci (Z1–Z7), Boss 1, Boss 2, maupun Helipad yang dikunci ke arah mata angin atau kuadran tetap.</strong> Saat Run dimulai, server membangkitkan peta dari <em>seed</em> acak (atau seed input pemain) sehingga arah, posisi, dan kontur hutan selalu berubah. Yang tetap hanyalah <strong>cincin perluasan Genset Lv1–Lv8</strong> (<code>600×600</code> hingga <code>2.000×2.000 stud</code>) di sekeliling Base Awal <code>200×200 stud</code>, aturan kesesuaian biome/jarak minimum, dan pemeriksaan graf jalur oleh <strong>Validator Seed</strong>.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram arsitektur random seed dan cincin genset 2000x2000 stud Hutan Kelabu">
+<rect width="900" height="560" fill="#0e120d"/>
+
+<!-- Grid sel 50x50 latar (area peta 480x480 di kiri: x=40..520, y=40..520; 0.24 px/stud) -->
+<g stroke="#ffffff0a" stroke-width="1">
+  <path d="M40 40 V520 M88 40 V520 M136 40 V520 M184 40 V520 M232 40 V520 M280 40 V520 M328 40 V520 M376 40 V520 M424 40 V520 M472 40 V520 M520 40 V520"/>
+  <path d="M40 40 H520 M40 88 H520 M40 136 H520 M40 184 H520 M40 232 H520 M40 280 H520 M40 328 H520 M40 376 H520 M40 424 H520 M40 472 H520 M40 520 H520"/>
+</g>
+
+<!-- Cincin Lv8 2000x2000 (480x480 px) -->
+<rect x="40" y="40" width="480" height="480" rx="14" fill="#21161b66" stroke="#ff7a8a88" stroke-width="2" stroke-dasharray="9 6"/>
+<!-- Ring Lv7 1800x1800 (432x432) -->
+<rect x="64" y="64" width="432" height="432" rx="12" fill="none" stroke="#64d8cb33" stroke-width="1" stroke-dasharray="4 6"/>
+<!-- Ring Lv5 1400x1400 (336x336) -->
+<rect x="112" y="112" width="336" height="336" rx="10" fill="none" stroke="#b39ddb55" stroke-width="1.5" stroke-dasharray="6 5"/>
+<!-- Ring Lv3 1000x1000 (240x240) -->
+<rect x="160" y="160" width="240" height="240" rx="10" fill="none" stroke="#f0c06055" stroke-width="1.5" stroke-dasharray="5 5"/>
+<!-- Ring Lv1 600x600 (144x144) -->
+<rect x="208" y="208" width="144" height="144" rx="8" fill="#182416aa" stroke="#9ee6a8cc" stroke-width="2"/>
+
+<!-- Base Awal 200x200 (48x48 px di tengah (280,280)) -->
+<rect x="256" y="256" width="48" height="48" rx="4" fill="#f0c0602c" stroke="#f0c060" stroke-width="2"/>
+<circle cx="280" cy="280" r="19" fill="#f0c06018" stroke="#f0c060aa" stroke-width="1" stroke-dasharray="3 3"/>
+<circle cx="280" cy="280" r="2.5" fill="#f0c060"/>
+
+<!-- Jalur prosedural abstrak (putus-putus, bukan arah tetap) -->
+<g fill="none" stroke="#d9c69e40" stroke-width="2" stroke-dasharray="4 4">
+  <circle cx="280" cy="280" r="108"/>
+  <circle cx="280" cy="280" r="168"/>
+  <circle cx="280" cy="280" r="218"/>
+</g>
+
+<!-- Marker abstrak "?" yang menegaskan posisi acak per seed -->
+<g font-family="Inter,Segoe UI,sans-serif" text-anchor="middle">
+  <rect x="218" y="266" width="124" height="28" rx="4" fill="#0e120ddd" stroke="#f0c06055"/>
+  <text x="280" y="279" font-size="10" font-weight="700" fill="#f0c060">BASE AWAL (0,0)</text>
+  <text x="280" y="290" font-size="9.5" fill="#f5deb3">200×200 stud (Tetap)</text>
+
+  <!-- Label Cincin -->
+  <text x="280" y="201" font-size="10" font-weight="600" fill="#9ee6a8">Lv1 · 600×600 (Dinding Awan Awal)</text>
+  <text x="280" y="153" font-size="10" fill="#f0c060">Lv3 · 1.000×1.000 (Lv2=800, Lv4=1.200)</text>
+  <text x="280" y="105" font-size="10" fill="#d0c4ec">Lv5 · 1.400×1.400 (Lv6=1.600, Lv7=1.800)</text>
+  <text x="280" y="30" font-size="11" font-weight="700" fill="#ff8f9e">BATAS LUAR Lv8 · 2.000×2.000 STUD (Kawasan Infeksi)</text>
+
+  <!-- Simbol acak tanpa lokasi tetap -->
+  <circle cx="230" cy="322" r="11" fill="#1b2618" stroke="#9ee6a8" stroke-width="1.5"/>
+  <text x="230" y="326" font-size="11" font-weight="700" fill="#9ee6a8">?</text>
+
+  <circle cx="378" cy="212" r="11" fill="#1b2420" stroke="#64d8cb" stroke-width="1.5"/>
+  <text x="378" y="216" font-size="11" font-weight="700" fill="#64d8cb">?</text>
+
+  <circle cx="152" cy="368" r="11" fill="#252130" stroke="#b39ddb" stroke-width="1.5"/>
+  <text x="152" y="372" font-size="11" font-weight="700" fill="#d0c4ec">?</text>
+
+  <circle cx="456" cy="432" r="12" fill="#321821" stroke="#ff7a8a" stroke-width="1.6"/>
+  <text x="456" y="436" font-size="11" font-weight="700" fill="#ff8f9e">B1?</text>
+
+  <circle cx="102" cy="112" r="12" fill="#2c1638" stroke="#c944ff" stroke-width="1.6"/>
+  <text x="102" y="116" font-size="11" font-weight="700" fill="#e29eff">B2?</text>
+
+  <polygon points="396,62 409,84 383,84" fill="#f0c06033" stroke="#f0c060" stroke-width="1.5"/>
+  <text x="396" y="79" font-size="10" font-weight="700" fill="#f0c060">H?</text>
+</g>
+
+<!-- Keterangan catatan di bawah kotak peta -->
+<text x="280" y="542" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="10.5" fill="#b7b1c0">Penanda ?, B1?, B2?, dan H? hanya ilustrasi — sudut &amp; sektor biome diacak penuh setiap seed baru.</text>
+
+<!-- Panel Kanan: Aturan Generasi Seed (x=545..880) -->
+<g font-family="Inter,Segoe UI,sans-serif">
+  <rect x="548" y="40" width="332" height="480" rx="12" fill="#151914" stroke="#ffffff18"/>
+  <text x="568" y="68" font-size="13" font-weight="700" fill="#f0c060">Aturan Penempatan Random Seed</text>
+  <text x="568" y="86" font-size="10.5" fill="#b7b1c0">Koordinat dihitung prosedural dari angka seed:</text>
+
+  <rect x="568" y="102" width="292" height="62" rx="8" fill="#1c231a" stroke="#9ee6a833"/>
+  <text x="580" y="122" font-size="11" font-weight="700" fill="#9ee6a8">1. Noise Biome (5 Biome)</text>
+  <text x="580" y="138" font-size="10" fill="#dcd8e2">Ketinggian, kelembapan &amp; gradien infeksi diacak</text>
+  <text x="580" y="153" font-size="10" fill="#dcd8e2">lewat noise 2D (tanpa kuadran N/S/E/W tetap).</text>
+
+  <rect x="568" y="176" width="292" height="84" rx="8" fill="#1d201a" stroke="#f0c06033"/>
+  <text x="580" y="196" font-size="11" font-weight="700" fill="#f0c060">2. Zona Kunci Z1–Z7 (Simbol ?)</text>
+  <text x="580" y="212" font-size="10" fill="#dcd8e2">• Z1 acak di ring Lv1 600×600 (Hutan Pinus)</text>
+  <text x="580" y="226" font-size="10" fill="#dcd8e2">• Z2–Z4 acak di Lv2–Lv4 (800–1.200 stud)</text>
+  <text x="580" y="240" font-size="10" fill="#dcd8e2">• Z5–Z7 acak di Lv5–Lv7 (1.400–1.800 stud)</text>
+  <text x="580" y="254" font-size="10" fill="#a29baa">Syarat: jarak min antar zona &amp; luar Base 200×200</text>
+
+  <rect x="568" y="272" width="292" height="74" rx="8" fill="#231922" stroke="#ff7a8a44"/>
+  <text x="580" y="292" font-size="11" font-weight="700" fill="#ff8f9e">3. Boss 1 (B1?), Boss 2 (B2?) &amp; Helipad (H?)</text>
+  <text x="580" y="308" font-size="10" fill="#dcd8e2">Ketiganya dipilih acak pada Ring Terluar Lv8</text>
+  <text x="580" y="322" font-size="10" fill="#dcd8e2">(2.000×2.000 stud / Kawasan Infeksi) dengan</text>
+  <text x="580" y="336" font-size="10" fill="#dcd8e2">jarak pisah minimum agar tidak saling bertumpuk.</text>
+
+  <rect x="568" y="358" width="292" height="68" rx="8" fill="#172026" stroke="#60b8ff33"/>
+  <text x="580" y="378" font-size="11" font-weight="700" fill="#8fd0ff">4. Jalan &amp; Jatuhan Logistik</text>
+  <text x="580" y="394" font-size="10" fill="#dcd8e2">Graf jalan dibuat otomatis menghubungkan (0,0)</text>
+  <text x="580" y="408" font-size="10" fill="#dcd8e2">ke setiap zona terpilih; kandidat drop disebar</text>
+  <text x="580" y="422" font-size="10" fill="#dcd8e2">acak di lahan datar terbuka luar Base 200×200.</text>
+
+  <rect x="568" y="438" width="292" height="66" rx="8" fill="#211e14" stroke="#f0c06066"/>
+  <text x="580" y="458" font-size="11" font-weight="700" fill="#f0c060">5. Validator Seed Otomatis</text>
+  <text x="580" y="474" font-size="10" fill="#dcd8e2">Uji pathfinding &amp; kuota bahan (makanan, besi,</text>
+  <text x="580" y="488" font-size="10" fill="#dcd8e2">Kristal Sulur Lv5+). Gagal = acak ulang seed.</text>
+</g>
+</svg>
+</div>
+
+<table class="tight">
+<thead><tr><th>Elemen Dunia</th><th>Ring Cincin Pembuka</th><th>Aturan Pemilihan Acak oleh Seed</th></tr></thead>
+<tbody>
+<tr><td><strong>Base Awal</strong></td><td>Pusat <code>(0, 0)</code></td><td>Satu-satunya posisi tetap: lapangan datar terbuka <code>200×200 stud</code></td></tr>
+<tr><td><strong>Z1 · Kamp Penebang</strong></td><td>Ring Lv1 (<code>600×600</code>)</td><td>Titik acak di biome Hutan Pinus Padat di luar Base <code>200×200</code></td></tr>
+<tr><td><strong>Z2 · Lembah Berkabut</strong></td><td>Ring Lv2 (<code>800×800</code>)</td><td>Titik acak di biome Dataran / Lembah dengan kemiringan &lt; 12°</td></tr>
+<tr><td><strong>Z3 · Rawa</strong></td><td>Ring Lv3 (<code>1.000×1.000</code>)</td><td>Titik acak di biome Rawa &amp; Danau dekat perairan</td></tr>
+<tr><td><strong>Z4 · Klinik Desa</strong></td><td>Ring Lv4 (<code>1.200×1.200</code>)</td><td>Titik acak di biome Dataran / Lembah, terhubung jalan raya seed</td></tr>
+<tr><td><strong>Z5 · Tambang Gunung &amp; Z6 · Gua</strong></td><td>Ring Lv5–Lv6 (<code>1.400–1.600</code>)</td><td>Titik acak di biome Pegunungan &amp; Tebing dengan node Kristal Sulur</td></tr>
+<tr><td><strong>Z7 · Danau Dalam</strong></td><td>Ring Lv7 (<code>1.800×1.800</code>)</td><td>Titik acak di biome Rawa &amp; Danau sektor luar</td></tr>
+<tr><td><strong>Boss 1, Boss 2 &amp; Helipad Evakuasi</strong></td><td>Ring Lv8 (<code>2.000×2.000</code>)</td><td>Posisi &amp; arah acak di Ring Terluar / tepi peta (jarak pisah minimum dijaga Validator Seed)</td></tr>
+</tbody>
+</table>
+</section>
+
+<section><h2>2. Tata Letak Base Awal (200×200 stud) dan 10 Detik Pertama</h2>
+<p>Base awal adalah lapangan datar terbuka seluas <code>200×200 stud</code> (<code>x: −100..+100</code>, <code>z: −100..+100</code>) di pusat peta tanpa tembok bawaan. Titik spawn pemain berada tepat di dekat pusat menghadap Genset Lv1 rusak, Meja Kerja, dan kotak perlengkapan awal agar langkah tutorial pertama berjalan dalam 10 detik, sedangkan area luas hingga <code>±100 stud</code> memberi ruang penuh bagi pemain membangun tembok, pagar listrik, turret, stasiun crafting lanjutan, dan menara jaga — sekaligus menampung Zona Aman maksimal <code>r80 stud</code> (diameter 160 stud) di dalam batas base.</p>
+
+<div class="diagram">
+<svg viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tata letak Base Awal 200x200 stud">
+<rect width="920" height="420" fill="#10140f"/>
+
+<!-- Area diagram kiri: Base 200x200 stud = 320x320 px (1.6 px/stud), berpusat di (260, 210) -->
+<!-- Batas kotak Base: x=100..420, y=50..370 -->
+<rect x="100" y="50" width="320" height="320" rx="8" fill="#171e15" stroke="#9ee6a8aa" stroke-width="2"/>
+<!-- Grid 20 stud (32 px) di dalam 200x200 -->
+<g stroke="#ffffff0c" stroke-width="1">
+  <path d="M132 50 V370 M164 50 V370 M196 50 V370 M228 50 V370 M260 50 V370 M292 50 V370 M324 50 V370 M356 50 V370 M388 50 V370"/>
+  <path d="M100 82 H420 M100 114 H420 M100 146 H420 M100 178 H420 M100 210 H420 M100 242 H420 M100 274 H420 M100 306 H420 M100 338 H420"/>
+</g>
+
+<!-- Zona Aman Lv7 r80 (radius 128 px) -->
+<circle cx="260" cy="210" r="128" fill="#f0c06008" stroke="#f0c06055" stroke-width="1.5" stroke-dasharray="6 4"/>
+<!-- Zona Aman Lv1 r35 (radius 56 px) -->
+<circle cx="260" cy="210" r="56" fill="#f0c06014" stroke="#f0c060aa" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+<g font-family="Inter,Segoe UI,sans-serif">
+  <!-- Label ukuran kotak Base 200x200 -->
+  <text x="260" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#9ee6a8">BASE AWAL 200×200 STUD (−100..+100) · GRID BANGUN 4 STUD</text>
+  <text x="260" y="72" text-anchor="middle" font-size="10" fill="#f0c060bb">Zona Aman Maks Lv7: r80 stud (Ø160 stud · muat utuh di Base)</text>
+  <text x="260" y="144" text-anchor="middle" font-size="10" fill="#f0c060">Zona Aman Lv1: r35 stud (Ø70)</text>
+  <text x="260" y="394" text-anchor="middle" font-size="10" fill="#a29baa">Luar Base (±100 stud): hutan Lv1 (600×600, Dinding Awan 300 stud dari pusat)</text>
+
+  <!-- Genset (0, 0) di (260, 210) -->
+  <rect x="250" y="200" width="20" height="20" rx="4" fill="#f0c060" stroke="#111" stroke-width="1.5"/>
+  <line x1="260" y1="200" x2="260" y2="178" stroke="#f0c06088" stroke-width="1"/>
+  <text x="260" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#f0c060">Genset Lv1 (0, 0)</text>
+
+  <!-- Meja Kerja (-12, 0) => (240.8, 210) -->
+  <rect x="232" y="203" width="14" height="14" rx="3" fill="#9ee6a8" stroke="#111"/>
+  <line x1="232" y1="210" x2="198" y2="206" stroke="#9ee6a888" stroke-width="1"/>
+  <text x="194" y="204" text-anchor="end" font-size="9.5" fill="#9ee6a8">Meja Kerja</text>
+  <text x="194" y="216" text-anchor="end" font-size="9" fill="#9ee6a8bb">(−12, 0)</text>
+
+  <!-- Meja Perlengkapan / Class (-16, 12) => (234.4, 229.2) -->
+  <rect x="227" y="224" width="14" height="13" rx="3" fill="#b39ddb" stroke="#111"/>
+  <line x1="227" y1="232" x2="198" y2="246" stroke="#b39ddb88" stroke-width="1"/>
+  <text x="194" y="246" text-anchor="end" font-size="9.5" fill="#d0c4ec">Meja Class</text>
+  <text x="194" y="258" text-anchor="end" font-size="9" fill="#d0c4ecbb">(−16, +12)</text>
+
+  <!-- Terminal Base (+14, -10) => (282.4, 194) -->
+  <rect x="276" y="188" width="14" height="13" rx="3" fill="#ff8f9e" stroke="#111"/>
+  <line x1="290" y1="193" x2="322" y2="176" stroke="#ff8f9e88" stroke-width="1"/>
+  <text x="326" y="176" text-anchor="start" font-size="9.5" fill="#ff8f9e">Terminal Base</text>
+  <text x="326" y="188" text-anchor="start" font-size="9" fill="#ff8f9ebb">(+14, −10)</text>
+
+  <!-- Pohon Pinus Tutorial (+24, -4) => (298.4, 203.6) -->
+  <circle cx="299" cy="204" r="7" fill="#2e5435" stroke="#9ee6a8" stroke-width="1.4"/>
+  <line x1="306" y1="204" x2="322" y2="207" stroke="#9ee6a888" stroke-width="1"/>
+  <text x="326" y="207" text-anchor="start" font-size="9.5" fill="#9ee6a8">Pinus Tutorial</text>
+  <text x="326" y="219" text-anchor="start" font-size="9" fill="#9ee6a8bb">(+24, −4)</text>
+
+  <!-- Rongsokan Heli & Kotak Awal (+16, +12) => (285.6, 229.2) -->
+  <polygon points="282,223 300,219 296,235" fill="#70787e" stroke="#ccc"/>
+  <rect x="274" y="226" width="9" height="9" rx="2" fill="#d9a05b" stroke="#fff"/>
+  <line x1="296" y1="232" x2="322" y2="244" stroke="#d9c69e88" stroke-width="1"/>
+  <text x="326" y="242" text-anchor="start" font-size="9.5" fill="#d9c69e">Heli &amp; Kotak Awal</text>
+  <text x="326" y="254" text-anchor="start" font-size="9" fill="#d9c69ebb">(+16, +12)</text>
+
+  <!-- Spawn (0, 3, 18) => (260, 238.8) -->
+  <circle cx="260" cy="240" r="6.5" fill="#60b8ff" stroke="#fff" stroke-width="1.6"/>
+  <line x1="260" y1="247" x2="260" y2="280" stroke="#60b8ff88" stroke-width="1"/>
+  <text x="260" y="295" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8fd0ff">SPAWN (0, 3, +18) · Hadap Utara</text>
+</g>
+
+<!-- Panel Kanan: Legenda & Slot Bangunan (x=470..900, tanpa tumpang tindih) -->
+<g font-family="Inter,Segoe UI,sans-serif">
+  <rect x="470" y="50" width="430" height="320" rx="12" fill="#151914" stroke="#ffffff18"/>
+  <text x="490" y="78" font-size="13" font-weight="700" fill="#f0c060">Zona Bangun &amp; 10 Detik Pertama (200×200 stud)</text>
+
+  <rect x="490" y="94" width="390" height="92" rx="8" fill="#1a2118" stroke="#60b8ff33"/>
+  <text x="504" y="114" font-size="11" font-weight="700" fill="#8fd0ff">Titik Mulai &amp; Tutorial Langkah 1 (0–10 Detik)</text>
+  <text x="504" y="132" font-size="10.5" fill="#dcd8e2">• Pemain spawn di (0, 3, +18) langsung menghadap Genset Lv1</text>
+  <text x="504" y="149" font-size="10.5" fill="#dcd8e2">• Kotak Awal (+16, +12) berisi 3 Bensin &amp; 2 Kabel siap ambil</text>
+  <text x="504" y="166" font-size="10.5" fill="#dcd8e2">• Pohon Pinus Tutorial (+24, −4) berjarak dekat di dalam base</text>
+
+  <rect x="490" y="200" width="390" height="150" rx="8" fill="#1b1c17" stroke="#9ee6a833"/>
+  <text x="504" y="220" font-size="11" font-weight="700" fill="#9ee6a8">Ruang Ekspansi Base Pemain (Grid 4 stud, ±100 stud)</text>
+  <text x="504" y="239" font-size="10.5" fill="#dcd8e2">• Lv1 (r35): Lampu Base, Meja Kerja, Meja Class, pagar inti</text>
+  <text x="504" y="257" font-size="10.5" fill="#dcd8e2">• Lv2+: Bengkel &amp; lingkar Pagar Listrik</text>
+  <text x="504" y="275" font-size="10.5" fill="#dcd8e2">• Lv3+: Turret Otomatis &amp; Kasur Jerami (+1 Hari)</text>
+  <text x="504" y="293" font-size="10.5" fill="#dcd8e2">• Lv4–5: Pandai Besi, Lab Amunisi, Mesin Hari Mk1–Mk2</text>
+  <text x="504" y="311" font-size="10.5" fill="#dcd8e2">• Lv6–7: Menara Jaga, Lampu Sorot, Pembersih Kabut (r80)</text>
+  <text x="504" y="331" font-size="10" fill="#a29baa">Luas 200×200 stud = 2.500 petak grid 4×4 stud siap bangun.</text>
+</g>
+</svg>
+</div>
+</section>
+
+<section><h2>3. Skala Roblox Studio, Ukuran Zona, dan Penempatan NPC</h2>
+<table class="tight">
+<thead><tr><th>Elemen Dunia</th><th>Ukuran atau Jarak (stud)</th><th>Aturan Studio dan Streaming</th></tr></thead>
+<tbody>
+<tr><td>Skala karakter R15</td><td>Tinggi 5 stud, lebar 4 stud (1 stud = 0,28 m)</td><td>Kecepatan jalan 16 stud/detik, sprint 24 stud/detik, lompat 7 stud</td></tr>
+<tr><td>Base Awal</td><td>Lapangan datar terbuka <code>200×200 stud</code> di pusat <code>(0, 0)</code></td><td>Grid bangun 4 stud; bebas tembok bawaan; menampung Zona Aman r35–r80 stud</td></tr>
+<tr><td>Pintu dan koridor bangunan</td><td>Pintu 4×7 stud (6×8 untuk jalur NPC), koridor 6–10 stud, tangga ≤ 1 stud/anak</td><td>Memastikan PathfindingService NPC dan boss tidak tersangkut di ambang pintu</td></tr>
+<tr><td>Sel streaming dunia</td><td>Grid 50×50 stud (1.600 sel total pada 2.000×2.000)</td><td>Dibangun malas ≤ 3 ms/frame hanya saat terbuka oleh Genset dan didekati pemain</td></tr>
+<tr><td>Zona Kunci Kecil / Sedang / Besar</td><td>100×100 / 200×200 / 300×300 stud</td><td>Lokasi acak per seed sesuai biome dan ring Lv N; bagian tersembunyi menunggu di balik Dinding Awan</td></tr>
+<tr><td>Titik Spawn Musuh Malam</td><td>60–120 stud di luar jarak pandang base/pemain</td><td>Batas aktif ≤ 100 musuh; tersangkut &gt; 20 detik dipindah ke perimeter 60 stud</td></tr>
+<tr><td>Kandidat Jatuhan Logistik</td><td>Lahan terbuka radius datar ≥ 12 stud, di luar Base 200×200 (≥ 110 stud dari pusat)</td><td>Raycast vertikal wajib menabrak Terrain tanah (bukan atap, dek, air, atau lereng curam)</td></tr>
+<tr><td>Pedagang Kabut dan Anjing Ranger</td><td>Pedagang di tepi Zona Aman (36–40 stud dari Genset); Ranger di kandang Pos Ranger</td><td>Pedagang = NPC statis ber-ProximityPrompt; Ranger = Path agent pengikut</td></tr>
+</tbody>
+</table>
+
+<p class="lamp"><strong>Aturan Validator Seed:</strong> sebelum Run dimulai, server menguji graf jalan dan navigasi dari (0, 0) menuju seluruh 7 Zona Kunci, 2 Boss, Helipad (yang seluruhnya diacak posisinya per seed), minimal 1 node Kristal Sulur (sektor Lv5+), dan minimal 1 Titik Jatuhan Logistik per sektor. Jika ada satu titik yang terputus oleh tebing atau danau, seed otomatis diacak ulang sebelum bangunan dibuat.</p>
+</section>
+
+</main></body></html>

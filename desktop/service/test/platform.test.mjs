@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
-import { commandSearchRoots, invalidFilename, macLocale, ptyOptions, resolveCommand, shellCommand, shellLabel, terminateProcessTree } from '../platform.mjs';
+import { bundledCli, commandSearchRoots, invalidFilename, macLocale, ptyOptions, resolveCommand, shellCommand, shellLabel, terminateProcessTree } from '../platform.mjs';
 import { expandHome } from '../util.mjs';
 
 test('platform policy preserves POSIX names while retaining Windows-safe validation', () => {
@@ -59,6 +59,32 @@ test('command lookup never resolves empty PATH entries, folders or non-executabl
     assert.equal(resolveCommand('codex', { PATH: `:${shadow}` }, home), null);
     assert.equal(resolveCommand(path.join(shadow, 'codex'), {}, home), null);
   } finally { process.chdir(previous); }
+});
+
+test('a CLI shipped inside its desktop app is found without PATH', { skip: process.platform !== 'win32' && 'Windows bundles the CLI inside the app' }, async () => {
+  const local = await mkdtemp(path.join(os.tmpdir(), 'mrmak-bundled-'));
+  const home = await mkdtemp(path.join(os.tmpdir(), 'mrmak-bundled-home-'));
+  const file = (...parts) => path.join(local, ...parts);
+  // Claude Desktop keeps one folder per build; the newest version wins.
+  await mkdir(file('Claude-Data', 'claude_abc', 'claude-code', '2.0.1', 'aaa'), { recursive: true });
+  await writeFile(file('Claude-Data', 'claude_abc', 'claude-code', '2.0.1', 'aaa', 'claude.exe'), '');
+  await mkdir(file('Claude-Data', 'claude_abc', 'claude-code', '2.1.0', 'bbb'), { recursive: true });
+  await writeFile(file('Claude-Data', 'claude_abc', 'claude-code', '2.1.0', 'bbb', 'claude.exe'), '');
+  // The Codex, OpenCode and Command Code apps each ship their own build.
+  await mkdir(file('OpenAI', 'Codex', 'bin', 'hash'), { recursive: true });
+  await writeFile(file('OpenAI', 'Codex', 'bin', 'hash', 'codex.exe'), '');
+  await mkdir(file('Programs', 'ai.opencode.desktop', 'resources'), { recursive: true });
+  await writeFile(file('Programs', 'ai.opencode.desktop', 'resources', 'opencode-cli.exe'), '');
+  await mkdir(file('Programs', 'Command Code', 'resources', 'app', 'node_modules', 'command-code', 'dist'), { recursive: true });
+  await writeFile(file('Programs', 'Command Code', 'resources', 'app', 'node_modules', 'command-code', 'dist', 'index.mjs'), '');
+
+  const env = { LOCALAPPDATA: local, PATH: '' };
+  assert.equal(bundledCli('claude', env, home).file, file('Claude-Data', 'claude_abc', 'claude-code', '2.1.0', 'bbb', 'claude.exe'));
+  assert.equal(bundledCli('codex', env, home).file, file('OpenAI', 'Codex', 'bin', 'hash', 'codex.exe'));
+  assert.equal(bundledCli('opencode', env, home).file, file('Programs', 'ai.opencode.desktop', 'resources', 'opencode-cli.exe'));
+  // A script CLI runs on the Node that already runs the service.
+  assert.deepEqual(bundledCli('command-code', env, home), { file: process.execPath, args: [file('Programs', 'Command Code', 'resources', 'app', 'node_modules', 'command-code', 'dist', 'index.mjs')] });
+  assert.equal(bundledCli('kimi', env, home), null);
 });
 
 test('POSIX process-tree termination also stops children of a non-leader launcher', { skip: process.platform === 'win32' && 'Windows uses taskkill /T' }, async () => {

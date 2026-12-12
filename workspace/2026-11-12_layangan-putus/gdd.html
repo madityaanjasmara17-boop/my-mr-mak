@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Layangan Putus · Game design document</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#1d1a26;margin:16px 0}
+.diagram svg{display:block;width:100%;min-width:620px;height:auto}
+.tight td,.tight th{padding:8px 10px}
+.num td:not(:first-child),.num th:not(:first-child){text-align:center}
+@media (max-width:650px){table.tight{display:block;overflow-x:auto;white-space:nowrap}.diagram svg{min-width:0}}
+</style></head>
+<body><main class="container"><div class="eyebrow">Layangan Putus</div><h1>Game design document</h1>
+<p class="subtitle">A Roblox kite-fighting game over the rooftops of an Indonesian kampung at golden hour. Fly your kite, cross strings with rivals and saw through their line, then jump off the roof and race the whole neighbourhood to catch the kite that just went <em>putus</em>.</p>
+
+<div class="stats">
+<div><strong>3 verbs</strong><small>fly · fight · chase</small></div>
+<div><strong>20 kites</strong><small>to catch and collect, 5 rarities</small></div>
+<div><strong>12 players</strong><small>per server, one player is enough</small></div>
+</div>
+
+<section><h2>1. Pitch</h2>
+<p>Every Indonesian kid knows the moment: two kites cross high above the kampung, the strings saw, one goes slack, and someone shouts <strong>"PUTUSSS!"</strong>. Then every kid in the street drops what they are doing and runs, sandals slapping, through alleys and over walls, chasing the kite as it drifts down. Whoever touches it first keeps it.</p>
+<p><strong>Layangan Putus</strong> turns that into a game. On your own rooftop you fly a kite with one button: hold to pull (<em>tarik</em>), let go to let out (<em>ulur</em>). Steer it into a rival's string and a short rhythm duel decides who gets cut. When a kite falls, the game switches from skill to chaos: tie off your string, leap off the roof and race NPC kids and other players to the landing spot. Every kite you catch joins your collection, and the rarest ones only fall from the highest sky.</p>
+<h3>Pillars</h3>
+<ul>
+<li><strong>Two kinds of fun in one minute.</strong> A calm, skilful duel in the sky, then a loud, messy chase on the ground. The game is always switching between them.</li>
+<li><strong>You only get a kite by catching it.</strong> Kites are trophies, not shop items. Every rare kite in your collection has a story of a chase behind it.</li>
+<li><strong>Losing is cheap, winning is loud.</strong> A cut kite never leaves your collection; you lose your streak and launch again in seconds. A cut on a rival is a big sound, a big number and a falling kite everyone can see.</li>
+<li><strong>A real place.</strong> Terracotta roofs, clotheslines, banana trees, a warung, a water tower, a rice field and a river. Traditional Indonesian kite shapes from Bali, Java, Muna and Pangandaran.</li>
+</ul>
+</section>
+
+<section><h2>Differentiator</h2>
+<p>Reference: Roblox kite-flying games and collect-everything simulators, the closest genres. Checked with the creative-edge skill on 2026-11-14.</p>
+<h3>Reference DNA</h3>
+<ul>
+<li><strong>Loved by its players:</strong> a calm sky to fly in, a collection that grows over weeks, rare items that are worth showing off.</li>
+<li><strong>Just habit:</strong> kites bought in a shop or hatched from eggs, flying for height or coins with nobody to fight, a rebirth loop, "2x coins" in the store.</li>
+</ul>
+<h3>Kept / Changed / Pembeda</h3>
+<table class="tight"><thead><tr><th>Element</th><th>Reference does</th><th>We do</th><th>Why</th></tr></thead><tbody>
+<tr><td>Kept (DNA)</td><td>Fly a kite, collect rarities</td><td>20 kites, 5 rarities, the rarest only from the highest sky</td><td>The long-term goal players know</td></tr>
+<tr><td>Changed (twist)</td><td>Kites from a shop or an egg</td><td>Kites are only caught, never bought</td><td>Every rare kite has a chase story behind it</td></tr>
+<tr><td>Changed (twist)</td><td>Flying alone</td><td>Strings cross and a short Gesek rhythm duel decides who is cut</td><td>The sky becomes a fight</td></tr>
+<tr><td>Pembeda</td><td>-</td><td>When a kite is cut, the whole server jumps off the roofs and races for it: first touch keeps it</td><td>The real kampung moment nobody has made into a game</td></tr>
+</tbody></table>
+<h3>Clone distance</h3>
+<table class="tight"><thead><tr><th>Axis</th><th>Reference</th><th>Ours</th><th>Different?</th></tr></thead><tbody>
+<tr><td>Setting</td><td>An open field or a generic sky</td><td>Kampung rooftops at golden hour: terracotta roofs, clotheslines, warung, water tower, river</td><td>yes</td></tr>
+<tr><td>Core verb</td><td>Fly up, collect</td><td>Fly, fight (Gesek duel), chase on foot</td><td>yes</td></tr>
+<tr><td>Goal</td><td>Buy or hatch everything</td><td>Catch every kite type in a chase</td><td>yes</td></tr>
+<tr><td>Fail state</td><td>None, or losing coins</td><td>Cut: the streak is lost, the kite stays in the collection, relaunch in seconds</td><td>yes</td></tr>
+<tr><td>Progression</td><td>Coins buy upgrades</td><td>Coins buy string, reel and chase gear that open the higher sky</td><td>no</td></tr>
+<tr><td>Signature mechanic</td><td>-</td><td>The "PUTUSSS!" chase: skill in the sky turns into chaos on the ground in one second</td><td>yes</td></tr>
+<tr><td>Art direction</td><td>Bright plastic simulator</td><td>Warm golden-hour Indonesian kampung, traditional kite shapes from Bali, Java, Muna and Pangandaran</td><td>yes</td></tr>
+<tr><td>Monetization</td><td>2x coins, coin packs</td><td>2x Koin and coin packs, plus chase gear: Sepeda Ontel, Galah Panjang, Radar Layangan, Sambung Benang</td><td>partly</td></tr>
+</tbody></table>
+<p>Result: 6/8 axes differ, 4 of them core rules (core verb, goal, fail state, signature mechanic). Clearly its own game. The weakest part is the store's 2x Koin and coin packs, which are the genre default; the chase gear is the good half.</p>
+<h3>Pembeda</h3>
+<p>Pembeda: when a kite is cut, the whole server jumps off the roofs and races for it - first to touch it keeps it.</p>
+<p>Five Fs: Fresh 5/5 · Felt 4/5 · Fit 5/5 · Feasible 4/5 · Fun 5/5</p>
+<p>Appears in: the name · the pitch and the pillar "You only get a kite by catching it" · the core loop (Kejar) · tutorial steps 3 and 4 · NPC kids who chase too · the store's chase gear · the "PUTUSSS!" shout and the sandals slapping in the audio.</p>
+<p>Tutorial teaches it by: step 3, cutting Ucok's weak string, and step 4, the first chase, where the NPC chasers wait so the new player wins it.</p>
+<h3>Banned defaults</h3>
+<p>Kites bought or hatched · flying for height alone · a rebirth reset · a generic open field.</p>
+<h3>Not chosen (later)</h3>
+<p>The ideas in section 18 stay there; none of them enters the plan unless the owner asks.</p>
+</section>
+
+<section><h2>2. Players</h2>
+<p>Roblox players aged about 9 to 15, phone first, computer second, console supported. Sessions of 10 to 30 minutes, with something to finish every minute (a duel, a chase) and something to chase over weeks (the collection). Player-facing text is Indonesian first, with English for other locales; place names, kite names and NPC shouts stay Indonesian in every language for flavour.</p>
+</section>
+
+<section><h2>3. First 10 seconds</h2>
+<p>Nothing is clicked to start. There is no lobby, menu, title screen, loading screen that waits for a click, character select or cutscene. The player spawns on their own rooftop and their kite is already in the air.</p>
+<table class="tight"><thead><tr><th>Time</th><th>What happens</th></tr></thead><tbody>
+<tr><td>0 s</td><td>The character appears on a free rooftop of the south kampung, standing at the bamboo pole, holding a tin-can spool. A starter kite (<em>Layangan Koran</em>) is already flying 25 studs up, wind blowing it north over the field. Flying mode is on. The camera looks past the character's shoulder at the kite.</td></tr>
+<tr><td>1 s</td><td>Tutorial step 1 appears in the HUD with an arrow on the kite: <em>"Tahan klik kiri / Spasi untuk TARIK"</em> (keyboard) or <em>"Tahan tombol TARIK"</em> (touch, with the button pulsing).</td></tr>
+<tr><td>2 s</td><td>Kak Rara waves from the tall roof next door and shouts <em>"Woi! Tarik benangnya!"</em> (voice line, subtitle).</td></tr>
+<tr><td>3–6 s</td><td>The player holds Tarik. The kite climbs, the string tightens with a creak, the altitude bar on the left fills. A returning player is already doing this and sees no tutorial.</td></tr>
+<tr><td>6–8 s</td><td>Ucok's kite drifts in from the left (west) with a red ring around it: <em>"Potong layangan Ucok!"</em></td></tr>
+<tr><td>8–10 s</td><td>The player steers. Strings cross, the screen says <strong>GESEK!</strong> and the first duel starts. The first cut lands at about 15 s, the first catch at about 40 s.</td></tr>
+</tbody></table>
+<p>Returning players spawn the same way, with no tutorial: kite up, HUD showing the wind and the next sky event.</p>
+</section>
+
+<section><h2>4. One player is enough</h2>
+<p>The game is not built in rounds. The sky is always full: 6 to 10 NPC rival kites fly from their rooftops at all times, NPC chaser kids race the player for every falling kite, the boss Bang Jago comes on a timer, and the golden kite event runs on a timer. All of this runs the same with 1 player or 12. More players only add more kites to cut and more people in the chase; nobody waits for anyone.</p>
+<ul>
+<li>NPC kite count = 10 − (players ÷ 2), at least 4, so the sky stays busy but not crowded.</li>
+<li>NPC chasers run slightly slower than a starting player (14 vs 16 walk speed) and take a short pause at walls, so a solo player wins most chases when they move first.</li>
+<li>The boss is beatable alone with Benang level 5 and a decent duel; with more players damage stacks.</li>
+</ul>
+</section>
+
+<section><h2>5. Core loop</h2>
+<div class="diagram"><svg viewBox="0 0 720 230" role="img" aria-label="Core loop: fly, duel, chase, collect and upgrade, back to fly" font-family="Inter,Segoe UI,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2b84b"/></marker></defs>
+<g font-size="14" text-anchor="middle">
+<rect x="20" y="80" width="130" height="70" rx="12" fill="#2b2338" stroke="#f2b84b"/><text x="85" y="110" fill="#fff" font-weight="700">TERBANG</text><text x="85" y="130" fill="#cbbfd6" font-size="11">fly: tarik / ulur / steer</text>
+<rect x="200" y="80" width="130" height="70" rx="12" fill="#2b2338" stroke="#f2b84b"/><text x="265" y="110" fill="#fff" font-weight="700">ADU</text><text x="265" y="130" fill="#cbbfd6" font-size="11">cross strings, saw</text>
+<rect x="380" y="80" width="130" height="70" rx="12" fill="#2b2338" stroke="#f2b84b"/><text x="445" y="110" fill="#fff" font-weight="700">KEJAR</text><text x="445" y="130" fill="#cbbfd6" font-size="11">tie off, run, catch first</text>
+<rect x="560" y="80" width="140" height="70" rx="12" fill="#2b2338" stroke="#f2b84b"/><text x="630" y="110" fill="#fff" font-weight="700">KOLEKSI</text><text x="630" y="130" fill="#cbbfd6" font-size="11">new kite or coins</text>
+<rect x="290" y="178" width="140" height="44" rx="12" fill="#2b2338" stroke="#8fd18f"/><text x="360" y="205" fill="#fff" font-weight="700">WARUNG: upgrade</text>
+</g>
+<g stroke="#f2b84b" stroke-width="2" fill="none" marker-end="url(#ar)">
+<path d="M150 115H196"/><path d="M330 115H376"/><path d="M510 115H556"/>
+<path d="M630 150V200H434"/><path d="M290 200H85V154"/>
+</g>
+<text x="360" y="40" fill="#cbbfd6" font-size="12" text-anchor="middle">about 60–90 seconds per loop · a cut on you only resets your streak</text>
+</svg></div>
+<ol>
+<li><strong>Terbang.</strong> From your rooftop pole, hold Tarik to climb, release to let the wind carry the kite out, steer left and right.</li>
+<li><strong>Adu.</strong> Touch a rival's string with yours. A 3 to 6 second <em>Gesek</em> duel starts. Win it and their string snaps.</li>
+<li><strong>Kejar.</strong> The cut kite drifts downwind with a landing marker. Tie off your string (your kite keeps flying on its own), jump off the roof and run. First to touch it catches it.</li>
+<li><strong>Koleksi.</strong> A new kite type joins your collection. A duplicate becomes coins on the spot. Coins buy better string, a longer reel and chase gear at the warung, which open the higher sky and the rarer kites.</li>
+</ol>
+</section>
+
+<section><h2>6. Mechanics</h2>
+<h3>6.1 Flying</h3>
+<p>The sky is a volume over the kampung, from 30 to 260 studs high. A kite is a point in that volume tied to its owner's pole by a string, simulated on the server and drawn on the client as a curved Beam.</p>
+<ul>
+<li><strong>Tarik (hold):</strong> the kite climbs at its <em>Laju</em> speed and moves toward the pole; the string is taut, which gives full steering.</li>
+<li><strong>Ulur (release):</strong> the wind carries the kite downwind and slightly down; string pays out up to the reel's maximum length.</li>
+<li><strong>Steer:</strong> left and right across the wind at the kite's <em>Lincah</em> rate. Stronger when taut.</li>
+<li><strong>Wind:</strong> blows from the south, turning up to ±40° every 90 seconds, strength 1 to 3. The HUD wind arrow shows both. Gusts shake kites with low <em>Stabil</em>.</li>
+<li><strong>Altitude zones:</strong> Langit Rendah (30–90 studs), Langit Tengah (90–170), Langit Tinggi (170–260). Each zone has stronger rivals, more coins and rarer kites. How high you can go is limited by your reel length.</li>
+</ul>
+
+<h3>6.2 Gesek duel</h3>
+<p>When two strings pass within 1.5 studs of each other, a duel starts between those two kites (the server checks every pair 10 times a second). Both strings show a durability bar. A needle sweeps across a bar with a green sweet spot.</p>
+<ul>
+<li>Holding Tarik while the needle is in green deals 1.5 × your string power each tick; outside green, 0.6 ×. Releasing (ulur sawing) deals a steady 1.0 ×. Both techniques are real kite-fighting moves; good players mix them.</li>
+<li>String power comes from the Benang level; the kite's <em>Stabil</em> reduces damage taken by up to 20%.</li>
+<li>The first string to reach 0 snaps: big twang, <strong>PUTUS!</strong>, coins for the winner. A duel that lasts 6 seconds ends with both strings intact and a 3 second grace.</li>
+<li>NPC rivals play the same duel with a skill rating per character, so the same rules cut them and cut you.</li>
+<li>Players can duel each other anywhere in the sky. The stakes are low by design (§6.4).</li>
+</ul>
+
+<h3>6.3 Chase</h3>
+<ul>
+<li>A cut kite tumbles, then glides downwind. A ring marker shows its predicted landing spot and moves as the wind changes. Low kites land in the north kampung, high kites drift as far as the rice field; kites over the river float downstream.</li>
+<li><strong>Leaving the pole:</strong> walking away from the pole ties your string to it. Your kite keeps flying and defends itself at 50% power. Coming back to the pole and pressing Terbang takes control again.</li>
+<li>Kites can snag on trees, TV antennas and roofs. The bamboo pole (<em>galah</em>) hooks a kite within its reach (6 studs, 12 with the pass).</li>
+<li>Roof hopping: roofs are spaced so a running jump crosses most gaps, and bamboo ladders lead down to the alleys. The chase is a light parkour run.</li>
+<li>First character (player or NPC) to touch a landed or snagged kite catches it. In the air, only the galah can catch it.</li>
+</ul>
+
+<h3>6.4 Getting cut</h3>
+<p>Your kite falls and anyone can catch a copy of it. Your own kite is never removed from your collection. You lose your cut streak and any streak coins not yet banked, and you can launch again from the pole after 3 seconds (instantly with the <em>Sambung Benang</em> product).</p>
+
+<h3>6.5 Streak and Raja Langit</h3>
+<p>Each cut in a row adds ×0.25 to coin rewards, up to ×3. At 5 cuts you become <strong>Raja Langit</strong>: a crown floats over your kite and your head, everyone sees you on the minimap, and whoever cuts you gets a bounty of 50 coins per streak cut. At 10 cuts you receive the <em>Bulan Purnama</em> kite once.</p>
+
+<h3>6.6 Sky events</h3>
+<table class="tight"><thead><tr><th>Event</th><th>When</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Angin Kencang</td><td>every 5 min, 60 s</td><td>Strong wind: +4 NPC kites, coins ×2, kites drift twice as far</td></tr>
+<tr><td>Layangan Emas</td><td>every 10 min</td><td>A golden kite falls from the high sky at a random spot. HUD arrow for everyone. Catching it gives the Mythic <em>Layangan Emas</em> the first time, 500 coins after</td></tr>
+<tr><td>Bang Jago</td><td>every 8 min, 3 min window</td><td>The boss launches his dragon kite from the water tower into Langit Tinggi. His string has 2,000 durability and takes damage from every duel against it. When it snaps every player who dealt damage gets coins by share, and the dragon kite falls for the biggest chase in the game</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>7. Kites</h2>
+<p>Stats are 1 to 10: <strong>Laju</strong> (climb and speed), <strong>Lincah</strong> (steering), <strong>Stabil</strong> (gust resistance and damage reduction). No kite is best at everything.</p>
+<table class="tight num"><thead><tr><th>Kite</th><th>Rarity</th><th>Laju</th><th>Lincah</th><th>Stabil</th><th>Where it falls</th></tr></thead><tbody>
+<tr><td>Layangan Koran (starter)</td><td>Biasa</td><td>3</td><td>3</td><td>3</td><td>everyone starts with it</td></tr>
+<tr><td>Kresek Hitam</td><td>Biasa</td><td>4</td><td>5</td><td>2</td><td>Rendah</td></tr>
+<tr><td>Bapangan Merah Putih</td><td>Biasa</td><td>3</td><td>3</td><td>5</td><td>Rendah</td></tr>
+<tr><td>Pecukan Biru</td><td>Biasa</td><td>5</td><td>3</td><td>3</td><td>Rendah</td></tr>
+<tr><td>Wajik Pelangi</td><td>Biasa</td><td>4</td><td>4</td><td>4</td><td>Rendah</td></tr>
+<tr><td>Bebean (Bali fish)</td><td>Langka</td><td>5</td><td>6</td><td>4</td><td>Rendah, Tengah</td></tr>
+<tr><td>Janggan Kecil</td><td>Langka</td><td>4</td><td>4</td><td>7</td><td>Tengah</td></tr>
+<tr><td>Kupu-Kupu</td><td>Langka</td><td>4</td><td>7</td><td>4</td><td>Tengah</td></tr>
+<tr><td>Elang Bondol</td><td>Langka</td><td>7</td><td>5</td><td>4</td><td>Tengah</td></tr>
+<tr><td>Kaghati Kolope (leaf kite)</td><td>Epik</td><td>6</td><td>6</td><td>6</td><td>Tengah, Tinggi</td></tr>
+<tr><td>Sowangan Raksasa</td><td>Epik</td><td>5</td><td>4</td><td>9</td><td>Tinggi</td></tr>
+<tr><td>Kapal Pinisi</td><td>Epik</td><td>7</td><td>5</td><td>7</td><td>Tinggi</td></tr>
+<tr><td>Ikan Koi</td><td>Epik</td><td>6</td><td>8</td><td>5</td><td>Tinggi</td></tr>
+<tr><td>Garuda Emas</td><td>Legenda</td><td>8</td><td>7</td><td>7</td><td>Tinggi (rare)</td></tr>
+<tr><td>Janggan Naga Basuki</td><td>Legenda</td><td>7</td><td>6</td><td>9</td><td>Tinggi (rare)</td></tr>
+<tr><td>Barong</td><td>Legenda</td><td>7</td><td>8</td><td>7</td><td>Tinggi (rare)</td></tr>
+<tr><td>Bintang Jatuh</td><td>Legenda</td><td>9</td><td>8</td><td>5</td><td>Angin Kencang only</td></tr>
+<tr><td>Layangan Emas</td><td>Mitos</td><td>9</td><td>9</td><td>8</td><td>golden kite event</td></tr>
+<tr><td>Naga Langit</td><td>Mitos</td><td>10</td><td>8</td><td>9</td><td>Bang Jago's falling kite</td></tr>
+<tr><td>Bulan Purnama</td><td>Mitos</td><td>8</td><td>10</td><td>8</td><td>10-cut streak reward</td></tr>
+</tbody></table>
+<p>NPC kites carry the kites of their zone; what falls is the kite that was cut. Drop chances per cut in Langit Tinggi: Biasa 20%, Langka 40%, Epik 30%, Legenda 10%. Lower zones shift toward Biasa.</p>
+</section>
+
+<section><h2>8. Characters</h2>
+<table class="tight"><thead><tr><th>Who</th><th>Role</th><th>Where</th><th>Personality</th></tr></thead><tbody>
+<tr><td>Kak Rara</td><td>Tutorial guide, gives tips</td><td>Tall roof in the middle of the south kampung</td><td>Teenage girl, cheerful, bossy older-sister energy, the best flyer in the kampung who retired to teach</td></tr>
+<tr><td>Ucok</td><td>First rival, Langit Rendah</td><td>Two-storey house, south-west</td><td>Small loud boy, brags, loses a lot, never gives up</td></tr>
+<tr><td>Dewi "Si Kilat"</td><td>Rival, Langit Tengah, fast agile kites</td><td>Three-storey shop, south-east</td><td>Sporty girl with a cap, calm, very fast hands</td></tr>
+<tr><td>Gilang &amp; Gilung</td><td>Twin rivals, Langit Tengah, fly two kites side by side</td><td>Twin roofs, far south</td><td>Matching striped shirts, finish each other's taunts</td></tr>
+<tr><td>Bang Jago</td><td>Boss, Langit Tinggi</td><td>Top of the water tower, west</td><td>Lanky young man in a sleeveless shirt and headband, show-off, dragon kite</td></tr>
+<tr><td>Pak Darto</td><td>Warung owner, upgrades</td><td>Warung at the south edge of the field</td><td>Round, friendly, sarong and peci, gives advice with every sale</td></tr>
+<tr><td>Bocah Pengejar (4)</td><td>NPC chasers</td><td>Roam the alleys</td><td>Barefoot kids with bamboo poles, shout "Kejarrr!", colour variants</td></tr>
+</tbody></table>
+<p>Player characters are their own Roblox avatars. A spool in one hand is added when flying; the galah appears on the back while chasing.</p>
+</section>
+
+<section><h2>9. Tutorial for new players</h2>
+<p>Required, inside the real game, new players only. The tutorial step is saved in the player's DataStore profile, not on the device, so it continues on any device and a returning player never sees it. One instruction at a time in the HUD banner with Kak Rara's portrait, plus an arrow or ring on the target. Each step passes the moment the player has done it; a step already done passes at once. Dying, leaving or rejoining continues from the saved step. If a step cannot be done in 45 seconds (for example the kite was cut), the game repairs the situation (relaunches the kite, respawns Ucok) or moves to the next step. No store button, purchase prompt or store popup until the tutorial is finished.</p>
+<table class="tight"><thead><tr><th>#</th><th>Step</th><th>Passes when</th><th>Keyboard / mouse</th><th>Touch</th></tr></thead><tbody>
+<tr><td>1</td><td>Tarik: make the kite climb</td><td>Kite reaches 45 studs</td><td>"Tahan <b>klik kiri</b> atau <b>Spasi</b> untuk TARIK"</td><td>"Tahan tombol <b>TARIK</b>" (button pulses)</td></tr>
+<tr><td>2</td><td>Steer into Ucok's string</td><td>Strings cross, duel starts</td><td>"<b>A</b> / <b>D</b> atau gerakkan mouse untuk belok"</td><td>"Geser <b>joystick kiri</b> untuk belok"</td></tr>
+<tr><td>3</td><td>Gesek: win the duel (Ucok's string is weak here)</td><td>Ucok is cut</td><td>"Tahan TARIK saat jarum di <b>hijau</b>"</td><td>Same text, the sweet spot flashes on the TARIK button</td></tr>
+<tr><td>4</td><td>Kejar: chase and catch Ucok's kite (NPC chasers wait for this one)</td><td>Kite caught</td><td>"Jalan dengan <b>WASD</b>, lompat <b>Spasi</b>. Benangmu terikat otomatis"</td><td>"Joystick untuk lari, tombol lompat"</td></tr>
+<tr><td>5</td><td>Koleksi: see the new kite</td><td>Collection opened, or 8 s</td><td>"Tekan <b>C</b> atau tombol KOLEKSI"</td><td>"Ketuk tombol <b>KOLEKSI</b>"</td></tr>
+<tr><td>6</td><td>Warung: buy Benang level 2 (steps 3 and 4 pay exactly the 100 coins needed: 10 for the cut and a 90-coin welcome gift from Kak Rara on the first catch)</td><td>Benang 2 bought</td><td>Arrow to Pak Darto, "Tekan <b>E</b> di warung"</td><td>"Ketuk tombol <b>Beli</b> di warung"</td></tr>
+<tr><td>7</td><td>Back to the pole and fly again</td><td>Flying mode on</td><td>"Kembali ke tiang, tekan <b>E</b>: Terbang"</td><td>"Ketuk tombol <b>TERBANG</b>"</td></tr>
+<tr><td>8</td><td>Ulur: let the string out to the reel's limit; zones explained</td><td>Reel at maximum length</td><td>"Lepas TARIK supaya angin membawa layangan"</td><td>Same</td></tr>
+<tr><td>9</td><td>Win and lose: streak, Raja Langit, what happens when you are cut; then "Kamu siap!"</td><td>Next cut, or 8 s</td><td colspan="2">"Potong berturut-turut jadi Raja Langit. Kalau putus? Tidak hilang, cuma streak hilang. Terbang lagi!"</td></tr>
+</tbody></table>
+<p>After step 9 the store button appears and the full sky (all NPC rivals, events) is unlocked for that player. Until then the server keeps the events off near that player's rooftop so the tutorial stays readable. Gamepad text uses RT, left stick and A in the same places.</p>
+</section>
+
+<section><h2>10. Progression and economy</h2>
+<h3>Coins in</h3>
+<table class="tight num"><thead><tr><th>Source</th><th>Rendah</th><th>Tengah</th><th>Tinggi</th></tr></thead><tbody>
+<tr><td>Cut an NPC kite</td><td>10</td><td>25</td><td>60</td></tr>
+<tr><td>Cut a player kite</td><td>15</td><td>35</td><td>80</td></tr>
+<tr><td>Duplicate kite caught (by rarity)</td><td colspan="3">Biasa 20 · Langka 60 · Epik 180 · Legenda 600 · Mitos 2,000</td></tr>
+<tr><td>Streak multiplier</td><td colspan="3">×1 + 0.25 per cut in a row, up to ×3</td></tr>
+</tbody></table>
+<h3>Coins out (Warung Pak Darto)</h3>
+<table class="tight num"><thead><tr><th>Level</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody>
+<tr><td>Benang (string) cost</td><td>free</td><td>100</td><td>250</td><td>600</td><td>1.2k</td><td>2.5k</td><td>5k</td><td>10k</td><td>20k</td><td>40k</td></tr>
+<tr><td>String power</td><td>10</td><td>14</td><td>19</td><td>25</td><td>32</td><td>40</td><td>50</td><td>62</td><td>76</td><td>92</td></tr>
+</tbody></table>
+<p>String names by level: Benang Kasur (1–2), Gelasan (3–4), Gelasan Kaca (5–6), Gelasan Super (7–8), Benang Naga (9–10).</p>
+<table class="tight num"><thead><tr><th>Gulungan (reel)</th><th>Kaleng</th><th>Kayu</th><th>Besi</th><th>Gear</th><th>Emas</th></tr></thead><tbody>
+<tr><td>Cost</td><td>free</td><td>300</td><td>1.5k</td><td>6k</td><td>20k</td></tr>
+<tr><td>Max string length (studs)</td><td>90</td><td>130</td><td>180</td><td>230</td><td>290</td></tr>
+<tr><td>Highest zone it reaches</td><td>Rendah</td><td>Tengah (low)</td><td>Tengah</td><td>Tinggi</td><td>top of Tinggi</td></tr>
+</tbody></table>
+<table class="tight num"><thead><tr><th>Chase gear</th><th>Cost</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Sandal Jepit Baru</td><td>400</td><td>Walk speed 16 → 18</td></tr>
+<tr><td>Sandal Gunung</td><td>3k</td><td>Walk speed 20, jump +10%</td></tr>
+<tr><td>Galah Sambung</td><td>800</td><td>Galah reach 6 → 9 studs</td></tr>
+</tbody></table>
+<p>NPC rival string power: Rendah 8–20, Tengah 25–45, Tinggi 50–90; Bang Jago 70 with 2,000 durability. A new player reaches Langit Tengah in about 20 minutes and Langit Tinggi in 2 to 3 hours. The full collection takes weeks because the Legenda and Mitos kites need events and luck.</p>
+</section>
+
+<section><h2>11. Controls</h2>
+<table class="tight"><thead><tr><th>Action</th><th>Keyboard / mouse</th><th>Touch</th><th>Gamepad</th></tr></thead><tbody>
+<tr><td>Tarik (hold) / Ulur (release)</td><td>Left mouse or Space</td><td>Big TARIK button, right side</td><td>RT</td></tr>
+<tr><td>Steer kite (flying mode)</td><td>A / D or mouse left-right</td><td>Left joystick</td><td>Left stick</td></tr>
+<tr><td>Start flying at your pole</td><td>E</td><td>TERBANG button</td><td>X</td></tr>
+<tr><td>Tie off and run</td><td>Walk away (W/S) or Q</td><td>Push joystick up / IKAT button</td><td>B</td></tr>
+<tr><td>Move, jump</td><td>WASD, Space</td><td>Joystick, jump button</td><td>Left stick, A</td></tr>
+<tr><td>Swing galah</td><td>Left mouse (when not flying)</td><td>GALAH button (appears near a snagged kite)</td><td>RT</td></tr>
+<tr><td>Collection</td><td>C</td><td>KOLEKSI button</td><td>Y</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>12. UI</h2>
+<ul>
+<li><strong>Top left:</strong> coins, current streak.</li>
+<li><strong>Top centre:</strong> wind arrow and strength; event banner and countdown (Angin Kencang, Layangan Emas, Bang Jago).</li>
+<li><strong>Left edge:</strong> altitude bar with the three zones and the reel limit line.</li>
+<li><strong>Bottom centre (duel only):</strong> the Gesek bar: both durability bars and the needle with the green sweet spot.</li>
+<li><strong>Right (touch):</strong> TARIK, TERBANG / IKAT, jump, GALAH when relevant.</li>
+<li><strong>Bottom right:</strong> small KOLEKSI and TOKO buttons. TOKO is hidden until the tutorial is done and never opens by itself.</li>
+<li><strong>World:</strong> landing ring for every falling kite, crown over Raja Langit, name tags on rival rooftops, a minimap in the corner.</li>
+<li><strong>Panels the player opens:</strong> Koleksi (20 kite cards, silhouettes for missing ones, equip button), Warung (opened by the warung prompt), Toko. None pauses the game.</li>
+<li><strong>Tutorial banner:</strong> Kak Rara's portrait with one line, the target highlighted in the world.</li>
+</ul>
+</section>
+
+<section><h2>13. Audio direction</h2>
+<ul>
+<li><strong>Music (ElevenLabs API):</strong> a relaxed kampung afternoon loop, acoustic guitar and light gamelan percussion; a faster drum-led variant during Angin Kencang and the boss; a short sting for Layangan Emas.</li>
+<li><strong>Sound effects (ElevenLabs API):</strong> wind layers by strength, paper kite flutter, string creak under tension, string sawing during a duel, the big twang on a cut, a crowd of kids shouting "Putusss!", sandals on concrete and roof tiles, roof tiles clacking on landing, bamboo pole swing, coin jingle, collection fanfare by rarity, ambient roosters, a passing motorbike, chickens.</li>
+<li><strong>Character voices (MiniMax Audio website):</strong> Kak Rara's tutorial and tip lines, Ucok, Dewi, the twins and Bang Jago taunts and defeat lines, Pak Darto's warung lines, chaser kids' "Kejarrr!" barks. Indonesian, short, emotional.</li>
+</ul>
+</section>
+
+<section><h2>14. Store</h2>
+<p>Prices are set with regional pricing on and shown in game from <code>MarketplaceService</code>, never hard-coded. The store never opens by itself and is hidden until the tutorial is finished.</p>
+<h3>Game passes</h3>
+<table class="tight"><thead><tr><th>Pass</th><th>Gives</th><th>Robux</th><th>Icon prompt</th></tr></thead><tbody>
+<tr><td>2× Koin</td><td>Double coins from every source, forever</td><td>199</td><td>A stack of shiny gold coins with a kite-shaped emblem and a bold "2×" made of rope, glowing, stylized 3D game icon, warm orange background</td></tr>
+<tr><td>Sepeda Ontel</td><td>A classic bicycle for the chase (walk speed 26 on alleys, toggle on/off)</td><td>249</td><td>A vintage black Indonesian ontel bicycle with a wicker basket and a kite in it, stylized 3D game icon, sunset background</td></tr>
+<tr><td>Galah Panjang</td><td>Galah reach 12 studs, catches kites in the air</td><td>149</td><td>A long golden bamboo pole with a hook catching a falling diamond kite, motion lines, stylized 3D game icon, sky-blue background</td></tr>
+<tr><td>Radar Layangan</td><td>Every falling kite on the minimap, golden kite 10 s early warning</td><td>179</td><td>A retro handheld radar screen showing a kite blip, green glow, small kite icons around it, stylized 3D game icon, dark teal background</td></tr>
+</tbody></table>
+<h3>Developer products</h3>
+<table class="tight"><thead><tr><th>Product</th><th>Gives</th><th>Robux</th><th>Icon prompt</th></tr></thead><tbody>
+<tr><td>Sekantong Koin</td><td>1,000 coins</td><td>49</td><td>A small cloth pouch spilling gold coins, stylized 3D game icon, warm orange background</td></tr>
+<tr><td>Sekarung Koin</td><td>5,500 coins</td><td>199</td><td>A rice sack overflowing with gold coins, stylized 3D game icon, warm orange background</td></tr>
+<tr><td>Segerobak Koin</td><td>15,000 coins</td><td>449</td><td>A wooden street cart piled high with gold coins and a kite on top, stylized 3D game icon, warm orange background</td></tr>
+<tr><td>Angin Kencang</td><td>Starts the Angin Kencang event for the whole server for 3 minutes (coins ×2 for everyone)</td><td>99</td><td>Swirling wind gusts carrying many colourful kites, stylized 3D game icon, bright blue background</td></tr>
+<tr><td>Sambung Benang</td><td>When your kite is cut: relaunch at once and keep your streak (offered for 5 s after a cut, never during the tutorial)</td><td>29</td><td>Two ends of a kite string being tied into a glowing knot, sparkles, stylized 3D game icon, purple background</td></tr>
+</tbody></table>
+<p>Purchases are granted on the server through <code>ProcessReceipt</code> with a receipt log in the profile so a product is never granted twice.</p>
+</section>
+
+<section><h2>15. Admin commands (Studio only)</h2>
+<p>Built before the first system is tested, from <code>projects/layangan-putus/studio-only/</code>, never in <code>src/</code>. F2 or the ADMIN button opens it in Studio only; a live server never has it. Players touched by it are flagged <code>StudioAdminUsed</code> and never saved. Every command calls the game's own server function.</p>
+<table class="tight"><thead><tr><th>System</th><th>Command</th><th>Does</th></tr></thead><tbody>
+<tr><td>Economy</td><td><code>coins.add &lt;n&gt;</code>, <code>coins.set &lt;n&gt;</code></td><td>Change coins</td></tr>
+<tr><td>Upgrades</td><td><code>benang.set &lt;1-10&gt;</code>, <code>reel.set &lt;1-5&gt;</code>, <code>gear.give &lt;id&gt;</code></td><td>Set string, reel, chase gear</td></tr>
+<tr><td>Collection</td><td><code>kite.give &lt;id&gt;</code>, <code>kite.all</code>, <code>kite.clear</code>, <code>kite.equip &lt;id&gt;</code></td><td>Grant, clear, equip kites</td></tr>
+<tr><td>Flying</td><td><code>fly.alt &lt;studs&gt;</code>, <code>zone.go rendah|tengah|tinggi</code></td><td>Move your kite to a height or zone</td></tr>
+<tr><td>Duel</td><td><code>duel.win</code>, <code>duel.lose</code>, <code>cut.me</code></td><td>End the current duel, cut your own kite</td></tr>
+<tr><td>Rivals</td><td><code>npc.spawn &lt;name&gt;</code>, <code>npc.clear</code>, <code>npc.count &lt;n&gt;</code></td><td>Control NPC kites</td></tr>
+<tr><td>Chase</td><td><code>drop.kite &lt;id&gt; [here]</code>, <code>chasers.on|off</code></td><td>Drop a kite to chase, toggle NPC chasers</td></tr>
+<tr><td>Streak</td><td><code>streak.set &lt;n&gt;</code></td><td>Test Raja Langit and the 10-cut reward</td></tr>
+<tr><td>Wind and events</td><td><code>wind.set &lt;deg&gt; &lt;1-3&gt;</code>, <code>event.gust</code>, <code>event.golden</code>, <code>event.boss</code>, <code>boss.hp &lt;n&gt;</code></td><td>Force wind and each sky event</td></tr>
+<tr><td>Tutorial</td><td><code>tutorial.reset</code>, <code>tutorial.step &lt;1-9&gt;</code>, <code>tutorial.finish</code></td><td>Restart or jump to a step</td></tr>
+<tr><td>Store</td><td><code>pass.give &lt;2xkoin|sepeda|galah|radar&gt;</code>, <code>pass.remove &lt;id&gt;</code>, <code>product.grant &lt;id&gt;</code></td><td>Calls the same grant function as a real purchase</td></tr>
+<tr><td>Data</td><td><code>data.show</code>, <code>data.reset</code></td><td>Print or reset the Studio test profile</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>16. Technical notes</h2>
+<ul>
+<li><strong>Project:</strong> <code>projects/layangan-putus/</code>, Rojo, <code>src/shared</code>, <code>src/server</code>, <code>src/client</code>; admin in <code>studio-only/</code>.</li>
+<li><strong>Kite simulation:</strong> server-authoritative at 20 Hz from each owner's input (tarik on/off, steer −1 to 1). Clients send input only, and render kites interpolated. Strings are Beams with a curve set from slack.</li>
+<li><strong>String crossing:</strong> closest distance between string segments, every pair, 10 Hz; about 20 kites gives 190 pairs, cheap. Duel state lives on the server; the needle is client-drawn from a server seed so timing is fair and checked on the server.</li>
+<li><strong>Falling kites:</strong> server-simulated glide with wind; landing point predicted and replicated; catch by Touched on a server-owned part plus a distance check.</li>
+<li><strong>NPCs:</strong> rival kites use the same kite model with an AI input; chasers use PathfindingService over the alley graph with roof shortcuts.</li>
+<li><strong>Data:</strong> one DataStore profile per player (coins, benang, reel, gear, kites, equipped, tutorial step, receipts, stats), saved on leave and every 60 s with retries; the Studio admin flag skips saving.</li>
+<li><strong>Performance:</strong> map about 440 × 420 studs, mesh kits for houses, under 8k parts, kite meshes under 1k triangles, StreamingEnabled with the sky and rooftops persistent. Mobile first.</li>
+<li><strong>Assets:</strong> characters and the dragon kite are detailed (AI 3D through Hunyuan 3D, then checked in Blender); kites, houses, props and the map are built in Blender part by part. All animation keyed by hand in Blender.</li>
+</ul>
+</section>
+
+<section><h2>17. Release page</h2>
+<table class="tight"><tbody>
+<tr><th>Name</th><td>Layangan Putus! 🪁 Kite Fight</td></tr>
+<tr><th>Description</th><td>Terbangkan layanganmu di atas atap kampung, adu benang dengan lawan, lalu KEJAR layangan yang putus sebelum orang lain! Kumpulkan 20 layangan tradisional dari Bali sampai Muna, kalahkan Bang Jago dan naga langitnya, dan jadilah Raja Langit. / Fly your kite over a kampung at sunset, cut rival strings, then race everyone to catch the kite that falls. Collect 20 traditional Indonesian kites, beat the boss and become King of the Sky.</td></tr>
+<tr><th>Genre</th><td>Simulation</td></tr>
+<tr><th>Devices</th><td>Phone, tablet, computer, console</td></tr>
+<tr><th>Max players</th><td>12</td></tr>
+<tr><th>Icon prompt</th><td>A cheerful Indonesian kid in a red t-shirt on a terracotta rooftop pulling a kite string, a bright red-and-white diamond kite big in the foreground, a second kite snapping loose with a spark, golden sunset sky, stylized 3D Roblox-style game icon, bold silhouette, square, no text</td></tr>
+<tr><th>Thumbnail 1</th><td>Wide shot of a colourful Indonesian kampung at golden hour, dozens of traditional kites in the sky, two strings crossing in the centre with a bright cut spark, kids on rooftops cheering, stylized 3D Roblox-style, 16:9, no text</td></tr>
+<tr><th>Thumbnail 2</th><td>A group of kids running through a narrow kampung alley and over roof tiles chasing a falling kite, motion lines, one kid reaching with a bamboo pole, warm afternoon light, stylized 3D Roblox-style, 16:9, no text</td></tr>
+<tr><th>Thumbnail 3</th><td>A huge green-and-gold dragon kite flown from the top of a water tower against a dramatic orange sky, many small kites attacking its string, stylized 3D Roblox-style, 16:9, no text</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>18. Not in this game unless you ask</h2>
+<ul>
+<li>Trading kites between players.</li>
+<li>Rebirth or "naik kelas" resets.</li>
+<li>Kite painting or a kite editor.</li>
+<li>Night mode with lit kites, a festival map, seasonal events.</li>
+<li>Clans or teams, ranked PvP, leaderboards beyond the default Roblox one.</li>
+<li>Daily rewards, a battle pass, pets.</li>
+</ul>
+</section>
+</main></body></html>

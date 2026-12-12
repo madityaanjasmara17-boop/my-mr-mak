@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { api, onServiceEvent, reportError, useDesktop, windowAction } from './client'
-import type { ApiKey, CardCheck, ChatSession, ContextUsage } from './types'
+import type { ApiKey, CardCheck, CardType, ChatSession, ContextUsage } from './types'
 import type { WorkspaceEntity } from '../types'
 import { Icon } from './Icons'
 import { groupCounts, groupNames } from './chatOrder'
 import './workflow.css'
+
+/** The three card types and what each one's documents are for. */
+const CARD_TYPES: { key: CardType; label: string; note: string }[] = [
+  { key: 'game', label: 'Game · GDD', note: 'Flexible tabs from GDD + 3 mandatory realtime docs (GDD, Execution Plan, Execution Log) & Places P1/P2.' },
+  { key: 'animation', label: 'Animation', note: 'Characters, novel, manga, anime, series bible, log, plan and voices.' },
+  { key: 'other', label: 'Other', note: 'Notes, sources, log and plan for anything that is neither.' },
+]
 
 /** How full the chat's context window is. A fresh chat takes over at the configured percentage. */
 export function ContextMeter({ session }: { session: ChatSession }) {
@@ -87,7 +94,7 @@ export function OpenGroupControl({ entity }: { entity: WorkspaceEntity }) {
     let alive = true
     const load = () => api<CardCheck>(`/workspace/entities/${encodeURIComponent(entity.id)}/check`).then(value => { if (alive) setCheck(value) }).catch(() => {})
     void load()
-    const off = onServiceEvent(event => { if (event.type === 'workspace-changed') void load() })
+    const off = onServiceEvent(event => { if (event.type === 'workspace-changed' || event.type === 'workspace-file-changed') void load() })
     return () => { alive = false; off() }
   }, [entity.id, entity.updated])
   useEffect(() => {
@@ -103,13 +110,24 @@ export function OpenGroupControl({ entity }: { entity: WorkspaceEntity }) {
     if (!linked) { setOpen(true); return }
     try { await api('/groups/open', { name: linked }); windowAction('chats') } catch (error) { reportError(error) }
   }
-  const scaffold = async () => { try { await api('/workspace/scaffold', { id: entity.id, title: entity.title }); window.dispatchEvent(new Event('mrmak-workspace-changed')) } catch (error) { reportError(error) } }
-  const docs = check ? 5 - check.missing.length : null
+  const scaffold = async (cardType?: CardType) => { try { await api('/workspace/scaffold', { id: entity.id, title: entity.title, cardType }); window.dispatchEvent(new Event('mrmak-workspace-changed')) } catch (error) { reportError(error) } }
+  const type = check?.type || entity.cardType || 'game'
   return <div className="open-group" ref={box}>
-    {check && <button className={`workflow-badge ${check.missing.length || check.unfinished.length ? 'incomplete' : 'ready'}`} title={[check.missing.length ? `Missing: ${check.missing.join(', ')}` : '', check.unfinished.length ? `Unfinished: ${check.unfinished.join(', ')}` : '', check.plan ? `Plan ${check.plan.done}/${check.plan.total}${check.plan.next ? ` · next: ${check.plan.next}` : ''}` : ''].filter(Boolean).join('\n') || 'All five workflow documents are present'} onClick={() => { if (check.missing.length) void scaffold() }}>{docs}/5 docs{check.plan ? ` · plan ${check.plan.done}/${check.plan.total}` : ''}{check.missing.length ? ' · add missing' : ''}</button>}
+    {check && <button className={`workflow-badge ${check.missing.length || check.unfinished.length ? 'incomplete' : 'ready'}`} title={[
+      `Type: ${check.label}${check.flexible ? ' (flexible tabs)' : ''}`,
+      check.placesCount ? `Places: ${check.placesCount} (${Array.from({ length: check.placesCount }, (_, idx) => `P${idx + 1}`).join(', ')})` : '',
+      check.flexible ? `Core docs: ${check.done}/${check.total} · Total tabs: ${check.totalTabs ?? entity.steps.length}` : '',
+      check.missing.length ? `Missing core: ${check.missing.join(', ')}` : '',
+      check.unfinished.length ? `Unfinished: ${check.unfinished.join(', ')}` : '',
+      check.plan ? `Plan ${check.plan.done}/${check.plan.total}${check.plan.next ? ` · next: ${check.plan.next}` : ''}` : '',
+      check.lastLog ? `Last log: ${check.lastLog.time} (${check.lastLog.duration}) · ${check.lastLog.done}` : '',
+    ].filter(Boolean).join('\n') || 'All mandatory realtime documents are present'} onClick={() => { if (check.missing.length) void scaffold() }}>{check.done}/{check.total} {check.flexible ? 'core' : 'docs'} · {check.label}{check.flexible && check.totalTabs ? ` · ${check.totalTabs} tabs` : ''}{check.plan ? ` · plan ${check.plan.done}/${check.plan.total}` : ''}{check.missing.length ? ' · add missing' : ''}</button>}
     <button className="open-group-button" onClick={() => void openGroup()} title={linked ? `Open every chat of the ${linked} group` : 'Choose the chat group of this card'}><Icon name="chats" size={14} />{linked ? <>Open group · {linked}{chats ? <small>{chats}</small> : null}</> : 'Link chat group'}</button>
     <button className="open-group-more" aria-label="Change chat group" onClick={() => setOpen(value => !value)}><Icon name="down" size={12} /></button>
     {open && <div className="open-group-menu" role="dialog" aria-label="Chat group of this card">
+      <strong>Card type</strong>
+      <p>Game keeps 3 mandatory realtime docs (GDD, Execution Plan, Execution Log) and lets AI arrange all other tabs &amp; Places flexibly; Animation is story/voices; Other is notes/sources.</p>
+      <div className="open-group-types">{CARD_TYPES.map(item => <button key={item.key} className={item.key === type ? 'selected' : ''} disabled={item.key === type} onClick={() => void scaffold(item.key)} title={item.note}>{item.label}</button>)}</div>
       <strong>Chat group</strong>
       <p>Open group opens every chat of this group in Chats, History included.</p>
       {groups.map(name => <button key={name} className={name === linked ? 'selected' : ''} onClick={() => void link(name)}>{name}<small>{state.sessions.filter(item => item.group === name).length}</small></button>)}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Magical Girl Parts Breakdown · Visuals</title>
+  <link rel="stylesheet" href="../_shared/report.css"/>
+  <script defer src="../_shared/report.js"></script>
+  <style>
+    .grid-views {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 16px 0 32px;
+    }
+    .grid-crops {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0 32px;
+    }
+    figure {
+      margin: 0;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    figure img {
+      width: 100%;
+      height: 320px;
+      object-fit: contain;
+      background: #fafafa;
+    }
+    figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #fff;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    figcaption small {
+      display: block;
+      color: #666;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+    .prompt-box {
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-left: 4px solid #4a6ee0;
+      padding: 14px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 12px;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="eyebrow">Visual Asset Reference Sheet</div>
+    <h1>Magical Girl · Pemisahan 3 Sudut & Komponen Part Detail</h1>
+    <p class="subtitle">Seluruh aset diekstraksi dan dipisahkan dari referensi 2K <code>Magical_girl_turnaround_views_4b19f0de_2K.jpg</code> untuk pemodelan 3D di Blender & pipeline isolasi part Google Flow.</p>
+
+    <h2>1. Tiga Sudut Utama (Turnaround Orthographic Views)</h2>
+    <p>Dipisahkan dengan penjajaran vertikal (head, waist, feet alignment) persis sama agar siap diimpor ke Blender background camera.</p>
+    <div class="grid-views">
+      <figure>
+        <img src="visuals/angles/01_sudut_front.png" alt="Front View"/>
+        <figcaption>01 · Tampak Depan (Front View)<small>visuals/angles/01_sudut_front.png (880x1375)</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/angles/02_sudut_side.png" alt="Side View"/>
+        <figcaption>02 · Tampak Samping (Side Profile)<small>visuals/angles/02_sudut_side.png (834x1375)</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/angles/03_sudut_back.png" alt="Back View"/>
+        <figcaption>03 · Tampak Belakang (Back View)<small>visuals/angles/03_sudut_back.png (920x1375)</small></figcaption>
+      </figure>
+    </div>
+
+    <h2>2. Detail Crop Komponen dari Gambar Referensi</h2>
+    <p>Potongan resolusi asli per komponen untuk panduan modeling detail per part.</p>
+    <div class="grid-crops">
+      <figure>
+        <img src="visuals/crops/tongkat_sihir_side.png" alt="Tongkat Sihir Side"/>
+        <figcaption>Tongkat Sihir (Side Profile)<small>crops/tongkat_sihir_side.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/tongkat_sihir_front.png" alt="Tongkat Sihir Front"/>
+        <figcaption>Tongkat Sihir (Front View)<small>crops/tongkat_sihir_front.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/sepatu_front.png" alt="Sepatu Front"/>
+        <figcaption>Sepatu Boots (Front View)<small>crops/sepatu_front.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/sepatu_side.png" alt="Sepatu Side"/>
+        <figcaption>Sepatu Boots (Side Profile)<small>crops/sepatu_side.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/sepatu_back.png" alt="Sepatu Back"/>
+        <figcaption>Sepatu Boots (Back View)<small>crops/sepatu_back.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/sarung_tangan_kanan_front.png" alt="Sarung Tangan Kanan"/>
+        <figcaption>Sarung Tangan Kanan<small>crops/sarung_tangan_kanan_front.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/sarung_tangan_kiri_front.png" alt="Sarung Tangan Kiri"/>
+        <figcaption>Sarung Tangan Kiri<small>crops/sarung_tangan_kiri_front.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/baju_front.png" alt="Baju Corset Front"/>
+        <figcaption>Baju Korset (Front View)<small>crops/baju_front.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/rok_front.png" alt="Rok Front"/>
+        <figcaption>Rok Layer (Front View)<small>crops/rok_front.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/jubah_front.png" alt="Jubah Front"/>
+        <figcaption>Jubah (Front View)<small>crops/jubah_front.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/jubah_back.png" alt="Jubah Back"/>
+        <figcaption>Jubah Rasi Bintang (Back View)<small>crops/jubah_back.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/rambut_front.png" alt="Rambut Front"/>
+        <figcaption>Rambut (Front View)<small>crops/rambut_front.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/rambut_back.png" alt="Rambut Back"/>
+        <figcaption>Rambut Cascade (Back View)<small>crops/rambut_back.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/crops/kepala_wajah_front.png" alt="Wajah Front"/>
+        <figcaption>Wajah & Mata (Front View)<small>crops/kepala_wajah_front.png</small></figcaption>
+      </figure>
+    </div>
+
+    <h2>3. Lembar Referensi Part Terisolasi (Google Flow Generated)</h2>
+    <p>Lembar part terisolasi murni (tanpa tertutup pakaian lain) berlatar belakang putih (#FFFFFF) hasil alur Google Flow.</p>
+    <div class="grid-crops">
+      <figure>
+        <img src="visuals/parts/01_badan_bra_underwear.png" alt="Badan Mannequin Underwear"/>
+        <figcaption>Badan Karakter (Base Mannequin Body)<small>visuals/parts/01_badan_bra_underwear.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/parts/02_kepala_tanpa_rambut_dan_badan.png" alt="Kepala tanpa rambut"/>
+        <figcaption>Kepala Tanpa Rambut & Badan<small>visuals/parts/02_kepala_tanpa_rambut_dan_badan.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/parts/03_rambut.png" alt="Rambut terisolasi"/>
+        <figcaption>Rambut Terisolasi (Front/Side/Back)<small>visuals/parts/03_rambut.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/parts/04_baju_corset.png" alt="Baju Korset"/>
+        <figcaption>Baju Korset Terisolasi<small>visuals/parts/04_baju_corset.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/parts/05_rok.png" alt="Rok Terisolasi"/>
+        <figcaption>Rok Berlayer Terisolasi<small>visuals/parts/05_rok.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/parts/06_sepatu_boots.png" alt="Sepatu Boots"/>
+        <figcaption>Sepatu Boots Pasangan Terisolasi<small>visuals/parts/06_sepatu_boots.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/parts/07_sarung_tangan.png" alt="Sarung Tangan"/>
+        <figcaption>Sarung Tangan Terisolasi<small>visuals/parts/07_sarung_tangan.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/parts/08_jubah_cape.png" alt="Jubah Terisolasi"/>
+        <figcaption>Jubah Rasi Bintang Terisolasi<small>visuals/parts/08_jubah_cape.png</small></figcaption>
+      </figure>
+      <figure>
+        <img src="visuals/parts/09_tongkat_sihir.png" alt="Tongkat Sihir"/>
+        <figcaption>Tongkat Sihir Orthographic Sheet<small>visuals/parts/09_tongkat_sihir.png</small></figcaption>
+      </figure>
+    </div>
+
+    <h2>4. Batch Engineering Prompts</h2>
+    <p>Prompt yang digunakan untuk mengekstrak lembar part di Google Flow (tersimpan di <code>visuals/prompts-batch.txt</code>):</p>
+    <div class="prompt-box">Image 1: Character turnaround reference sheet, 2D Japanese anime cel shading, plain white background #FFFFFF. The base body model of the magical girl character from the attached image, wearing ONLY simple plain white bra and white panties/underwear. Front view, side view, and back view turnaround. No cape, no dress, no skirt, no boots, no gloves. Slender anime proportions, flat neutral lighting, reference grade clarity.
+
+Image 2: Character reference sheet, 2D Japanese anime, plain white background #FFFFFF. The head and neck ONLY of the same magical girl character from the attached image, WITHOUT hair and WITHOUT body. Front view, side view, and back view. Bald smooth scalp mannequin head, exact same anime face, purple eyes, facial features, skin tone. Clean cut at base of neck. Neutral expression, flat lighting.
+
+Image 3: Prop reference sheet, 2D Japanese anime, plain white background #FFFFFF. ONLY the long white hair of the magical girl from the attached image, isolated in space. Front view, side view, and back view. Long layered white locks, blue ribbons, star hair accessories and clips. No head, no face, no body. Soft clean edges, flat neutral lighting.
+
+Image 4: Outfit reference sheet, 2D Japanese anime, plain white background #FFFFFF. ONLY the outfit top/corset of the magical girl from the attached image, isolated on a neutral white mannequin. Front view, side view, and back view. Dark blue/navy bodice with gold buttons, gold trim lines, and white ruffled collar and lower frills. No cape, no skirt, no boots, no head, no limbs. Flat neutral lighting.
+
+Image 5: Outfit reference sheet, 2D Japanese anime, plain white background #FFFFFF. ONLY the skirt of the magical girl from the attached image, isolated in space. Front view, side view, and back view. Layered ruffles, deep blue and violet-purple layers with gold ribbon edges, voluminous white petticoat ruffles underneath. No body, no legs, no top. Flat neutral lighting.
+
+Image 6: Prop reference sheet, 2D Japanese anime, plain white background #FFFFFF. ONLY the pair of knee-high boots of the magical girl from the attached image, standing side by side. Front view, side profile view, and back view. Dark navy/black leather, front purple lacing, gold star emblem at knees, folded purple cuff, and purple heels. No legs, no character. Flat neutral lighting.
+
+Image 7: Prop reference sheet, 2D Japanese anime, plain white background #FFFFFF. ONLY the pair of gloves of the magical girl from the attached image. Front view, side view, and back view. White wrist gloves with dark blue flared cuffs, gold star trim, and gold edge lines. No arms, no body. Flat neutral lighting.
+
+Image 8: Outfit reference sheet, 2D Japanese anime, plain white background #FFFFFF. ONLY the witch cape/cloak of the magical girl from the attached image, spread out. Front view, side profile view, and back view. Deep midnight blue outer fabric adorned with gold constellation star patterns, large golden glowing star brooch clasp at the collar, and white ruffled collar accent. No character, no body. Flat neutral lighting.
+
+Image 9: Prop reference sheet, 2D Japanese anime, plain white background #FFFFFF. ONLY the magic wand prop of the magical girl from the attached image. Three orthographic views: front view, side profile view, and angled close-up view. Golden crescent moon finial holding a 5-pointed star inside, pastel pink and purple wand shaft with small white wings below the crest and golden spherical base pommel. Reference grade crisp clarity.</div>
+  </main>
+</body>
+</html>

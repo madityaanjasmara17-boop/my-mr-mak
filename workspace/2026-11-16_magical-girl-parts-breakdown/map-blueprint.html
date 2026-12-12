@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Magical Girl Parts Breakdown · Map Blueprint</title>
+  <link rel="stylesheet" href="../_shared/report.css"/>
+  <script defer src="../_shared/report.js"></script>
+</head>
+<body>
+  <main class="container">
+    <div class="eyebrow">Aset Karakter 3D</div>
+    <h1>Magical Girl · Struktur Hierarchy Aset & Part Breakdown</h1>
+    <p class="subtitle">Diagram keterhubungan hierarki part dan staging pemodelan 3D di Blender sesuai prinsip satu part per langkah.</p>
+
+    <h2>Struktur Koleksi Blender (Outliner Hierarchy)</h2>
+    <pre><code>Magical_Girl_Root/
+├── P01_Base_Body/
+│   ├── Body_Mannequin (Torso, Arms, Legs, Hands, Feet)
+│   └── Underwear_Base_Layer (White fitted underwear/bodysuit)
+├── P02_Head_Face/
+│   ├── Head_Base (Ears, Neck, Cranium)
+│   ├── Eyes (Eyeballs, Iris, Lashes, Brows)
+│   └── Mouth_Inner (Teeth, Tongue, Cavity)
+├── P03_Hair/
+│   ├── Hair_Cap
+│   ├── Hair_Bangs (Poni depan)
+│   ├── Hair_Sides (Helai samping & kuncir)
+│   └── Hair_Back (Cascade rambut panjang belakang)
+├── P04_Clothing/
+│   ├── Garment_Corset_Top (Korset navy, kancing emas, renda)
+│   ├── Garment_Skirt (Layer biru, ungu, renda petticoat putih)
+│   └── Garment_Cape_Cloak (Jubah rasi bintang, bros bintang emas)
+├── P05_Accessories/
+│   ├── Boots_Pair (Knee-high boots, tali ungu, hak sepatu)
+│   ├── Gloves_Pair (Sarung tangan putih & cuff navy)
+│   ├── Hair_Accessories (Pita rambut biru, jepit bintang emas)
+│   └── Magic_Wand (Tongkat sihir bulan bintang)
+</code></pre>
+
+    <h2>Alur Produksi Part per Part</h2>
+    <ol>
+      <li><strong>Tahap 1:</strong> Base body mannequin dari 3 sudut (Front, Side, Back) untuk memastikan siluet dan proporsi anatomi.</li>
+      <li><strong>Tahap 2:</strong> Kepala mannequin tanpa rambut untuk akurasi eye socket, hidung, bibir, dan telinga.</li>
+      <li><strong>Tahap 3:</strong> Lapisan pakaian dalam (underwear base layer) agar tidak ada tabrakan mesh (poke-through).</li>
+      <li><strong>Tahap 4:</strong> Pakaian lapis dalam ke luar: Korset/Top -> Rok berlayer -> Jubah rasi bintang.</li>
+      <li><strong>Tahap 5:</strong> Alas kaki (sepatu boots) dan pelindung tangan (sarung tangan).</li>
+      <li><strong>Tahap 6:</strong> Rambut modular (poni, samping, belakang, pita).</li>
+      <li><strong>Tahap 7:</strong> Prop tongkat sihir dan aksesoris bintang.</li>
+    </ol>
+  </main>
+</body>
+</html>

@@ -1,9 +1,17 @@
-# Animation pipeline: Blender rig → keyed by hand → checked → Roblox
+# Animation pipeline: Roblox Studio (for Roblox) · Blender hand-keyed (non-Roblox)
 
-Part of [asset-pipeline.md](asset-pipeline.md). **Claude makes every animation
-itself in Blender, keyframe by keyframe. No video.** Flow videos, Motion2MixamoRig
-and other mocap are out of the route, and Mixamo's stock clips are used only when
-the user asks for them.
+Part of [asset-pipeline.md](asset-pipeline.md).
+
+- **For Roblox games (`roblox-npc-only`):** ALL NPC/character animations are
+  authored and played **100% inside Roblox Studio ONLY** — never use Blender,
+  Hyper3D, or external mocap/FBX clips for Roblox. Use Roblox default R6/R15
+  animations, `generate_animation` in Studio MCP, published `KeyframeSequence`
+  clips from Studio Animation Editor, or deterministic `Motor6D.Transform` Luau
+  motion ([roblox-npc-only](../.agents/skills/roblox-npc-only/SKILL.md)).
+- **For non-Roblox & `animation` targets:** Claude makes every animation itself
+  in the open Blender, keyframe by keyframe. **No video.** Flow videos,
+  Motion2MixamoRig and other mocap are out of the route, and Mixamo's stock
+  clips are used only when the user asks for them.
 
 | Step | Agent |
 | --- | --- |
@@ -31,19 +39,13 @@ A key pose you cannot picture from the words is an unclear reference: ask for a
 **still image** of that pose in Flow (a numbered item with the character's front
 image attached). A still only, never a video.
 
-## B. The rig (Claude)
+## B. The rig (non-Roblox Blender targets only)
 
-**Hyper3D models** come rigged from Hyper3D: split into parts and given every
-bone (body, jaw and mouth, eyes and lids, hair, skirt, tail …) by its agent from
-a bone prompt written for that character
-([asset-pipeline.md](asset-pipeline.md) step 4A). Keep that rig; check it in
-Blender with the pose test below, fix weights and add a missing bone there.
-
-**Blender models** are rigged in Blender with
-[blender-mcp-character rigging](../.agents/skills/blender-mcp-character/references/rigging.md)
-(`rigkit.py`), and so is an AI 3D model the Hyper3D rig failed on (logged): skin
-with automatic weights, then fix the weights where clothes, hair or a cape must
-move on their own.
+Non-Roblox rigs are built in Blender (`blender-character-rigging`, `rigkit.py`):
+skin with clean weights, fix garment weights, add chains for hair/skirt/cape/tail,
+and run the stress-pose test below. (Roblox NPCs are rigged exclusively inside
+Roblox Studio as R6/R15 or Studio `Motor6D` / `auto_setup_avatar` — never in
+Blender.)
 
 - Blender rigs: Mixamo bone names (`mixamorig:Hips`, `Spine`, `Spine1`, `Spine2`, `Neck`,
   `Head`, `LeftShoulder`, `LeftArm`, `LeftForeArm`, `LeftHand`, fingers,
@@ -99,16 +101,14 @@ viewport at game speed. List the flaws, fix them, look again:
    list.
 8. **Readability:** from the in-game camera distance the clip reads in silhouette.
 
-## E. Export and send (Claude)
+## E. Export and send (non-Roblox targets)
 
-FBX of the rig with the clip(s): one action per clip, named after the clip list,
-bake animation, no extra keys on unused bones, to
-`assets/<game>/<asset>/<asset>.fbx` (asset-pipeline step 5.2). Re-import it into
-an empty scene and check the bone count, the skin, the clip length and a few
-sampled poses. Then send it to the Roblox Studio place that is open
-(asset-pipeline step 5.3): import the clips through the Animation Editor onto the
-inserted rig, publish, log the animation IDs, set the event markers named in the
-clip list.
+FBX/GLB of the non-Roblox rig with the clip(s): one action per clip, named
+after the clip list, bake animation, no extra keys on unused bones, to
+`assets/<project>/<asset>/<asset>.fbx` (or `.glb`). Re-import it into an empty
+scene and check the bone count, the skin, the clip length and a few sampled
+poses, then deliver to the target engine. (Roblox animations never leave Roblox
+Studio.)
 
 Log every clip (flaws found, fixes made, export file, Roblox ID) in the execution
 log.

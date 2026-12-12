@@ -1,6 +1,7 @@
 ---
 name: blender-mcp-character
 description: Build a game character (or creature, prop) in Blender through the Blender MCP from the user's sketch or reference - modeling methods for each part, procedural texturing baked to UVs, a correct rig and hand-keyed animation - and check it against the reference before showing anyone. Use with blender-detail-parts, which sets the part order and the detail comparison.
+card-type: game, animation
 ---
 
 # Blender MCP: characters done properly
@@ -15,12 +16,11 @@ check that caught one. The step scripts of that build are the worked example:
 
 **Read [blender-detail-parts](../blender-detail-parts/SKILL.md) first.** It sets
 the part order and how details are compared, and it wins where the two differ.
-This skill is for the models Mr. Mak builds in Blender: simple assets and those
-AI 3D cannot make well (bottle, weapons, cars, curved building pieces; a *gentong* or tree is Studio first, else Hyper3D production mode; a Roblox map or building is built in Studio), and a detailed asset
-whose AI 3D model failed. Detailed characters and creatures come from AI 3D
-(Hyper3D) first and are only checked and fixed here
-(`processes/asset-pipeline.md`, "Which route" and step 5). Rules 2 and below
-apply to every model built in Blender.
+This skill is strictly for **non-Roblox** characters, creatures, and props Mr. Mak
+builds in Blender one part at a time (`processes/asset-pipeline.md`). For Roblox
+games, NPCs, props, and animations, **never use Blender** — build everything
+100% inside Roblox Studio using `roblox-npc-only`. Rules 2 and below apply to
+every non-Roblox model built in Blender.
 
 ## The rules (non-negotiable)
 

@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { parse as parseEnv } from 'dotenv';
-import { isWindows, macLocale, resolveCommand, shellCommand, shellLabel } from './platform.mjs';
+import { bundledCli, isWindows, macLocale, resolveCommand, shellCommand, shellLabel } from './platform.mjs';
 import { validAntigravityId } from './antigravity.mjs';
 import { ideInstall, isIde } from './ide.mjs';
 
@@ -34,10 +34,20 @@ export function commandPath(name, env = process.env, home) {
   return resolveCommand(name, env, home);
 }
 
+// The CLI of an agent the user installed through its desktop app lives inside
+// that app, not on PATH. Resolution keeps the shape wrapCommand and the
+// terminal already expect: a file plus leading arguments.
+export function agentCommand(agent, env = process.env, home) {
+  const spec = AGENTS.find(item => item.id === agent);
+  if (!spec) return null;
+  const onPath = commandPath(spec.command, env, home);
+  return onPath ? { file: onPath, args: [] } : bundledCli(spec.command, env, home);
+}
+
 export function inventory(env = process.env) {
   const shell = shellCommand(env);
   const shellAvailable = path.isAbsolute(shell.file) ? existsSync(shell.file) : !!commandPath(shell.file, env);
-  return AGENTS.map(agent => ({ ...agent, available: agent.id === 'shell' ? shellAvailable : isIde(agent.id) ? !!ideInstall(agent.id, env) : !!commandPath(agent.command, env) }));
+  return AGENTS.map(agent => ({ ...agent, available: agent.id === 'shell' ? shellAvailable : isIde(agent.id) ? !!ideInstall(agent.id, env) : !!agentCommand(agent.id, env) }));
 }
 
 // Resolve the real Codex binary when available so JSON-RPC does not pass through a shell.
@@ -58,6 +68,8 @@ export function codexBinary(env = process.env) {
   }
   const js = path.join(npmRoot, 'codex', 'bin', 'codex.js');
   if (existsSync(js)) return { file: process.execPath, args: [js] };
+  const bundled = bundledCli('codex', env);
+  if (bundled) return bundled;
   const executable = commandPath('codex', env);
   if (executable && !/\.(cmd|bat|ps1)$/i.test(executable)) return { file: executable, args: [] };
   throw new Error('Codex CLI is not installed. Install it and sign in once to use Mr. Mak.');
@@ -84,8 +96,8 @@ export function initialPromptArgument(value) {
 // rejects the option. Checked once per installed binary.
 const codexHelp = new Map();
 export function codexSupportsNoDaemon(env = process.env) {
-  const file = commandPath('codex', env);
-  if (!file) return Promise.resolve(false);
+  let file;
+  try { file = codexBinary(env).file; } catch { return Promise.resolve(false); }
   let key = file;
   try { key += `:${statSync(file).mtimeMs}`; } catch { /* A bare command name is checked once. */ }
   if (!codexHelp.has(key)) {
@@ -101,7 +113,7 @@ export function terminalCommand(agent, { bypass = false, resumeId, nativeId, eff
   initialPrompt = initialPromptArgument(initialPrompt);
   if (initialPrompt && (resumeId || !['codex', 'claude', 'commandcode'].includes(agent))) throw new Error('Only a new Codex, Claude or Command Code chat can start with a message.');
   if (readDir != null && (typeof readDir !== 'string' || !path.isAbsolute(readDir) || /[\x00-\x1f]/.test(readDir))) throw new Error('Choose an absolute folder.');
-  const command = agent === 'shell' ? shellCommand() : { file: commandPath(AGENTS.find(item => item.id === agent).command), args: [] };
+  const command = agent === 'shell' ? shellCommand() : agentCommand(agent);
   if (!command || !command.file) throw new Error(`${agent} is not installed on this computer`);
   if (agent === 'shell' && (path.isAbsolute(command.file) ? !existsSync(command.file) : !commandPath(command.file))) throw new Error('The local shell is not available on this computer');
   const args = [];

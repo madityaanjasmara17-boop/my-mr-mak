@@ -45,18 +45,15 @@ Good habits:
   next message: `adfree_type` with `paste`. Never one prompt and then wait for
   its picture before the next one (the user's rule, 2026-11-14: far too slow):
   list every image the step needs first, send up to 24 in one message, wait once
-  for the whole message, then send the next 24. To attach references, click **Add ingredients** in the prompt box, then
+  for the whole message, then send the next 24. Each item is a short caption,
+  not a paragraph ([simple-image-prompts](../.agents/skills/simple-image-prompts/SKILL.md)).
+  To attach references, click **Add ingredients** in the prompt box, then
   `adfree_upload` with `clickText: "Upload media"`. Never press an upload button with
   `adfree_click`: that opens the file window, which no tool can answer.
-- Hyper3D (https://hyper3d.ai): the Hyper3D generate step whenever the texture
-  options the hyper3d MCP lacks are needed — PBR Temperature 7, 8K, Face
-  Restore on, De-Light on, T/A pose button on, the four views uploaded with
-  `adfree_upload` (front first). Set each option, check them on a snapshot,
-  then Generate ([hyper3d-blender-studio-router](../.agents/skills/hyper3d-blender-studio-router/SKILL.md) §3).
-- Hunyuan 3D (only when the user names it; detailed models are made in Hyper3D by default, [asset-pipeline.md](asset-pipeline.md) step 4A-H):
-  https://3d.hunyuan.tencent.com/creation, Image to 3D → single image. Give each
-  model's image with `adfree_upload` on the upload area, never `adfree_click` on it,
-  and submit every model of the list without waiting.
+- **3D AI generation websites (hyper3d.ai, 3d.hunyuan.tencent.com, tripo3d.ai, meshy.ai): NEVER opened here.**
+  Roblox games build everything inside Roblox Studio ONLY (`roblox-npc-only`);
+  non-Roblox 3D models are built in Blender (`blender-detail-parts`). Never open
+  any external 3D website to generate, split, rig, texture, or view models.
 - Google Colab: the `colab-mcp` server in `.mcp.json` (Google's
   [colab-mcp](https://github.com/googlecolab/colab-mcp), started by
   `scripts/colab-mcp.py`). Its `open_colab_browser_connection` tool opens Colab in

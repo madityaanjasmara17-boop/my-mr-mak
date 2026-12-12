@@ -1,0 +1,63 @@
+{
+  "name": "adfree-browser",
+  "version": "0.5.5",
+  "private": true,
+  "description": "Desktop browser that blocks ads (including YouTube) quietly, so anti-adblock scripts do not notice.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "selftest": "electron . --selftest",
+    "icon": "electron build/make-icon.js",
+    "dist": "node build/clean-dist.js exe && electron-builder --win nsis --x64",
+    "apk": "node android/build.mjs",
+    "publish": "node build/publish-github.mjs all"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3",
+    "tldts-experimental": "^7.4.21"
+  },
+  "devDependencies": {
+    "electron": "^45.3.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "AdFree Browser",
+  "build": {
+    "appId": "local.adfree.browser",
+    "productName": "AdFree Browser",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**",
+      "mcp/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "mcp/**"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AdFree Browser",
+      "artifactName": "AdFree-Browser-Setup-${version}.exe"
+    },
+    "publish": null
+  }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Gelinding · Map blueprint</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#123047;margin:16px 0}
+.diagram svg{display:block;width:100%;min-width:560px;height:auto}
+.tight td,.tight th{padding:8px 10px}
+@media (max-width:650px){table.tight{display:block;overflow-x:auto;white-space:nowrap}.diagram svg{min-width:0}}
+</style></head>
+<body><main class="container"><div class="eyebrow">Gelinding</div><h1>Map blueprint</h1>
+<p class="subtitle">Pulau Manis dilihat dari atas. Enam zona tersusun dari selatan (bola kecil) ke utara (bola raksasa). Semua koordinat memakai stud Roblox: X ke timur, Z positif ke selatan (utara = Z negatif), Y = tinggi tanah. Titik (0, 0) ada di menara jam Alun-alun.</p>
+
+<div class="stats">
+<div><strong>2.400 × 2.500</strong><small>stud, luas pulau dengan laut di sekelilingnya</small></div>
+<div><strong>6 zona</strong><small>dibuka gerbang ukuran 8 · 20 · 45 · 100 · 200</small></div>
+<div><strong>1 spawn</strong><small>Halaman Mbah Sri, plus 5 titik muncul di gerbang</small></div>
+</div>
+
+<section><h2>1. Peta atas</h2>
+<div class="diagram"><svg viewBox="0 0 600 640" xmlns="http://www.w3.org/2000/svg" font-family="Plus Jakarta Sans, Inter, sans-serif">
+<rect width="600" height="640" fill="#1b4f72"/>
+<!-- island outline: wide north, narrow south -->
+<path d="M18 30 Q300 -8 582 30 L580 170 Q560 230 470 280 L420 410 Q400 470 385 505 L360 600 Q300 625 240 600 L215 505 Q200 470 180 410 L130 280 Q40 230 20 170 Z" fill="#7cc576" stroke="#f3e6b0" stroke-width="5"/>
+<!-- zone 6 mountain -->
+<rect x="25" y="2" width="550" height="160" rx="18" fill="#a7d3a0" fill-opacity=".55" stroke="#ffffff" stroke-dasharray="6 4"/>
+<ellipse cx="300" cy="50" rx="95" ry="38" fill="#c98fb5"/><ellipse cx="300" cy="50" rx="45" ry="17" fill="#f6b8d4"/><circle cx="300" cy="50" r="10" fill="#7fd0e8"/>
+<!-- zone 5 harbour -->
+<rect x="162" y="162" width="276" height="113" rx="12" fill="#cfd8dc" fill-opacity=".75" stroke="#ffffff" stroke-dasharray="6 4"/>
+<rect x="380" y="175" width="58" height="88" fill="#2e86c1"/>
+<g fill="#5d6d7e"><rect x="372" y="185" width="18" height="6"/><rect x="372" y="210" width="18" height="6"/><rect x="372" y="235" width="18" height="6"/></g>
+<!-- zone 4 alun-alun -->
+<rect x="200" y="275" width="200" height="125" rx="12" fill="#f9e79f" fill-opacity=".8" stroke="#ffffff" stroke-dasharray="6 4"/>
+<rect x="265" y="315" width="70" height="45" rx="6" fill="#58d68d"/><circle cx="300" cy="337" r="6" fill="#e74c3c"/>
+<!-- zone 3 pasar -->
+<rect x="225" y="400" width="150" height="100" rx="10" fill="#f5b041" fill-opacity=".8" stroke="#ffffff" stroke-dasharray="6 4"/>
+<g fill="#e74c3c" fill-opacity=".8"><rect x="245" y="420" width="40" height="8"/><rect x="245" y="440" width="40" height="8"/><rect x="245" y="460" width="40" height="8"/><rect x="315" y="420" width="40" height="8"/><rect x="315" y="440" width="40" height="8"/><rect x="315" y="460" width="40" height="8"/></g>
+<!-- zone 2 gang -->
+<rect x="255" y="500" width="90" height="65" rx="8" fill="#eb984e" fill-opacity=".75" stroke="#ffffff" stroke-dasharray="6 4"/>
+<!-- zone 1 halaman -->
+<rect x="282" y="565" width="36" height="32" rx="6" fill="#f1948a" stroke="#ffffff" stroke-width="2"/>
+<!-- truck loop -->
+<rect x="215" y="187" width="170" height="300" rx="40" fill="none" stroke="#ff4fa3" stroke-width="3" stroke-dasharray="10 6"/>
+<!-- gates -->
+<g fill="#ffd700" stroke="#3b2a00" stroke-width="1.5"><rect x="292" y="561" width="16" height="7"/><rect x="292" y="496" width="16" height="7"/><rect x="292" y="396" width="16" height="7"/><rect x="292" y="271" width="16" height="7"/><rect x="292" y="158" width="16" height="7"/></g>
+<!-- spawn -->
+<circle cx="300" cy="590" r="6" fill="#ffffff" stroke="#e85d9a" stroke-width="3"/>
+<!-- lighthouse -->
+<circle cx="430" cy="168" r="5" fill="#ffffff" stroke="#c0392b" stroke-width="2"/>
+<g font-size="12" font-weight="700" fill="#10202f" text-anchor="middle">
+<text x="300" y="104">6 · GUNUNG GULALI</text><text x="300" y="118" font-size="10" font-weight="400">200 → 400</text>
+<text x="255" y="205">5 · PELABUHAN</text><text x="255" y="219" font-size="10" font-weight="400">100 → 200</text>
+<text x="300" y="300">4 · ALUN-ALUN</text><text x="300" y="389" font-size="10" font-weight="400">45 → 100</text>
+<text x="300" y="490" font-size="11">3 · PASAR RAYA · 20 → 45</text>
+<text x="300" y="527" font-size="10">2 · GANG</text><text x="300" y="540" font-size="9" font-weight="400">8 → 20</text>
+<text x="300" y="582" font-size="8">1 · HALAMAN</text>
+</g>
+<g font-size="10" fill="#ffffff"><text x="440" y="300">laut</text><text x="120" y="420">laut</text><text x="410" y="230" fill="#ffffff">dermaga</text></g>
+<!-- legend -->
+<g font-size="10" fill="#ffffff"><rect x="18" y="548" width="160" height="82" rx="8" fill="#0b2233" fill-opacity=".8"/>
+<circle cx="32" cy="564" r="5" fill="#fff" stroke="#e85d9a" stroke-width="3"/><text x="44" y="568">spawn pemain</text>
+<rect x="26" y="578" width="12" height="6" fill="#ffd700"/><text x="44" y="585">gerbang zona (ukuran)</text>
+<line x1="26" y1="600" x2="40" y2="600" stroke="#ff4fa3" stroke-width="3" stroke-dasharray="5 3"/><text x="44" y="603">jalan lingkar Truk Gulali</text>
+<text x="26" y="621">1 px = 4 stud · utara di atas</text></g>
+</svg></div>
+</section>
+
+<section><h2>2. Zona</h2>
+<table class="tight"><thead><tr><th>#</th><th>Zona</th><th>Batas X</th><th>Batas Z</th><th>Tinggi tanah (Y)</th><th>Gerbang masuk</th><th>Suasana</th></tr></thead><tbody>
+<tr><td>1</td><td>Halaman Mbah Sri</td><td>−70 … 70</td><td>910 … 1.040</td><td>0, datar dengan jalan menurun 3°</td><td>— (spawn)</td><td>Halaman rumah kayu dengan teras, pagar bambu, jemuran, pohon jambu, kandang ayam</td></tr>
+<tr><td>2</td><td>Gang Kampung</td><td>−180 … 180</td><td>650 … 910</td><td>0–4, gang bertangga</td><td>Pagar Bambu (0, 910), ukuran 8</td><td>Rumah bata dan genteng, gang sempit 12 stud, warung tenda, pos kamling, kabel listrik</td></tr>
+<tr><td>3</td><td>Pasar Raya</td><td>−300 … 300</td><td>250 … 650</td><td>4</td><td>Gapura RT (0, 650), ukuran 20</td><td>Deretan tenda pasar warna-warni, terminal angkot, kandang sapi, menara toa</td></tr>
+<tr><td>4</td><td>Alun-alun Kota</td><td>−400 … 400</td><td>−250 … 250</td><td>6</td><td>Gerbang Pasar (0, 250), ukuran 45</td><td>Lapangan rumput dengan beringin kembar, menara jam, ruko, bianglala, masjid, panggung dangdut</td></tr>
+<tr><td>5</td><td>Pelabuhan</td><td>−550 … 550</td><td>−700 … −250</td><td>6, dermaga 4</td><td>Gapura Kota (0, −250), ukuran 100</td><td>Dermaga kayu dan beton, crane, kontainer, gudang, kapal di air timur, mercusuar</td></tr>
+<tr><td>6</td><td>Gunung Gulali</td><td>−1.100 … 1.100</td><td>−1.350 … −700</td><td>10 → 520 di puncak</td><td>Gerbang Pelabuhan (0, −700), ukuran 200</td><td>Lereng teras kebun teh, hutan pinus, candi, rumah adat, air terjun, danau kawah gulali pink di puncak</td></tr>
+</tbody></table>
+<p>Gerbang adalah dinding tebal yang hanya tembus bagi pemain yang sudah memenuhi ukurannya (CollisionGroup per pemain di client, diperiksa di server). Bila ukurannya belum cukup, gerbang menampilkan angka besar "20" dan bola memantul.</p>
+</section>
+
+<section><h2>3. Titik muncul</h2>
+<table class="tight"><thead><tr><th>Titik</th><th>Koordinat (X, Y, Z)</th><th>Dipakai saat</th></tr></thead><tbody>
+<tr><td>Spawn utama</td><td>(0, 3, 1.020)</td><td>Pemain baru, setelah Lempar ke Langit</td></tr>
+<tr><td>Gerbang 2</td><td>(0, 6, 890)</td><td>Bergabung lagi atau jatuh ke laut, gerbang tertinggi pada putaran ini = 2</td></tr>
+<tr><td>Gerbang 3</td><td>(0, 10, 625)</td><td>Sama, gerbang 3</td></tr>
+<tr><td>Gerbang 4</td><td>(0, 30, 220)</td><td>Sama, gerbang 4</td></tr>
+<tr><td>Gerbang 5</td><td>(0, 60, −280)</td><td>Sama, gerbang 5</td></tr>
+<tr><td>Gerbang 6</td><td>(0, 120, −740)</td><td>Sama, gerbang 6</td></tr>
+</tbody></table>
+<p>Ketinggian Y di gerbang ditambah setengah diameter bola, supaya bola raksasa tidak muncul menembus tanah.</p>
+</section>
+
+<section><h2>4. Jalur tutorial (zona 1)</h2>
+<table class="tight"><thead><tr><th>Langkah</th><th>Tempat</th><th>Koordinat</th><th>Isi</th></tr></thead><tbody>
+<tr><td>1–2</td><td>Jejak kelereng</td><td>(0, 0, 1.015) → (0, 0, 985)</td><td>24 kelereng berkilau setiap 1,2 stud di jalan setapak menurun</td></tr>
+<tr><td>3</td><td>Parit kecil</td><td>X −30 … 30, Z 978, lebar 4 stud, dalam 2</td><td>Di seberangnya tumpukan 6 sandal jepit di (0, 0, 970)</td></tr>
+<tr><td>4</td><td>Kandang ayam</td><td>(40, 0, 955)</td><td>Ayam tutorial keluar dan lari berputar di halaman</td></tr>
+<tr><td>5</td><td>Gentong besar</td><td>(−30, 0, 950), ukuran 9</td><td>Berlabel "perlu 9"</td></tr>
+<tr><td>6</td><td>Halaman penuh benda</td><td>seluruh zona 1</td><td>±400 benda 0,4–4 stud</td></tr>
+<tr><td>7</td><td>Gerobak Mbah Sri</td><td>(20, 0, 925)</td><td>Prompt beli upgrade</td></tr>
+<tr><td>—</td><td>Teras Mbah Sri</td><td>(−45, 1, 1.000)</td><td>Mbah Sri berdiri, melambai, dan menyapa</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>5. Landmark, NPC, dan event</h2>
+<table class="tight"><thead><tr><th>Apa</th><th>Koordinat / area</th><th>Catatan</th></tr></thead><tbody>
+<tr><td>Gerobak Mbah Sri (gerbang)</td><td>(25, ·, 665) · (30, ·, 265) · (40, ·, −235) · (40, ·, −685)</td><td>Salinan gerobak di samping setiap gerbang. Ukurannya ikut membesar sesuai zona supaya terlihat jelas</td></tr>
+<tr><td>Kucing Oren Si Gembul</td><td>Halaman dan Gang, rute acak</td><td>Lari menjauh saat bola berada dalam 20 stud</td></tr>
+<tr><td>Warga (8 variasi)</td><td>Gang 30, Pasar 60, Alun-alun 40</td><td>Rute jalan kaki per zona, lari dan berteriak saat bola mendekat</td></tr>
+<tr><td>Kambing</td><td>Gang, 10 ekor</td><td>Diikat di tiang, bergerak dalam radius 6 stud</td></tr>
+<tr><td>Sapi</td><td>Pasar, kandang (−240, ·, 560), 8 ekor</td><td>Bergerak lambat</td></tr>
+<tr><td>Angkot dan bajaj</td><td>Jalan Pasar, 6 rute spline</td><td>Terminal di (200, ·, 300)</td></tr>
+<tr><td>Bus kota, truk sayur</td><td>Jalan Alun-alun, 4 rute</td><td>Mengitari lapangan</td></tr>
+<tr><td>Menara jam</td><td>(0, ·, 0), tinggi 60, ukuran 60</td><td>Titik nol peta</td></tr>
+<tr><td>Bianglala</td><td>(250, ·, −100), ukuran 70</td><td>Berputar terus</td></tr>
+<tr><td>Kapal</td><td>Air timur X 330 … 550, Z −650 … −300</td><td>Perahu nelayan bergerak, kapal pinisi, feri, dan kapal pesiar bersandar</td></tr>
+<tr><td>Mercusuar</td><td>(520, ·, −690), tinggi 100</td><td>Lampu berputar saat Malam Bintang</td></tr>
+<tr><td>Candi Besar</td><td>(−520, ·, −980), ukuran 260</td><td>Benda terbesar kedua</td></tr>
+<tr><td>Puncak Gunung</td><td>(0, 520, −1.150), ukuran 280</td><td>Benda terakhir. Menelannya membuat danau kawah gulali "tumpah" sebagai efek</td></tr>
+<tr><td>Jalan lingkar Truk Gulali</td><td>Persegi bersudut bulat X −340 … 340, Z 600 … −650</td><td>Melewati Pasar → Alun-alun → Pelabuhan, lebar jalan 40 stud</td></tr>
+<tr><td>Hujan Kelereng</td><td>Seluruh zona</td><td>Kelereng berukuran 0,1–0,3 × ukuran benda zona itu</td></tr>
+<tr><td>Ayam Emas</td><td>Zona tempat setiap pemain berada</td><td>5 ayam dimunculkan di titik acak dalam 60–120 stud dari pemain</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>6. Kepadatan benda</h2>
+<table class="tight"><thead><tr><th>Zona</th><th>Jumlah benda</th><th>Ukuran benda (stud)</th><th>Jarak rata-rata</th></tr></thead><tbody>
+<tr><td>1 Halaman</td><td>±400</td><td>0,4 – 4</td><td>4 stud</td></tr>
+<tr><td>2 Gang</td><td>±700</td><td>2 – 9</td><td>8 stud</td></tr>
+<tr><td>3 Pasar</td><td>±900</td><td>6 – 20</td><td>14 stud</td></tr>
+<tr><td>4 Alun-alun</td><td>±700</td><td>15 – 45</td><td>28 stud</td></tr>
+<tr><td>5 Pelabuhan</td><td>±450</td><td>35 – 110</td><td>55 stud</td></tr>
+<tr><td>6 Gunung</td><td>±300</td><td>80 – 280</td><td>110 stud</td></tr>
+</tbody></table>
+<p>Bangunan dan pohon di zona awal yang terlalu besar untuk zona itu juga merupakan benda yang bisa ditelan nanti. Contohnya, rumah di Gang (ukuran 30) baru bisa ditelan setelah bola cukup besar di Alun-alun dan pemain kembali ke sana. Jadi seluruh pulau bisa ditelan habis.</p>
+</section>
+</main></body></html>

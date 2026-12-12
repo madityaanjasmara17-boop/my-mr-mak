@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AdFree Browser · Peta arsitektur</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">AdFree Browser</div><h1>Peta arsitektur</h1>
+<p class="subtitle">Untuk aplikasi, "map blueprint" adalah peta komponen dan alur data. Semua path relatif ke <code>projects/adfree-browser/</code>.</p>
+
+<pre>
+ Jendela (BaseWindow) — satu per profil, atau penyamaran
+ ┌────────────────────────────────────────────────────────────┐
+ │ UI view: src/ui/index.html + ui.js  (tab, alamat, perisai, │
+ │          avatar, menu)  ── preload-ui.js ── IPC ui:*  ──┐  │
+ ├────────────────────────────────────────────────────────┐ │  │
+ │ Tab view (WebContentsView) × n                         │ │  │
+ │   preload Ghostery  → IPC inject-cosmetic-filters ──┐  │ │  │
+ │   preload-page.js   → YouTube guard (main world)    │  │ │  │
+ │                     → adfree:api (hanya adfree://)  │  │ │  │
+ └─────────────────────────────────────────────────────┼──┘ │  │
+                                                       ▼    ▼  │
+ Proses utama  src/main.js                                    │
+ ┌────────────────────────────────────────────────────────────┐
+ │ BrowserWin: tab, find, unduhan, menu, pintasan              │
+ │ setupSession(partition persist:profile-&lt;id&gt;)                │
+ │   ├ webRequest onBeforeRequest / onHeadersReceived  ← blocker.js
+ │   ├ protocol adfree://home | settings | media | assets      │
+ │   └ will-download                                           │
+ │ API halaman internal (profil, latar, pintasan, opsi)        │
+ └───────────┬───────────────────────────┬────────────────────┘
+             ▼                           ▼
+ src/blocker.js                     src/store.js
+ ┌──────────────────────────┐       ┌───────────────────────────────┐
+ │ FiltersEngine (Ghostery) │       │ %APPDATA%/adfree-browser/      │
+ │ engine.bin (cache 12 jam)│       │  settings.json  profiles.json  │
+ │ StandIns 127.0.0.1:acak  │       │  profiles/&lt;id&gt;/data.json      │
+ │  blank.png noop.js uBO   │       │  profiles/&lt;id&gt;/media/bg-*.mp4 │
+ └──────────────────────────┘       └───────────────────────────────┘
+</pre>
+
+<h2>Alur satu permintaan iklan</h2>
+<ol>
+<li>Halaman meminta <code>ads.example.net/banner.png</code> → <code>onBeforeRequest</code>.</li>
+<li>Situs ada di daftar matikan? → lolos. File umpan pihak pertama yang hanya cocok aturan generik? → lolos.</li>
+<li>Ada aturan redirect uBO → dialihkan ke stand-in lokal; gambar → <code>blank.png</code> 2×2; skrip → <code>noop.js</code> (atau dibatalkan bila CSP halaman memakai <code>'strict-dynamic'</code>); lainnya → dibatalkan.</li>
+<li>Dokumen halaman: CSP ditambah origin lokal, jadi stand-in tidak memicu pelanggaran.</li>
+</ol>
+
+<h2>File</h2>
+<ul>
+<li><code>src/main.js</code> jendela, tab, sesi, menu, API, uji diri</li>
+<li><code>src/blocker.js</code> mesin filter, stand-in, kosmetik, CSP</li>
+<li><code>src/store.js</code> profil, pengaturan, data per profil</li>
+<li><code>src/preload-page.js</code> penjaga YouTube, API halaman internal</li>
+<li><code>src/ui/</code> toolbar; <code>src/pages/</code> tab baru dan pengaturan</li>
+</ul>
+</main></body></html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Pos Jaga: Terowongan Inunaki · P1 · Lobby, NPCs &amp; Shop</title>
+<link href="../../../_shared/report.css" rel="stylesheet"/>
+<link href="../../../_shared/examples.css" rel="stylesheet"/>
+<script defer src="../../../_shared/report.js"></script>
+<style>
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 24px}
+.kpi-card{padding:12px 14px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.kpi-card strong{display:block;font-size:18px;color:var(--mak-accent);font-variant-numeric:tabular-nums}
+.kpi-card span{display:block;font-size:12px;color:var(--mak-muted);margin-top:4px}
+.ref-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:14px 0 24px}
+.ref-box{border:1px solid var(--mak-border);border-radius:11px;overflow:hidden;background:var(--mak-surface)}
+.ref-box img{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#0c0d11}
+.ref-box figcaption{padding:10px 12px;font-size:12px;color:var(--mak-muted);line-height:1.45}
+.rule-banner{padding:14px 16px;border:1px solid color-mix(in srgb,var(--mak-accent) 42%,transparent);border-radius:10px;background:color-mix(in srgb,var(--mak-accent) 8%,transparent);margin:14px 0 22px;font-size:13px;line-height:1.55}
+.zone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0 24px}
+.zone-card{padding:14px 16px;border:1px solid var(--mak-border);border-radius:10px;background:var(--mak-surface)}
+.zone-card strong{display:block;font-size:14px;margin-bottom:4px;color:var(--mak-accent)}
+.zone-card p{margin:0;font-size:13px;line-height:1.5;color:var(--mak-muted)}
+.table-wrap{overflow-x:auto;margin:14px 0 24px}
+</style>
+</head>
+<body>
+<main class="container">
+<h1>P1 · Pos Induk Proyek Inunaki · Zona, NPC, Checkpoint &amp; Shop</h1>
+<p class="subtitle">Start Place (Public Social Lobby Hub · 12–20 Pemain/Server · Party 1–4) · Map Resmi <code>180 × 150 Studs</code> (5 Zona Z1–Z5) · Transisi ke Place 2 via <code>TeleportService:ReserveServer()</code></p>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><strong>180 × 150</strong><span>Ukuran Map (Studs · &lt;15 dtk lintas)</span></div>
+  <div class="kpi-card"><strong>5 Zona</strong><span>Z1 Kedatangan s.d. Z5 Arsip</span></div>
+  <div class="kpi-card"><strong>3 NPC R6</strong><span>Anchored &amp; Anti-Gliding</span></div>
+  <div class="kpi-card"><strong>4 Bay Truk</strong><span>Party 1–4P → Reserved Server</span></div>
+  <div class="kpi-card"><strong>100% Non-P2W</strong><span>2 Item Yen + 2 GamePass</span></div>
+</div>
+
+<div class="ref-strip">
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place1_lobby/p1_02_master_map_lobby_resmi.jpg" alt="Peta Master Top-Down Resmi Place 1 (180x150 Studs, Z1-Z5)" data-mak-zoom/>
+    <figcaption>Peta Master Top-Down Resmi Place 1 (satu-satunya referensi spasial): 180 × 150 studs melingkar dengan 5 zona berwarna Z1–Z5.</figcaption>
+  </figure>
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place1_lobby/p1_09_npc_lobby_r6.jpg" alt="Lineup Resmi 3 NPC R6 Place 1: Sato, Mandor Kenji, Arsiparis Mei" data-mak-zoom/>
+    <figcaption>Lineup 3 NPC R6 Lobby: Staf Gudang Sato (Z3), Mandor Kenji (Z2), dan Arsiparis Mei (Z5) — Anchored, Invulnerable, Anti-Gliding.</figcaption>
+  </figure>
+</div>
+
+<h2>Panel Panduan Lobby Kanan Atas (Top-Right Lobby Onboarding Helper)</h2>
+<div class="rule-banner">
+  <strong>Judul Panel:</strong> <code>PERSIAPAN SHIFT INUNAKI (0/3)</code> — selalu tampil untuk pemain baru agar paham cara mulai dalam <strong>&lt; 25 detik</strong>.<br/>
+  <strong>Checklist Live:</strong> <code>○ Bicara dengan Mandor Kenji di Z2</code> · <code>○ Cek Perlengkapan di Z3 (Opsional)</code> · <code>○ Masuk Truk Patroli di Z4</code><br/>
+  <strong>Tombol Bantuan Gratis:</strong> <code>[H] Arahkan ke Truk Patroli</code> (memunculkan panah lantai emas 3D menuju Zona Z4 selama <strong>10 detik</strong>; Gamepad <code>Y</code> / tombol kompas layar).
+</div>
+
+<h2>5 Zona Resmi Place 1 (Z1–Z5) &amp; Penempatan Objek Interaktif</h2>
+<div class="zone-grid">
+  <article class="zone-card"><strong>Z1 · Kedatangan &amp; Papan Proyek</strong><p><code>Spawn_ArrivalPad</code> (<code>Neutral=true</code>) + <code>Board_ProjectBrief</code> (kisah penutupan Terowongan Inunaki &amp; kontrol PC/Mobile/Console) + mesin minuman.</p></article>
+  <article class="zone-card"><strong>Z2 · Meja Briefing &amp; Checkpoint 7 Hari</strong><p>NPC <strong>Mandor Kenji</strong>, <code>Board_Checkpoint7Days</code> (pemilih Hari 1–7 sesuai progress Party Leader; Hari 1 selalu terbuka), dan monitor CCTV.</p></article>
+  <article class="zone-card"><strong>Z3 · Gudang Peralatan &amp; Toko Loadout</strong><p>NPC <strong>Staf Gudang Sato</strong> &amp; <code>Counter_LoadoutShop</code> untuk kosmetik Senter/Helm/Jaket Non-P2W (validasi pembelian 100% server).</p></article>
+  <article class="zone-card"><strong>Z4 · Garasi Truk Patroli &amp; Teleport Pads</strong><p>4 Bay <code>Pad_PatrolTruck_1..4</code> (Party 1–4 pemain; berangkat saat Leader tekan Berangkat atau timer 15 detik habis).</p></article>
+  <article class="zone-card"><strong>Z5 · Papan Arsip 4 Ending &amp; Leaderboard</strong><p>NPC <strong>Arsiparis Mei</strong> &amp; <code>Wall_EndingArchive</code> (Plakat Normal/True/Bad/Secret + Speedrun Global via <code>OrderedDataStore</code>).</p></article>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>InstanceName</th><th>Zona &amp; Spot</th><th>Trigger / ProximityPrompt</th><th>Fungsi &amp; Efek Server-Authoritative</th></tr></thead>
+<tbody>
+<tr><td><code>Spawn_ArrivalPad</code></td><td>Z1 (Tengah)</td><td><code>SpawnLocation</code> (<code>Neutral=true</code>)</td><td>Titik spawn awal; memicu HUD Panduan Lobby kanan atas &amp; memuat profil <code>DataStoreService</code>.</td></tr>
+<tr><td><code>Board_ProjectBrief</code></td><td>Z1 (Kiri)</td><td><code>ProximityPrompt</code> ("Baca Papan Proyek", Hold 0s, Dist 8)</td><td>Modal ringkas kisah penutupan Terowongan Inunaki &amp; panduan kontrol PC/Mobile/Console.</td></tr>
+<tr><td><code>Board_Checkpoint7Days</code></td><td>Z2 (Dinding)</td><td><code>ProximityPrompt</code> ("Pilih Checkpoint Hari", Hold 0s, Dist 9)</td><td>UI Pemilih Hari 1–7 sesuai progress tersimpan milik Party Leader (Hari 1 selalu terbuka).</td></tr>
+<tr><td><code>Counter_LoadoutShop</code></td><td>Z3 (Kanan)</td><td><code>ProximityPrompt</code> ("Buka Toko Loadout", Hold 0s, Dist 8)</td><td>UI Toko Kosmetik Yen &amp; GamePass (non-P2W); validasi pembelian 100% di server.</td></tr>
+<tr><td><code>Pad_PatrolTruck_1..4</code></td><td>Z4 (4 Bay)</td><td><code>ZoneTrigger</code> + <code>ProximityPrompt</code> ("Naik Truk Patroli")</td><td>Antrean Party 1–4P; Leader tekan Berangkat atau countdown 15 dtk → <code>ReserveServer()</code> + <code>TeleportAsync()</code>.</td></tr>
+<tr><td><code>Wall_EndingArchive</code></td><td>Z5 (Tengah)</td><td><code>ProximityPrompt</code> ("Lihat Arsip Ending", Hold 0s, Dist 8)</td><td>Status 4 Ending (Normal, True, Bad, Secret) &amp; papan peringkat speedrun global (<code>OrderedDataStore</code>).</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Spesifikasi 3 NPC R6 Place 1 (Anchored &amp; Anti-Gliding)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>NPC &amp; InstanceName</th><th>Zona &amp; Fisika</th><th>Statistik Numerik</th><th>Kontrak Animasi R6 Wajib</th><th>Interaksi &amp; Audio</th></tr></thead>
+<tbody>
+<tr><td><strong>Mandor Kenji</strong><br/><code>NPC_ForemanKenji</code></td><td>Zona Z2 · Diam Mematung (<code>Anchored=true</code>, <code>CanCollide=true</code>)</td><td><code>MaxHealth=Inf</code>, <code>WalkSpeed=0</code>, <code>Vision=16 studs</code> (Head-Track)</td><td><strong>Idle:</strong> napas torso + pegang clipboard (<code>Motor6D</code> CFrame loop 2,4 dtk). <strong>Interact:</strong> angkat walkie-talkie &amp; angguk kepala menghadap pemain.</td><td>Briefing tugas 7 hari &amp; buka Pemilih Checkpoint · <code>voice_mandor_kenji_briefing.wav</code> (en-US + Subtitle ID).</td></tr>
+<tr><td><strong>Staf Gudang Sato</strong><br/><code>NPC_ClerkSato</code></td><td>Zona Z3 · Diam Mematung (<code>Anchored=true</code>, <code>CanCollide=true</code>)</td><td><code>MaxHealth=Inf</code>, <code>WalkSpeed=0</code>, <code>Vision=14 studs</code></td><td><strong>Idle:</strong> periksa senter di tangan kanan + gerak bahu ringan. <strong>Interact:</strong> lambaian ramah &amp; menunjuk rak loadout.</td><td>Membuka UI Toko Kosmetik &amp; Preview Skin R6 · <code>sfx_ui_click.wav</code>.</td></tr>
+<tr><td><strong>Arsiparis Mei</strong><br/><code>NPC_ArchivistMei</code></td><td>Zona Z5 · Diam Mematung (<code>Anchored=true</code>, <code>CanCollide=true</code>)</td><td><code>MaxHealth=Inf</code>, <code>WalkSpeed=0</code>, <code>Vision=14 studs</code></td><td><strong>Idle:</strong> memeluk map arsip &amp; menoleh perlahan ke papan ending. <strong>Interact:</strong> membuka map &amp; beri petunjuk syarat Ending tanpa spoiler penuh.</td><td>Membuka Arsip 4 Ending &amp; Leaderboard Global · <code>sfx_lore_pickup.wav</code>.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Kontrak Teknis Outbound Teleport (Place 1 → Place 2 Reserved Server)</h2>
+<div class="ref-strip">
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place1_lobby/p1_10_ui_lobby_hud_party.jpg" alt="Mockup UI Lobby HUD, Slot Party 1-4 dan Pemilih Checkpoint Hari 1-7" data-mak-zoom/>
+    <figcaption>UI Lobby HUD, slot party 1–4 pemain, dan Pemilih Checkpoint Hari 1–7.</figcaption>
+  </figure>
+  <figure class="ref-box">
+    <img src="../../bundle/foto/place1_lobby/p1_12_ui_teleport_loading.jpg" alt="Custom Teleport Loading Screen Truk Patroli menuju Terowongan Inunaki" data-mak-zoom/>
+    <figcaption>Custom Teleport Loading Screen via <code>SetTeleportGui()</code> &amp; <code>ReplicatedFirst</code> (tanpa layar abu-abu).</figcaption>
+  </figure>
+</div>
+<ul>
+  <li><strong>Reservasi Server Privat:</strong> Server memanggil <code>TeleportService:ReserveServer(PLACE2_ID)</code> untuk setiap party (1–4 pemain) agar sesi horor bebas gangguan pemain acak.</li>
+  <li><strong>TeleportData Tervalidasi:</strong> Payload <code>{ partyLeaderId, startDay = 1..7, difficultyScale = #players, loadoutMap }</code> diverifikasi ulang di Place 2 melalui <code>DataStoreService</code> (anti-spoofing).</li>
+  <li><strong>Transisi Diegetik:</strong> Client memanggil <code>TeleportService:SetTeleportGui(LoadingScreenGui)</code> sebelum teleport; <code>ReplicatedFirst</code> di Place 2 menahan layar loading sampai aset Sektor A &amp; B selesai dimuat.</li>
+  <li><strong>Retry &amp; Recovery:</strong> Jika <code>TeleportAsync()</code> gagal, server melakukan maksimal <strong>3× retry</strong> dengan exponential backoff (<code>2s, 4s, 6s</code>) dan mengembalikan party ke Z4 dengan notifikasi ramah jika tetap gagal.</li>
+</ul>
+
+<h2>Toko Kosmetik &amp; Monetisasi Fair (100% Non-Pay-to-Win)</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Item / Pass</th><th>Harga</th><th>Kategori</th><th>Deskripsi (Jaminan Anti-P2W)</th></tr></thead>
+<tbody>
+<tr><td><code>Skin_Lantern1988</code></td><td>350 Yen (Gratis)</td><td>Kosmetik Senter</td><td>Model lentera minyak antik 1988 dengan cahaya amber hangat (jangkauan &amp; baterai identik standar).</td></tr>
+<tr><td><code>Outfit_NeonRaincoat</code></td><td>500 Yen (Gratis)</td><td>Kosmetik Seragam</td><td>Jaket hujan reflektif neon kuning untuk visibilitas co-op bersama teman.</td></tr>
+<tr><td><code>Pass_VIPForemanPack</code></td><td>149 Robux</td><td>GamePass Kosmetik</td><td>Helm Mandor Emas, Walkie-Talkie Retro, Gantungan Jimat Ofuda, &amp; tag <code>[MANDOR]</code> di Lobby. Nol bonus stat survival.</td></tr>
+<tr><td><code>Pass_ArchiveSoundtrack</code></td><td>79 Robux</td><td>GamePass QoL</td><td>Pemutar musik ambient &amp; filter kamera VHS/Retro opsional di pengaturan.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Sistem Teknis Place 1 (3Cs, DataStore, Anti-Exploit &amp; QA)</h2>
+<ul>
+  <li><strong>3Cs Cross-Platform (<code>ContextActionService</code>):</strong> Gerak <code>WASD</code> / Thumbstick / Left Stick; Interaksi <code>E</code> / Tap Tombol Layar / <code>X</code> (Xbox); Bantuan Arah Lobby <code>H</code> / Tombol Kompas / <code>Y</code>.</li>
+  <li><strong>DataStoreService + Session Locking:</strong> <code>ProfileStore</code> / <code>UpdateAsync()</code> dengan <code>SessionLockId</code> menyimpan <code>{ Yen, UnlockedDayMax (1..7), EndingsUnlocked = {Normal, True, Bad, Secret}, OwnedCosmetics, EquippedLoadout, BestTimeSec }</code>.</li>
+  <li><strong>Anti-Exploit:</strong> Client tidak pernah bisa mengirim nilai Yen, membuka paksa Hari 2–7, atau mengubah <code>TeleportData</code> lokal; 100% verifikasi di <code>ServerScriptService</code>.</li>
+  <li><strong>QA Checklist Place 1:</strong> (1) Semua 3 NPC R6 ter-anchor &amp; beranimasi idle tanpa meluncur; (2) Hanya ada 1 peta resmi Z1–Z5; (3) Tombol <code>[H]</code> memandu ke Z4; (4) Teleport 1–4 pemain sukses mendarat di Place 2 dengan <code>CustomLoadingGui</code> aktif.</li>
+</ul>
+</main>
+</body>
+</html>

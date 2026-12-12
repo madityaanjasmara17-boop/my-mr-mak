@@ -1,6 +1,7 @@
 ---
 name: blender-detail-parts
-description: Mandatory for every model built in Blender from a reference (simple props, vehicles, curved building pieces, buildings for a target that is not Roblox, and anything AI 3D cannot make well), and for checking every AI 3D model beside its reference, even when the user does not mention it. Builds the model one part at a time (base body without clothes, hair or eyes, then underwear, each garment, shoes, eyes, hair, each accessory), checks each part before the next, compares details such as hair style, eyes and accessories beside the model at the same angle instead of with the reference behind it, and asks Google Flow when an image is unclear.
+description: 'Mandatory for every non-Roblox model built in Blender from a reference (simple props, vehicles, curved building pieces, characters, and buildings for a target that is not Roblox), and for editing existing .blend objects strictly without unrequested changes ("sesuai gambar", "tanpa improvisasi", "jangan ubah bagian lain"), even when the user does not mention it. Never use Blender for Roblox NPCs or Roblox assets (use roblox-npc-only inside Roblox Studio). Builds the model one part at a time (base body without clothes, hair or eyes, then underwear, each garment, shoes, eyes, hair, each accessory), checks each part before the next, compares details such as hair style, eyes and accessories beside the model at the same angle instead of with the reference behind it, and asks Google Flow when an image is unclear.'
+card-type: game, animation
 ---
 
 # Blender: one part at a time, details compared side by side
@@ -45,7 +46,7 @@ Humanoid order, each line is its own step or several:
 | 2 | **Underwear** | Plain base layer fitted to the body |
 | 3 | **Clothes** | One garment per step, inside to outside: shirt, skirt or trousers, jacket, then collars, cuffs and belts |
 | 4 | **Shoes** | Socks, then one shoe built and checked, then mirrored |
-| 5 | **Eyes** | Eyeballs, iris and pupil, lids and lashes, brows, mouth |
+| 5 | **Eyes** | Eyeballs, iris and pupil, lids and lashes, brows, mouth. The eye and the inside of the mouth have their own order, numbers and rig: `blender-eyes-mouth` |
 | 6 | **Hair** | Scalp cap, back mass, sides, bangs, special strands, one group per step |
 | 7 | **Accessories** | One per step: hair clips, jewellery, badges, weapons |
 
@@ -64,6 +65,15 @@ Every part has its own:
 Give each part its basic colours as you build it, picked from the reference,
 because details cannot be judged in grey. Finished materials and baking come
 after the last part.
+
+## 2a. Editing an existing `.blend` file — zero improvisation
+
+When modifying an existing model (`"sesuai gambar"`, `"tanpa improvisasi"`, `"jangan ubah bagian lain"`), the reference image and explicit user instructions are the **only** source of truth:
+
+1. **No unrequested changes:** never add extra geometry, modifiers (`Subdivision`, `Bevel`, `Smooth`, `Mirror`), retopology, object renames, moved origins/pivots, applied transforms, unit changes, material replacements, or "cleanups" on parts the user did not ask to edit.
+2. **Record before touching anything:** inspect existing objects via `get_objects_summary` / `get_object_detail_summary` (names, transforms, modifiers, vertex counts) and save a backup copy (`bpy.ops.wm.save_as_mainfile(..., copy=True)`) before destructive edits.
+3. **Verify untouched parts at the end:** every object the user did not ask to modify must keep its exact name, transform, modifiers, and vertex count. Report both what changed and what was intentionally left untouched.
+4. **Never guess missing detail:** if shape, size, colour, or scope is unclear, ask one specific question or generate the missing view/close-up in Google Flow live in AdFree Browser (§4).
 
 ## 3. The gate of each part
 
@@ -131,7 +141,7 @@ Never guess a detail. Ask Flow when:
 Ask for exactly what is missing, for several parts in one numbered message (at most
 24 items per message). Before the first part, look over the whole reference and
 put every unclear detail of every part in that one message; never send one item
-and wait for it, then the next (`adfree-live` step 7):
+and wait for it, then the next (`adfree-live` step 8):
 
 ```
 Generate 2 images, one per item, in this order. Each item uses only the attached
@@ -162,7 +172,7 @@ never ask Flow for an undressed character.
 - Passing a part from one wide picture, or without a row for every detail.
 - Starting a new part while the current one has a known difference.
 - Guessing what an unclear image shows.
-- An image-to-3D service for an asset whose route is Blender (`processes/asset-pipeline.md`, "Which route"), and pasting the reference on the model as a texture. Detailed assets go to AI 3D first; their check uses §1 of this skill.
+- Using Blender for any Roblox NPC or Roblox game asset (use `roblox-npc-only` inside Roblox Studio), or pasting the reference on the model as a texture.
 
 ## 6. After the last part
 

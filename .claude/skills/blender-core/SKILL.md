@@ -6,14 +6,21 @@ compatibility: Blender 5.2 LTS or newer. Optional blender-mcp server for live se
 metadata:
   author: blender-agent-skills
   version: "1.2.0"
+card-type: game, animation
 ---
 
 # Blender Core (5.2 LTS+)
 
+> **Note (Roblox Studio Only):** Do **NOT** use Blender for Roblox games,
+> Roblox NPCs, Roblox props, or Roblox animations. Everything for Roblox is built
+> 100% inside Roblox Studio (`roblox-npc-only`). Use `blender-*` skills strictly
+> for non-Roblox targets and `animation` projects.
+
 ## Route to the specialized skill
 | Task | Skill |
 |---|---|
-| A character, creature or prop from a reference: one part at a time, details compared beside the model | `blender-detail-parts` (always, with `blender-mcp-character`) |
+| A non-Roblox character, creature or prop from a reference: one part at a time, details compared beside the model | `blender-detail-parts` (always, with `blender-mcp-character`) |
+| Real 3D eyes (eyeballs, iris, lids, blink) and mouth cavity/teeth/tongue | `blender-eyes-mouth` |
 | Units, collections, naming, linking, asset libraries | `blender-scene-setup` |
 | Hard-surface modeling, bevels, booleans, normals | `blender-hardsurface-modeling` |
 | Sculpting, multires, remesh | `blender-sculpting` |
@@ -24,6 +31,8 @@ metadata:
 | Geometry Nodes, procedural modeling | `blender-geometry-nodes` |
 | Body rigging, Rigify, weight painting | `blender-character-rigging` |
 | Face rig, shape keys, ARKit, visemes | `blender-facial-shapekeys` |
+| Hand-keyed walk cycle (24 fps, IK-to-FK bake) | `blender-walk-cycle` |
+| Multi-clip game animation production, bind-basis checks & engine handoff | `blender-game-animation` |
 | Keyframes, actions, NLA, mocap retarget, loops, root motion | `blender-animation` |
 | Garments, layered clothing, body poke-through | `blender-clothing` |
 | Hair, fur, grooming, hair cards | `blender-hair-grooming` |

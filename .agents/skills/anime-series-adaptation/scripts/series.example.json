@@ -1,0 +1,137 @@
+{
+  "series": "example_series",
+  "title": "MRMAK-TODO series title",
+  "premise": "MRMAK-TODO: one sentence — who, what they want, what stands in the way, and the thing that makes this story only this story.",
+  "genre": "MRMAK-TODO",
+  "novel": {
+    "title": "MRMAK-TODO novel title",
+    "arcs": [
+      {
+        "id": "A1",
+        "title": "MRMAK-TODO arc one title",
+        "status": "written",
+        "chapters": 8,
+        "episodes": 6,
+        "file": "novel/A1.md",
+        "summary": "MRMAK-TODO: what happens, the turn in the middle, how the arc ends and what it costs.",
+        "canon": [
+          "MRMAK-TODO: who learns what in this arc, and when",
+          "MRMAK-TODO: what is broken, lost or taken, so the next arc keeps it"
+        ]
+      },
+      {
+        "id": "A2",
+        "title": "MRMAK-TODO arc two title",
+        "status": "written",
+        "chapters": 8,
+        "episodes": 6,
+        "file": "novel/A2.md",
+        "summary": "MRMAK-TODO: the next arc, already written so the anime never guesses.",
+        "canon": []
+      },
+      {
+        "id": "A3",
+        "title": "MRMAK-TODO arc three title",
+        "status": "planned",
+        "chapters": 8,
+        "episodes": 6,
+        "file": "novel/A3.md",
+        "summary": "MRMAK-TODO: the arc after that — planned only, written before the anime reaches it.",
+        "canon": []
+      }
+    ]
+  },
+  "anime": {
+    "current_arc": "A1",
+    "batch_episodes": 6,
+    "theme": "MRMAK-TODO: one phrase the whole series argues about",
+    "style_refs": ["MRMAK-TODO: 2-3 director references, never all at once"],
+    "episodes": [
+      {
+        "id": "E01",
+        "title": "MRMAK-TODO episode title",
+        "arc": "A1",
+        "chapters": [1, 2],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "MRMAK-TODO: what the episode promises in its first minute and pays off at the end"
+      },
+      {
+        "id": "E02",
+        "title": "MRMAK-TODO episode title",
+        "arc": "A1",
+        "chapters": [3],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "MRMAK-TODO"
+      },
+      {
+        "id": "E03",
+        "title": "MRMAK-TODO episode title",
+        "arc": "A1",
+        "chapters": [4],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "MRMAK-TODO"
+      },
+      {
+        "id": "E04",
+        "title": "MRMAK-TODO episode title",
+        "arc": "A1",
+        "chapters": [5],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "MRMAK-TODO"
+      },
+      {
+        "id": "E05",
+        "title": "MRMAK-TODO episode title",
+        "arc": "A1",
+        "chapters": [6],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "MRMAK-TODO"
+      },
+      {
+        "id": "E06",
+        "title": "MRMAK-TODO episode title",
+        "arc": "A1",
+        "chapters": [7, 8],
+        "seconds": 1260,
+        "status": "planned",
+        "promise": "MRMAK-TODO: the arc's turn lands here and the last image opens A2"
+      }
+    ],
+    "op_ed": {
+      "required_from_episode": 6,
+      "embedded": false,
+      "op": {
+        "title": "MRMAK-TODO opening title",
+        "seconds": 90,
+        "prompt": "MRMAK-TODO: genre, BPM, instruments, vocal type, mood, structure, language",
+        "lyrics": "MRMAK-TODO: Japanese lines with the meaning beside each line",
+        "audio": null,
+        "video": null
+      },
+      "ed": {
+        "title": "MRMAK-TODO ending title",
+        "seconds": 90,
+        "prompt": "MRMAK-TODO",
+        "lyrics": "MRMAK-TODO",
+        "audio": null,
+        "video": null
+      }
+    }
+  },
+  "characters": [
+    {
+      "id": "hero",
+      "label": "MRMAK-TODO",
+      "role": "main",
+      "height": 1.6,
+      "description": "MRMAK-TODO: age, face, hair, clothes, the one thing people recognise",
+      "voice": "MRMAK-TODO: one short fixed description used in every Vids prompt",
+      "sheet": null
+    }
+  ]
+}

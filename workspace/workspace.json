@@ -1,6 +1,813 @@
 {
   "entities": [
     {
+      "id": "ai-video-animate-karakter",
+      "title": "AI Video Animate Karakter",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "folder": "2026-12-11_ai-video-animate-karakter",
+      "steps": [
+        {
+          "name": "1 · Notes",
+          "path": "notes.md"
+        },
+        {
+          "name": "2 · Sources",
+          "path": "sources.md"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "AI Video Animate Karakter",
+      "cardType": "other"
+    },
+    {
+      "id": "pos-jaga-terowongan-inunaki",
+      "title": "Pos Jaga: Terowongan Inunaki",
+      "description": "Roblox R6 Urban Legend Horror & 7-Day Night Shift Simulator (1–4 Party Co-Op) · 2 Places: P1 Pos Induk Proyek Inunaki (Start Place Lobby, 180×150 studs, 5 Zona Z1–Z5) & P2 Kompleks Terowongan Lama Inunaki (Reserved Private Server, 460×360 studs, 20 Ruangan R01–R20, 5 Sektor) · 28 Objektif (155 mnt), 7 Auto-Save Checkpoints (CP-1..CP-7), 9 NPC/Entitas R6 (Anti-Gliding), 4 Cutscene, 4 Ending, 40 visuals, 16 WAV audio tracks.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-07",
+      "updated": "2026-12-09",
+      "folder": "2026-12-07_pos-jaga-terowongan-inunaki",
+      "steps": [
+        {
+          "name": "GDD Hub",
+          "path": "gdd.html",
+          "kind": "gdd"
+        },
+        {
+          "name": "P1 · GDD",
+          "path": "places/p1/gdd.pdf",
+          "place": 1,
+          "kind": "gdd"
+        },
+        {
+          "name": "P1 · Lobby, NPCs & Shop",
+          "path": "places/p1/systems.html",
+          "place": 1,
+          "kind": "custom"
+        },
+        {
+          "name": "P1 · Visuals & Map",
+          "path": "places/p1/visuals.html",
+          "place": 1,
+          "kind": "visuals"
+        },
+        {
+          "name": "P1 · Audio & SFX",
+          "path": "places/p1/audio.html",
+          "place": 1,
+          "kind": "audio"
+        },
+        {
+          "name": "P2 · GDD",
+          "path": "places/p2/gdd.pdf",
+          "place": 2,
+          "kind": "gdd"
+        },
+        {
+          "name": "P2 · 20 Rooms & 28 Objectives",
+          "path": "places/p2/rooms-objectives.html",
+          "place": 2,
+          "kind": "custom"
+        },
+        {
+          "name": "P2 · Entities, Cutscenes & 4 Endings",
+          "path": "places/p2/narrative.html",
+          "place": 2,
+          "kind": "custom"
+        },
+        {
+          "name": "P2 · Visuals & Map",
+          "path": "places/p2/visuals.html",
+          "place": 2,
+          "kind": "visuals"
+        },
+        {
+          "name": "P2 · Audio & SFX",
+          "path": "places/p2/audio.html",
+          "place": 2,
+          "kind": "audio"
+        },
+        {
+          "name": "Execution plan",
+          "path": "execution-plan.md",
+          "kind": "plan"
+        },
+        {
+          "name": "Execution log",
+          "path": "execution-log.md",
+          "kind": "log"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "pos terowongan horor",
+      "cardType": "game",
+      "defaultStep": 0,
+      "bundleSource": "PosJaga_TerowonganInunaki_GDD_And_Assets_Bundle.zip",
+      "icon": "bundle/foto/place1_lobby/p1_01_thumbnail_key_art.jpg",
+      "places": [
+        {
+          "number": 1,
+          "code": "p1",
+          "name": "Pos Induk Proyek Inunaki (Lobby)",
+          "role": "Start Place · Public Social Lobby Hub (12–20P)",
+          "gddPath": "places/p1/gdd.pdf",
+          "gddSource": "GDD_Place1_Lobby_PosJaga_TerowonganInunaki.pdf"
+        },
+        {
+          "number": 2,
+          "code": "p2",
+          "name": "Kompleks Terowongan Lama Inunaki",
+          "role": "Sub-Place · Private Reserved Server (1–4P Co-Op)",
+          "gddPath": "places/p2/gdd.pdf",
+          "gddSource": "GDD_Place2_Gameplay_PosJaga_TerowonganInunaki.pdf"
+        }
+      ]
+    },
+    {
+      "id": "lantai-10-permainan-lift",
+      "title": "Lantai 10: Permainan Lift",
+      "description": "Roblox R6 Cozy-Spooky Mystery Horror (1-4 Party Co-op) · Full 20-Room Edition (V4) · 2 Places: P1 MenaraCakra_Lobby (Start Place) & P2 MenaraSungsang_Gameplay (Reserved Private Server) · 20 rooms (R01-R20), 5 sectors, 28 objectives (135-160 min), 5 checkpoints, 35 visuals, 17 audio tracks, 20 lore, 5 cutscenes, 4 endings.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-06",
+      "updated": "2026-12-07",
+      "folder": "2026-12-06_lantai-10-permainan-lift",
+      "steps": [
+        {
+          "name": "GDD Hub",
+          "path": "gdd.html",
+          "kind": "gdd"
+        },
+        {
+          "name": "P1 · GDD",
+          "path": "places/p1/gdd.pdf",
+          "place": 1,
+          "kind": "gdd"
+        },
+        {
+          "name": "P1 · Lobby, NPCs & Shop",
+          "path": "places/p1/systems.html",
+          "place": 1,
+          "kind": "custom"
+        },
+        {
+          "name": "P1 · Visuals & Map",
+          "path": "places/p1/visuals.html",
+          "place": 1,
+          "kind": "visuals"
+        },
+        {
+          "name": "P1 · Audio & SFX",
+          "path": "places/p1/audio.html",
+          "place": 1,
+          "kind": "audio"
+        },
+        {
+          "name": "P2 · GDD",
+          "path": "places/p2/gdd.pdf",
+          "place": 2,
+          "kind": "gdd"
+        },
+        {
+          "name": "P2 · 20 Rooms & 28 Objectives",
+          "path": "places/p2/rooms-objectives.html",
+          "place": 2,
+          "kind": "custom"
+        },
+        {
+          "name": "P2 · 20 Lore & 4 Endings",
+          "path": "places/p2/narrative.html",
+          "place": 2,
+          "kind": "custom"
+        },
+        {
+          "name": "P2 · Visuals & Map",
+          "path": "places/p2/visuals.html",
+          "place": 2,
+          "kind": "visuals"
+        },
+        {
+          "name": "P2 · Audio & SFX",
+          "path": "places/p2/audio.html",
+          "place": 2,
+          "kind": "audio"
+        },
+        {
+          "name": "Execution plan",
+          "path": "execution-plan.md",
+          "kind": "plan"
+        },
+        {
+          "name": "Execution log",
+          "path": "execution-log.md",
+          "kind": "log"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "game by gemini",
+      "cardType": "game",
+      "defaultStep": 0,
+      "bundleSource": "Lantai10_PermainanLift_GDD_And_Assets_Bundle (3).zip",
+      "icon": "bundle/foto/place1_lobby/P1_01_thumbnail_key_art.jpg",
+      "places": [
+        {
+          "number": 1,
+          "code": "p1",
+          "name": "Lobby Menara Cakra",
+          "role": "Start Place · Lobby / Main Server",
+          "gddPath": "places/p1/gdd.pdf",
+          "gddSource": "GDD_Place1_Lobby_Menara_Cakra.pdf"
+        },
+        {
+          "number": 2,
+          "code": "p2",
+          "name": "Gameplay Menara Sungsang",
+          "role": "Sub-Place · Gameplay / Private Server",
+          "gddPath": "places/p2/gdd.pdf",
+          "gddSource": "GDD_Place2_Gameplay_Menara_Sungsang.pdf"
+        }
+      ]
+    },
+    {
+      "id": "elaina-modular-3d-blender-only",
+      "title": "Elaina Modular 3D (Blender Only)",
+      "description": "Game-ready 100% Blender-built modular 3D anime character (Elaina: The Ashen Witch, zero Hyper3D) with 6-layer removable wardrobe, real 3D eyes & interior mouth, 108-bone humanoid + secondary physics rig, 10 facial/viseme shape keys, 24 fps Idle/Walk/Facial clips, QA pass (0 errors), and verified full + modular GLB/FBX exports.",
+      "preview": "assets/elaina/preview.png",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-05",
+      "updated": "2026-12-05",
+      "folder": "2026-12-05_elaina-modular-3d-blender-only",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Elaina Modular 3D",
+      "cardType": "game"
+    },
+    {
+      "id": "stasiun-kisaragi-place-1",
+      "title": "Stasiun Kisaragi · Place 1 · Lobby Stasiun Induk Senja",
+      "description": "Roblox place 1 of Stasiun Kisaragi (Lobby Stasiun Induk Senja), built in its own Roblox place. GDD: gdd.pdf, read only when the user names place 1.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-04",
+      "updated": "2026-12-04",
+      "folder": "2026-12-04_stasiun-kisaragi-place-1",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.pdf"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Stasiun Kisaragi",
+      "cardType": "game",
+      "placeGame": "stasiun-kisaragi",
+      "placeGameName": "Stasiun Kisaragi",
+      "placeNumber": 1,
+      "placeName": "Lobby Stasiun Induk Senja",
+      "gddSource": "GDD_Place1_Lobby_Stasiun_Induk_Senja.pdf",
+      "gddAccess": "only-when-user-names-this-place"
+    },
+    {
+      "id": "stasiun-kisaragi-place-2",
+      "title": "Stasiun Kisaragi · Place 2 · Gameplay Stasiun Kisaragi",
+      "description": "Roblox place 2 of Stasiun Kisaragi (Gameplay Stasiun Kisaragi), built in its own Roblox place. GDD: gdd.pdf, read only when the user names place 2.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-04",
+      "updated": "2026-12-04",
+      "folder": "2026-12-04_stasiun-kisaragi-place-2",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.pdf"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Stasiun Kisaragi",
+      "cardType": "game",
+      "placeGame": "stasiun-kisaragi",
+      "placeGameName": "Stasiun Kisaragi",
+      "placeNumber": 2,
+      "placeName": "Gameplay Stasiun Kisaragi",
+      "gddSource": "GDD_Place2_Gameplay_Stasiun_Kisaragi.pdf",
+      "gddAccess": "only-when-user-names-this-place"
+    },
+    {
+      "id": "roblox-lobby-private-server-skill",
+      "title": "Roblox Lobby Private Server Skill",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-02",
+      "updated": "2026-12-02",
+      "folder": "2026-12-02_roblox-lobby-private-server-skill",
+      "steps": [
+        {
+          "name": "1 · Notes",
+          "path": "notes.md"
+        },
+        {
+          "name": "2 · Sources",
+          "path": "sources.md"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "cardType": "other"
+    },
+    {
+      "id": "katalog-class-1-3-r6",
+      "title": "Katalog Class 1-3 R6",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "folder": "2026-12-01_katalog-class-1-3-r6",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Katalog Class 1-3 R6",
+      "cardType": "game"
+    },
+    {
+      "id": "elaina-3d-character",
+      "title": "Elaina 3D Character",
+      "description": "Modular 3D character production of Elaina from blueprint PDF: Hyper3D base + Blender modular parts, 3D interior mouth (cavity, gums, teeth, tongue), animatable eyeball & eyelid blink rig, facial/viseme shape keys, full body rig & walk/idle clips.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-01",
+      "updated": "2026-12-01",
+      "folder": "2026-12-01_elaina-3d-character",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Elaina 3D Character",
+      "cardType": "game"
+    },
+    {
+      "id": "parasite-woods-survive-100-days",
+      "title": "Parasite Woods: Survive 100+ Days",
+      "description": "Game Design Document — Roblox Studio (Revisi V8 — Tile Bebas Air/Pohon & Roblox R6): co-op forest survival (1–6 pemain) dengan generasi peta 100% acak 50 blueprint seamless tanpa air/pohon, Api Unggun Lvl 1–6 (500–2500 studs), Meja Crafting, 7 Class Lobby & 9 Musuh Roblox R6 (bos raksasa 4×/4,5×), Bloodmoon 10%, dan optimasi anti-lag.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-12-01",
+      "updated": "2026-12-02",
+      "folder": "2026-12-01_parasite-woods-survive-100-days",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "bertahan dari parasite",
+      "cardType": "game"
+    },
+    {
+      "id": "sulur-100-hari-di-hutan-kelabu",
+      "title": "SULUR: 100 Hari di Hutan Kelabu",
+      "description": "Roblox co-op survival 100 hari: perluas genset di Hutan Kelabu, tuntaskan malam tanpa timer sambil menjaga kebisingan, kalahkan dua boss, lalu kabur atau menetap.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-26",
+      "updated": "2026-11-26",
+      "folder": "2026-11-26_sulur-100-hari-di-hutan-kelabu",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "survive",
+      "cardType": "game"
+    },
+    {
+      "id": "pesta-banting",
+      "title": "Pesta Banting",
+      "description": "Alun-alun chaos santai untuk 80 pemain di Roblox: tanpa HP dan tanpa kalah, hancurkan kaca dan menara barang serta lontarkan teman menjadi bola pinball pemecah.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "folder": "2026-11-25_pesta-banting",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Pesta Banting",
+      "cardType": "game"
+    },
+    {
+      "id": "tech-startup-empire",
+      "title": "Tech Startup Empire",
+      "description": "Roblox tycoon: garage to IPO, with a three-minute release window.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-25",
+      "updated": "2026-11-25",
+      "folder": "2026-11-25_tech-startup-empire",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Tech Startup Empire",
+      "cardType": "game"
+    },
+    {
+      "id": "chaos-santai-siapa-tahan-terlama",
+      "title": "Chaos Santai: Siapa Tahan Terlama",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-22",
+      "updated": "2026-11-22",
+      "folder": "2026-11-22_chaos-santai-siapa-tahan-terlama",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Chaos Santai",
+      "cardType": "game"
+    },
+    {
+      "id": "pahlawan-vs-raja-iblis",
+      "title": "Pahlawan vs Raja Iblis",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-20",
+      "updated": "2026-11-20",
+      "folder": "2026-11-20_pahlawan-vs-raja-iblis",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Pahlawan vs Raja Iblis"
+    },
+    {
+      "id": "odong-odong-rusuh",
+      "title": "Odong-Odong Rusuh",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-18",
+      "updated": "2026-11-20",
+      "folder": "2026-11-18_odong-odong-rusuh",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active"
+    },
+    {
+      "id": "bongkar-pasang",
+      "title": "Bongkar Pasang",
+      "description": "Tycoon pasar malam keliling: seluruh pasar muat di satu truk dan dibangun ulang di kampung baru setiap malam.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-17",
+      "updated": "2026-11-18",
+      "folder": "2026-11-17_bongkar-pasang",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visual & model",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Catatan eksekusi",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Blueprint peta",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Rencana eksekusi",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "bongkar pasang"
+    },
+    {
+      "id": "magical-girl-parts-breakdown",
+      "title": "Magical Girl Parts Breakdown",
+      "description": "",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-16",
+      "updated": "2026-11-16",
+      "folder": "2026-11-16_magical-girl-parts-breakdown",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "3D Character"
+    },
+    {
+      "id": "hoshi-yomi-no-tabiji-anime-series",
+      "title": "Hoshi Yomi no Tabiji (Anime Series)",
+      "description": "Japanese anime series: a teenage star-reading witch walks city to city with an hourglass that records only whether her help saved or ruined the place.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-11-15",
+      "updated": "2026-11-18",
+      "folder": "2026-11-15_hoshi-yomi-no-tabiji-anime-series",
+      "steps": [
+        {
+          "name": "1 · GDD",
+          "path": "gdd.html"
+        },
+        {
+          "name": "2 · Visuals & models",
+          "path": "visuals.html"
+        },
+        {
+          "name": "3 · Execution log",
+          "path": "execution-log.md"
+        },
+        {
+          "name": "4 · Map blueprint",
+          "path": "map-blueprint.html"
+        },
+        {
+          "name": "5 · Execution plan",
+          "path": "execution-plan.md"
+        },
+        {
+          "name": "6 · Series bible",
+          "path": "series.md"
+        }
+      ],
+      "status": "active",
+      "chatGroup": "Hoshi Yomi no Tabiji"
+    },
+    {
       "id": "gadis-rambut-perak-turnaround",
       "title": "Gadis Rambut Perak Turnaround",
       "description": "",
@@ -63,6 +870,10 @@
         {
           "name": "5 · Execution plan",
           "path": "execution-plan.md"
+        },
+        {
+          "name": "6 · Cast & voices",
+          "path": "cast.html"
         }
       ],
       "status": "active",
@@ -108,7 +919,7 @@
       "type": "group",
       "category": "project",
       "created": "2026-11-13",
-      "updated": "2026-11-13",
+      "updated": "2026-11-14",
       "folder": "2026-11-13_gelinding",
       "steps": [
         {
@@ -142,7 +953,7 @@
       "type": "group",
       "category": "dev",
       "created": "2026-11-13",
-      "updated": "2026-11-13",
+      "updated": "2026-11-25",
       "folder": "2026-11-13_asset-tracker",
       "steps": [
         {
@@ -195,7 +1006,7 @@
       "type": "group",
       "category": "project",
       "created": "2026-11-12",
-      "updated": "2026-11-12",
+      "updated": "2026-11-14",
       "folder": "2026-11-12_layangan-putus",
       "steps": [
         {
@@ -229,7 +1040,7 @@
       "type": "group",
       "category": "project",
       "created": "2026-11-11",
-      "updated": "2026-11-11",
+      "updated": "2026-11-15",
       "folder": "2026-11-11_mak-buddy",
       "steps": [
         {
@@ -253,7 +1064,7 @@
           "path": "execution-plan.md"
         }
       ],
-      "status": "active",
+      "status": "done",
       "chatGroup": "Mak Buddy"
     },
     {
@@ -263,7 +1074,7 @@
       "type": "group",
       "category": "project",
       "created": "2026-11-11",
-      "updated": "2026-11-11",
+      "updated": "2026-11-18",
       "folder": "2026-11-11_adfree-browser",
       "steps": [
         {
@@ -297,7 +1108,7 @@
       "type": "group",
       "category": "project",
       "created": "2026-11-10",
-      "updated": "2026-11-11",
+      "updated": "2026-11-14",
       "folder": "2026-11-10_midnight-mart-tycoon-defense",
       "steps": [
         {
@@ -433,7 +1244,7 @@
       "type": "group",
       "category": "project",
       "created": "2026-11-04",
-      "updated": "2026-11-04",
+      "updated": "2026-11-14",
       "folder": "2026-11-04_kabur-dari-tom",
       "steps": [
         {

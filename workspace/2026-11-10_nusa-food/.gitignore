@@ -1,0 +1,34 @@
+# Flutter & Dart Build Artifacts
+app/.dart_tool/
+app/build/
+app/.flutter-plugins-dependencies
+app/.flutter-plugins
+app/.pub-cache/
+app/.pub/
+app/*.iml
+app/.idea/
+
+# Android build artifacts
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+app/android/.gradle/
+app/android/local.properties
+
+# iOS / macOS build artifacts
+app/ios/Flutter/.last_build_id
+app/ios/.symlinks/
+app/macos/Flutter/ephemeral/
+
+# Node dependencies & logs
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# System & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp

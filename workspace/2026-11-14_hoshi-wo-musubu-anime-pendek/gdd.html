@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Hoshi wo Musubu - anime pendek · Design document</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Hoshi wo Musubu - anime pendek</div><h1>Design document (short anime film)</h1>
+<p class="subtitle">This project is a 33.5-second anime short, not a game. The game sections of the standard document are answered for a film: there is no player, so "core loop", "economy" and "monetization" become story, pacing and delivery.</p>
+
+<h2>Pitch</h2>
+<p><strong>星を結ぶ人 — The One Who Ties the Stars.</strong> On the night the last star over a sleeping city is about to go out, a young star-sorceress, Shizuku, climbs the old bell tower alone and ties it back to the sky with a thread of light. The whole sky answers.</p>
+<ul>
+<li>Theme: keeping a small light alive.</li>
+<li>Emotion: loneliness and worry → wonder → quiet joy.</li>
+<li>Structure: jo-ha-kyu in 7 cuts, average 4.8 s per cut.</li>
+<li>Style references: Shinkai (sky and light as emotion, pillow shots), Yamada (hands carry the feeling), Miyazaki (ma, a breath before the magic).</li>
+</ul>
+
+<h2>Audience</h2>
+<p>Viewers of short anime clips (YouTube Shorts / TikTok / Reels in a 16:9 master that can be cropped). No prior knowledge needed; two short lines of Japanese with Indonesian and English subtitles.</p>
+
+<h2>Story (the "core loop" of a film)</h2>
+<table><thead><tr><th>Cut</th><th>Time</th><th>Beat</th><th>Shot</th><th>What happens</th><th>Line (ja / id)</th></tr></thead><tbody>
+<tr><td>C001</td><td>5+0</td><td>jo</td><td>ELS, low, tilt down</td><td>An almost starless sky with one faint star flickering; tilt down to the dark bell tower above sleeping roofs</td><td>—</td></tr>
+<tr><td>C002</td><td>5+0</td><td>jo</td><td>FS, back, fix</td><td>Shizuku alone at the parapet, hair and sleeves in the wind, looking up (ma)</td><td>—</td></tr>
+<tr><td>C003</td><td>4+0</td><td>ha</td><td>CU, low, front</td><td>Her face, the faint star in her violet eyes</td><td>…まだ、消えないで。/ …Jangan padam dulu.</td></tr>
+<tr><td>C004</td><td>3+0</td><td>ha</td><td>ECU insert</td><td>Her fingers touch the hairpin crystal; it lights violet-gold</td><td>—</td></tr>
+<tr><td>C005</td><td>5+0</td><td>ha</td><td>MS, low, dolly in</td><td>She raises her hand; a thin gold magic circle unfolds behind her</td><td>—</td></tr>
+<tr><td>C006</td><td>6+0</td><td>kyu</td><td>ELS, back, crane up</td><td>A thread of gold light to the star; it flares and hundreds of stars bloom over the city</td><td>—</td></tr>
+<tr><td>C007</td><td>5+12</td><td>kyu</td><td>MCU, front, hold</td><td>Under the full sky she rests her chin on her fingers (her pose from the reference) and smiles</td><td>おかえり。/ Selamat datang kembali.</td></tr>
+</tbody></table>
+
+<h2>Character</h2>
+<p><strong>Shizuku (雫)</strong>, star-sorceress, from the user's image: very long dark-brown hair, violet eyes, gold eight-point star hairpin with a violet-blue crystal, gold-and-crystal drop earrings, off-shoulder white lace bodice, black sheer collar and sleeves with gold thorn ornaments. The magic circle of her portrait appears only in C005-C006, where the story makes it magic; no halo anywhere else.</p>
+
+<h2>"Tutorial" — how a first-time viewer understands it</h2>
+<p>The film teaches itself in order: C001 shows the problem (one dying star) before any character; C002 shows who and where; C003 says the wish in three words; C004 shows the tool (the hairpin) before it is used; C005-C006 pay it off. A viewer with the sound off still follows it.</p>
+
+<h2>Pacing and progression</h2>
+<p>Jo (C001-C002, 10 s): wide, still, quiet. Ha (C003-C005, 12 s): closer, shorter, the decision. Kyu (C006-C007, 11.5 s): the climax image, then a held breath.</p>
+
+<h2>Controls / UI</h2>
+<p>None (linear film). Subtitles: bottom centre, white with a thin dark outline, Indonesian line under the Japanese.</p>
+
+<h2>Audio direction</h2>
+<ul>
+<li>Voice: Shizuku in Japanese, soft young female voice, made on the MiniMax Audio website (C003 whisper, worried; C007 soft warm smile).</li>
+<li>Music: one 34 s cue, ElevenLabs API — sparse piano and high strings, quiet in jo, strings swell in C005, full theme in C006, resolves on piano in C007.</li>
+<li>SFX, ElevenLabs API: night wind, one distant bell toll (C001), crystal chime (C004), rising shimmer (C005), one bell ring + sparkling chimes (C006).</li>
+</ul>
+
+<h2>Delivery (instead of monetization)</h2>
+<p>Final: <code>hoshi_wo_musubu_final.mp4</code>, 1920x1080, 24 fps, stereo, with burned-in subtitles and a clean version without subtitles.</p>
+
+<h2>Technical notes</h2>
+<ul>
+<li>E-konte: <code>mr_mak/productions/hoshi_wo_musubu/konte.json</code> (anime-director), storyboard <code>konte.md</code>.</li>
+<li>Per cut: Blender grey-box blocking (blender-flow-vids-director, plans <code>mr_mak/productions/hoshi_wo_musubu_c00N/plan.json</code>) → Google Vids Edit with the blocking clip, character sheet and environment photo → each take checked before the next.</li>
+<li>Environment photos (Flow) from the Blender frame 1 of C001 (city) and C002 (tower top), reused across cuts (kenyō).</li>
+<li>Edit in Klip Studio: cuts, Vids watermark removed, voice and music placed, subtitles.</li>
+</ul>
+</main></body></html>

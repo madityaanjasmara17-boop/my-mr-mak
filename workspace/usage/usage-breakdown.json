@@ -1,0 +1,85 @@
+{
+  "projectId": "bertahan-100-hari-parasite",
+  "projectTitle": "Bertahan 100 Hari dari Parasite",
+  "timestamp": "2026-10-28T10:15:00+07:00",
+  "currency": "USD",
+  "sessions": [
+    {
+      "sessionIndex": 1,
+      "model": "Claude Opus 5.5 (High)",
+      "provider": "Anthropic",
+      "startTime": "2026-10-28T09:47:34+07:00",
+      "endTime": "2026-10-28T10:00:50+07:00",
+      "wallTimeSeconds": 796,
+      "wallTimeString": "13m 16s",
+      "tokens": {
+        "input": 45800,
+        "output": 26400,
+        "total": 72200
+      },
+      "pricing": {
+        "inputPerMillion": 15.0,
+        "outputPerMillion": 75.0
+      },
+      "cost": {
+        "input": 0.687,
+        "output": 1.98,
+        "total": 2.667
+      },
+      "primaryOutputs": [
+        "tools/data.mjs (single source of truth)",
+        "tools/build-assets.mjs (SVG & R6 generator)",
+        "workspace card initialization (workspace.json)",
+        "visuals.html initial structure"
+      ]
+    },
+    {
+      "sessionIndex": 2,
+      "model": "Gemini 3.8 Flash (High)",
+      "provider": "Google",
+      "startTime": "2026-10-28T10:01:44+07:00",
+      "endTime": "2026-10-28T10:18:29+07:00",
+      "wallTimeSeconds": 405,
+      "wallTimeString": "6m 45s",
+      "tokens": {
+        "input": 38500,
+        "output": 27800,
+        "total": 66300
+      },
+      "pricing": {
+        "inputPerMillion": 0.15,
+        "outputPerMillion": 0.6
+      },
+      "cost": {
+        "input": 0.005775,
+        "output": 0.01668,
+        "total": 0.022455
+      },
+      "primaryOutputs": [
+        "assets/blueprint-*.svg (8 vector blueprints)",
+        "assets/r6-*.svg (9 avatar color specs)",
+        "gdd.html (comprehensive GDD)",
+        "map-blueprint.html (full spatial layout doc)",
+        "execution-plan.md & execution-log.md",
+        "classes/*.md (9 detailed class documentations)",
+        "Roblox Luau Engine systems (ChunkStreamer, ParasiteAI, SaveService, etc.)",
+        "usage/ tracking reports"
+      ]
+    }
+  ],
+  "totals": {
+    "wallTimeSeconds": 1201,
+    "wallTimeString": "20m 01s",
+    "tokens": {
+      "input": 84300,
+      "output": 54200,
+      "total": 138500
+    },
+    "cost": {
+      "input": 0.692775,
+      "output": 1.99668,
+      "total": 2.689455
+    },
+    "totalFilesCreated": 38
+  }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Elaina Modular 3D (Blender Only) · Character Specification &amp; GDD</title>
+  <link href="../_shared/report.css" rel="stylesheet"/>
+  <link href="../_shared/examples.css" rel="stylesheet"/>
+  <script defer="" src="../_shared/report.js"></script>
+</head>
+<body>
+<main class="container">
+  <div class="eyebrow">Elaina Modular 3D (Blender Only) · Asset Specification</div>
+  <h1>Elaina: The Ashen Witch — Modular 3D Character Blueprint</h1>
+  <p class="subtitle">Game-ready, 100% Blender-built modular anime character (zero Hyper3D / zero external AI 3D) conforming strictly to <code>Elaina3DModularCharacterBlueprint.pdf</code> at 1.58 m master height (A-Pose 45°), with dual-base modularity, real 3D eyes &amp; interior mouth, 108-bone humanoid + spring-bone rig, 10 facial/viseme blendshapes, and verified GLB/FBX exports.</p>
+
+  <section class="section">
+    <h2>1. Character Identity &amp; Core Differentiator</h2>
+    <p><strong>Pitch:</strong> A fully removable 6-layer wardrobe system for <em>Elaina: The Ashen Witch</em> engineered natively inside Blender 5.1.2 without external mesh generators. Every garment, accessory, hair lock, and interior facial structure is authored part-by-part with explicit millimeter-level layer clearance, making the character drop-in ready for RPG wardrobe swapping, real-time lip-sync dialogue, and dynamic secondary cloth/hair simulation across Unity, Unreal, Godot, and WebGL.</p>
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th>Standard Single-Mesh Anime Rig</th><th>Elaina Modular 3D (This Asset)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Mesh Architecture</td><td>Fused clothing baked onto torso; swapping outfits requires rebuilding the body</td><td>6-layer clip-free modular hierarchy (<code>P01_BaseBody</code> .. <code>P09_Accessories</code>) + headless flat neck seam at <code>Z = 1.3253 m</code></td></tr>
+        <tr><td>Eyes &amp; Mouth</td><td>Flat decals or painted texture planes; cannot track gaze or open naturally</td><td>Boolean almond eye sockets, fitted 3D eyeballs + violet iris domes, curved 3D eyelids + lashes, ripped lip seam, recessed inward-normal mouth cavity, gums, 8+8 teeth &amp; articulated tongue</td></tr>
+        <tr><td>Anti-Clipping</td><td>Manual vertex hiding or visible knee/boot poke-through</td><td>Pre-wired <code>Mask_Boots</code> (822 verts) &amp; <code>Mask_Clothes</code> (878 verts) modifiers + Data Transfer garment weights</td></tr>
+        <tr><td>Secondary Motion</td><td>Static coat tails and stiff hair glued to torso</td><td>108-bone skeleton (104 deform): 6 hair chains, 2 bow ribbons, 8 radial skirt bones, 3 robe tail chains, hat tip bounce &amp; gold charm pendulum</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>2. Master Scale, Palette &amp; Modular Wardrobe Layers</h2>
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>Collection / Object(s)</th><th>Blueprint Ref</th><th>LOD0 Tris</th><th>Key Construction Details</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Layer 1</td><td><code>P01_BaseBody</code> · <code>Elaina_BaseBody</code></td><td>ELN-04</td><td>6,078</td><td>1.58 m master scale, A-Pose 45°, flat headless neck seam at <code>Z = 1.3253 m</code>, 5 separated sculpted fingers, 5 bare toes grounded at <code>Z = 0.0000</code></td></tr>
+        <tr><td>Layer 2</td><td><code>P02_Underwear</code> · <code>Underwear_Camisole</code>, <code>Underwear_Spats</code></td><td>ELN-03 / 04</td><td>3,196</td><td>Smooth ray-lofted U-scoop camisole with 21-pt shoulder straps + fitted mid-thigh spats shorts (+3.2 mm body clearance)</td></tr>
+        <tr><td>Layer 3</td><td><code>P03_Blouse</code> · <code>Blouse_Shirt</code>, <code>Blouse_Ribbon</code></td><td>ELN-06</td><td>5,244</td><td>Continuous shoulder yoke, pointed folded collar, 3 pearl buttons, twin 5-wave chest jabot ruffles, ruffled wrist cuffs, wide-lobed Witch Gold neck bow</td></tr>
+        <tr><td>Layer 4</td><td><code>P04_Skirt</code> · <code>Skirt_Pleated</code></td><td>ELN-07</td><td>3,392</td><td>High waistband tucked cleanly under blouse peplum, 16 crisp charcoal knife pleats, lavender waist piping, 32-arch scalloped white lace hem</td></tr>
+        <tr><td>Layer 5</td><td><code>P05_Robe</code> · <code>Robe_Witch</code></td><td>ELN-08</td><td>4,948</td><td>Seamless single-shell upper back splitting into flared high-low coat tails, double-sided plum lining, 7-petal scalloped lavender collar, bell sleeves + 11-pleat lavender cuffs</td></tr>
+        <tr><td>Layer 6</td><td><code>P06_Boots</code> · <code>Boot_L</code>, <code>Boot_R</code></td><td>ELN-09</td><td>2,740</td><td>Ankle-height brown leather boots grounded flush at <code>Z = 0.0000</code>, tailored V-split folded collar cuffs, ray-projected vamp seams, dark flat-heeled outsoles</td></tr>
+        <tr><td>Head &amp; Face</td><td><code>P07_Head_Eyes_Mouth</code> (24 objects)</td><td>ELN-05</td><td>10,552</td><td>Sculpted anime head with baked 2048² cheek blush, Boolean eye sockets, 3D eyes/irises/lids/lashes/brows, ripped lip seam, cavity, gums, 8+8 teeth &amp; tongue</td></tr>
+        <tr><td>Hair</td><td><code>P08_Hair</code> · <code>Hair_Elaina</code>, <code>Hair_Ahoge</code></td><td>ELN-03 / 05</td><td>7,260</td><td>Ash-silver dome, 9 arched bangs, ear-covering side curtains, 24-link left French braid, gold hair tie + tail, layered back hair, toggleable ahoge</td></tr>
+        <tr><td>Accessories</td><td><code>P09_Accessories</code> · <code>Accessory_WitchHat</code>, <code>Accessory_HatCharm</code>, <code>Accessory_Brooch</code></td><td>ELN-10 / 02</td><td>3,640</td><td>Wide notched witch hat with pink-lavender underside &amp; double ray-projected crown ribbons, hanging gold tip medallion charm, ornate metallic gold scroll-crescent chest brooch</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Active Full Witch LOD0 Budget:</strong> ~42,400 tris (inside the blueprint KPI target of 28,000–45,000 tris). High-resolution pre-optimization source preserved in <code>assets/blender/elaina_01_high_modular.blend</code>.</p>
+    <p><strong>Official Hex Palette:</strong> Ash Silver <code>#DCE1EB</code> (Hair) · Violet Iris <code>#7C66B8</code> (Eyes) · Charcoal Robe <code>#2D2C38</code> (Robe/Skirt/Hat) · Lavender Trim <code>#9C7A9E</code> (Collar/Cuffs/Trim) · Witch Gold <code>#C4A052</code> (Bow/Brooch/Charm/Tie) · Boot Leather <code>#7A5342</code> (Boots).</p>
+  </section>
+
+  <section class="section">
+    <h2>3. Rigging, Facial Expressions &amp; Animation Clips</h2>
+    <ul>
+      <li><strong>Armature (<code>Elaina_Rig</code>):</strong> 108 bones total (104 deform): full Mixamo-compatible humanoid skeleton (<code>mixamorig:Hips</code> .. <code>HeadTop_End</code>, 30 finger bones, legs/feet/toes in A-Pose 45°), parallel eye aim targets (<code>Eye_Target</code> → <code>Eye_Target_L/R</code>), spherical <code>Eyelid_L/R_Upper/Lower</code> pivots, <code>Jaw</code> + <code>Tongue_01/02</code>, 6 hair chains + ahoge, 2 ribbon chains, 8 radial skirt bones, 3 robe tail chains, <code>Hat_Top_Socket</code> + <code>Hat_Tip_01/02</code> + <code>Hat_Charm_Pendulum</code>, and <code>Chest_L_Socket</code>.</li>
+      <li><strong>Weighting &amp; Masking:</strong> Bone heat on <code>Elaina_BaseBody</code>, <code>DATA_TRANSFER</code> onto fitted garments, radial skirt and chain weights on secondary parts; verified <strong>0 unweighted vertices</strong> and <strong>0 vertices exceeding 4 influences</strong> across all 38 meshes.</li>
+      <li><strong>Facial Blendshapes &amp; Rig Controls:</strong> 10 relative shape keys on <code>Head_Anime</code> (<code>Basis</code>, <code>vis_A</code>, <code>vis_I</code>, <code>vis_U</code>, <code>vis_E</code>, <code>vis_O</code>, <code>mouthSmile</code>, <code>mouthFrown</code>, <code>browUp</code>, <code>browDown</code>) + rig custom properties (<code>blink</code>, <code>blink_L/R</code>, <code>mouth_open</code>, <code>vis_A/I/U/E/O</code>, <code>smile</code>, <code>frown</code>, <code>brow_up/down</code>, <code>use_hat</code>).</li>
+      <li><strong>Hand-Keyed 24 fps Clips:</strong> <code>Elaina_Idle</code> (frames 1–49, 2.0 s loop with breathing &amp; natural blink), <code>Elaina_Walk_Cycle</code> (frames 1–25, 1.0 s 2-step loop with exact 0.000000 loop seam delta, contrapposto, foot roll &amp; secondary bounce), and <code>Elaina_Facial_Demo</code> (frames 1–97 showcasing blink, gaze, smile &amp; A-I-U-E-O visemes).</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>4. QA &amp; Verified Export Deliverables</h2>
+    <ul>
+      <li><strong>Asset QA (<code>blender-asset-qa</code>, <code>profile="game"</code>):</strong> Full Witch Assembly — <strong>PASS (0 errors)</strong>; Base + Underwear + Head + Hair + Ahoge Assembly — <strong>PASS (0 errors)</strong>. Full receipt: <a href="assets/elaina/qa_report.json">qa_report.json</a>.</li>
+      <li><strong>Editable Sources:</strong> <a href="assets/blender/elaina_modular.blend">elaina_modular.blend</a> (rigged, packed LOD0) · <a href="assets/blender/elaina_01_high_modular.blend">elaina_01_high_modular.blend</a> (high-density modular backup) · reproducible Python scripts in <code>assets/blender/steps/00..12</code>.</li>
+      <li><strong>Game Exports (Round-Trip Verified):</strong> <a href="assets/elaina/elaina_modular.glb">elaina_modular.glb</a> (2.88 MB · 35 meshes · 25 textures · 104 joints · 13 morphs · 3 animations) · <a href="assets/elaina/elaina_modular.fbx">elaina_modular.fbx</a> (9.33 MB · 1.0× scale · 108 bones · 35 meshes · 10 head shape keys · height 0.000–1.765 m) · 9 individual modular <code>.glb</code> packs in <code>assets/elaina/modular_glb/</code>.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

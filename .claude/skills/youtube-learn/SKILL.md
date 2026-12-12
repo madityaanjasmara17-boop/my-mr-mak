@@ -1,6 +1,7 @@
 ---
 name: youtube-learn
 description: Mandatory whenever the user gives one or more YouTube links (youtube.com, youtu.be, shorts) and wants the agent to watch, study or learn from them, or to turn a tutorial into a skill - "pelajari video ini", "tonton yt ini", "belajar dari youtube", "pelajari cara buat animasi dari yt", "analisis video tutorial", "buat skill dari video ini", "rangkum tutorial yt". Watches the video live in the user's AdFree Browser with scripts/yt-learn/watch.mjs (full timed transcript, chapters, 1080p frames from the player, contact sheets; nothing installed, no yt-dlp), studies it step by step with timestamps, separates what was said, shown and inferred, cross-checks against other videos and official docs, adapts it to this repository's rules, then writes or improves a skill in .agents/skills/ and proves it on a small real try before reporting.
+card-type: any
 ---
 
 # Learn from YouTube and turn it into a skill
@@ -101,11 +102,11 @@ try in step 6.
   and API to what this workspace uses (Blender 5.2: slotted actions,
   `channelbag`, no `action.fcurves`, see `blender-core` and `blender-animation`).
 - **Workspace rules win over the video.** Adapt anything that conflicts with
-  [AGENTS.md](../../../AGENTS.md) and say so in the skill: animation is keyed by
-  hand in the open Blender through the MCP (no mocap, no video-to-motion);
-  detailed models come from Hyper3D, simple ones are built part by part in
-  Blender, the Roblox world in Roblox Studio
-  ([hyper3d-blender-studio-router](../hyper3d-blender-studio-router/SKILL.md));
+  [AGENTS.md](../../../AGENTS.md) and say so in the skill: all Roblox game
+  assets, NPCs, animations, and maps are built inside Roblox Studio only
+  ([roblox-npc-only](../roblox-npc-only/SKILL.md)); non-Roblox / animation
+  3D models are built part by part in Blender and animated by hand through the
+  Blender MCP (no mocap, no video-to-motion);
   AI models run in Colab; images come from Google Flow; music and SFX from the
   ElevenLabs API; character voices from MiniMax. A paid add-on or tool the
   video uses gets a free route the workspace already has, or is named as

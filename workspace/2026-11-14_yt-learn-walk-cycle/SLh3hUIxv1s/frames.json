@@ -1,0 +1,1189 @@
+{
+ "videoId": "SLh3hUIxv1s",
+ "from": 0,
+ "to": 1145,
+ "step": 8,
+ "dedupe": 0.012,
+ "frames": [
+  {
+   "index": 1,
+   "t": 0,
+   "time": "00:00",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=0",
+   "file": "frames/0001_00m00s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 1,
+   "said": "Hi everyone, this is Pierrick from P2 Design. A new version of Blender just"
+  },
+  {
+   "index": 2,
+   "t": 8,
+   "time": "00:08",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=8",
+   "file": "frames/0002_00m08s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.258,
+   "said": "Hi everyone, this is Pierrick from P2 Design. A new version of Blender just released today and I thought that would be nice to make a little animation with it. In this video, we'll do this simple walk cycle. If you're a beginner, it's a"
+  },
+  {
+   "index": 3,
+   "t": 16,
+   "time": "00:16",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=16",
+   "file": "frames/0003_00m16s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.092,
+   "said": "it. In this video, we'll do this simple walk cycle. If you're a beginner, it's a great exercise to practice and warm up, focusing on the most important poses"
+  },
+  {
+   "index": 4,
+   "t": 24,
+   "time": "00:24",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=24",
+   "file": "frames/0004_00m24s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.044,
+   "said": "great exercise to practice and warm up, focusing on the most important poses without the struggle of the graph editor. Pause the video and capture the following references and let's get started."
+  },
+  {
+   "index": 5,
+   "t": 32,
+   "time": "00:32",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=32",
+   "file": "frames/0005_00m32s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.337,
+   "said": "following references and let's get started."
+  },
+  {
+   "index": 6,
+   "t": 40,
+   "time": "00:40",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=40",
+   "file": "frames/0006_00m40s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.218,
+   "said": ""
+  },
+  {
+   "index": 7,
+   "t": 48,
+   "time": "00:48",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=48",
+   "file": "frames/0007_00m48s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.355,
+   "said": "To follow along, you can get any of my character rig for free. Or if you want"
+  },
+  {
+   "index": 8,
+   "t": 56,
+   "time": "00:56",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=56",
+   "file": "frames/0008_00m56s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.233,
+   "said": "To follow along, you can get any of my character rig for free. Or if you want to support my work, you can pay $15. You will find the page with the different characters rig. The first one on the"
+  },
+  {
+   "index": 9,
+   "t": 64,
+   "time": "01:04",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=64",
+   "file": "frames/0009_01m04s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.641,
+   "said": "will find the page with the different characters rig. The first one on the mannequin's rig we're going to use. You will find what we need under rig download. There are two zipped files and I advise you to use the latest one"
+  },
+  {
+   "index": 10,
+   "t": 72,
+   "time": "01:12",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=72",
+   "file": "frames/0010_01m12s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.473,
+   "said": "download. There are two zipped files and I advise you to use the latest one called P2M library 5x. Once you download the zipped file, unzip it in a dedicated"
+  },
+  {
+   "index": 11,
+   "t": 80,
+   "time": "01:20",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=80",
+   "file": "frames/0011_01m20s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.31,
+   "said": "called P2M library 5x. Once you download the zipped file, unzip it in a dedicated folder. The zip file include the four different rigs along with some asset libraries informations. You can link the"
+  },
+  {
+   "index": 12,
+   "t": 88,
+   "time": "01:28",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=88",
+   "file": "frames/0012_01m28s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.142,
+   "said": "different rigs along with some asset libraries informations. You can link the characters you want to work with directly or we can add it to our asset library. Go to edit preferences and file"
+  },
+  {
+   "index": 13,
+   "t": 96,
+   "time": "01:36",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=96",
+   "file": "frames/0013_01m36s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.065,
+   "said": "directly or we can add it to our asset library. Go to edit preferences and file path. You should find a tab called asset libraries in which we can load our new rigs. I've done that before obviously,"
+  },
+  {
+   "index": 14,
+   "t": 104,
+   "time": "01:44",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=104",
+   "file": "frames/0014_01m44s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.089,
+   "said": "libraries in which we can load our new rigs. I've done that before obviously, so I will remove them so that we start the same way. On the right hand side of the panel, you will find a plus button. Just click it. It open a file browser."
+  },
+  {
+   "index": 15,
+   "t": 112,
+   "time": "01:52",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=112",
+   "file": "frames/0015_01m52s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.103,
+   "said": "the panel, you will find a plus button. Just click it. It open a file browser. Just go to the folder you unzipped the characters in. You can confirm by clicking on the add asset library. A new"
+  },
+  {
+   "index": 16,
+   "t": 120,
+   "time": "02:00",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=120",
+   "file": "frames/0016_02m00s.jpg",
+   "sheet": "sheets/sheet-01.jpg",
+   "change": 0.039,
+   "said": "characters in. You can confirm by clicking on the add asset library. A new asset library has been created named after the folder we selected. Let's make some space and remove everything in the"
+  },
+  {
+   "index": 17,
+   "t": 128,
+   "time": "02:08",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=128",
+   "file": "frames/0017_02m08s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.059,
+   "said": "after the folder we selected. Let's make some space and remove everything in the 3D view. We can create a new window and open the asset browser. The asset browser is generally overcrowded, but we"
+  },
+  {
+   "index": 18,
+   "t": 136,
+   "time": "02:16",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=136",
+   "file": "frames/0018_02m16s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.054,
+   "said": "open the asset browser. The asset browser is generally overcrowded, but we can filter to only display the library we just loaded. Here you will find a folder per character. We will use the"
+  },
+  {
+   "index": 19,
+   "t": 144,
+   "time": "02:24",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=144",
+   "file": "frames/0019_02m24s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.036,
+   "said": "we just loaded. Here you will find a folder per character. We will use the regular character. You can find sub folder to filter between the rig and the pose library. To make sure we properly"
+  },
+  {
+   "index": 20,
+   "t": 152,
+   "time": "02:32",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=152",
+   "file": "frames/0020_02m32s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.064,
+   "said": "folder to filter between the rig and the pose library. To make sure we properly link our character in the import setting option, we'll use link. From there, we can simply drag and drop our character"
+  },
+  {
+   "index": 21,
+   "t": 160,
+   "time": "02:40",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=160",
+   "file": "frames/0021_02m40s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.068,
+   "said": "option, we'll use link. From there, we can simply drag and drop our character rig directly into our Blender scene. It works exactly as if we linked the character in the scene. To expose our"
+  },
+  {
+   "index": 22,
+   "t": 168,
+   "time": "02:48",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=168",
+   "file": "frames/0022_02m48s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.05,
+   "said": "works exactly as if we linked the character in the scene. To expose our character rig, we need to right click on its collection, go to library override, make selected, and content. We can now"
+  },
+  {
+   "index": 23,
+   "t": 176,
+   "time": "02:56",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=176",
+   "file": "frames/0023_02m56s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.059,
+   "said": "its collection, go to library override, make selected, and content. We can now select our character rig, press Ctrl Tab to enter pose mode. In the bottom right corner of your 3D view, you should have a little arrow. Click it to open the"
+  },
+  {
+   "index": 24,
+   "t": 184,
+   "time": "03:04",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=184",
+   "file": "frames/0024_03m04s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.018,
+   "said": "to enter pose mode. In the bottom right corner of your 3D view, you should have a little arrow. Click it to open the pose library. From there, we can filter the poses by only enabling the regular character poses. A new tab for our"
+  },
+  {
+   "index": 25,
+   "t": 200,
+   "time": "03:20",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=200",
+   "file": "frames/0025_03m20s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.026,
+   "said": "we can find his dedicated poses. It only features hand poses. Make sure you have no bones selected and from there, you can easily apply any of those poses by simply left clicking on it. For the walk"
+  },
+  {
+   "index": 26,
+   "t": 216,
+   "time": "03:36",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=216",
+   "file": "frames/0026_03m36s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.082,
+   "said": "cycle, I'm going to use a relaxed closed hand. To apply it to the opposite hand, I can hold Ctrl and left click on the pose. We can now close the asset browser and close the asset library, replace the timeline by the action editor, switch"
+  },
+  {
+   "index": 27,
+   "t": 224.02,
+   "time": "03:44",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=224",
+   "file": "frames/0027_03m44s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.065,
+   "said": "and close the asset library, replace the timeline by the action editor, switch mode from dope sheet to action editor, create a new action, give it a relevant name, and create a new slot that will"
+  },
+  {
+   "index": 28,
+   "t": 240.03,
+   "time": "04:00",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=240",
+   "file": "frames/0028_04m00s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.025,
+   "said": "armature. A basic walk cycle is generally animated over a second, so I can go on frame 24 and press control end to set the end frame, assuming that we're using 24 frame per second as a"
+  },
+  {
+   "index": 29,
+   "t": 248,
+   "time": "04:08",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=248",
+   "file": "frames/0029_04m08s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.071,
+   "said": "to set the end frame, assuming that we're using 24 frame per second as a frame rate. In the action editor under view, we can enable the playback controls. And finally, to keep our"
+  },
+  {
+   "index": 30,
+   "t": 256,
+   "time": "04:16",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=256",
+   "file": "frames/0030_04m16s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.023,
+   "said": "view, we can enable the playback controls. And finally, to keep our action as clean as possible, we can go to edit, preferences, animation, and enable the option only insert available."
+  },
+  {
+   "index": 31,
+   "t": 264,
+   "time": "04:24",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=264",
+   "file": "frames/0031_04m24s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.036,
+   "said": "to edit, preferences, animation, and enable the option only insert available. This will prevent Blender from creating new keys like unlocked channels, for example. From there, we can select any"
+  },
+  {
+   "index": 32,
+   "t": 272.02,
+   "time": "04:32",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=272",
+   "file": "frames/0032_04m32s.jpg",
+   "sheet": "sheets/sheet-02.jpg",
+   "change": 0.047,
+   "said": "new keys like unlocked channels, for example. From there, we can select any bone on our character, press K, and choose whole character. It creates a key on the available transform channels"
+  },
+  {
+   "index": 33,
+   "t": 280,
+   "time": "04:40",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=280",
+   "file": "frames/0033_04m40s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.039,
+   "said": "choose whole character. It creates a key on the available transform channels along with all the custom properties. Finally, to expose our rig UI, we need to open the text editor. There you will"
+  },
+  {
+   "index": 34,
+   "t": 288,
+   "time": "04:48",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=288",
+   "file": "frames/0034_04m48s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.078,
+   "said": "Finally, to expose our rig UI, we need to open the text editor. There you will find the linked rig UI text file. Just open it and run the script. We can now start animating. The character default"
+  },
+  {
+   "index": 35,
+   "t": 296,
+   "time": "04:56",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=296",
+   "file": "frames/0035_04m56s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.146,
+   "said": "open it and run the script. We can now start animating. The character default setup is ideal for walk cycles. You don't need to switch any mechanism. Since we'll keep the exercise as simple"
+  },
+  {
+   "index": 36,
+   "t": 304,
+   "time": "05:04",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=304",
+   "file": "frames/0036_05m04s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.1,
+   "said": "don't need to switch any mechanism. Since we'll keep the exercise as simple as possible, we'll only work on the torso, legs, and arms. You can solo those controllers collection by clicking"
+  },
+  {
+   "index": 37,
+   "t": 312,
+   "time": "05:12",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=312",
+   "file": "frames/0037_05m12s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.08,
+   "said": "torso, legs, and arms. You can solo those controllers collection by clicking the little star icon next to the collection name. And don't do as I did, don't forget to enable the auto record for the keys. Let's build the first"
+  },
+  {
+   "index": 38,
+   "t": 320,
+   "time": "05:20",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=320",
+   "file": "frames/0038_05m20s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.019,
+   "said": "don't forget to enable the auto record for the keys. Let's build the first pose. Now, what you need to understand is that we don't need our poses to be perfect right away. We'll refine our"
+  },
+  {
+   "index": 39,
+   "t": 328,
+   "time": "05:28",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=328",
+   "file": "frames/0039_05m28s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.015,
+   "said": "is that we don't need our poses to be perfect right away. We'll refine our poses as we go along. The first pose is the contact pose. It's the moment where the front foot touch the ground,"
+  },
+  {
+   "index": 40,
+   "t": 336.01,
+   "time": "05:36",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=336",
+   "file": "frames/0040_05m36s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.045,
+   "said": "the contact pose. It's the moment where the front foot touch the ground, generally with the heel. To keep it simple, we can push one leg back and the other forward, raise the heel of the"
+  },
+  {
+   "index": 41,
+   "t": 344,
+   "time": "05:44",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=344",
+   "file": "frames/0041_05m44s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.042,
+   "said": "simple, we can push one leg back and the other forward, raise the heel of the back foot, and raise the toes of the front foot. We can lower a bit the center of gravity to be able to spread"
+  },
+  {
+   "index": 42,
+   "t": 352,
+   "time": "05:52",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=352",
+   "file": "frames/0042_05m52s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.053,
+   "said": "front foot. We can lower a bit the center of gravity to be able to spread the legs a little more. To keep the exercise simple, don't choose the center of gravity or torso controller to rotate"
+  },
+  {
+   "index": 43,
+   "t": 360,
+   "time": "06:00",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=360",
+   "file": "frames/0043_06m00s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.035,
+   "said": "exercise simple, don't choose the center of gravity or torso controller to rotate the character torso. The hips and chest move the opposite way. We call it contrapposto. Let's start with the hips"
+  },
+  {
+   "index": 44,
+   "t": 368,
+   "time": "06:08",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=368",
+   "file": "frames/0044_06m08s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.045,
+   "said": "move the opposite way. We call it contrapposto. Let's start with the hips and twist them so that they point to our character's right side and give more range to our legs. We can now rotate the"
+  },
+  {
+   "index": 45,
+   "t": 376.02,
+   "time": "06:16",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=376",
+   "file": "frames/0045_06m16s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.028,
+   "said": "character's right side and give more range to our legs. We can now rotate the chest the opposite way. You can consider the contact pose as the extreme for the legs and the arms. It's the time where"
+  },
+  {
+   "index": 46,
+   "t": 392,
+   "time": "06:32",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=392",
+   "file": "frames/0046_06m32s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.03,
+   "said": "the body. When you pose the arms, make sure that you also pose the shoulders and adjust the pose of each joint, the arm, forearm, and wrist. See how the character feels like he's leaning"
+  },
+  {
+   "index": 47,
+   "t": 408,
+   "time": "06:48",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=408",
+   "file": "frames/0047_06m48s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.028,
+   "said": "To fix that, we can use the center of gravity or torso. We don't want to rotate it side to side, but we can rotate the character forward using it. This is our base pose. I will"
+  },
+  {
+   "index": 48,
+   "t": 416,
+   "time": "06:56",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=416",
+   "file": "frames/0048_06m56s.jpg",
+   "sheet": "sheets/sheet-03.jpg",
+   "change": 0.019,
+   "said": "but we can rotate the character forward using it. This is our base pose. I will give it some tweaks just to reduce a bit the amplitude of the arm, as it feels like my character is walking really fast. I want something a little more"
+  },
+  {
+   "index": 49,
+   "t": 424,
+   "time": "07:04",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=424",
+   "file": "frames/0049_07m04s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.02,
+   "said": "like my character is walking really fast. I want something a little more relaxed. And since I'm a professional animator, I forgot to enable the auto kings. And as I move on to the next key,"
+  },
+  {
+   "index": 50,
+   "t": 432,
+   "time": "07:12",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=432",
+   "file": "frames/0050_07m12s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.044,
+   "said": "animator, I forgot to enable the auto kings. And as I move on to the next key, I will lose my pose. So, I'm going to fix that and move on. One thing I advise you to do, too, is to slightly push the"
+  },
+  {
+   "index": 51,
+   "t": 440,
+   "time": "07:20",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=440",
+   "file": "frames/0051_07m20s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.085,
+   "said": "fix that and move on. One thing I advise you to do, too, is to slightly push the foot inward based on their rest pose. When we walk, our feet tend to go one in"
+  },
+  {
+   "index": 52,
+   "t": 448,
+   "time": "07:28",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=448",
+   "file": "frames/0052_07m28s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.093,
+   "said": "foot inward based on their rest pose. When we walk, our feet tend to go one in front of the other. For a feminine walk, you will exaggerate that. If you're animating a big guy, a giant, or whatever, you will spread the feet more."
+  },
+  {
+   "index": 53,
+   "t": 456,
+   "time": "07:36",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=456",
+   "file": "frames/0053_07m36s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.056,
+   "said": "animating a big guy, a giant, or whatever, you will spread the feet more. So, for such a regular guy, I just want to slightly push them inside."
+  },
+  {
+   "index": 54,
+   "t": 464,
+   "time": "07:44",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=464",
+   "file": "frames/0054_07m44s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.031,
+   "said": "So, for such a regular guy, I just want to slightly push them inside. Also, you can slightly twist the arms so that the biceps feels more natural. Your elbows are not perfectly pointing"
+  },
+  {
+   "index": 55,
+   "t": 472,
+   "time": "07:52",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=472",
+   "file": "frames/0055_07m52s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.022,
+   "said": "that the biceps feels more natural. Your elbows are not perfectly pointing backward. They are slightly pointing to the outside. And now it feels a little more natural. With our first pose"
+  },
+  {
+   "index": 56,
+   "t": 480,
+   "time": "08:00",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=480",
+   "file": "frames/0056_08m00s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.044,
+   "said": "the outside. And now it feels a little more natural. With our first pose created, we can select all our keys, press shift D to duplicate them, and move them to frame 30. I move them to frame 12 because unfortunately I need to"
+  },
+  {
+   "index": 57,
+   "t": 488,
+   "time": "08:08",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=488",
+   "file": "frames/0057_08m08s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.066,
+   "said": "press shift D to duplicate them, and move them to frame 30. I move them to frame 12 because unfortunately I need to wear glasses. Select all the controllers, press control C to copy the pose, and control shift V to paste the"
+  },
+  {
+   "index": 58,
+   "t": 496,
+   "time": "08:16",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=496",
+   "file": "frames/0058_08m16s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.027,
+   "said": "controllers, press control C to copy the pose, and control shift V to paste the mirrored pose. If we play the animation, we can see we have some interpolation between those keys, so we can select"
+  },
+  {
+   "index": 59,
+   "t": 504,
+   "time": "08:24",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=504",
+   "file": "frames/0059_08m24s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.045,
+   "said": "we can see we have some interpolation between those keys, so we can select them all and press T and choose constant. Finally, we can select our first keys, duplicate them, and move them to frame 25. Again, I need to wear"
+  },
+  {
+   "index": 60,
+   "t": 512,
+   "time": "08:32",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=512",
+   "file": "frames/0060_08m32s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.061,
+   "said": "first keys, duplicate them, and move them to frame 25. Again, I need to wear my glasses. The first pose we created was the contact pose where the feet are the furthest away one from the other."
+  },
+  {
+   "index": 61,
+   "t": 520,
+   "time": "08:40",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=520",
+   "file": "frames/0061_08m40s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.053,
+   "said": "was the contact pose where the feet are the furthest away one from the other. The next pose is the passing pose where the feet are all of the closest one to the other. And by the way, if you're enjoying this content so far, please"
+  },
+  {
+   "index": 62,
+   "t": 528,
+   "time": "08:48",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=528",
+   "file": "frames/0062_08m48s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.029,
+   "said": "the other. And by the way, if you're enjoying this content so far, please consider leaving a like, a nice comment, and subscribe. The passing pose occurs halfway through the step. So, it should"
+  },
+  {
+   "index": 63,
+   "t": 536,
+   "time": "08:56",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=536",
+   "file": "frames/0063_08m56s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.015,
+   "said": "and subscribe. The passing pose occurs halfway through the step. So, it should occur six frames later than the first step on frame seven. I started on frame six. I will fix that later on. You get it. First, we want to flatten the front"
+  },
+  {
+   "index": 64,
+   "t": 544,
+   "time": "09:04",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=544",
+   "file": "frames/0064_09m04s.jpg",
+   "sheet": "sheets/sheet-04.jpg",
+   "change": 0.024,
+   "said": "six. I will fix that later on. You get it. First, we want to flatten the front foot and move it so that it's beneath our character. That's also the time where our weight will be mostly on that"
+  },
+  {
+   "index": 65,
+   "t": 552,
+   "time": "09:12",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=552",
+   "file": "frames/0065_09m12s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.029,
+   "said": "our character. That's also the time where our weight will be mostly on that passing foot. So, from the front view, I need to push the center of gravity of the torso controller to the right on"
+  },
+  {
+   "index": 66,
+   "t": 560,
+   "time": "09:20",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=560",
+   "file": "frames/0066_09m20s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.015,
+   "said": "need to push the center of gravity of the torso controller to the right on that left foot. I will select the hips and press alt R to cancel the rotation."
+  },
+  {
+   "index": 67,
+   "t": 568,
+   "time": "09:28",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=568",
+   "file": "frames/0067_09m28s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.016,
+   "said": "that left foot. I will select the hips and press alt R to cancel the rotation. I want to reset the rotation as it's a pretty neutral pose for the hips twist-wise. We can bring the back foot"
+  },
+  {
+   "index": 68,
+   "t": 576,
+   "time": "09:36",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=576",
+   "file": "frames/0068_09m36s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.018,
+   "said": "pretty neutral pose for the hips twist-wise. We can bring the back foot forward so that it's almost aligned with the foot contacting the ground. When we walk, we try to waste as less energy as"
+  },
+  {
+   "index": 69,
+   "t": 584,
+   "time": "09:44",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=584",
+   "file": "frames/0069_09m44s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.015,
+   "said": "the foot contacting the ground. When we walk, we try to waste as less energy as possible. So, keep the foot as close to the ground as possible. Push the character up a little bit."
+  },
+  {
+   "index": 70,
+   "t": 592,
+   "time": "09:52",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=592",
+   "file": "frames/0070_09m52s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.02,
+   "said": "the ground as possible. Push the character up a little bit. And now we can adjust the other part of the body. We should cancel the rotation of the torso, too, because it's a neutral pose,"
+  },
+  {
+   "index": 71,
+   "t": 600,
+   "time": "10:00",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=600",
+   "file": "frames/0071_10m00s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.021,
+   "said": "We should cancel the rotation of the torso, too, because it's a neutral pose, and it's also the time where the arms are crossing the body. What you want to do is to make them drag a little bit."
+  },
+  {
+   "index": 72,
+   "t": 608,
+   "time": "10:08",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=608",
+   "file": "frames/0072_10m08s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.014,
+   "said": "are crossing the body. What you want to do is to make them drag a little bit. Think of it as adding a bit of delay on the arms. So, the arm that was on the back is slightly on the back, and the"
+  },
+  {
+   "index": 73,
+   "t": 624,
+   "time": "10:24",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=624",
+   "file": "frames/0073_10m24s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.015,
+   "said": "bent toward the front. We want the supporting leg to be as straight as possible. Don't hesitate to move the center of gravity toward that leg. That will induce pressure to the hips, so we want to raise the hips on the supporting"
+  },
+  {
+   "index": 74,
+   "t": 632,
+   "time": "10:32",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=632",
+   "file": "frames/0074_10m32s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.018,
+   "said": "will induce pressure to the hips, so we want to raise the hips on the supporting leg. I'm pretty satisfied with the pose, so I will select all the controllers, press Ctrl C to copy their pose,"
+  },
+  {
+   "index": 75,
+   "t": 640,
+   "time": "10:40",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=640",
+   "file": "frames/0075_10m40s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.061,
+   "said": "so I will select all the controllers, press Ctrl C to copy their pose, go 12 frames later, and press Ctrl Shift V to paste the mirrored pose. Seems like"
+  },
+  {
+   "index": 76,
+   "t": 648,
+   "time": "10:48",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=648",
+   "file": "frames/0076_10m48s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.036,
+   "said": "go 12 frames later, and press Ctrl Shift V to paste the mirrored pose. Seems like we finally have a walk going on. And that's the time I realized I didn't position my keys properly, so I will"
+  },
+  {
+   "index": 77,
+   "t": 656,
+   "time": "10:56",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=656",
+   "file": "frames/0077_10m56s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.064,
+   "said": "that's the time I realized I didn't position my keys properly, so I will offset them by one key. So, we have a key on frame 1, 7, 13, 19, and 25. Before we create the next poses, we can"
+  },
+  {
+   "index": 78,
+   "t": 664,
+   "time": "11:04",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=664",
+   "file": "frames/0078_11m04s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.111,
+   "said": "key on frame 1, 7, 13, 19, and 25. Before we create the next poses, we can give colors to our existing keys. Just select your key frames and press the R shortcut. The key frame type has no"
+  },
+  {
+   "index": 79,
+   "t": 672,
+   "time": "11:12",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=672",
+   "file": "frames/0079_11m12s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.146,
+   "said": "select your key frames and press the R shortcut. The key frame type has no influence on your Blender file. It doesn't matter what you choose. That rule, though, don't apply to the generated type. This one is used by some"
+  },
+  {
+   "index": 80,
+   "t": 680,
+   "time": "11:20",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=680",
+   "file": "frames/0080_11m20s.jpg",
+   "sheet": "sheets/sheet-05.jpg",
+   "change": 0.141,
+   "said": "rule, though, don't apply to the generated type. This one is used by some add-ons, but it's not the topic of that lesson. So, I will just give my contact pose and my passing pose different"
+  },
+  {
+   "index": 81,
+   "t": 688,
+   "time": "11:28",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=688",
+   "file": "frames/0081_11m28s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.013,
+   "said": "lesson. So, I will just give my contact pose and my passing pose different colors so that it's a little easier to identify them. Now, in between those poses, we have to create two different"
+  },
+  {
+   "index": 82,
+   "t": 704,
+   "time": "11:44",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=704",
+   "file": "frames/0082_11m44s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.014,
+   "said": "poses, the up and down pose. After the first passing pose on frame 10, we have the up pose. There is a fantastic tool to interpolate a pose between two poses. It's a break downer. I select all my"
+  },
+  {
+   "index": 83,
+   "t": 712,
+   "time": "11:52",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=712",
+   "file": "frames/0083_11m52s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.054,
+   "said": "to interpolate a pose between two poses. It's a break downer. I select all my controllers and I then press shift E. When I move the mouse cursor to the right or the left, the current pose will"
+  },
+  {
+   "index": 84,
+   "t": 720,
+   "time": "12:00",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=720",
+   "file": "frames/0084_12m00s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.061,
+   "said": "When I move the mouse cursor to the right or the left, the current pose will blend toward next or previous pose. It's a fantastic tool, so let me know in the comment if you would like a dedicated"
+  },
+  {
+   "index": 85,
+   "t": 736,
+   "time": "12:16",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=736",
+   "file": "frames/0085_12m16s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.024,
+   "said": "on the left foot, the contacting foot, to get an accurate position. I select the foot, press shift E, and I don't move the mouse cursor since I want this foot to be right in the middle of the neighboring poses. Because during a"
+  },
+  {
+   "index": 86,
+   "t": 752,
+   "time": "12:32",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=752",
+   "file": "frames/0086_12m32s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.074,
+   "said": "walk, the foot on the ground has a linear speed. From there, we can work on the pose. So, basically, it's the moment where the character is the highest. I raise the heel a little bit. Now, I will push my character up. As we push on the"
+  },
+  {
+   "index": 87,
+   "t": 760,
+   "time": "12:40",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=760",
+   "file": "frames/0087_12m40s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.018,
+   "said": "raise the heel a little bit. Now, I will push my character up. As we push on the leg, the center of gravity will move toward the other side. So, we can slightly push the character to his"
+  },
+  {
+   "index": 88,
+   "t": 768,
+   "time": "12:48",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=768",
+   "file": "frames/0088_12m48s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.019,
+   "said": "toward the other side. So, we can slightly push the character to his right. Then, we can move the front foot a bit forward. We keep it close to the ground because we don't want to waste"
+  },
+  {
+   "index": 89,
+   "t": 808,
+   "time": "13:28",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=808",
+   "file": "frames/0089_13m28s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.017,
+   "said": "foot forward and backward. Now, when it comes to the hips, chest, and arms, I I kind of blend between the previous and next pose. The hips start to twist toward the front leg while the chest"
+  },
+  {
+   "index": 90,
+   "t": 816,
+   "time": "13:36",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=816",
+   "file": "frames/0090_13m36s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.017,
+   "said": "and next pose. The hips start to twist toward the front leg while the chest twist the opposite side, but it's very subtle yet. Don't forget to check out the reference if you have some"
+  },
+  {
+   "index": 91,
+   "t": 824,
+   "time": "13:44",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=824",
+   "file": "frames/0091_13m44s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.023,
+   "said": "subtle yet. Don't forget to check out the reference if you have some difficulties. The arm swinging forward is slightly straighter while the arm swinging backward is slightly bent."
+  },
+  {
+   "index": 92,
+   "t": 832,
+   "time": "13:52",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=832",
+   "file": "frames/0092_13m52s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.022,
+   "said": "is slightly straighter while the arm swinging backward is slightly bent. From there a lot goes into fine-tuning the pose. So, it's hard to explain what to do what not to do. It's just a"
+  },
+  {
+   "index": 93,
+   "t": 840,
+   "time": "14:00",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=840",
+   "file": "frames/0093_14m00s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.015,
+   "said": "From there a lot goes into fine-tuning the pose. So, it's hard to explain what to do what not to do. It's just a feeling and also comparing it to the reference I may have. I was obviously"
+  },
+  {
+   "index": 94,
+   "t": 848,
+   "time": "14:08",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=848",
+   "file": "frames/0094_14m08s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.013,
+   "said": "feeling and also comparing it to the reference I may have. I was obviously not using the reference I provided because it didn't exist before I've done it, but you can easily find a real-life"
+  },
+  {
+   "index": 95,
+   "t": 856,
+   "time": "14:16",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=856",
+   "file": "frames/0095_14m16s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.013,
+   "said": "because it didn't exist before I've done it, but you can easily find a real-life walk cycle references on YouTube by simply typing in walk cycle. As usual, once I'm happy with the pose, I will"
+  },
+  {
+   "index": 96,
+   "t": 864,
+   "time": "14:24",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=864",
+   "file": "frames/0096_14m24s.jpg",
+   "sheet": "sheets/sheet-06.jpg",
+   "change": 0.061,
+   "said": "simply typing in walk cycle. As usual, once I'm happy with the pose, I will copy and paste it mirrored 12 frames later. It already feels like we're close to a full walk cycle. We're only left"
+  },
+  {
+   "index": 97,
+   "t": 872,
+   "time": "14:32",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=872",
+   "file": "frames/0097_14m32s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.022,
+   "said": "later. It already feels like we're close to a full walk cycle. We're only left with one key pose to be created, the down pose. This is the final step of our"
+  },
+  {
+   "index": 98,
+   "t": 880,
+   "time": "14:40",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=880",
+   "file": "frames/0098_14m40s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.045,
+   "said": "with one key pose to be created, the down pose. This is the final step of our walk cycle. It's the down pose. It's the moment the character's is the lowest just after the"
+  },
+  {
+   "index": 99,
+   "t": 888,
+   "time": "14:48",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=888",
+   "file": "frames/0099_14m48s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.054,
+   "said": "It's the down pose. It's the moment the character's is the lowest just after the contacting pose. It's the moment we absorb the weight, the full forward of the step. As we did before, I will use"
+  },
+  {
+   "index": 100,
+   "t": 896,
+   "time": "14:56",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=896",
+   "file": "frames/0100_14m56s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.016,
+   "said": "absorb the weight, the full forward of the step. As we did before, I will use the breakdowner with shift E to move the front foot, the contacting foot, right in the middle of the previous and next"
+  },
+  {
+   "index": 101,
+   "t": 944,
+   "time": "15:44",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=944",
+   "file": "frames/0101_15m44s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.022,
+   "said": "weight just after we land. That's why there's this down pose. And this is where you use the more energy in your walk. If you've ever done squats or fronts at the gym, having your leg"
+  },
+  {
+   "index": 102,
+   "t": 952,
+   "time": "15:52",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=952",
+   "file": "frames/0102_15m52s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.017,
+   "said": "walk. If you've ever done squats or fronts at the gym, having your leg straight is not the hardest part. It's way harder to support your weight whenever your legs are bent. Regarding"
+  },
+  {
+   "index": 103,
+   "t": 968,
+   "time": "16:08",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=968",
+   "file": "frames/0103_16m08s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.027,
+   "said": "to the previous one. I just like to slightly push the rotation a little further and do the same with the arm. Keep the pose, but just push it slightly more forward for the forward arm and"
+  },
+  {
+   "index": 104,
+   "t": 976,
+   "time": "16:16",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=976",
+   "file": "frames/0104_16m16s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.06,
+   "said": "Keep the pose, but just push it slightly more forward for the forward arm and slightly more backward for the backward arm. Basically, the motion of the arms is slowing down before swinging the"
+  },
+  {
+   "index": 105,
+   "t": 992,
+   "time": "16:32",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=992",
+   "file": "frames/0105_16m32s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.051,
+   "said": "And this is what we're creating by having pretty similar poses. I will push that a little more here and there. And once I'm happy with the result, as usual, I will copy the whole pose and paste it mirror 12 frames later. I'm"
+  },
+  {
+   "index": 106,
+   "t": 1000,
+   "time": "16:40",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1000",
+   "file": "frames/0106_16m40s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.019,
+   "said": "usual, I will copy the whole pose and paste it mirror 12 frames later. I'm also giving the up and down poses a color just for the sake of presentation."
+  },
+  {
+   "index": 107,
+   "t": 1008,
+   "time": "16:48",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1008",
+   "file": "frames/0107_16m48s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.058,
+   "said": "also giving the up and down poses a color just for the sake of presentation. And here we are with our base walk cycle. Now, obviously, there's a lot more we could do. But as you can see, we"
+  },
+  {
+   "index": 108,
+   "t": 1016,
+   "time": "16:56",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1016",
+   "file": "frames/0108_16m56s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.013,
+   "said": "cycle. Now, obviously, there's a lot more we could do. But as you can see, we can get a pretty satisfying blocking of the animation pretty easily. And that's a great exercise. Now, if you want to"
+  },
+  {
+   "index": 109,
+   "t": 1024,
+   "time": "17:04",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1024",
+   "file": "frames/0109_17m04s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.014,
+   "said": "the animation pretty easily. And that's a great exercise. Now, if you want to learn how to create a very detailed walk cycle with all the steps, the secondary motion, the full polish with the graph"
+  },
+  {
+   "index": 110,
+   "t": 1032,
+   "time": "17:12",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1032",
+   "file": "frames/0110_17m12s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.123,
+   "said": "cycle with all the steps, the secondary motion, the full polish with the graph editor, check out my course Alive. And if you want to learn how to rig this kind of character, check out the art of"
+  },
+  {
+   "index": 111,
+   "t": 1040,
+   "time": "17:20",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1040",
+   "file": "frames/0111_17m20s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.123,
+   "said": "if you want to learn how to rig this kind of character, check out the art of effective rigging. All right, enough self-promotion, but you know, everyone got bills to pay. The final touch I'd like to give is to work a bit on the"
+  },
+  {
+   "index": 112,
+   "t": 1056,
+   "time": "17:36",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1056",
+   "file": "frames/0112_17m36s.jpg",
+   "sheet": "sheets/sheet-07.jpg",
+   "change": 0.012,
+   "said": "they move in a straight line, but when they are in the air, they should rotate a bit and swing to the side. On the passing pose, I will push the foot slightly to the side, and I will slightly twist it inward. Depending on"
+  },
+  {
+   "index": 113,
+   "t": 1072,
+   "time": "17:52",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1072",
+   "file": "frames/0113_17m52s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.017,
+   "said": "the person, it can twist outward, inward, it can rotate also. Then, before the contacting pose, I will rotate the foot around the Z axis so that it points out a little bit, and I will then exaggerate this rotation on the contact"
+  },
+  {
+   "index": 114,
+   "t": 1080,
+   "time": "18:00",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1080",
+   "file": "frames/0114_18m00s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.014,
+   "said": "out a little bit, and I will then exaggerate this rotation on the contact pose. So, basically, as the heel contacts the ground, the foot is slightly rotated"
+  },
+  {
+   "index": 115,
+   "t": 1120,
+   "time": "18:40",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1120",
+   "file": "frames/0115_18m40s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.116,
+   "said": "And once you're done with that, check a real-life reference, check how the feet and hands [music] rotate, and add those little details to your poses, and your walk will feel way more natural."
+  },
+  {
+   "index": 116,
+   "t": 1128,
+   "time": "18:48",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1128",
+   "file": "frames/0116_18m48s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.146,
+   "said": "little details to your poses, and your walk will feel way more natural. This is the end of this tutorial. I hope you enjoyed it, and I'll see you very, very soon."
+  },
+  {
+   "index": 117,
+   "t": 1136,
+   "time": "18:56",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1136",
+   "file": "frames/0117_18m56s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.129,
+   "said": "you enjoyed it, and I'll see you very, very soon."
+  },
+  {
+   "index": 118,
+   "t": 1144,
+   "time": "19:04",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=1144",
+   "file": "frames/0118_19m04s.jpg",
+   "sheet": "sheets/sheet-08.jpg",
+   "change": 0.225,
+   "said": ""
+  }
+ ]
+}

@@ -5,13 +5,14 @@ license: MIT
 metadata:
   author: blender-agent-skills
   version: "1.2.0"
+card-type: game, animation
 ---
 
 # Workflow Recipes
 
 `S` = the skills folder. In Mr. Mak every `.py` runs live in the open Blender via MCP import + `run()` (see `blender-core`); headless `run_in_blender.py` only when the user asks. **Gate** = stop and fix before continuing. Save after every stage (`--save`).
 
-Mr. Mak's asset pipeline (`processes/asset-pipeline.md`, `processes/animation-pipeline.md`) comes first: detailed models (characters, creatures, sculpted props) come from AI 3D in Hyper3D and are cleaned with recipe 5 below, simple ones and those AI 3D cannot make well (bottle, weapons, cars) are built by hand in Blender one part at a time (`blender-detail-parts`), Roblox maps and buildings are built in Roblox Studio (`hyper3d-blender-studio-router`); every model is rigged in Blender with Mixamo bone names, and animated by hand without video. Use these recipes for the QA, optimization, baking and Roblox export steps of that pipeline; use the `generate_3d` source mesh, retarget and Rigify steps only when the user asks for them.
+Mr. Mak's asset pipeline (`processes/asset-pipeline.md`, `processes/animation-pipeline.md`) comes first: **for Roblox games, EVERYTHING (NPCs, characters, animations, props, weapons, vehicles, buildings, maps) is built 100% inside Roblox Studio ONLY (`roblox-npc-only`) — never use Blender or external AI 3D for Roblox.** For **non-Roblox** projects (Unity, Unreal, Godot, web/AR, animation scenes), build models by hand in Blender one part at a time (`blender-detail-parts`) and key animations by hand without video. Use these recipes for non-Roblox QA, optimization, baking and export steps; use the `generate_3d`, retarget and Rigify steps only when the user asks for them.
 
 ## 1. Game prop, mid-poly (fast, no bake)
 1. Blockout at real scale (`blender-hardsurface-modeling`). Gate: `ob.dimensions` vs reference.
@@ -42,12 +43,13 @@ Mr. Mak's asset pipeline (`processes/asset-pipeline.md`, `processes/animation-pi
 7. Animate on RIG_Body, or retarget mocap: `retarget.py --source Mocap --target RIG_Body --show-map` → run (`blender-animation`). Then `bake_action.py --source RIG_Body --target GAME_RIG_Body [--root-motion xy --hips spine]` and `loop_check.py --fix` on cycles.
 8. `export_asset.py --preset unity_skeletal|unreal_skeletal --objects GAME_RIG_Body` (meshes are included as children). Gate: GLB/FBX summary shows skins + all clips. Engine scale check.
 
-## 4. Roblox
-- **MeshPart prop**: recipe 1 with `--profile roblox` in QA (≤20k tris, watertight, no n-gons, single UV 0–1), separate grayscale maps (no ORM), `export_asset.py --preset roblox` (FBX) or `roblox_gltf`. Textures 1024² (PBR).
-- **Rigid accessory**: ≤4k tris, an attachment point empty matching an R15 `_Att` name, `--preset roblox`.
-- **Layered clothing**: start from Roblox's official cage templates. Build `<Name>_InnerCage`/`_OuterCage` (never change cage vertex count/order/UVs), skin to R15 bones, ≤4 influences, no weights on Root. Validate in Studio's Accessory Fitting Tool.
-- **Avatar body**: 15 `_Geo` parts, R15 skeleton, attachments, outer cages, 10,742 tri budget. Read `blender-export-pipelines/references/roblox.md` first.
-- Upload: Studio `AssetService:CreateAssetAsync` for batches.
+## 4. Roblox (Handled in Roblox Studio ONLY — Do Not Use Blender)
+- **Roblox games do NOT use Blender.** All Roblox NPCs, characters, animations,
+  props, weapons, vehicles, buildings, and maps are built **100% inside Roblox
+  Studio ONLY** via [roblox-npc-only](../roblox-npc-only/SKILL.md) and
+  [roblox-npc-map-design](../roblox-npc-map-design/SKILL.md). Only use the
+  Blender recipes in this file for non-Roblox engines (Unity, Unreal, Godot,
+  web/AR, animation scenes).
 
 ## 5. Cleaning AI-generated / downloaded assets
 1. Import (`import_asset` / `generate_3d` / file). Scale to real size (`world_bounding_box`), origin to the bottom, ground at z=0, `transform_apply`.

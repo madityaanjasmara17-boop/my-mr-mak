@@ -1,0 +1,1 @@
+c003 = take1 (crop 110% in edit to remove the paper edge)

@@ -1,0 +1,2375 @@
+{
+ "track": {
+  "languageCode": "en",
+  "kind": "asr",
+  "name": "Inggris (dibuat otomatis)",
+  "vssId": "a.en"
+ },
+ "segments": [
+  {
+   "start": 5.239,
+   "duration": 2.02,
+   "text": "[music]"
+  },
+  {
+   "start": 10.48,
+   "duration": 2.02,
+   "text": "[music]"
+  },
+  {
+   "start": 14.3,
+   "duration": 3.6,
+   "text": ">> How's it going, guys? Every one of those"
+  },
+  {
+   "start": 15.9,
+   "duration": 4.7,
+   "text": "shots that you just saw started as gray"
+  },
+  {
+   "start": 17.9,
+   "duration": 5,
+   "text": "boxes in Blender, and I didn't model any"
+  },
+  {
+   "start": 20.6,
+   "duration": 3.3,
+   "text": "of them myself. Claude did it all"
+  },
+  {
+   "start": 22.9,
+   "duration": 2.8,
+   "text": "because here's one of the biggest"
+  },
+  {
+   "start": 23.9,
+   "duration": 4.2,
+   "text": "problems with AI video right now. You"
+  },
+  {
+   "start": 25.7,
+   "duration": 4.8,
+   "text": "know exactly what shot you want, two"
+  },
+  {
+   "start": 28.1,
+   "duration": 4.2,
+   "text": "cars drifting up a spiral parking ramp,"
+  },
+  {
+   "start": 30.5,
+   "duration": 3.7,
+   "text": "and the camera rises floor by floor"
+  },
+  {
+   "start": 32.3,
+   "duration": 4,
+   "text": "perfectly in sync with them. So you type"
+  },
+  {
+   "start": 34.2,
+   "duration": 4.1,
+   "text": "it out, and the camera goes the wrong"
+  },
+  {
+   "start": 36.3,
+   "duration": 4.5,
+   "text": "way. There's multiple cars, and they"
+  },
+  {
+   "start": 38.3,
+   "duration": 4.2,
+   "text": "skip different levels. You try again and"
+  },
+  {
+   "start": 40.8,
+   "duration": 3.6,
+   "text": "again and again, and you're burning"
+  },
+  {
+   "start": 42.5,
+   "duration": 4.1,
+   "text": "credits on shots that are never quite"
+  },
+  {
+   "start": 44.4,
+   "duration": 3.8,
+   "text": "like the one in your head. So today I'm"
+  },
+  {
+   "start": 46.6,
+   "duration": 3,
+   "text": "going to show you how to connect Claude"
+  },
+  {
+   "start": 48.2,
+   "duration": 3.1,
+   "text": "to Blender, and we're going to build"
+  },
+  {
+   "start": 49.6,
+   "duration": 3.6,
+   "text": "that one scene together from start to"
+  },
+  {
+   "start": 51.3,
+   "duration": 4.1,
+   "text": "finish. We'll block out the shot in"
+  },
+  {
+   "start": 53.2,
+   "duration": 4.7,
+   "text": "plain English and use that as a skeleton"
+  },
+  {
+   "start": 55.4,
+   "duration": 4.5,
+   "text": "so your AI generations do exactly what"
+  },
+  {
+   "start": 57.9,
+   "duration": 4.5,
+   "text": "you ask. And even if you've never opened"
+  },
+  {
+   "start": 59.9,
+   "duration": 4.6,
+   "text": "Blender before in your life, this system"
+  },
+  {
+   "start": 62.4,
+   "duration": 3.2,
+   "text": "still works. And stick around till the"
+  },
+  {
+   "start": 64.5,
+   "duration": 2.6,
+   "text": "end because I'm going to be picking the"
+  },
+  {
+   "start": 65.6,
+   "duration": 3.9,
+   "text": "winner from the motion graphics briefs"
+  },
+  {
+   "start": 67.1,
+   "duration": 4.1,
+   "text": "you sent in the last video. Okay, let's"
+  },
+  {
+   "start": 69.5,
+   "duration": 3,
+   "text": "get into it. First, let's get the setup"
+  },
+  {
+   "start": 71.2,
+   "duration": 3.2,
+   "text": "out of the way. That takes about a"
+  },
+  {
+   "start": 72.5,
+   "duration": 4.4,
+   "text": "minute. We're connecting Claude to two"
+  },
+  {
+   "start": 74.4,
+   "duration": 5,
+   "text": "things, Blender so that it can build the"
+  },
+  {
+   "start": 76.9,
+   "duration": 5.1,
+   "text": "scene and Artlist so that it can make"
+  },
+  {
+   "start": 79.4,
+   "duration": 4.7,
+   "text": "the images and the final video. First,"
+  },
+  {
+   "start": 82,
+   "duration": 4.3,
+   "text": "if you don't have Blender yet, grab it"
+  },
+  {
+   "start": 84.1,
+   "duration": 4,
+   "text": "from blender.org. It's completely free."
+  },
+  {
+   "start": 86.3,
+   "duration": 3.7,
+   "text": "Then go to the MCP server page on"
+  },
+  {
+   "start": 88.1,
+   "duration": 4.3,
+   "text": "Blender Lab linked below, download the"
+  },
+  {
+   "start": 90,
+   "duration": 5.1,
+   "text": "file, and drag it into Blender. Then"
+  },
+  {
+   "start": 92.4,
+   "duration": 4.7,
+   "text": "drag it in a second time. The first drag"
+  },
+  {
+   "start": 95.1,
+   "duration": 4.2,
+   "text": "adds it to Blender's extension library,"
+  },
+  {
+   "start": 97.1,
+   "duration": 3.8,
+   "text": "and the second one actually installs the"
+  },
+  {
+   "start": 99.3,
+   "duration": 4.3,
+   "text": "add-on. You'll see it show up in your"
+  },
+  {
+   "start": 100.9,
+   "duration": 4.5,
+   "text": "add-ons as MCP. On that same page,"
+  },
+  {
+   "start": 103.6,
+   "duration": 4.2,
+   "text": "download the Claude extension. It's a"
+  },
+  {
+   "start": 105.4,
+   "duration": 4.5,
+   "text": ".mcpb file. [music] Just a note, this"
+  },
+  {
+   "start": 107.8,
+   "duration": 4.8,
+   "text": "part only works in the Claude desktop"
+  },
+  {
+   "start": 109.9,
+   "duration": 5.3,
+   "text": "app and not browser. Open settings,"
+  },
+  {
+   "start": 112.6,
+   "duration": 5.4,
+   "text": "click desktop app, then extensions, and"
+  },
+  {
+   "start": 115.2,
+   "duration": 5.892,
+   "text": "then drop the file right onto that page."
+  },
+  {
+   "start": 118,
+   "duration": 4.492,
+   "text": "Then fully quit Claude and reopen it."
+  },
+  {
+   "start": 121.092,
+   "duration": 3.4,
+   "text": "the window isn't enough. It's got to"
+  },
+  {
+   "start": 122.492,
+   "duration": 3.6,
+   "text": "fully reset. Now if Claude still can't"
+  },
+  {
+   "start": 124.492,
+   "duration": 3.6,
+   "text": "see Blender after all of this, this is"
+  },
+  {
+   "start": 126.092,
+   "duration": 5.4,
+   "text": "almost always the reason why. Open"
+  },
+  {
+   "start": 128.092,
+   "duration": 6.2,
+   "text": "Preferences, then Add-ons, expand MCP,"
+  },
+  {
+   "start": 131.492,
+   "duration": 5,
+   "text": "and hit Start MCP Bridge Server. If it"
+  },
+  {
+   "start": 134.292,
+   "duration": 3.6,
+   "text": "asks for online access, flip that on"
+  },
+  {
+   "start": 136.492,
+   "duration": 3.3,
+   "text": "under System. Now with Blender"
+  },
+  {
+   "start": 137.892,
+   "duration": 3.4,
+   "text": "connected, next let's add the Artlist"
+  },
+  {
+   "start": 139.792,
+   "duration": 4.2,
+   "text": "MCP through the link [music] in the"
+  },
+  {
+   "start": 141.292,
+   "duration": 4.7,
+   "text": "description as well. Copy the link, open"
+  },
+  {
+   "start": 143.992,
+   "duration": 4.5,
+   "text": "your connectors, and add a custom one"
+  },
+  {
+   "start": 145.992,
+   "duration": 4.2,
+   "text": "named Artlist and paste in the URL."
+  },
+  {
+   "start": 148.492,
+   "duration": 3.3,
+   "text": "That's it. Oh, and while you're there,"
+  },
+  {
+   "start": 150.192,
+   "duration": 3.2,
+   "text": "in the settings under the capability"
+  },
+  {
+   "start": 151.792,
+   "duration": 4.1,
+   "text": "section, add [music] this,"
+  },
+  {
+   "start": 153.392,
+   "duration": 4.1,
+   "text": "star.artlist.io."
+  },
+  {
+   "start": 155.892,
+   "duration": 3.9,
+   "text": "Don't skip that one. You'll see why in a"
+  },
+  {
+   "start": 157.492,
+   "duration": 4.8,
+   "text": "few minutes. So now to test it, ask"
+  },
+  {
+   "start": 159.792,
+   "duration": 5.2,
+   "text": "Claude what it sees in your scene. If it"
+  },
+  {
+   "start": 162.292,
+   "duration": 4.5,
+   "text": "says a cube, a camera, and a light,"
+  },
+  {
+   "start": 164.992,
+   "duration": 4.2,
+   "text": "you're all set. Now real quick, the"
+  },
+  {
+   "start": 166.792,
+   "duration": 4.5,
+   "text": "Blender connector itself costs nothing,"
+  },
+  {
+   "start": 169.192,
+   "duration": 4.1,
+   "text": "but Claude is doing a lot of work inside"
+  },
+  {
+   "start": 171.292,
+   "duration": 4.6,
+   "text": "of Blender for you, and that comes out"
+  },
+  {
+   "start": 173.292,
+   "duration": 3.9,
+   "text": "of your Claude token usage. That said,"
+  },
+  {
+   "start": 175.892,
+   "duration": 2.8,
+   "text": "it's way more efficient than you'd"
+  },
+  {
+   "start": 177.192,
+   "duration": 3.3,
+   "text": "expect, so stick around to the very end"
+  },
+  {
+   "start": 178.692,
+   "duration": 3.4,
+   "text": "of the video and I'll show you exactly"
+  },
+  {
+   "start": 180.492,
+   "duration": 3.9,
+   "text": "what the whole thing cost me both in"
+  },
+  {
+   "start": 182.092,
+   "duration": 4,
+   "text": "Artlist generation credits and in the"
+  },
+  {
+   "start": 184.392,
+   "duration": 3.6,
+   "text": "Claude usage for all of the Blender"
+  },
+  {
+   "start": 186.092,
+   "duration": 3.8,
+   "text": "work. Okay, so now let's get to work"
+  },
+  {
+   "start": 187.992,
+   "duration": 3.5,
+   "text": "creating our first scene. If you've ever"
+  },
+  {
+   "start": 189.892,
+   "duration": 4.2,
+   "text": "opened Blender before, you know the"
+  },
+  {
+   "start": 191.492,
+   "duration": 5.1,
+   "text": "feeling. A gray cube, a hundred buttons,"
+  },
+  {
+   "start": 194.092,
+   "duration": 5.03,
+   "text": "and no idea what to click. For so many"
+  },
+  {
+   "start": 196.592,
+   "duration": 3.1,
+   "text": "people, this is where 3D creating ends."
+  },
+  {
+   "start": 199.122,
+   "duration": 2.47,
+   "text": "[music]"
+  },
+  {
+   "start": 199.692,
+   "duration": 3.9,
+   "text": "But here's the thing. You don't have to"
+  },
+  {
+   "start": 201.592,
+   "duration": 4,
+   "text": "touch any of these buttons. You just"
+  },
+  {
+   "start": 203.592,
+   "duration": 4.2,
+   "text": "have to describe the scene. And I mean"
+  },
+  {
+   "start": 205.592,
+   "duration": 3.5,
+   "text": "describe it as a synopsis of your story."
+  },
+  {
+   "start": 207.792,
+   "duration": 3,
+   "text": "Where are [music] we? What happens at"
+  },
+  {
+   "start": 209.092,
+   "duration": 3.6,
+   "text": "the beginning? What's each different"
+  },
+  {
+   "start": 210.792,
+   "duration": 3.6,
+   "text": "beat along the journey? What time of day"
+  },
+  {
+   "start": 212.692,
+   "duration": 3.4,
+   "text": "is it? And what's the emotional result"
+  },
+  {
+   "start": 214.392,
+   "duration": 3.3,
+   "text": "you want the audience to feel? Don't"
+  },
+  {
+   "start": 216.092,
+   "duration": 3.6,
+   "text": "worry about textures [music] or making"
+  },
+  {
+   "start": 217.692,
+   "duration": 4.4,
+   "text": "anything look pretty. Gray boxes are"
+  },
+  {
+   "start": 219.692,
+   "duration": 4.4,
+   "text": "perfect. For context, this is my literal"
+  },
+  {
+   "start": 222.092,
+   "duration": 3.7,
+   "text": "first prompt to Claude to get started on"
+  },
+  {
+   "start": 224.092,
+   "duration": 3.8,
+   "text": "this build. The basic idea is somebody"
+  },
+  {
+   "start": 225.792,
+   "duration": 5,
+   "text": "getting into a car, some impossible"
+  },
+  {
+   "start": 227.892,
+   "duration": 4.6,
+   "text": "fluid dynamic camera moves, over-the-top"
+  },
+  {
+   "start": 230.792,
+   "duration": 3.7,
+   "text": "intense drift scenes where the cars are"
+  },
+  {
+   "start": 232.492,
+   "duration": 3.7,
+   "text": "coming right at the camera. And the hero"
+  },
+  {
+   "start": 234.492,
+   "duration": 3.6,
+   "text": "shot that I really wanted was popping a"
+  },
+  {
+   "start": 236.192,
+   "duration": 3.8,
+   "text": "beer bottle cap on the spoiler of the"
+  },
+  {
+   "start": 238.092,
+   "duration": 3.3,
+   "text": "car crossing the finish line. This is"
+  },
+  {
+   "start": 239.992,
+   "duration": 3.102,
+   "text": "one of those scenes that you can only"
+  },
+  {
+   "start": 241.392,
+   "duration": 2.902,
+   "text": "dream of with some elements that would"
+  },
+  {
+   "start": 243.094,
+   "duration": 2.9,
+   "text": "be extremely [music]"
+  },
+  {
+   "start": 244.294,
+   "duration": 3.6,
+   "text": "dangerous to film in real life. Okay, so"
+  },
+  {
+   "start": 245.994,
+   "duration": 3.9,
+   "text": "now after giving it that really detailed"
+  },
+  {
+   "start": 247.894,
+   "duration": 4.4,
+   "text": "description, all I have to do is say,"
+  },
+  {
+   "start": 249.894,
+   "duration": 4.8,
+   "text": "give me a very low poly blocked out"
+  },
+  {
+   "start": 252.294,
+   "duration": 4.4,
+   "text": "version of this scene. Gray clay render"
+  },
+  {
+   "start": 254.694,
+   "duration": 4,
+   "text": "style with the only colored elements"
+  },
+  {
+   "start": 256.694,
+   "duration": 4.1,
+   "text": "being for important details and to help"
+  },
+  {
+   "start": 258.694,
+   "duration": 4.2,
+   "text": "distinguish between different cars and"
+  },
+  {
+   "start": 260.794,
+   "duration": 4.3,
+   "text": "different people. And once you hit go,"
+  },
+  {
+   "start": 262.894,
+   "duration": 5,
+   "text": "Claude gets to work building it right"
+  },
+  {
+   "start": 265.094,
+   "duration": 4.5,
+   "text": "inside of Blender. It's not pretty and"
+  },
+  {
+   "start": 267.894,
+   "duration": 3.2,
+   "text": "it's not supposed to be. It's just the"
+  },
+  {
+   "start": 269.594,
+   "duration": 3.3,
+   "text": "skeleton for how everything else is"
+  },
+  {
+   "start": 271.094,
+   "duration": 3.6,
+   "text": "going to look later. And the best part"
+  },
+  {
+   "start": 272.894,
+   "duration": 4.2,
+   "text": "is that now I can look at what my scene"
+  },
+  {
+   "start": 274.694,
+   "duration": 4.5,
+   "text": "is actually going to look like before I"
+  },
+  {
+   "start": 277.094,
+   "duration": 3.7,
+   "text": "actually generate it. How is the timing?"
+  },
+  {
+   "start": 279.194,
+   "duration": 3.6,
+   "text": "How does it look when each shot cuts"
+  },
+  {
+   "start": 280.794,
+   "duration": 3.7,
+   "text": "from one to the other? For example, I"
+  },
+  {
+   "start": 282.794,
+   "duration": 3.8,
+   "text": "can already tell that this section of"
+  },
+  {
+   "start": 284.494,
+   "duration": 4.8,
+   "text": "the person getting into the car from the"
+  },
+  {
+   "start": 286.594,
+   "duration": 4.2,
+   "text": "beginning is way too fast. No human can"
+  },
+  {
+   "start": 289.294,
+   "duration": 3.9,
+   "text": "actually get into [music] a car that"
+  },
+  {
+   "start": 290.794,
+   "duration": 4,
+   "text": "quickly. Plus, these bolt action camera"
+  },
+  {
+   "start": 293.194,
+   "duration": 4,
+   "text": "movements at the beginning are coming"
+  },
+  {
+   "start": 294.794,
+   "duration": 4.6,
+   "text": "across way more like zoom blurs than"
+  },
+  {
+   "start": 297.194,
+   "duration": 4.3,
+   "text": "robotic camera moves. Normally at this"
+  },
+  {
+   "start": 299.394,
+   "duration": 3.7,
+   "text": "stage, I wouldn't generate because I"
+  },
+  {
+   "start": 301.494,
+   "duration": 2.6,
+   "text": "know that it wouldn't look right, but I"
+  },
+  {
+   "start": 303.094,
+   "duration": 2.9,
+   "text": "actually went to the trouble of"
+  },
+  {
+   "start": 304.094,
+   "duration": 4.3,
+   "text": "generating those versions so that you"
+  },
+  {
+   "start": 305.994,
+   "duration": 4.4,
+   "text": "can see how those blocked out sections"
+  },
+  {
+   "start": 308.394,
+   "duration": 4.8,
+   "text": "look when they translate into actual"
+  },
+  {
+   "start": 310.394,
+   "duration": 3.9,
+   "text": "generated footage. But like I said, this"
+  },
+  {
+   "start": 313.194,
+   "duration": 2.4,
+   "text": "is something that you could probably"
+  },
+  {
+   "start": 314.294,
+   "duration": 3,
+   "text": "already see as a problem from the"
+  },
+  {
+   "start": 315.594,
+   "duration": 3.1,
+   "text": "beginning and you don't need to generate"
+  },
+  {
+   "start": 317.294,
+   "duration": 2.8,
+   "text": "it yourself. This is also a great time"
+  },
+  {
+   "start": 318.694,
+   "duration": 3.4,
+   "text": "to catch certain problems that are a"
+  },
+  {
+   "start": 320.094,
+   "duration": 3.7,
+   "text": "little bit more obvious too. Like in"
+  },
+  {
+   "start": 322.094,
+   "duration": 3.3,
+   "text": "this shot for example of the spiral"
+  },
+  {
+   "start": 323.794,
+   "duration": 3.7,
+   "text": "ramp, you can see that we only see the"
+  },
+  {
+   "start": 325.394,
+   "duration": 5.1,
+   "text": "purple car moving up the ramp, but"
+  },
+  {
+   "start": 327.494,
+   "duration": 5.4,
+   "text": "technically the other yellow car is in"
+  },
+  {
+   "start": 330.494,
+   "duration": 4.1,
+   "text": "view. It's just hidden beneath the ramp"
+  },
+  {
+   "start": 332.894,
+   "duration": 3.3,
+   "text": "here. And if the camera can't see it,"
+  },
+  {
+   "start": 334.594,
+   "duration": 3.3,
+   "text": "Sea Dance won't be able to either. So"
+  },
+  {
+   "start": 336.194,
+   "duration": 3.7,
+   "text": "you have to [music] fix it here at this"
+  },
+  {
+   "start": 337.894,
+   "duration": 4.4,
+   "text": "stage. But making these sorts of changes"
+  },
+  {
+   "start": 339.894,
+   "duration": 3.8,
+   "text": "is super easy. Just ask it to make"
+  },
+  {
+   "start": 342.294,
+   "duration": 3.6,
+   "text": "specific [music] changes based on the"
+  },
+  {
+   "start": 343.694,
+   "duration": 3.7,
+   "text": "context and also reference what frame of"
+  },
+  {
+   "start": 345.894,
+   "duration": 3.8,
+   "text": "the timeline you're talking about."
+  },
+  {
+   "start": 347.394,
+   "duration": 4.8,
+   "text": "Everything is good, but at frame 505"
+  },
+  {
+   "start": 349.694,
+   "duration": 4.5,
+   "text": "onwards, I can't see the yellow car. It"
+  },
+  {
+   "start": 352.194,
+   "duration": 4,
+   "text": "needs [music] to be clearly visible and"
+  },
+  {
+   "start": 354.194,
+   "duration": 4,
+   "text": "in front of the purple car. And if you"
+  },
+  {
+   "start": 356.194,
+   "duration": 3.9,
+   "text": "give Claude access to one specific"
+  },
+  {
+   "start": 358.194,
+   "duration": 4.4,
+   "text": "folder, it'll actually even export"
+  },
+  {
+   "start": 360.094,
+   "duration": 4.1,
+   "text": "screenshots and versions of the video to"
+  },
+  {
+   "start": 362.594,
+   "duration": 3.501,
+   "text": "double check its own work and make sure"
+  },
+  {
+   "start": 364.194,
+   "duration": 3.501,
+   "text": "that everything looks correct. Once you"
+  },
+  {
+   "start": 366.095,
+   "duration": 4.1,
+   "text": "like the way that your scene looks,"
+  },
+  {
+   "start": 367.695,
+   "duration": 4.5,
+   "text": "either export it yourself or just tell"
+  },
+  {
+   "start": 370.195,
+   "duration": 3.5,
+   "text": "Claude to. Okay, so now it's time to"
+  },
+  {
+   "start": 372.195,
+   "duration": 3,
+   "text": "actually generate this. So we're"
+  },
+  {
+   "start": 373.695,
+   "duration": 3.7,
+   "text": "actually going to use that clay mat"
+  },
+  {
+   "start": 375.195,
+   "duration": 4.2,
+   "text": "render we just created as a video"
+  },
+  {
+   "start": 377.395,
+   "duration": 4.5,
+   "text": "reference inside of Artlist using"
+  },
+  {
+   "start": 379.395,
+   "duration": 4.2,
+   "text": "Seedance 2.5. Then in order to get our"
+  },
+  {
+   "start": 381.895,
+   "duration": 4.2,
+   "text": "prompt, I'll feed that same clay render"
+  },
+  {
+   "start": 383.595,
+   "duration": 4.3,
+   "text": "video that we just exported into Claude"
+  },
+  {
+   "start": 386.095,
+   "duration": 4.2,
+   "text": "plus all of my character reference"
+  },
+  {
+   "start": 387.895,
+   "duration": 4.4,
+   "text": "sheets as well and tell it who should be"
+  },
+  {
+   "start": 390.295,
+   "duration": 3.6,
+   "text": "who. This is the hero character. This is"
+  },
+  {
+   "start": 392.295,
+   "duration": 3.1,
+   "text": "the [music] rival character. This is the"
+  },
+  {
+   "start": 393.895,
+   "duration": 3.7,
+   "text": "girl blowing the bubble at the start"
+  },
+  {
+   "start": 395.395,
+   "duration": 4,
+   "text": "line plus each car and who should be"
+  },
+  {
+   "start": 397.595,
+   "duration": 4.1,
+   "text": "driving it. I don't have to start a new"
+  },
+  {
+   "start": 399.395,
+   "duration": 3.3,
+   "text": "chat for my generation. The same Claude"
+  },
+  {
+   "start": 401.695,
+   "duration": 2.9,
+   "text": "chat that's been [music] building the"
+  },
+  {
+   "start": 402.695,
+   "duration": 4.1,
+   "text": "scene in Blender is the one writing my"
+  },
+  {
+   "start": 404.595,
+   "duration": 3.9,
+   "text": "prompt for Artlist. It already knows"
+  },
+  {
+   "start": 406.795,
+   "duration": 3.5,
+   "text": "every shot. It built everything out"
+  },
+  {
+   "start": 408.495,
+   "duration": 4.159,
+   "text": "itself. In fact, because it knows where"
+  },
+  {
+   "start": 410.295,
+   "duration": 3.9,
+   "text": "every pixel and polygon is, it probably"
+  },
+  {
+   "start": 412.654,
+   "duration": 3.441,
+   "text": "[music] knows my scene more intimately"
+  },
+  {
+   "start": 414.195,
+   "duration": 3.9,
+   "text": "than even I do right now. But we'll also"
+  },
+  {
+   "start": 416.095,
+   "duration": 3.5,
+   "text": "re-emphasize some things and highlight"
+  },
+  {
+   "start": 418.095,
+   "duration": 3.1,
+   "text": "the specific look and feel that we're"
+  },
+  {
+   "start": 419.595,
+   "duration": 3.4,
+   "text": "going for. Plus if you have any"
+  },
+  {
+   "start": 421.195,
+   "duration": 3.5,
+   "text": "reference images of a location that you"
+  },
+  {
+   "start": 422.995,
+   "duration": 3.5,
+   "text": "want to emulate. Now one of the biggest"
+  },
+  {
+   "start": 424.695,
+   "duration": 3.8,
+   "text": "time-saving tips is that Artlist makes"
+  },
+  {
+   "start": 426.495,
+   "duration": 4,
+   "text": "this super easy by allowing you to"
+  },
+  {
+   "start": 428.495,
+   "duration": 4.3,
+   "text": "provide character tags and reference"
+  },
+  {
+   "start": 430.495,
+   "duration": 4.5,
+   "text": "sheets as taggable people. So if you"
+  },
+  {
+   "start": 432.795,
+   "duration": 4.1,
+   "text": "feed that character set of names into"
+  },
+  {
+   "start": 434.995,
+   "duration": 4.4,
+   "text": "Claude, you can get a prompt back with"
+  },
+  {
+   "start": 436.895,
+   "duration": 4.7,
+   "text": "those tags loaded so that when we throw"
+  },
+  {
+   "start": 439.395,
+   "duration": 4.3,
+   "text": "in our video and then just paste in the"
+  },
+  {
+   "start": 441.595,
+   "duration": 4.7,
+   "text": "prompt to Artlist, all of the references"
+  },
+  {
+   "start": 443.695,
+   "duration": 5.2,
+   "text": "auto-populate and auto-tag without"
+  },
+  {
+   "start": 446.295,
+   "duration": 3.9,
+   "text": "having to upload anything else. So fast."
+  },
+  {
+   "start": 448.895,
+   "duration": 3.1,
+   "text": "So now we're ready to see what this"
+  },
+  {
+   "start": 450.195,
+   "duration": 3.3,
+   "text": "first generation looks like. We're not"
+  },
+  {
+   "start": 451.995,
+   "duration": 3.2,
+   "text": "quite done yet. There's still some more"
+  },
+  {
+   "start": 453.495,
+   "duration": 3.1,
+   "text": "tricks that we can throw at it, but I"
+  },
+  {
+   "start": 455.195,
+   "duration": 3.2,
+   "text": "wanted to show you what it looks like at"
+  },
+  {
+   "start": 456.595,
+   "duration": 3.5,
+   "text": "this stage [music] of the process and"
+  },
+  {
+   "start": 458.395,
+   "duration": 3.6,
+   "text": "then we can compare it to what that same"
+  },
+  {
+   "start": 460.095,
+   "duration": 4,
+   "text": "generation looks like without the"
+  },
+  {
+   "start": 461.995,
+   "duration": 3.9,
+   "text": "blocking reference video before we get"
+  },
+  {
+   "start": 464.095,
+   "duration": 4.6,
+   "text": "into the final polish and detail work."
+  },
+  {
+   "start": 465.895,
+   "duration": 5.1,
+   "text": "Okay, so here's our drift race scene so"
+  },
+  {
+   "start": 468.695,
+   "duration": 2.3,
+   "text": "far."
+  },
+  {
+   "start": 490.6,
+   "duration": 2.02,
+   "text": ">> [music]"
+  },
+  {
+   "start": 498.897,
+   "duration": 3.9,
+   "text": ">> Honestly, that was pretty decent. And"
+  },
+  {
+   "start": 500.997,
+   "duration": 3.7,
+   "text": "you can see how ridiculously close it"
+  },
+  {
+   "start": 502.797,
+   "duration": 3.9,
+   "text": "came to the reference blocking. It's"
+  },
+  {
+   "start": 504.697,
+   "duration": 3.2,
+   "text": "beat for beat, frame for frame. Now"
+  },
+  {
+   "start": 506.697,
+   "duration": 3,
+   "text": "there's one or two things that I want to"
+  },
+  {
+   "start": 507.897,
+   "duration": 3.7,
+   "text": "change, like that moment at the end. The"
+  },
+  {
+   "start": 509.697,
+   "duration": 3.5,
+   "text": "bottle pop didn't quite hit for me. But"
+  },
+  {
+   "start": 511.597,
+   "duration": 3.1,
+   "text": "first, let's take a look at how just the"
+  },
+  {
+   "start": 513.197,
+   "duration": 3.5,
+   "text": "straight-up [music] text and image"
+  },
+  {
+   "start": 514.697,
+   "duration": 4,
+   "text": "references version compared without"
+  },
+  {
+   "start": 516.697,
+   "duration": 5.2,
+   "text": "referencing the Blender Skeleton video"
+  },
+  {
+   "start": 518.697,
+   "duration": 3.2,
+   "text": "to guide the process."
+  },
+  {
+   "start": 548.896,
+   "duration": 2.401,
+   "text": "[music]"
+  },
+  {
+   "start": 550.197,
+   "duration": 2.8,
+   "text": "So you can probably see why the"
+  },
+  {
+   "start": 551.297,
+   "duration": 3.2,
+   "text": "reference video is so important. You can"
+  },
+  {
+   "start": 552.997,
+   "duration": 2.9,
+   "text": "see right off the bat that some elements"
+  },
+  {
+   "start": 554.497,
+   "duration": 3.2,
+   "text": "are way different than what I had"
+  },
+  {
+   "start": 555.897,
+   "duration": 4.2,
+   "text": "envisioned. First of all, he gets in the"
+  },
+  {
+   "start": 557.697,
+   "duration": 3.9,
+   "text": "car facing the wrong way, and then the"
+  },
+  {
+   "start": 560.097,
+   "duration": 3.6,
+   "text": "camera's on the wrong side until this"
+  },
+  {
+   "start": 561.597,
+   "duration": 3.9,
+   "text": "camera move isn't really that impressive"
+  },
+  {
+   "start": 563.697,
+   "duration": 3.3,
+   "text": "now. Now I do like these two"
+  },
+  {
+   "start": 565.497,
+   "duration": 3.6,
+   "text": "back-to-back shots here entering the"
+  },
+  {
+   "start": 566.997,
+   "duration": 3.9,
+   "text": "parking garage, but then it completely"
+  },
+  {
+   "start": 569.097,
+   "duration": 4,
+   "text": "loses it with the car losing control"
+  },
+  {
+   "start": 570.897,
+   "duration": 4,
+   "text": "here. Totally not what I wanted, and it"
+  },
+  {
+   "start": 573.097,
+   "duration": 2.6,
+   "text": "doesn't make sense going into this next"
+  },
+  {
+   "start": 574.897,
+   "duration": 2.819,
+   "text": "shot."
+  },
+  {
+   "start": 575.697,
+   "duration": 4,
+   "text": "And then the spiral ramp shots, there's"
+  },
+  {
+   "start": 577.716,
+   "duration": 3.981,
+   "text": "[music] too many cars here in the wrong"
+  },
+  {
+   "start": 579.697,
+   "duration": 3.6,
+   "text": "places, and none of this makes any"
+  },
+  {
+   "start": 581.697,
+   "duration": 4.7,
+   "text": "sense. Then the girl at the end here"
+  },
+  {
+   "start": 583.297,
+   "duration": 4.9,
+   "text": "just holds up the bottle, and it pops"
+  },
+  {
+   "start": 586.397,
+   "duration": 3.3,
+   "text": "without even being hit by the car. But"
+  },
+  {
+   "start": 588.197,
+   "duration": 3.5,
+   "text": "now we can see the actual benefit to"
+  },
+  {
+   "start": 589.697,
+   "duration": 3.3,
+   "text": "using this Blender workflow. Here's some"
+  },
+  {
+   "start": 591.697,
+   "duration": 3.8,
+   "text": "things that we can do to clean up our"
+  },
+  {
+   "start": 592.997,
+   "duration": 3.9,
+   "text": "blocked generation version even more."
+  },
+  {
+   "start": 595.497,
+   "duration": 3,
+   "text": "Let's say that we've got our entire"
+  },
+  {
+   "start": 596.897,
+   "duration": 4,
+   "text": "video done, and we actually liked"
+  },
+  {
+   "start": 598.497,
+   "duration": 4.5,
+   "text": "everything except for these three"
+  },
+  {
+   "start": 600.897,
+   "duration": 3.9,
+   "text": "sections. If the problem is with the"
+  },
+  {
+   "start": 602.997,
+   "duration": 3.3,
+   "text": "prompt, then I can address that with"
+  },
+  {
+   "start": 604.797,
+   "duration": 3.6,
+   "text": "Claude pretty quickly. But if I needed"
+  },
+  {
+   "start": 606.297,
+   "duration": 4.601,
+   "text": "to reanimate certain sections or make"
+  },
+  {
+   "start": 608.397,
+   "duration": 5.001,
+   "text": "bigger structural changes, I can do that"
+  },
+  {
+   "start": 610.898,
+   "duration": 4.2,
+   "text": "to the animation itself. For example, I"
+  },
+  {
+   "start": 613.398,
+   "duration": 4,
+   "text": "don't like this section here with the"
+  },
+  {
+   "start": 615.098,
+   "duration": 4,
+   "text": "girl at the end. It's okay, but I'm"
+  },
+  {
+   "start": 617.398,
+   "duration": 3.4,
+   "text": "realizing it's way more in line with her"
+  },
+  {
+   "start": 619.098,
+   "duration": 3.4,
+   "text": "character if she's bored and"
+  },
+  {
+   "start": 620.798,
+   "duration": 3.5,
+   "text": "disinterested like she was at the very"
+  },
+  {
+   "start": 622.498,
+   "duration": 3.5,
+   "text": "start. So I want her to be on her phone"
+  },
+  {
+   "start": 624.298,
+   "duration": 3.199,
+   "text": "again and just casually hold up the"
+  },
+  {
+   "start": 625.998,
+   "duration": 3.4,
+   "text": "bottle for one of the car spoilers"
+  },
+  {
+   "start": 627.497,
+   "duration": 3.501,
+   "text": "[music] to clip at the finish line. It"
+  },
+  {
+   "start": 629.398,
+   "duration": 2.9,
+   "text": "feels like a book ending of her"
+  },
+  {
+   "start": 630.998,
+   "duration": 3.2,
+   "text": "character with something that makes a"
+  },
+  {
+   "start": 632.298,
+   "duration": 3.4,
+   "text": "lot more sense. So I literally just"
+  },
+  {
+   "start": 634.198,
+   "duration": 3.5,
+   "text": "typed in all of those instructions into"
+  },
+  {
+   "start": 635.698,
+   "duration": 3.4,
+   "text": "Claude, giving it the specific frames"
+  },
+  {
+   "start": 637.698,
+   "duration": 4,
+   "text": "where these changes should actually"
+  },
+  {
+   "start": 639.098,
+   "duration": 5.3,
+   "text": "happen. And I got back a great scene,"
+  },
+  {
+   "start": 641.698,
+   "duration": 4.3,
+   "text": "but with a really specific problem. This"
+  },
+  {
+   "start": 644.398,
+   "duration": 4.1,
+   "text": "is a great opportunity to highlight that"
+  },
+  {
+   "start": 645.998,
+   "duration": 4.9,
+   "text": "if you have anything that looks wonky or"
+  },
+  {
+   "start": 648.498,
+   "duration": 3.9,
+   "text": "obviously wrong in your Blender version,"
+  },
+  {
+   "start": 650.898,
+   "duration": 3.4,
+   "text": "call it out and get Blender to change"
+  },
+  {
+   "start": 652.398,
+   "duration": 3.9,
+   "text": "it. Something like this, for example,"
+  },
+  {
+   "start": 654.298,
+   "duration": 4.1,
+   "text": "where her elbow is all wrong in the"
+  },
+  {
+   "start": 656.298,
+   "duration": 4.4,
+   "text": "Blender version. When we bring it into C"
+  },
+  {
+   "start": 658.398,
+   "duration": 4.8,
+   "text": "Dance, it literally gives her the same"
+  },
+  {
+   "start": 660.698,
+   "duration": 4.8,
+   "text": "bend in her elbow and gives this gross"
+  },
+  {
+   "start": 663.198,
+   "duration": 4.2,
+   "text": "gazelle leg type look. This shows"
+  },
+  {
+   "start": 665.498,
+   "duration": 3.6,
+   "text": "exactly how much C Dance will respect"
+  },
+  {
+   "start": 667.398,
+   "duration": 4,
+   "text": "your clay renders, which can be both a"
+  },
+  {
+   "start": 669.098,
+   "duration": 3.8,
+   "text": "good thing and a bad thing depending on"
+  },
+  {
+   "start": 671.398,
+   "duration": 3.2,
+   "text": "how your clay renders look. It's a good"
+  },
+  {
+   "start": 672.898,
+   "duration": 4,
+   "text": "rule of thumb to know that if you want C"
+  },
+  {
+   "start": 674.598,
+   "duration": 5.3,
+   "text": "Dance to have more rigid adherence to"
+  },
+  {
+   "start": 676.898,
+   "duration": 5.5,
+   "text": "your visual skeleton, ask Claude to make"
+  },
+  {
+   "start": 679.898,
+   "duration": 4.6,
+   "text": "it more clear and exact in terms of"
+  },
+  {
+   "start": 682.398,
+   "duration": 4,
+   "text": "geometry. But if you wanted to give your"
+  },
+  {
+   "start": 684.498,
+   "duration": 5,
+   "text": "generation more freedom, make your"
+  },
+  {
+   "start": 686.398,
+   "duration": 4.8,
+   "text": "elements simpler and less defined. Now,"
+  },
+  {
+   "start": 689.498,
+   "duration": 3.7,
+   "text": "because I like the way that everything"
+  },
+  {
+   "start": 691.198,
+   "duration": 3.9,
+   "text": "looked before, I don't have to work with"
+  },
+  {
+   "start": 693.198,
+   "duration": 3.6,
+   "text": "that full scene again. I can literally"
+  },
+  {
+   "start": 695.098,
+   "duration": 4.2,
+   "text": "just take that clay mat version of the"
+  },
+  {
+   "start": 696.798,
+   "duration": 4.5,
+   "text": "video into Premiere Pro, cut it down to"
+  },
+  {
+   "start": 699.298,
+   "duration": 4,
+   "text": "just the sections using scene edit"
+  },
+  {
+   "start": 701.298,
+   "duration": 4.3,
+   "text": "detection to help make cuts, and now"
+  },
+  {
+   "start": 703.298,
+   "duration": 5,
+   "text": "export out the video with the new"
+  },
+  {
+   "start": 705.598,
+   "duration": 5.3,
+   "text": "references with [music] just these three"
+  },
+  {
+   "start": 708.298,
+   "duration": 4.7,
+   "text": "cuts. Now I can bring this shorter"
+  },
+  {
+   "start": 710.898,
+   "duration": 4,
+   "text": "version of the video into Claude and ask"
+  },
+  {
+   "start": 712.998,
+   "duration": 3.7,
+   "text": "it to give me a new prompt based on the"
+  },
+  {
+   "start": 714.898,
+   "duration": 4.2,
+   "text": "same reference structure so that I could"
+  },
+  {
+   "start": 716.698,
+   "duration": 4.2,
+   "text": "get a new video with just these three"
+  },
+  {
+   "start": 719.098,
+   "duration": 4.1,
+   "text": "scenes. Paste in that new video and the"
+  },
+  {
+   "start": 720.898,
+   "duration": 4.1,
+   "text": "new prompt, which has the same tags as"
+  },
+  {
+   "start": 723.198,
+   "duration": 4.1,
+   "text": "our other character sheets from before,"
+  },
+  {
+   "start": 724.998,
+   "duration": 4.3,
+   "text": "and generate it from here. If you're not"
+  },
+  {
+   "start": 727.298,
+   "duration": 4.8,
+   "text": "sure how a section will come across,"
+  },
+  {
+   "start": 729.298,
+   "duration": 5.101,
+   "text": "generate it at 480p in draft mode."
+  },
+  {
+   "start": 732.098,
+   "duration": 4.701,
+   "text": "That's 800 credits to see 4 seconds"
+  },
+  {
+   "start": 734.399,
+   "duration": 5.5,
+   "text": "instead of 30,000 to see [music] a full"
+  },
+  {
+   "start": 736.799,
+   "duration": 4.3,
+   "text": "30 seconds at 1080p. Not even close. And"
+  },
+  {
+   "start": 739.899,
+   "duration": 3.3,
+   "text": "once you know that it works, then you"
+  },
+  {
+   "start": 741.099,
+   "duration": 3.7,
+   "text": "just re-render it at full quality. And"
+  },
+  {
+   "start": 743.199,
+   "duration": 3.3,
+   "text": "I've got an entire video covering every"
+  },
+  {
+   "start": 744.799,
+   "duration": 3.7,
+   "text": "detail of draft mode if that's what you"
+  },
+  {
+   "start": 746.499,
+   "duration": 4,
+   "text": "need. Now, download the generation,"
+  },
+  {
+   "start": 748.499,
+   "duration": 4.4,
+   "text": "paste those sections into your editor,"
+  },
+  {
+   "start": 750.499,
+   "duration": 4.5,
+   "text": "swap out these sections, and you're good"
+  },
+  {
+   "start": 752.899,
+   "duration": 4.289,
+   "text": "to go. But here's the biggest piece of"
+  },
+  {
+   "start": 754.999,
+   "duration": 4.3,
+   "text": "the puzzle. Honestly, the generation is"
+  },
+  {
+   "start": 757.188,
+   "duration": 3.611,
+   "text": "[music] great, but nothing is compared"
+  },
+  {
+   "start": 759.299,
+   "duration": 3.8,
+   "text": "to the single best thing that you can do"
+  },
+  {
+   "start": 760.799,
+   "duration": 4.7,
+   "text": "for your edit. Let me play this finished"
+  },
+  {
+   "start": 763.099,
+   "duration": 5.7,
+   "text": "combined video version here and see if"
+  },
+  {
+   "start": 765.499,
+   "duration": 3.3,
+   "text": "you can tell me what's missing."
+  },
+  {
+   "start": 777.099,
+   "duration": 5.2,
+   "text": "It looks good. It sounds good, but it's"
+  },
+  {
+   "start": 780.099,
+   "duration": 3.8,
+   "text": "not driving the story. The thing that"
+  },
+  {
+   "start": 782.299,
+   "duration": 4.4,
+   "text": "we're missing that didn't come from the"
+  },
+  {
+   "start": 783.899,
+   "duration": 4.8,
+   "text": "C Dance generation was the music. That"
+  },
+  {
+   "start": 786.699,
+   "duration": 4.3,
+   "text": "came from the Artlist stock library,"
+  },
+  {
+   "start": 788.699,
+   "duration": 4.2,
+   "text": "which was this track that honestly fit"
+  },
+  {
+   "start": 790.999,
+   "duration": 4.5,
+   "text": "the bill perfectly. And remember when I"
+  },
+  {
+   "start": 792.899,
+   "duration": 4.6,
+   "text": "said to add the star.artlist.io tag in"
+  },
+  {
+   "start": 795.499,
+   "duration": 4.1,
+   "text": "your Claude settings? That was so that I"
+  },
+  {
+   "start": 797.499,
+   "duration": 4.3,
+   "text": "could ask Claude to search the Artlist"
+  },
+  {
+   "start": 799.599,
+   "duration": 4.2,
+   "text": "stock music library and place in the"
+  },
+  {
+   "start": 801.799,
+   "duration": 4.1,
+   "text": "perfect track for this drift racing"
+  },
+  {
+   "start": 803.799,
+   "duration": 4.1,
+   "text": "scene. And it found the track,"
+  },
+  {
+   "start": 805.899,
+   "duration": 3.6,
+   "text": "downloaded it, and placed it into the"
+  },
+  {
+   "start": 807.899,
+   "duration": 3.5,
+   "text": "Blender project file so that I could"
+  },
+  {
+   "start": 809.499,
+   "duration": 5.6,
+   "text": "hear what the music sounded like while"
+  },
+  {
+   "start": 811.399,
+   "duration": 3.7,
+   "text": "watching the blocked out scene."
+  },
+  {
+   "start": 825.309,
+   "duration": 2.02,
+   "text": "[music]"
+  },
+  {
+   "start": 832.514,
+   "duration": 2.02,
+   "text": "[music]"
+  },
+  {
+   "start": 840.374,
+   "duration": 2.02,
+   "text": "[music]"
+  },
+  {
+   "start": 843.199,
+   "duration": 3.8,
+   "text": "Now, while the system is great, it's not"
+  },
+  {
+   "start": 845.199,
+   "duration": 3.4,
+   "text": "perfect. So here's what tripped me up in"
+  },
+  {
+   "start": 846.999,
+   "duration": 3.7,
+   "text": "this one so that it doesn't trip you up"
+  },
+  {
+   "start": 848.599,
+   "duration": 4.6,
+   "text": "as well. One, if things look alike in"
+  },
+  {
+   "start": 850.699,
+   "duration": 4.7,
+   "text": "your blocking, C Dance can mix them up."
+  },
+  {
+   "start": 853.199,
+   "duration": 3.902,
+   "text": "My two cars kept swapping bodies halfway"
+  },
+  {
+   "start": 855.399,
+   "duration": 3.102,
+   "text": "through the race. The fix for that was"
+  },
+  {
+   "start": 857.101,
+   "duration": 3.4,
+   "text": "actually not just giving them different"
+  },
+  {
+   "start": 858.501,
+   "duration": 3.488,
+   "text": "colors, but also slightly different"
+  },
+  {
+   "start": 860.501,
+   "duration": 3,
+   "text": "shapes. One had a more sloped back"
+  },
+  {
+   "start": 861.989,
+   "duration": 3.212,
+   "text": "[music] and a single stripe for the"
+  },
+  {
+   "start": 863.501,
+   "duration": 3.9,
+   "text": "taillight, the other with a trunk and"
+  },
+  {
+   "start": 865.201,
+   "duration": 4.1,
+   "text": "four round taillights. Number two, tiny"
+  },
+  {
+   "start": 867.401,
+   "duration": 3.4,
+   "text": "moments can get skipped. The first time"
+  },
+  {
+   "start": 869.301,
+   "duration": 3.4,
+   "text": "that I wanted this ball cap moment to"
+  },
+  {
+   "start": 870.801,
+   "duration": 3.8,
+   "text": "happen, [music] the car drove right past"
+  },
+  {
+   "start": 872.701,
+   "duration": 4,
+   "text": "her and didn't even hit it. Once Claude"
+  },
+  {
+   "start": 874.601,
+   "duration": 3.8,
+   "text": "made the cap bigger and bright red and"
+  },
+  {
+   "start": 876.701,
+   "duration": 3.7,
+   "text": "even moved the camera close enough to"
+  },
+  {
+   "start": 878.401,
+   "duration": 3.1,
+   "text": "actually see it hit, that's when Sea"
+  },
+  {
+   "start": 880.401,
+   "duration": 3.1,
+   "text": "Dance really started [music] to latch"
+  },
+  {
+   "start": 881.501,
+   "duration": 4,
+   "text": "onto it. Number three, more prompt isn't"
+  },
+  {
+   "start": 883.501,
+   "duration": 3.8,
+   "text": "necessarily better. I tried doubling the"
+  },
+  {
+   "start": 885.501,
+   "duration": 3.4,
+   "text": "length of my prompt to make it even more"
+  },
+  {
+   "start": 887.301,
+   "duration": 3.9,
+   "text": "detailed, and the result is that it"
+  },
+  {
+   "start": 888.901,
+   "duration": 4.7,
+   "text": "actually got weirder. Around 12 to"
+  },
+  {
+   "start": 891.201,
+   "duration": 4.4,
+   "text": "13,000 characters seemed to be the sweet"
+  },
+  {
+   "start": 893.601,
+   "duration": 3.6,
+   "text": "spot for me. And along that line, number"
+  },
+  {
+   "start": 895.601,
+   "duration": 3.4,
+   "text": "four is that the more people that you"
+  },
+  {
+   "start": 897.201,
+   "duration": 4.1,
+   "text": "try to pack into your scene, the more"
+  },
+  {
+   "start": 899.001,
+   "duration": 4.3,
+   "text": "that it takes context and attention away"
+  },
+  {
+   "start": 901.301,
+   "duration": 4.1,
+   "text": "from Sea Dance, from potentially your"
+  },
+  {
+   "start": 903.301,
+   "duration": 3.7,
+   "text": "more mean characters. [music] So if you"
+  },
+  {
+   "start": 905.401,
+   "duration": 3.2,
+   "text": "start to notice that there's drift in"
+  },
+  {
+   "start": 907.001,
+   "duration": 4.1,
+   "text": "your character's appearance, try to"
+  },
+  {
+   "start": 908.601,
+   "duration": 4,
+   "text": "reduce the number of people and complex"
+  },
+  {
+   "start": 911.101,
+   "duration": 2.9,
+   "text": "objects in your background that Sea"
+  },
+  {
+   "start": 912.601,
+   "duration": 3.2,
+   "text": "Dance has [music] to pay attention to."
+  },
+  {
+   "start": 914.001,
+   "duration": 4.3,
+   "text": "And honestly, if your shot is just one"
+  },
+  {
+   "start": 915.801,
+   "duration": 4.6,
+   "text": "simple camera move on one subject, feel"
+  },
+  {
+   "start": 918.301,
+   "duration": 4.4,
+   "text": "free to skip all of this and just prompt"
+  },
+  {
+   "start": 920.401,
+   "duration": 3.9,
+   "text": "it. This workflow is for when timing and"
+  },
+  {
+   "start": 922.701,
+   "duration": 3.8,
+   "text": "a bunch of moving parts and a really"
+  },
+  {
+   "start": 924.301,
+   "duration": 3.6,
+   "text": "specific camera path really matter."
+  },
+  {
+   "start": 926.501,
+   "duration": 4.1,
+   "text": "Okay, so now it's time to show you what"
+  },
+  {
+   "start": 927.901,
+   "duration": 4.7,
+   "text": "this all actually cost. Just a reminder,"
+  },
+  {
+   "start": 930.601,
+   "duration": 3.6,
+   "text": "Blender is free. The Blender connector"
+  },
+  {
+   "start": 932.601,
+   "duration": 3.2,
+   "text": "is free. The part that cost you"
+  },
+  {
+   "start": 934.201,
+   "duration": 3.6,
+   "text": "something is Claude doing all of that"
+  },
+  {
+   "start": 935.801,
+   "duration": 3.5,
+   "text": "work inside of Blender, and that comes"
+  },
+  {
+   "start": 937.801,
+   "duration": 4.8,
+   "text": "straight out of your Claude usage"
+  },
+  {
+   "start": 939.301,
+   "duration": 5.3,
+   "text": "tokens. And I did a lot. It built the"
+  },
+  {
+   "start": 942.601,
+   "duration": 4,
+   "text": "streets, it built the parking garage, it"
+  },
+  {
+   "start": 944.601,
+   "duration": 4.3,
+   "text": "built the roof, and animated both cars"
+  },
+  {
+   "start": 946.601,
+   "duration": 4,
+   "text": "and set up every camera, and I asked for"
+  },
+  {
+   "start": 948.901,
+   "duration": 3.8,
+   "text": "four rounds of changes. And it didn't"
+  },
+  {
+   "start": 950.601,
+   "duration": 4.9,
+   "text": "just make each individual scene, it"
+  },
+  {
+   "start": 952.701,
+   "duration": 5.5,
+   "text": "created an entire world where this all"
+  },
+  {
+   "start": 955.501,
+   "duration": 4.5,
+   "text": "happened in one continuous move, except"
+  },
+  {
+   "start": 958.201,
+   "duration": 3.5,
+   "text": "for this little jump start here at the"
+  },
+  {
+   "start": 960.001,
+   "duration": 4.2,
+   "text": "very beginning to line up with timing."
+  },
+  {
+   "start": 961.701,
+   "duration": 5.2,
+   "text": "Now, I'm not paying on a per-use basis."
+  },
+  {
+   "start": 964.201,
+   "duration": 5,
+   "text": "I'm on a Claude Max 5 plan. Nobody uses"
+  },
+  {
+   "start": 966.901,
+   "duration": 5.3,
+   "text": "100% of their plan, so I'm assuming as a"
+  },
+  {
+   "start": 969.201,
+   "duration": 4.7,
+   "text": "really aggressive user, about 80% usage."
+  },
+  {
+   "start": 972.201,
+   "duration": 3.9,
+   "text": "Then I looked at what share of all that"
+  },
+  {
+   "start": 973.901,
+   "duration": 5.335,
+   "text": "work this scene used, and all of that"
+  },
+  {
+   "start": 976.101,
+   "duration": 4.901,
+   "text": "Blender work came to a dollar and 26"
+  },
+  {
+   "start": 979.236,
+   "duration": 3.066,
+   "text": "[music] cents. On the Artlist side, I'm"
+  },
+  {
+   "start": 981.002,
+   "duration": 3.3,
+   "text": "actually keeping it in credits because"
+  },
+  {
+   "start": 982.302,
+   "duration": 3.9,
+   "text": "the value actually varies a lot more"
+  },
+  {
+   "start": 984.302,
+   "duration": 4.3,
+   "text": "widely depending on your plan and your"
+  },
+  {
+   "start": 986.202,
+   "duration": 5.2,
+   "text": "currency. So I did one 30-second"
+  },
+  {
+   "start": 988.602,
+   "duration": 5.2,
+   "text": "generation in C Dance 2.5 at 1080p."
+  },
+  {
+   "start": 991.402,
+   "duration": 4.2,
+   "text": "That's about 3,000 credits. Then the"
+  },
+  {
+   "start": 993.802,
+   "duration": 3.3,
+   "text": "three sections that I wanted to fix came"
+  },
+  {
+   "start": 995.602,
+   "duration": 3.7,
+   "text": "out to about 6 seconds when I put them"
+  },
+  {
+   "start": 997.102,
+   "duration": 5.3,
+   "text": "all together, and I ran that twice to"
+  },
+  {
+   "start": 999.302,
+   "duration": 6.2,
+   "text": "get what I needed at 6,000 credits each."
+  },
+  {
+   "start": 1002.402,
+   "duration": 5.3,
+   "text": "So another 12,000, that's 42,000 credits"
+  },
+  {
+   "start": 1005.502,
+   "duration": 3.8,
+   "text": "for the whole scene. In my last video, I"
+  },
+  {
+   "start": 1007.702,
+   "duration": 3.2,
+   "text": "asked you to drop a motion graphics"
+  },
+  {
+   "start": 1009.302,
+   "duration": 3.4,
+   "text": "brief in the comments, and I said I'd"
+  },
+  {
+   "start": 1010.902,
+   "duration": 3.5,
+   "text": "actually build some of them with Claude"
+  },
+  {
+   "start": 1012.702,
+   "duration": 3.8,
+   "text": "and After Effects and show them back to"
+  },
+  {
+   "start": 1014.402,
+   "duration": 4.6,
+   "text": "you guys and choose a winner. You guys"
+  },
+  {
+   "start": 1016.502,
+   "duration": 5,
+   "text": "did not hold back. These are a few of my"
+  },
+  {
+   "start": 1019.002,
+   "duration": 4.3,
+   "text": "favorites, but the one that actually won"
+  },
+  {
+   "start": 1021.502,
+   "duration": 3.6,
+   "text": "is this one here. If you see your name"
+  },
+  {
+   "start": 1023.302,
+   "duration": 3.1,
+   "text": "on screen, this is you. You're the"
+  },
+  {
+   "start": 1025.102,
+   "duration": 2.8,
+   "text": "winner of our challenge, and I've"
+  },
+  {
+   "start": 1026.402,
+   "duration": 2.4,
+   "text": "already sent you a contact message so"
+  },
+  {
+   "start": 1027.902,
+   "duration": 3.1,
+   "text": "that you can sign [music] up for your"
+  },
+  {
+   "start": 1028.802,
+   "duration": 3.7,
+   "text": "free year of Artlist. And if you wanted"
+  },
+  {
+   "start": 1031.002,
+   "duration": 2.8,
+   "text": "to keep learning how to make better AI"
+  },
+  {
+   "start": 1032.502,
+   "duration": 3.5,
+   "text": "videos, YouTube thinks that you're going"
+  },
+  {
+   "start": 1033.802,
+   "duration": 4.7,
+   "text": "to like this video right here. I'll see"
+  },
+  {
+   "start": 1036.002,
+   "duration": 2.5,
+   "text": "you over there."
+  }
+ ]
+}

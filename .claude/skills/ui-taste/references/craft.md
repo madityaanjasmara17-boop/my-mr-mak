@@ -1,7 +1,40 @@
 # Craft rules
 
 Numbers that make an interface feel designed. Break a rule only when the brief
-says why.
+says why. The usability floor (contrast, focus, keyboard, forms, states) is in
+[floor.md](floor.md); this file is about the visual and interaction craft that
+makes the floor feel expensive.
+
+## Start with tokens
+
+Declare the system before styling components:
+
+```css
+:root {
+  --bg: ...;
+  --surface: ...;
+  --surface-raised: ...;
+  --text: ...;
+  --text-muted: ...;
+  --border: ...;
+  --accent: ...;
+  --accent-contrast: ...;
+  --success: ...;
+  --warning: ...;
+  --danger: ...;
+  --radius-sm: ...;
+  --radius-md: ...;
+  --radius-lg: ...;
+  --space-1: ...;
+  --font-display: ...;
+  --font-text: ...;
+  --font-mono: ...;
+}
+```
+
+Every colour, family, size, radius and spacing value in the page should resolve
+to one of these. A component that invents a `#3b82f6` is a component that will
+not survive a theme change.
 
 ## Typography
 
@@ -26,17 +59,18 @@ says why.
 - **Loading fonts.** Google Fonts with `display=swap` and only the weights
   used; a fallback stack with similar metrics.
 
-### Faces worth reaching for (free on Google Fonts)
+### Avoid these type defaults
 
-| Role | Options |
-| --- | --- |
-| Neutral-but-not-default sans | Plus Jakarta Sans (made in Jakarta by Tokotype), Manrope, Instrument Sans, Schibsted Grotesk, Hanken Grotesk, Onest, Figtree, Geist, DM Sans |
-| Sans with character | Bricolage Grotesque, Familjen Grotesk, Sora, Syne, Unbounded, Archivo (wide and condensed), Darker Grotesque, Space Grotesk (overused - use with care) |
-| Serif display | Fraunces, Young Serif, Gloock, DM Serif Display, Instrument Serif, Bodoni Moda, Playfair Display (overused) |
-| Serif text | Newsreader, Literata, Source Serif 4, Spectral, Lora |
-| Playful / game | Lilita One, Fredoka, Baloo 2, Bagel Fat One, Luckiest Guy, Titan One, Rubik (heavy weights) |
-| Mono | JetBrains Mono, IBM Plex Mono, Martian Mono, Geist Mono, Space Mono |
-| Atmospheric / horror | Cormorant Garamond, IM Fell English, Special Elite, Pirata One, UnifrakturMaguntia (titles only) |
+- Inter, Roboto, Poppins, Montserrat, Open Sans or Geist as the only face.
+- An italic serif word inside an otherwise roman headline.
+- An all-caps eyebrow or kicker above every heading.
+- Tracked all-caps labels used as a decorative system.
+- A badge or pill above the main headline.
+- A gradient-filled headline.
+- A headline so large the first screen has no room for the offer or the action.
+- Numbered section labels (`01`, `02`) when the content is not a sequence.
+- Justified body text and lines longer than 80 characters.
+- Tiny grey metadata at 10-11 px.
 
 ## Colour
 
@@ -54,6 +88,8 @@ says why.
 - **Semantic** colours separate from the brand: success, warning, danger, info,
   each with a subtle background and a strong text variant.
 - Write colours as CSS custom properties and use only those.
+- Prefer OKLCH for perceptual scales. Test the actual rendered result; a
+  mathematically tidy palette can still look muddy.
 
 ## Space and layout
 
@@ -74,6 +110,10 @@ says why.
   Consumer and marketing pages breathe.
 - **Responsive:** design the 375 px layout on purpose, not by stacking. Touch
   targets >= 44 x 44 px. No horizontal scroll. Test 768 and 1440 as well.
+- **First screen:** the headline, one sentence and the primary action fit at
+  1280 x 800 without scrolling. About 80 words on that screen is enough.
+- **Container:** cap and centre it. At 1920 px the gutters grow; the measure
+  and the grids do not stretch to the edges.
 
 ## Components
 
@@ -95,6 +135,8 @@ says why.
   height consistent, hover row, sticky header for long tables, no zebra plus
   borders plus boxes all at once.
 - **Navigation.** Current location always visible; 5-7 top-level items max.
+- **Overlays.** Dialogs and popovers render outside clipping containers; a
+  menu is never cut off by a card or a scroll area.
 
 ## States checklist
 
@@ -103,6 +145,35 @@ real layout, or an inline spinner in the button) - empty (illustration or
 icon, one line of help, the action) - error (what happened, what to do, retry)
 - success (quiet confirmation) - offline - long names and numbers - 0, 1, 2,
 many items - first-run.
+
+## Interaction details that read as craft
+
+- Focus rings appear instantly, are never hidden under a sticky header, and
+  use the accent with a 2 px offset.
+- Loading buttons keep their label and add a spinner, so the layout does not
+  jump.
+- Errors focus the first invalid field and sit next to it.
+- Hover states are instant on small controls (no 300 ms delay); tooltips
+  delay the first time and open instantly for peers.
+- Toasts do not steal focus, use a polite live region, and disappear without
+  requiring a click.
+- The primary action keeps its name through the flow: "Publish" produces
+  "Published".
+- Destructive actions are confirmed or undoable.
+- Filters, tabs, pagination and expanded panels are in the URL, and
+  Back/Forward restores them.
+- Empty states explain what will appear and offer the first action.
+
+## Accessibility details
+
+- Contrast is checked on the rendered page, including disabled text and
+  placeholders (placeholders still need to be readable, even if quieter).
+- Every icon-only control has an accessible name.
+- Status is not colour-only; add an icon or a word.
+- `prefers-reduced-motion` is a real alternative, not `animation: none` that
+  leaves content invisible.
+- The page works at 200% zoom and at 320 px wide.
+- Keyboard order follows the visual order.
 
 ## Copy
 
@@ -113,6 +184,8 @@ many items - first-run.
 - Match the user's language: Indonesian UI copy for Indonesian users, natural
   and casual where the brand is casual ("Yuk mulai", not stiff translations).
 - Error messages blame the situation, never the user.
+- One label, one hint, one error per field. Do not explain the same thing four
+  times.
 
 ## Imagery and illustration
 
@@ -122,16 +195,21 @@ many items - first-run.
   shift; `loading="lazy"` below the fold.
 - Texture (grain, paper, halftone) at low opacity can add warmth - once, as a
   deliberate signature.
+- No abstract blobs, rough SVG mascots, stock people pointing at laptops or
+  placeholder illustrations.
 
 ## Motion
 
 - Durations: 100-150 ms micro (hover, press), 150-250 ms components (menus,
   toasts), 250-400 ms page and large panels.
 - Easing: ease-out (`cubic-bezier(.2,.8,.2,1)`) entering, ease-in leaving,
-  linear only for progress.
-- Animate `transform` and `opacity`. Stagger a load sequence by 40-80 ms per
-  item, once.
+  linear only for progress. Avoid overshoot and bounce unless the brand is
+  genuinely playful.
+- Animate `transform` and `opacity`. Never animate layout properties.
+- Stagger a load sequence by 40-80 ms per item, once. No scroll fade-up on
+  every section.
 - `@media (prefers-reduced-motion: reduce)` turns movement into fades or none.
+- Content is visible with scripting off; an entrance animation never gates it.
 
 ## Details that read as expensive
 
@@ -143,3 +221,6 @@ many items - first-run.
 - Numbers that line up; units in a lighter weight.
 - Hover states that feel instant (no 300 ms delays on small controls).
 - Nothing jumps while loading.
+- A designed empty state, not a blank rectangle.
+- One signature element that appears in the hero and echoes once or twice
+  later, never ten times.

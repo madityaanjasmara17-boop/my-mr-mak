@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Odong-Odong Rusuh · Visual: NPC, Model, dan Properti</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:18px 0 8px}
+.vcard{background:#171910;border:1px solid #ffffff12;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.vcard .img-box{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0d0f0b;position:relative}
+.vcard img{display:block;width:100%;height:100%;object-fit:cover;background:#141712}
+.vcard .body{padding:12px 14px 14px}
+.vcard h3{margin:0 0 3px;font-size:14.5px;color:#f1ead8}
+.vcard .role{font-size:11.5px;color:#8f8a72;margin:0 0 8px;line-height:1.5}
+.vcard .prompt{font-size:11px;color:#b9b39a;line-height:1.5;margin:0 0 7px;background:#0e110d;padding:6px 8px;border-radius:6px;border-left:2px solid #f0c060}
+.vcard .route{font-size:10.5px;color:#8fcbb2;line-height:1.5;margin:0}
+.tag{display:inline-block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#0f1210;background:#d8c48a;border-radius:4px;padding:2px 6px;margin-bottom:7px;font-weight:600}
+.tag.studio{background:#8fcbb2}.tag.blender{background:#e0b07f}.tag.flow{background:#f0c060}
+.note{border-left:3px solid #d8c48a;padding:8px 14px;background:#d8c48a08;border-radius:0 8px 8px 0}
+</style></head>
+<body><main class="container"><div class="eyebrow">Odong-Odong Rusuh · Referensi Visual</div><h1>Visual: Model, NPC, dan Properti</h1>
+<p class="subtitle">Seluruh aset visual dirancang dengan proporsi khas Roblox (blocky R6/R15, part modular, warna pastel hangat &amp; lampu neon dinamis). Setiap prompt disusun padat di bawah 25 kata sesuai standar prompt engineering.</p>
+
+<div class="stats">
+<div><strong>22</strong><small>aset visual terdaftar: 6 kendaraan/gerbong, 7 karakter, 5 properti, 4 materi rilis</small></div>
+<div><strong>Roblox Studio</strong><small>jalur utama pembangunan model Parts &amp; Constraints</small></div>
+<div><strong>Google Flow</strong><small>generator konsep visual di AdFree Browser</small></div>
+</div>
+
+<p class="note">Semua kendaraan dan karakter dibuat di Roblox Studio menggunakan Parts, Union, dan Attachment Constraints bawaan agar performa tetap ringan dan fisika ayunan gerbong berjalan mulus tanpa lag di perangkat ponsel.</p>
+
+<section><h2>1. Kendaraan &amp; Rangkaian Gerbong Odong-Odong</h2>
+<div class="vgrid">
+
+<figure class="vcard"><div class="img-box"><img alt="Lokomotif Bebek Kuning" src="visuals/01-lokomotif-bebek.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Parts</span><h3>Lokomotif Bebek Kuning</h3>
+<p class="role">Kendaraan penarik awal pemain. Motor bebek modifikasi berkepala bebek kartun ceria dengan lampu depan terang.</p>
+<p class="prompt">roblox prop motor bebek odong-odong kepala bebek kuning ceria, lampu neon, setir motor, tampak samping, latar putih.</p>
+<p class="route">Studio (Parts + VehicleSeat). File: assets/odong-odong/lokomotif-bebek/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Lokomotif Naga Pasar" src="visuals/02-lokomotif-naga.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Parts</span><h3>Lokomotif Naga Pasar</h3>
+<p class="role">Kendaraan penarik tingkat tinggi. Bodi becak motor gagah dengan kepala naga bersisik lampu LED neon merah-emas.</p>
+<p class="prompt">roblox prop lokomotif odong-odong kepala naga merah emas, sisik lampu led, knalpot ganda, tampak serong, latar putih.</p>
+<p class="route">Studio (Parts + Union). File: assets/odong-odong/lokomotif-naga/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Gerbong Keranjang Pemula" src="visuals/03-gerbong-keranjang.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Constraints</span><h3>Gerbong Keranjang Ceria</h3>
+<p class="role">Gerbong pertama. Keranjang rotan dan besi ringan dengan 2 kursi penumpang dan roda karet kecil.</p>
+<p class="prompt">roblox prop gerbong odong-odong keranjang rotan besi, dua kursi warna-warni, roda kecil, hitch gandeng, latar putih.</p>
+<p class="route">Studio (Hitch BallSocket + Spring). File: assets/odong-odong/gerbong-keranjang/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Gerbong Kelinci Membal" src="visuals/04-gerbong-kelinci.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Constraints</span><h3>Gerbong Kelinci Membal</h3>
+<p class="role">Gerbong bertelinga kelinci yang bergoyang-goyang saat melibas polisi tidur. Menambah kapasitas 2 penumpang.</p>
+<p class="prompt">roblox prop gerbong odong-odong kelinci kartun pink pastel, telinga lentur, lampu kedip, dua kursi anak, latar putih.</p>
+<p class="route">Studio (Hitch Spring + Telinga Hinge). File: assets/odong-odong/gerbong-kelinci/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Gerbong Kasur Busa Sultan" src="visuals/05-gerbong-kasur.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Constraints</span><h3>Gerbong Kasur Busa Sultan</h3>
+<p class="role">Gerbong mewah berlapis busa empuk ungu-emas. Penumpang bisa melompat trampolin ke udara saat kendaraan berjalan.</p>
+<p class="prompt">roblox prop gerbong odong-odong kasur busa empuk ungu, pegas per terlihat, bantal kecil, tampak samping, latar putih.</p>
+<p class="route">Studio (CustomPhysicalProperties Elasticity 1.0). File: assets/odong-odong/gerbong-kasur/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Gerbong Pesawat Sayap Mini" src="visuals/06-gerbong-pesawat.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Constraints</span><h3>Gerbong Pesawat Sayap Mini</h3>
+<p class="role">Gerbong berbentuk pesawat mini dengan baling-baling putar di depan. Menambah efek melayang halus saat melompat tanjakan.</p>
+<p class="prompt">roblox prop gerbong odong-odong pesawat mini biru langit, sayap kecil, baling-baling kuning, dua kursi, latar putih.</p>
+<p class="route">Studio (Parts + Hinge baling-baling). File: assets/odong-odong/gerbong-pesawat/</p></div></figure>
+
+</div></section>
+
+<section><h2>2. Karakter Warga Kampung &amp; Masinis</h2>
+<div class="vgrid">
+
+<figure class="vcard"><div class="img-box"><img alt="Masinis Pemain" src="visuals/07-masinis-pemain.webp"/></div>
+<div class="body"><span class="tag studio">Studio · R6/R15</span><h3>Masinis Pemain</h3>
+<p class="role">Avatar pemain berkostum rompi oranye santai dengan topi masinis lucu dan peluit gantung.</p>
+<p class="prompt">avatar roblox masinis ceria, topi kapten biru, rompi oranye, celana jeans, pose tersenyum, tampak depan, latar putih.</p>
+<p class="route">Roblox Default Rig R15 / R6. File: StarterPlayer/StarterCharacter</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Adik Kiki" src="visuals/08-adik-kiki.webp"/></div>
+<div class="body"><span class="tag studio">Studio · R6</span><h3>Adik Kiki</h3>
+<p class="role">Penumpang cilik langganan. Selalu membawa balon gas merah dan tertawa paling keras saat gerbong melompat tinggi.</p>
+<p class="prompt">avatar roblox anak kecil ceria, kaos garis merah putih, celana pendek, memegang balon gas merah, latar putih.</p>
+<p class="route">Studio (R6 Rig Sederhana + Balon Attachment). File: assets/npc/adik-kiki/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Kakek Somad" src="visuals/09-kakek-somad.webp"/></div>
+<div class="body"><span class="tag studio">Studio · R6</span><h3>Kakek Somad</h3>
+<p class="role">Kakek santai pecinta kopi. Memberikan koin emas besar jika odong-odong dikendarai halus tanpa menumpahkan cangkirnya.</p>
+<p class="prompt">avatar roblox kakek tua santai, peci hitam, baju koko putih, sarung kotak-kotak, memegang cangkir kopi, latar putih.</p>
+<p class="route">Studio (R6 Rig + Cangkir Tool). File: assets/npc/kakek-somad/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Bu RT Warsih" src="visuals/10-bu-rt-warsih.webp"/></div>
+<div class="body"><span class="tag studio">Studio · R6</span><h3>Bu RT Warsih</h3>
+<p class="role">Ibu RT ramah yang membawa blek kerupuk belanjaan dari pasar. Suka bersenandung mengikuti alunan lagu odong-odong.</p>
+<p class="prompt">avatar roblox ibu-ibu ramah, daster batik hijau, sandal jepit, keranjang belanjaan, tampak depan lurus, latar putih.</p>
+<p class="route">Studio (R6 Rig + Keranjang). File: assets/npc/bu-rt/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Mas Oki" src="visuals/11-mas-oki.webp"/></div>
+<div class="body"><span class="tag studio">Studio · R6</span><h3>Mas Oki</h3>
+<p class="role">Remaja gaul kampung yang gemar menyetel lagu remix ceria dan menyukai atraksi senggolan antar odong-odong.</p>
+<p class="prompt">avatar roblox pemuda gaul, jaket denim, topi miring ke belakang, headphone di leher, pose santai, latar putih.</p>
+<p class="route">Studio (R6 Rig + Headphone). File: assets/npc/mas-oki/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Kucing Oyen Gemuk" src="visuals/12-kucing-oyen.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Parts</span><h3>Kucing Oyen Gemuk</h3>
+<p class="role">Maskot pembawa hoki. Kucing bulat yang suka tidur meringkuk di jok belakang, memberikan buff koin x1.2.</p>
+<p class="prompt">kucing roblox blocky gemuk, bulu oranye belang putih, mata kuning ngantuk, posisi duduk santai, latar putih.</p>
+<p class="route">Studio (Blocky Mesh + Animation Loop Tidur). File: assets/npc/kucing-oyen/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Mas Bro Mekanik" src="visuals/13-mas-bro-mekanik.webp"/></div>
+<div class="body"><span class="tag studio">Studio · R6</span><h3>Mas Bro Mekanik</h3>
+<p class="role">Pemilik bengkel pinggir jalan. Membantu pemain merakit gerbong baru, memasang lampu LED, dan menyetel pegas per.</p>
+<p class="prompt">avatar roblox mekanik ramah, baju bengkel biru berlumur oli, memegang kunci pas inggris, tersenyum, latar putih.</p>
+<p class="route">Studio (R6 Rig + ProximityPrompt Toko). File: assets/npc/mas-bro/</p></div></figure>
+
+</div></section>
+
+<section><h2>3. Properti Rute &amp; Rintangan Interaktif</h2>
+<div class="vgrid">
+
+<figure class="vcard"><div class="img-box"><img alt="Polisi Tidur Karet Super" src="visuals/14-polisi-tidur.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Physics</span><h3>Polisi Tidur Karet Super</h3>
+<p class="role">Rintangan membal utama di jalanan. Melontarkan gerbong ke udara dengan lentingan pegas elastis.</p>
+<p class="prompt">roblox prop polisi tidur jalanan karet warna oranye kuning bergaris, tampak miring 3d, latar putih.</p>
+<p class="route">Studio (Part + Elasticity 0.95). File: assets/props/polisi-tidur/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Kanopi Warung Bouncy" src="visuals/15-kanopi-warung.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Physics</span><h3>Kanopi Warung Bouncy</h3>
+<p class="role">Terpal peneduh warung di tikungan sempit pasar. Menyenggolnya membuat gerbong membal balik layaknya bumper pinball.</p>
+<p class="prompt">roblox prop warung makan kampung, tenda terpal warna merah putih bergelombang, meja kayu, latar putih.</p>
+<p class="route">Studio (Union + Bouncy Physics Material). File: assets/props/kanopi-warung/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Tumpukan Blek Kerupuk" src="visuals/16-blek-kerupuk.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Physics</span><h3>Tumpukan Blek Kerupuk</h3>
+<p class="role">Kaleng kerupuk kaleng kaca legendaris. Jika tertabrak odong-odong, terpental berhamburan seperti pin bowling.</p>
+<p class="prompt">roblox prop kaleng kerupuk blek seng kaca, kerupuk putih di dalam, tutup merah, tampak tumpukan, latar putih.</p>
+<p class="route">Studio (Unanchored Parts Ringan). File: assets/props/blek-kerupuk/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Speaker Toa &amp; Lampu Disko" src="visuals/17-speaker-lampu.webp"/></div>
+<div class="body"><span class="tag studio">Studio · FX</span><h3>Speaker &amp; Lampu Disko Odong-Odong</h3>
+<p class="role">Perangkat pemutar musik dan lampu kelap-kelip neon yang menempel di atap gerbong odong-odong.</p>
+<p class="prompt">roblox prop speaker musik corong kecil dengan lampu led warna-warni melingkar, berkilau ceria, latar putih.</p>
+<p class="route">Studio (PointLight + SoundService Loop). File: assets/props/speaker-lampu/</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Halte Bambu Ceria" src="visuals/18-halte-bambu.webp"/></div>
+<div class="body"><span class="tag studio">Studio · Model</span><h3>Halte Bambu Ceria</h3>
+<p class="role">Pos pemberhentian warga desa beratap jerami dengan bangku bambu dan papan trayek rute jalan.</p>
+<p class="prompt">roblox prop halte pos kamling bambu sederhana, atap jerami, bangku kayu panjang, papan nama kecil, latar putih.</p>
+<p class="route">Studio (Parts Modular). File: assets/props/halte-bambu/</p></div></figure>
+
+</div></section>
+
+<section><h2>4. Materi Rilis &amp; Promosi</h2>
+<div class="vgrid">
+
+<figure class="vcard"><div class="img-box"><img alt="Ikon Game Resmi" src="visuals/19-ikon-game.webp"/></div>
+<div class="body"><span class="tag flow">Flow · Icon</span><h3>Ikon Resmi Game (512 × 512)</h3>
+<p class="role">Ikon utama di halaman penemuan Roblox. Menampilkan kepala bebek kuning lucu dengan lampu neon berkilau.</p>
+<p class="prompt">ikon game roblox odong-odong bebek kuning dengan lampu neon berkedip, latar desa senja ceria, sudut miring 3d.</p>
+<p class="route">Google Flow → Diunduh ke visuals/19-ikon-game.webp</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Thumbnail 1 Aksi Lompat" src="visuals/20-thumb-aksi.webp"/></div>
+<div class="body"><span class="tag flow">Flow · Thumbnail</span><h3>Thumbnail 1: Aksi Ayunan Melompat</h3>
+<p class="role">Menampilkan momen dramatis komedi saat odong-odong melompat di atas polisi tidur dan gerbong meliuk di udara.</p>
+<p class="prompt">thumbnail roblox odong-odong kereta kelinci melompat di atas polisi tidur, gerbong meliuk di udara, anak-anak tertawa, sore hari.</p>
+<p class="route">Google Flow → Diunduh ke visuals/20-thumb-aksi.webp</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Thumbnail 2 Santai Senja" src="visuals/21-thumb-santai.webp"/></div>
+<div class="body"><span class="tag flow">Flow · Thumbnail</span><h3>Thumbnail 2: Suasana Santai Sore</h3>
+<p class="role">Menampilkan nuansa cozy menenangkan saat odong-odong beriringan di pinggir sawah dengan langit senja keemasan.</p>
+<p class="prompt">thumbnail roblox odong-odong berjalan santai di tepi sawah kampung, lampu kelap-kelip menyala, langit senja oranye hangat.</p>
+<p class="route">Google Flow → Diunduh ke visuals/21-thumb-santai.webp</p></div></figure>
+
+<figure class="vcard"><div class="img-box"><img alt="Thumbnail 3 Senggolan Chaos" src="visuals/22-thumb-chaos.webp"/></div>
+<div class="body"><span class="tag flow">Flow · Thumbnail</span><h3>Thumbnail 3: Senggolan Chaos Ceria</h3>
+<p class="role">Menampilkan dua odong-odong bersenggolan membal di pasar malam dengan koin berterbangan dan balon warna-warni.</p>
+<p class="prompt">thumbnail roblox tabrakan membal dua odong-odong di pasar malam, koin melayang di udara, balon warna-warni, seru dan lucu.</p>
+<p class="route">Google Flow → Diunduh ke visuals/22-thumb-chaos.webp</p></div></figure>
+
+</div></section>
+
+</main></body></html>

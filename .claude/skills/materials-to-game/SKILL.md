@@ -1,9 +1,12 @@
 ---
 name: materials-to-game
 description: Create or apply material maps and bake a textured high-poly mesh onto a game mesh, with channel, UV and export checks.
+card-type: game, animation
 ---
 
 # Materials and game bake-down
+
+For Blender 5.2 bpy scripts and node wiring use `blender-pbr-materials`, `blender-texturing`, and `blender-texture-baking`. Use this skill for engine-agnostic high-to-low validation checklists and optional fal.ai/Colab material-map generation.
 
 Identify the requested operation: generate material maps, retexture an existing
 mesh, or optimize a textured high-poly for a game. These are different tasks.

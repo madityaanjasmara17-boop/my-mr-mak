@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Pesta Banting · Blueprint peta</title>
+  <link href="../_shared/report.css" rel="stylesheet"/>
+  <link href="../_shared/examples.css" rel="stylesheet"/>
+  <script defer="" src="../_shared/report.js"></script>
+  <style>
+    .diagram{overflow-x:auto;border-radius:10px;border:1px solid #ffffff14;background:#14180f;margin:16px 0;padding:14px}
+    .diagram svg{display:block;width:100%;min-width:660px;height:auto}
+    .table-wrap{overflow-x:auto;margin:14px 0}
+    .mono{font-variant-numeric:tabular-nums}
+    .lamp{border-left:3px solid #f0c060;padding:10px 16px;background:#f0c06008;border-radius:0 8px 8px 0;margin:14px 0}
+  </style>
+</head>
+<body>
+<main class="container">
+  <div class="eyebrow">Pesta Banting · Blueprint peta Roblox</div>
+  <h1>Blueprint peta: Alun-Alun Banting</h1>
+  <p class="subtitle">Diagram tata ruang skala stud untuk kapasitas hingga 80 pemain dalam satu tempat terbuka seluas 360 × 360 stud. Peta dibangun dari Parts, Unions, dan material Roblox asli tanpa lubang jurang agar pemain langsung beraksi sejak detik nol.</p>
+
+  <section>
+    <h2>Ringkasan peta</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Parameter</th><th>Spesifikasi</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Game dan place</td><td>Pesta Banting — Place Tunggal (tanpa teleport ke place lain)</td></tr>
+          <tr><td>Genre</td><td>Chaos Multipemain Penghilang Stres</td></tr>
+          <tr><td>Loop satu baris</td><td>Pemain spawn langsung menghadap Menara Kaleng Awal, menghantam barang, melontarkan teman sebagai Bola Pental melewati 4 distrik, lalu berkumpul memukul Piñata Raksasa di Taman Bantal.</td></tr>
+          <tr><td>Kapasitas pemain</td><td>1–80 pemain per server (berjalan penuh mulai dari 1 pemain)</td></tr>
+          <tr><td>Perangkat target</td><td>Ponsel (prioritas utama), Tablet, PC, Konsol</td></tr>
+          <tr><td>Standar rig</td><td>R15 (~5 stud tinggi, lebar tabrakan ~2 stud)</td></tr>
+          <tr><td>Status</td><td>Draf blueprint (siap tahap blockout Studio)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Daftar zona peta</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Zona</th>
+            <th>Tujuan (kata kerja)</th>
+            <th>Ukuran X × Z (stud)</th>
+            <th>Tinggi (stud)</th>
+            <th>Masuk</th>
+            <th>Keluar</th>
+            <th>Landmark</th>
+            <th>NPC</th>
+            <th>Risiko</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">1</td>
+            <td>Teras Awal (Spawn)</td>
+            <td>Menghantam menara pertama dan melontar Budi</td>
+            <td class="mono">48 × 40</td>
+            <td class="mono">4 (dasar)</td>
+            <td>Titik spawn (0, 4, 130)</td>
+            <td>2 Bantalan Trampolin utara + tangga lebar 16 stud</td>
+            <td>Menara Kaca Pelangi terlihat lurus di utara</td>
+            <td>Bot Budi Bantal (1)</td>
+            <td>Zona bebas benturan antar-pemain baru selama 5 detik</td>
+          </tr>
+          <tr>
+            <td class="mono">2</td>
+            <td>Taman Bantal (Pusat)</td>
+            <td>Istirahat santai dan memukul Piñata bersama</td>
+            <td class="mono">84 × 84</td>
+            <td class="mono">0 – 18</td>
+            <td>4 jalan utama selebar 24 stud</td>
+            <td>Ke 4 distrik dan Jalur Lingkar</td>
+            <td>Panggung Piñata Pusat + Cincin Rumput Mint</td>
+            <td>Kucing Karet (2 ambient)</td>
+            <td>Radius 26 stud terdalam kebal hantaman Bola Pental (kecuali saat Piñata aktif)</td>
+          </tr>
+          <tr>
+            <td class="mono">3</td>
+            <td>Distrik Kantor Bos Galak (Barat)</td>
+            <td>Merobohkan kubikel kaca, berkas, dan melempar printer</td>
+            <td class="mono">110 × 110</td>
+            <td class="mono">28 (2 lantai)</td>
+            <td>Jalan barat + 2 jembatan kaca</td>
+            <td>Jalur Lingkar Barat + tangga atap</td>
+            <td>Mesin Stempel Raksasa setinggi 38 stud di atap</td>
+            <td>Pak Mandor Pusing (1 ambient)</td>
+            <td>Banyak serpihan kertas; semua serpihan di-render lokal di klien</td>
+          </tr>
+          <tr>
+            <td class="mono">4</td>
+            <td>Distrik Gudang Keramik &amp; Kaleng (Timur)</td>
+            <td>Menyapu rak domino kaleng kerupuk dan piring melamin</td>
+            <td class="mono">110 × 110</td>
+            <td class="mono">24 (rak susun)</td>
+            <td>Jalan timur + lorong rak 10 stud</td>
+            <td>Jalur Lingkar Timur</td>
+            <td>Kaleng Kerupuk Biru setinggi 42 stud</td>
+            <td>Bot Budi Bantal (1)</td>
+            <td>Rak terlalu rapat bisa menyumbat 80 orang: jarak lorong minimal 10 stud</td>
+          </tr>
+          <tr>
+            <td class="mono">5</td>
+            <td>Menara Kaca Domino (Utara)</td>
+            <td>Melontarkan Bola Pental menembus 6 dinding kaca bertingkat</td>
+            <td class="mono">116 × 100</td>
+            <td class="mono">54 (3 lantai)</td>
+            <td>Jalan utara + 2 Meriam Bantal</td>
+            <td>Luncuran trampolin turun kembali ke Taman Bantal</td>
+            <td>Menara Kaca Pelangi setinggi 54 stud</td>
+            <td>Bot Budi Bantal (2)</td>
+            <td>Ketinggian lantai 3 mencapai 42 stud: jatuh hanya memicu pantul bantal empuk di dasar</td>
+          </tr>
+          <tr>
+            <td class="mono">6</td>
+            <td>Jalur Lingkar Gelembung</td>
+            <td>Berlari, melompat di atas 60 ubin bubble wrap, dan menumpang troli</td>
+            <td class="mono">Keliling radius 142 (lebar 20)</td>
+            <td class="mono">0 – 12</td>
+            <td>Menyambung ke keempat sisi mata angin</td>
+            <td>Pagar kaca lengkung pantul (batas peta)</td>
+            <td>8 Bantalan Trampolin sudut berbinar biru</td>
+            <td>Bot Budi Bantal (1 tiap sudut)</td>
+            <td>Pagar batas memantulkan Bola Pental kembali ke arena agar tidak ada yang keluar peta</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Diagram tata ruang dan grafik rute</h2>
+    <div class="diagram" aria-label="Peta tampak atas Alun-Alun Banting">
+      <svg viewBox="0 0 760 720" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="720" height="680" rx="44" fill="#182019" stroke="#ff6b35" stroke-width="4" stroke-dasharray="10 6"/>
+        <text x="380" y="46" text-anchor="middle" fill="#ffd9c4" font-size="13" font-weight="600">Batas Pagar Kaca Empuk &amp; Jalur Lingkar Gelembung (360 × 360 stud · Lebar jalur 20 stud)</text>
+
+        <!-- Ring road ring -->
+        <rect x="60" y="64" width="640" height="592" rx="34" fill="none" stroke="#4da6ff" stroke-opacity="0.35" stroke-width="28"/>
+
+        <!-- North: Menara Kaca Domino -->
+        <rect x="240" y="88" width="280" height="142" rx="14" fill="#23374d" stroke="#7fd8ff" stroke-width="2.4"/>
+        <text x="380" y="132" text-anchor="middle" fill="#eef7ff" font-size="16" font-weight="700">Menara Kaca Domino (Utara)</text>
+        <text x="380" y="156" text-anchor="middle" fill="#b7daf5" font-size="12">116 × 100 stud · 3 Lantai · Tinggi Landmark 54 stud</text>
+        <text x="380" y="176" text-anchor="middle" fill="#b7daf5" font-size="11.5">6 Dinding Kaca Pelangi + 2 Meriam Bantal ke Atap</text>
+        <circle cx="380" cy="204" r="10" fill="#ff6b35"/>
+        <text x="380" y="222" text-anchor="middle" fill="#ffd0b8" font-size="11">Landmark terlihat dari Spawn</text>
+
+        <!-- West: Distrik Kantor Bos Galak -->
+        <rect x="74" y="258" width="178" height="204" rx="14" fill="#3a2f26" stroke="#f0c060" stroke-width="2.4"/>
+        <text x="163" y="330" text-anchor="middle" fill="#fff7e2" font-size="15" font-weight="700">Kantor Bos Galak</text>
+        <text x="163" y="352" text-anchor="middle" fill="#e6d6b3" font-size="12">(Barat) 110 × 110 stud</text>
+        <text x="163" y="372" text-anchor="middle" fill="#e6d6b3" font-size="11.5">2 Lantai · 18 Kubikel Kaca</text>
+        <text x="163" y="390" text-anchor="middle" fill="#e6d6b3" font-size="11.5">Pak Mandor + Stempel 38 stud</text>
+
+        <!-- East: Gudang Keramik & Kaleng -->
+        <rect x="508" y="258" width="178" height="204" rx="14" fill="#362433" stroke="#f0a0b0" stroke-width="2.4"/>
+        <text x="597" y="330" text-anchor="middle" fill="#fff0f5" font-size="15" font-weight="700">Gudang Keramik</text>
+        <text x="597" y="352" text-anchor="middle" fill="#e5c5d1" font-size="12">(Timur) 110 × 110 stud</text>
+        <text x="597" y="372" text-anchor="middle" fill="#e5c5d1" font-size="11.5">Rak Domino &amp; Kaleng Kerupuk</text>
+        <text x="597" y="390" text-anchor="middle" fill="#e5c5d1" font-size="11.5">Kaleng Raksasa 42 stud</text>
+
+        <!-- Roads to center -->
+        <rect x="352" y="230" width="56" height="62" fill="#2c352d"/>
+        <rect x="252" y="332" width="40" height="56" fill="#2c352d"/>
+        <rect x="468" y="332" width="40" height="56" fill="#2c352d"/>
+        <rect x="352" y="428" width="56" height="82" fill="#2c352d"/>
+        <text x="380" y="473" text-anchor="middle" fill="#c8d8c5" font-size="11">Jalur 24 stud</text>
+
+        <!-- Center: Taman Bantal -->
+        <rect x="288" y="290" width="184" height="140" rx="26" fill="#1f4636" stroke="#7fd8be" stroke-width="3"/>
+        <rect x="298" y="300" width="164" height="120" rx="20" fill="#29634b" stroke="#b6f2dd" stroke-dasharray="5 4" stroke-width="1.8"/>
+        <text x="380" y="338" text-anchor="middle" fill="#effff8" font-size="15" font-weight="700">Taman Bantal</text>
+        <text x="380" y="362" text-anchor="middle" fill="#c7f5e5" font-size="11.5">84 × 84 stud (0, 0, 0)</text>
+        <text x="380" y="384" text-anchor="middle" fill="#ffd9c4" font-size="11">Zona Tenang &amp; Piñata</text>
+
+        <!-- South: Teras Awal (Spawn) -->
+        <rect x="268" y="510" width="224" height="114" rx="14" fill="#2f2b1d" stroke="#ff6b35" stroke-width="2.6"/>
+        <text x="380" y="538" text-anchor="middle" fill="#fff7e2" font-size="15" font-weight="700">Teras Awal (Spawn)</text>
+        <text x="380" y="558" text-anchor="middle" fill="#e6d6b3" font-size="11.5">48 × 40 stud di (0, 4, 130)</text>
+        <text x="380" y="578" text-anchor="middle" fill="#ff9e78" font-size="11.5">Menara Kaleng Awal (12 stud)</text>
+        <text x="380" y="598" text-anchor="middle" fill="#7fd8be" font-size="11.5">Bot Budi + Kaca + Trampolin</text>
+
+        <!-- Trampolines corners -->
+        <circle cx="96" cy="96" r="16" fill="#29638f" stroke="#8ad4ff" stroke-width="2"/>
+        <text x="96" y="100" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">PAD</text>
+        <circle cx="664" cy="96" r="16" fill="#29638f" stroke="#8ad4ff" stroke-width="2"/>
+        <text x="664" y="100" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">PAD</text>
+        <circle cx="96" cy="624" r="16" fill="#29638f" stroke="#8ad4ff" stroke-width="2"/>
+        <text x="96" y="628" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">PAD</text>
+        <circle cx="664" cy="624" r="16" fill="#29638f" stroke="#8ad4ff" stroke-width="2"/>
+        <text x="664" y="628" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">PAD</text>
+      </svg>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Jenis rute</th><th>Dari → Ke</th><th>Lebar (stud)</th><th>Penanda / syarat</th><th>Catatan aliran 80 pemain</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Kritis (Awal)</td><td>Teras Awal → Taman Bantal</td><td class="mono">24</td><td>2 Bantalan Trampolin + tangga landai 1 stud/anak tangga</td><td>Pemain baru langsung melihat Menara Kaca dan keramaian pusat</td></tr>
+          <tr><td>Kritis (Distrik)</td><td>Taman Bantal → 3 Distrik Utama</td><td class="mono">24</td><td>Garis ubin pastel penuntun di lantai</td><td>Mencegah penumpukan saat 80 pemain bubar setelah Piñata meledak</td></tr>
+          <tr><td>Lingkar (Loop)</td><td>Jalur Lingkar Gelembung</td><td class="mono">20</td><td>60 ubin bubble wrap + 8 trampolin sudut</td><td>Menghubungkan seluruh distrik tanpa perlu kembali ke tengah</td></tr>
+          <tr><td>Vertikal</td><td>Dasar Menara Kaca → Lantai 3</td><td class="mono">14 (peluncur)</td><td>2 Meriam Bantal + tangga samping</td><td>Memudahkan pendaratan Bola Pental atau Jetpack Bantal ke lantai atas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Waktu lintasan kritis</h2>
+    <p>Dihitung pada kecepatan jalan standar Roblox <strong>16 stud/detik</strong> (dan 75 stud/detik saat melayang sebagai Bola Pental).</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Langkah</th><th>Dari → Ke</th><th>Jarak (stud)</th><th>Waktu jalan (detik)</th><th>Checkpoint / pembatas</th><th>Pemain pertama kali</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">1</td><td>Titik Spawn → Menara Kaleng Awal</td><td class="mono">12</td><td class="mono">0,75</td><td>Teras Awal aman 5 detik</td><td class="mono">2–3 detik (sudah memukul)</td></tr>
+          <tr><td class="mono">2</td><td>Menara Kaleng Awal → Bot Budi &amp; Kaca</td><td class="mono">10</td><td class="mono">0,63</td><td>Sorotan panah tutorial langkah 2</td><td class="mono">4–7 detik</td></tr>
+          <tr><td class="mono">3</td><td>Kaca Latihan → Taman Bantal Pusat</td><td class="mono">88</td><td class="mono">5,5 (2,0 lewat trampolin)</td><td>Bantalan Trampolin di tepi teras</td><td class="mono">9–11 detik</td></tr>
+          <tr><td class="mono">4</td><td>Taman Bantal → Distrik terdekat (Barat/Timur/Utara)</td><td class="mono">45–55</td><td class="mono">2,8–3,4</td><td>Rambu ikon besar di gerbang distrik</td><td class="mono">14–16 detik</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lamp"><strong>Target tercapai:</strong> Sasaran pertama tercapai dalam <strong>&lt; 3 detik</strong> dan seluruh distrik terhubung dalam rentang di bawah 16 detik tanpa lorong buntu.</p>
+  </section>
+
+  <section>
+    <h2>4. Rencana navigasi NPC</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>NPC</th><th>Kelas</th><th>Rig</th><th>Titik asal</th><th>Rute gerak</th><th>Radius × Tinggi</th><th>Batas jarak</th><th>Anggaran path</th><th>ID Dialog</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bot Budi Bantal</td><td>Static (Target Bola Pental)</td><td>R15</td><td>Teras Awal &amp; 4 sudut distrik</td><td>Diam di alas pantul; terpental jika dipukul lalu reset ke titik asal dalam 3 detik</td><td class="mono">2 × 5</td><td>Tetap di area spawn/sudut</td><td class="mono">0 path/detik</td><td><code>budi_sapaan</code> (teks balon)</td></tr>
+          <tr><td>Pak Mandor Pusing</td><td>Ambient</td><td>R15</td><td>Pintu Kantor Bos (-46, 0, 0)</td><td>Berjalan santai bolak-balik di trotoar 24 stud memakai <code>MoveTo</code> langsung tanpa pathfinding</td><td class="mono">2 × 5</td><td>Radius 24 stud</td><td class="mono">0 path/detik</td><td><code>mandor_komentar</code></td></tr>
+          <tr><td>Kucing Karet</td><td>Ambient</td><td>R15 / Mesh</td><td>Taman Bantal (0, 0, 0)</td><td>Berjalan melingkar 4 waypoint di taman; memantul lucu jika tersenggol pemain</td><td class="mono">2 × 3</td><td>Dalam Taman Bantal</td><td class="mono">0 path/detik</td><td>Suara <em>meong karet</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>Seluruh pintu bangunan berukuran minimal <strong>8 × 9 stud</strong> dan lorong minimal <strong>10 stud</strong> agar karakter maupun kerumunan 80 pemain tidak pernah tersangkut.</li>
+      <li>Tidak ada NPC yang memakai <code>PathfindingService</code> aktif berulang-ulang sehingga anggaran path server adalah 0 permintaan per detik.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Gerbang blockout</h2>
+    <ul class="checklist">
+      <li><input type="checkbox" disabled/> Kamera spawn menghadap langsung ke Menara Kaleng Awal dan Menara Kaca Pelangi di utara.</li>
+      <li><input type="checkbox" disabled/> Jalur kritis dari Teras Awal menuju keempat distrik dapat ditempuh dengan jalan kaki tanpa wajib melompat sulit.</li>
+      <li><input type="checkbox" disabled/> Anak tangga berukuran kenaikan 1 stud; celah trampolin tidak melebihi batas lompat tanpa dorongan.</li>
+      <li><input type="checkbox" disabled/> Semua pintu masuk bangunan selebar 8 × 9 stud; tinggi langit-langit interior minimal 14 stud agar kamera R15 tidak menembus tembok.</li>
+      <li><input type="checkbox" disabled/> Pagar kaca melengkung setinggi 18 stud di sekeliling batas peta 360 × 360 stud menutup 100% celah jatuh ke void.</li>
+      <li><input type="checkbox" disabled/> Blockout dites menggunakan avatar default kecepatan 16 stud/detik pada rasio layar ponsel 9:16 dan desktop 16:9.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Arah seni per zona</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Zona</th><th>Palet dasar (3–4 warna)</th><th>Aksen interaktif</th><th>Material Roblox</th><th>Landmark</th><th>Rambu dan prop</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Teras Awal</td><td>Krem terang, biru langit, kuning busa</td><td><code>#FF6B35</code> (Jingga Busa)</td><td><code>SmoothPlastic</code>, <code>Glass</code></td><td>Gapura <code>"Pesta Banting"</code></td><td>Menara kaleng, trampolin biru</td></tr>
+          <tr><td>Taman Bantal</td><td>Hijau mint, putih awan, merah muda pastel</td><td><code>#FF6B35</code></td><td><code>Fabric</code>, <code>SmoothPlastic</code></td><td>Panggung Piñata Pusat</td><td>Bantal duduk, ayunan, bubble wrap</td></tr>
+          <tr><td>Kantor Bos Galak</td><td>Krem kertas, abu-abu lembut, kayu hangat</td><td><code>#FF6B35</code></td><td><code>SmoothPlastic</code>, <code>Glass</code>, <code>Wood</code></td><td>Mesin Stempel 38 stud</td><td>Kubikel kaca, printer, kursi putar, tumpukan berkas</td></tr>
+          <tr><td>Gudang Keramik</td><td>Biru muda kaleng, terakota lembut, krem</td><td><code>#FF6B35</code></td><td><code>Plastic</code>, <code>Wood</code>, <code>Glass</code></td><td>Kaleng Kerupuk 42 stud</td><td>Rak domino, piring melamin, gerobak dorong</td></tr>
+          <tr><td>Menara Kaca</td><td>Biru es, cyan pastel, ungu muda</td><td><code>#FF6B35</code></td><td><code>Glass</code>, <code>Neon</code> tipis, <code>SmoothPlastic</code></td><td>Menara Kaca Pelangi 54 stud</td><td>6 dinding kaca berderet, meriam bantal</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. Pencahayaan dan atmosfer</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Pengaturan</th><th>Nilai</th><th>Alasan desain</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Lighting.Technology</code></td><td><code>ShadowMap</code> (ponsel aman)</td><td>Menjaga FPS tetap stabil untuk 80 pemain di perangkat menengah ke bawah</td></tr>
+          <tr><td><code>Lighting.ClockTime</code></td><td class="mono">16,5 (Sore hangat)</td><td>Memberi bayangan lembut keemasan tanpa sudut gelap yang menyulitkan pandangan</td></tr>
+          <tr><td><code>Lighting.Brightness</code></td><td class="mono">2,2</td><td>Menjaga warna pastel pop tetap cerah di layar ponsel</td></tr>
+          <tr><td><code>Atmosphere.Density</code></td><td class="mono">0,22</td><td>Memberi kedalaman jarak pandang di 360 stud tanpa membuat latar tampak berkabut pekat</td></tr>
+          <tr><td><code>Bloom.Intensity</code></td><td class="mono">0,35 (Threshold 1,2)</td><td>Menyorot tipis cincin Taman Bantal dan garis aksen jingga tanpa membutakan di siang hari</td></tr>
+          <tr><td>Lampu berbayangan</td><td class="mono">≤ 4</td><td>Seluruh pencahayaan utama bersumber dari matahari sore; lampu tambahan hanya dekoratif tanpa bayangan</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Anggaran streaming dan performa</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Anggaran</th><th>Target ponsel</th><th>Target PC</th><th>Rencana Pesta Banting</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Part terlihat di layar</td><td class="mono">&lt; 10.000</td><td class="mono">&lt; 30.000</td><td class="mono">~6.200 part struktural + klaster</td></tr>
+          <tr><td>Serpihan pecahan aktif</td><td class="mono">≤ 180 lokal</td><td class="mono">≤ 350 lokal</td><td>Dirender penuh di klien, hilang dalam 2,5 detik</td></tr>
+          <tr><td>Lampu berbayangan</td><td class="mono">≤ 4</td><td class="mono">≤ 8</td><td class="mono">2–4 lampu utama</td></tr>
+          <tr><td>NPC pathfinding aktif</td><td class="mono">20–40</td><td class="mono">60–100</td><td class="mono">0 (memakai waypoint MoveTo / statis)</td></tr>
+          <tr><td>Ukuran tekstur</td><td class="mono">≤ 1024 px</td><td class="mono">≤ 2048 px</td><td>Dominan warna material Roblox asli tanpa tekstur berat</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><code>Workspace.StreamingEnabled = true</code> dengan <code>StreamingMinRadius = 96</code> dan <code>StreamingTargetRadius = 512</code>; model persisten untuk <em>Teras Awal</em>, <em>Taman Bantal</em>, dan <em>Piñata</em>.</li>
+      <li>Bagian dekoratif bangunan disetel <code>Anchored = true</code>, <code>CanTouch = false</code>, <code>CanQuery = false</code>, dan <code>CastShadow = false</code> pada detail kecil.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>9. Daftar periksa QA peta</h2>
+    <ul class="checklist">
+      <li><input type="checkbox" disabled/> Jalan kaki melintasi Teras Awal ke seluruh 4 distrik memakai avatar default tanpa kecepatan admin.</li>
+      <li><input type="checkbox" disabled/> Titik spawn langsung menampakkan Menara Kaleng Awal dan Menara Kaca Pelangi dalam 1 pandangan kamera.</li>
+      <li><input type="checkbox" disabled/> Tes benturan 2 pemain + 10 bot: Bola Pental tidak menembus tembok luar peta.</li>
+      <li><input type="checkbox" disabled/> Tes dengan <code>StreamingEnabled</code> menyala: Piñata dan Budi Bantal tidak hilang di jarak jauh.</li>
+      <li><input type="checkbox" disabled/> Cek rasio layar ponsel (390 px) untuk keterbacaan HUD, rambu ikon, dan pencahayaan.</li>
+      <li><input type="checkbox" disabled/> Ukur total part (&lt; 7.000) dan FPS pada simulasi ramai di Studio sebelum rilis.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>10. Ketergantungan sebelum membangun di Studio</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ketergantungan</th><th>Penanggung jawab</th><th>Dibutuhkan pada</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Gambar konsep peta dan 4 aset karakter/bos di Google Flow</td><td>Agen aktif</td><td>Tahap desain (Fase 1)</td><td>Sedang dibuat</td></tr>
+          <tr><td>Place kosong terbuka di Roblox Studio lewat MCP</td><td>Pengguna &amp; agen</td><td>Awal Fase 3 (Build)</td><td>Menunggu perintah bangun Studio</td></tr>
+          <tr><td>Model 3D Budi Bantal, Pak Mandor, Kucing Karet, Piñata, dan Palu Busa</td><td>Hyper3D + Blender</td><td>Fase 2 (Aset)</td><td>Terdaftar di rencana eksekusi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,1627 @@
+{
+  "_notes": [
+    "C001 ELS: room clamps 13.8m -> 5.1m, lens 35 -> 18",
+    "C002 LS: room clamps 8.6m -> 5.1m, lens 35 -> 20.5",
+    "C003 MS: room clamps 5.4m -> 3.3m, lens 50 -> 31",
+    "C006 MCU: room clamps 4.2m -> 3.3m, lens 65 -> 52",
+    "C010 MS: room clamps 5.4m -> 3.3m, lens 50 -> 31",
+    "C011 MCU: room clamps 4.2m -> 3.3m, lens 65 -> 52",
+    "C013 MCU: room clamps 4.2m -> 3.3m, lens 65 -> 52",
+    "C015 MS: room clamps 5.4m -> 3.3m, lens 50 -> 31",
+    "C017 LS: room clamps 8.6m -> 5.1m, lens 35 -> 20.5",
+    "C020 MS: room clamps 5.4m -> 3.3m, lens 50 -> 31",
+    "C024 MS: room clamps 5.4m -> 4.5m, lens 50 -> 41",
+    "C025 MCU: room clamps 4.2m -> 3.3m, lens 65 -> 52",
+    "C027 MS: room clamps 5.4m -> 4.7m, lens 50 -> 43.5",
+    "C028 MCU: room clamps 4.2m -> 3.3m, lens 65 -> 52",
+    "C030 MS: room clamps 5.4m -> 4.5m, lens 50 -> 41",
+    "C032 LS: room clamps 8.6m -> 5.1m, lens 35 -> 20.5",
+    "C035 ELS: room clamps 13.8m -> 5.1m, lens 35 -> 18",
+    "C036 LS: room clamps 8.6m -> 5.1m, lens 35 -> 20.5",
+    "C038 MS: room clamps 5.4m -> 4.5m, lens 50 -> 41",
+    "C041 ELS: room clamps 13.8m -> 5.1m, lens 35 -> 18",
+    "C042 LS: room clamps 8.6m -> 5.1m, lens 35 -> 20.5",
+    "C043 ELS: room clamps 13.8m -> 5.1m, lens 35 -> 18"
+  ],
+  "scene": "tabi_e01_s01",
+  "fps": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "room": {
+    "name": "aethelgard_round_library",
+    "label": "round library under a crystal dome at the top of Aethelgard Tower",
+    "shape": "cylinder",
+    "size": [
+      12,
+      12,
+      7
+    ],
+    "ceiling": false,
+    "props": [
+      {
+        "name": "round_marble_table",
+        "shape": "cylinder",
+        "size": [
+          2.2,
+          2.2,
+          0.9
+        ],
+        "location": [
+          0,
+          0,
+          0.45
+        ],
+        "important": true
+      },
+      {
+        "name": "arched_window",
+        "shape": "box",
+        "size": [
+          3,
+          0.3,
+          4.5
+        ],
+        "location": [
+          0,
+          5.6,
+          2.4
+        ]
+      },
+      {
+        "name": "book_shelves",
+        "shape": "box",
+        "size": [
+          10,
+          0.6,
+          3.2
+        ],
+        "location": [
+          0,
+          -5,
+          1.6
+        ]
+      },
+      {
+        "name": "tall_door",
+        "shape": "box",
+        "size": [
+          1.8,
+          0.3,
+          3
+        ],
+        "location": [
+          5.4,
+          0,
+          1.5
+        ],
+        "important": true
+      }
+    ]
+  },
+  "look": {},
+  "characters": [
+    {
+      "id": "livia",
+      "label": "リヴィア (Livia)",
+      "role": "second",
+      "height": 1.68,
+      "description": "Archmage of Aethelgard, a woman in a white-and-gold robe, long ash-blonde hair, a gold-tipped staff in one hand.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_livia.webp",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            -1.6,
+            3.2
+          ],
+          "facing": 180
+        },
+        {
+          "frame": 6432,
+          "location": [
+            -1.6,
+            3.2
+          ],
+          "facing": 180
+        }
+      ]
+    },
+    {
+      "id": "hero",
+      "label": "エリア・ヴェスペラ (Elia Vespera)",
+      "role": "main",
+      "height": 1.58,
+      "description": "17-year-old witch, 1.58 m, long straight silver-white hair to the waist with one loose strand standing up, red eyes, a red-and-black ribbon tied on the left side of her head, long black hooded coat with red lining and fine gold trim on the sleeves and hem, a small gold hourglass emblem hanging at her chest, white ribbed turtleneck with a black ribbon bow, red pleated skirt with a thin white trim, bare legs, black-and-red ankle boots with small black wing ornaments, starwood staff.",
+      "sheet": "workspace/2026-11-15_hoshi-yomi-no-tabiji-anime-series/visuals/char_elias_mc.jpg",
+      "keys": [
+        {
+          "frame": 1,
+          "location": [
+            1.2,
+            -1.4
+          ],
+          "facing": 211
+        },
+        {
+          "frame": 6432,
+          "location": [
+            1.2,
+            -1.4
+          ],
+          "facing": 211
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "C001",
+      "seconds": 8,
+      "lens": 18,
+      "camera_move": "ELS eye fix",
+      "action": "Dawn light through the stained-glass dome; dust turning slowly in the beams; the round library asleep",
+      "must_see": [],
+      "path": [
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ],
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C002",
+      "seconds": 7,
+      "lens": 20.5,
+      "camera_move": "LS high crane_down",
+      "action": "From the dome down to the marble table: two women standing, one at the window, one at the table",
+      "must_see": [],
+      "path": [
+        [
+          4.356412633633637,
+          2.6517294291683,
+          4.1
+        ],
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C003",
+      "seconds": 6,
+      "lens": 31,
+      "camera_move": "MS eye fix",
+      "action": "Livia at the arched window, hands folded behind her white-and-gold robe; the morning makes her a silhouette",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ],
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C004",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia at the marble table, hood pushed back on her shoulders, beside the silver graduation scroll; she is trying not to look pleased",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ],
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C005",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "ECU high fix",
+      "action": "The eight-sided glass hourglass on brass feet, alone inside the protective circle, half full of silver sand",
+      "must_see": [],
+      "path": [
+        [
+          1.2549336804705948,
+          0.7638726750690576,
+          2.7
+        ],
+        [
+          1.2549336804705948,
+          0.7638726750690576,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C006",
+      "seconds": 5,
+      "lens": 52,
+      "camera_move": "MCU eye fix",
+      "action": "Livia speaks without turning from the window",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ],
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C007",
+      "seconds": 4,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Elia's eyes come up from the glass",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ],
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C008",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia answers the way a student answers",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ],
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C009",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "She touches the air above the lantern without touching it",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ],
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C010",
+      "seconds": 8,
+      "lens": 31,
+      "camera_move": "MS eye fix",
+      "action": "Livia's reflection in the window glass; she does not move",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ],
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C011",
+      "seconds": 6,
+      "lens": 52,
+      "camera_move": "MCU eye fix",
+      "action": "Livia turns her head a few degrees",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ],
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C012",
+      "seconds": 4,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Elia's fingers tighten on the edge of the table",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ],
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C013",
+      "seconds": 6,
+      "lens": 52,
+      "camera_move": "MCU eye fix",
+      "action": "Livia folds one hand over the other behind her back",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ],
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C014",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Elia asks it to the back of Livia's head",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ],
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C015",
+      "seconds": 6,
+      "lens": 31,
+      "camera_move": "MS eye fix",
+      "action": "Livia's hand closes on nothing",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ],
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C016",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "The star glint in Elia's eyes goes still",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ],
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C017",
+      "seconds": 8,
+      "lens": 20.5,
+      "camera_move": "LS low tilt_up",
+      "action": "The bell rope in the stairwell; above it, the dome brightening",
+      "must_see": [],
+      "path": [
+        [
+          4.356412633633637,
+          2.6517294291683,
+          0.4
+        ],
+        [
+          4.356412633633637,
+          2.6517294291683,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          2.25
+        ]
+      ]
+    },
+    {
+      "id": "C018",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "A little dust jumps off the edge of a shelf with the bell",
+      "must_see": [],
+      "path": [
+        [
+          2.5098673609411897,
+          1.5277453501381153,
+          2.7
+        ],
+        [
+          2.5098673609411897,
+          1.5277453501381153,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C019",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia holds her ground",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ],
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C020",
+      "seconds": 11,
+      "lens": 31,
+      "camera_move": "MS eye fix",
+      "action": "Livia at the window, absolutely still",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ],
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C021",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Livia's eyes lower for the first time",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          0.9098673609411896,
+          4.7277453501381155,
+          1.512
+        ],
+        [
+          0.9098673609411896,
+          4.7277453501381155,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C022",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia's mouth opens and closes",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ],
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C023",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Livia's reflection looks back at Elia from the window",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          0.9098673609411896,
+          4.7277453501381155,
+          1.512
+        ],
+        [
+          0.9098673609411896,
+          4.7277453501381155,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C024",
+      "seconds": 5,
+      "lens": 41,
+      "camera_move": "MS eye fix",
+      "action": "Elia steps forward into the light patch",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          5.015840097177276,
+          0.9226852765426892,
+          1.4220000000000002
+        ],
+        [
+          5.015840097177276,
+          0.9226852765426892,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C025",
+      "seconds": 5,
+      "lens": 52,
+      "camera_move": "MCU eye fix",
+      "action": "Livia turns from the window",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ],
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C026",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Elia meets her eyes",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ],
+        [
+          3.70986736094119,
+          0.1277453501381154,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C027",
+      "seconds": 7,
+      "lens": 26,
+      "camera_move": "MS eye fix",
+      "action": "Livia at the window, Elia at the table, the hourglass in the middle of the frame",
+      "must_see": [
+        "hero",
+        "livia"
+      ],
+      "path": [
+        [
+          3.8383549691709495,
+          3.3581291116692737,
+          1.467
+        ],
+        [
+          3.8383549691709495,
+          3.3581291116692737,
+          1.467
+        ]
+      ],
+      "target_path": [
+        [
+          -0.20000000000000007,
+          0.9000000000000001,
+          1.467
+        ],
+        [
+          -0.20000000000000007,
+          0.9000000000000001,
+          1.467
+        ]
+      ]
+    },
+    {
+      "id": "C028",
+      "seconds": 5,
+      "lens": 52,
+      "camera_move": "MCU eye fix",
+      "action": "Livia looks at her for a long moment",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ],
+        [
+          1.2611957836818393,
+          4.941597433545468,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C029",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Livia's chin lifts toward the door",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          0.9098673609411896,
+          4.7277453501381155,
+          1.512
+        ],
+        [
+          0.9098673609411896,
+          4.7277453501381155,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C030",
+      "seconds": 6,
+      "lens": 41,
+      "camera_move": "MS eye fix",
+      "action": "Elia bows, hood pushed back, hourglass hanging from her hand",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          5.015840097177276,
+          0.9226852765426892,
+          1.4220000000000002
+        ],
+        [
+          5.015840097177276,
+          0.9226852765426892,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C031",
+      "seconds": 6,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia stays bowed a beat too long",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ],
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C032",
+      "seconds": 8,
+      "lens": 20.5,
+      "camera_move": "LS low fix",
+      "action": "The stained glass flares as the sun clears the ridge; the room fills with colour",
+      "must_see": [],
+      "path": [
+        [
+          4.356412633633637,
+          2.6517294291683,
+          0.4
+        ],
+        [
+          4.356412633633637,
+          2.6517294291683,
+          0.4
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C033",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Livia's gold eyes, tired; she looks at the empty window",
+      "must_see": [
+        "livia"
+      ],
+      "path": [
+        [
+          0.9098673609411896,
+          4.7277453501381155,
+          1.512
+        ],
+        [
+          0.9098673609411896,
+          4.7277453501381155,
+          1.512
+        ]
+      ],
+      "target_path": [
+        [
+          -1.6,
+          3.2,
+          1.512
+        ],
+        [
+          -1.6,
+          3.2,
+          1.512
+        ]
+      ]
+    },
+    {
+      "id": "C034",
+      "seconds": 5,
+      "lens": 65,
+      "camera_move": "MCU eye fix",
+      "action": "Elia smiles; her eyes are wet",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ],
+        [
+          4.764433478983706,
+          0.7696551611205167,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C035",
+      "seconds": 7,
+      "lens": 18,
+      "camera_move": "ELS high fix",
+      "action": "The tower from outside, one window lit, green plains to the horizon",
+      "must_see": [],
+      "path": [
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ],
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C036",
+      "seconds": 6,
+      "lens": 20.5,
+      "camera_move": "LS eye track_r",
+      "action": "Elia walks the long corridor past the shelves, small in it",
+      "must_see": [],
+      "path": [
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ],
+        [
+          4.714717698990427,
+          1.9445917357703697,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0.41595755751659613,
+          -0.683358844491551,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C037",
+      "seconds": 4,
+      "lens": 85,
+      "camera_move": "CU high fix",
+      "action": "Her boots on marble, the embroidered hem swinging",
+      "must_see": [],
+      "path": [
+        [
+          2.5098673609411897,
+          1.5277453501381153,
+          2.7
+        ],
+        [
+          2.5098673609411897,
+          1.5277453501381153,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C038",
+      "seconds": 6,
+      "lens": 41,
+      "camera_move": "MS eye fix",
+      "action": "Elia stops at the tall door, hand raised",
+      "must_see": [
+        "hero"
+      ],
+      "path": [
+        [
+          5.015840097177276,
+          0.9226852765426892,
+          1.4220000000000002
+        ],
+        [
+          5.015840097177276,
+          0.9226852765426892,
+          1.4220000000000002
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ],
+        [
+          1.2,
+          -1.4,
+          1.4220000000000002
+        ]
+      ]
+    },
+    {
+      "id": "C039",
+      "seconds": 5,
+      "lens": 85,
+      "camera_move": "CU eye fix",
+      "action": "Her hand closes on the iron ring; the ring is cold",
+      "must_see": [],
+      "path": [
+        [
+          2.5098673609411897,
+          1.5277453501381153,
+          2.7
+        ],
+        [
+          2.5098673609411897,
+          1.5277453501381153,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C040",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU low fix",
+      "action": "The hourglass at her belt, silver sand chiming as she moves",
+      "must_see": [],
+      "path": [
+        [
+          1.915,
+          0.197,
+          0.5
+        ],
+        [
+          1.915,
+          0.197,
+          0.5
+        ]
+      ],
+      "target_path": [
+        [
+          1.2,
+          -1.4,
+          0.95
+        ],
+        [
+          1.2,
+          -1.4,
+          0.95
+        ]
+      ]
+    },
+    {
+      "id": "C041",
+      "seconds": 8,
+      "lens": 18,
+      "camera_move": "ELS eye fix",
+      "action": "The corridor in perspective; Elia tiny at the far end",
+      "must_see": [],
+      "path": [
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ],
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C042",
+      "seconds": 6,
+      "lens": 20.5,
+      "camera_move": "LS eye fix",
+      "action": "The door swings shut behind her, slow, without a hand",
+      "must_see": [],
+      "path": [
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ],
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C043",
+      "seconds": 13,
+      "lens": 18,
+      "camera_move": "ELS high fix",
+      "action": "The empty library; dust settles; the chair is still pushed back",
+      "must_see": [],
+      "path": [
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ],
+        [
+          4.356412633633637,
+          2.6517294291683,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    },
+    {
+      "id": "C044",
+      "seconds": 6,
+      "lens": 85,
+      "camera_move": "CU high fix",
+      "action": "The silver scroll alone on the marble, its ribbon lifting in the draught",
+      "must_see": [],
+      "path": [
+        [
+          2.5098673609411897,
+          1.5277453501381153,
+          2.7
+        ],
+        [
+          2.5098673609411897,
+          1.5277453501381153,
+          2.7
+        ]
+      ],
+      "target_path": [
+        [
+          0,
+          0,
+          1.35
+        ],
+        [
+          0,
+          0,
+          1.35
+        ]
+      ]
+    }
+  ]
+}

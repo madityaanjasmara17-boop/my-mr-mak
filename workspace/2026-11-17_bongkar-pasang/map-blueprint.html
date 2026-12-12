@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Bongkar Pasang · Blueprint peta</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script>
+<style>
+.plan{overflow-x:auto;border:1px solid #ffffff14;border-radius:12px;background:#0f1210;margin:18px 0}
+.plan svg{display:block;width:100%;min-width:720px;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 2px;font-size:12.5px;color:#a9a693}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:10px;border-radius:2px;display:inline-block}
+.tight td,.tight th{padding:7px 9px}
+.tight th{white-space:normal}
+.num td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.note{border-left:3px solid #8fcbb2;padding:8px 14px;background:#8fcbb208;border-radius:0 8px 8px 0}
+</style></head>
+<body><main class="container"><div class="eyebrow">Bongkar Pasang · Roblox</div><h1>Blueprint peta</h1>
+<p class="subtitle">Satu tempat, satu jalan lingkar, dua belas petak pasar berjarak 600 stud. Tiap petak adalah diorama 220 × 220 stud; pemain hanya melihat petak tempat truknya parkir dan petak berikutnya di sepanjang jalan. Semua jarak dalam stud, tinggi karakter R15 5.</p>
+
+<div class="stats">
+<div><strong>7.226</strong><small>stud jalan lingkar, 12 titik</small></div>
+<div><strong>220 × 220</strong><small>satu petak; lantai pasar 140 × 120</small></div>
+<div><strong>8</strong><small>hookup per petak: 6 standar, 2 premium</small></div>
+</div>
+
+<section><h2>1. Gambaran dunia</h2>
+<p>Satu jalan lingkar berjari-jari 1.150 stud. Depot di tengah hanya hiasan, bukan titik singgah: truk melewatinya tapi pemain tidak bisa berjalan ke sana. Tidak ada teleport, tidak ada lobi, tidak ada place kedua.</p>
+<div class="plan"><svg viewBox="0 0 900 760" role="img" aria-label="Jalan lingkar dengan dua belas petak pasar bernomor dan depot di tengah." font-family="Inter,Segoe UI,sans-serif">
+<rect width="900" height="760" fill="#0f1210"/>
+<circle cx="450" cy="380" r="270" fill="none" stroke="#3b3a30" stroke-width="26"/>
+<circle cx="450" cy="380" r="270" fill="none" stroke="#6b6446" stroke-width="2" stroke-dasharray="10 12"/>
+<circle cx="450" cy="380" r="42" fill="#1d1e18" stroke="#6b6446"/>
+<text x="450" y="376" fill="#cfc7a8" font-size="11" text-anchor="middle">DEPOT</text>
+<text x="450" y="391" fill="#7f7a63" font-size="9" text-anchor="middle">hiasan saja</text>
+<g fill="#20231b" stroke="#d8c48a" stroke-width="1.4">
+<rect x="425" y="78" width="50" height="34" rx="4"/>
+<rect x="620" y="140" width="50" height="34" rx="4"/>
+<rect x="676" y="330" width="50" height="34" rx="4"/>
+<rect x="676" y="500" width="50" height="34" rx="4"/>
+<rect x="620" y="646" width="50" height="34" rx="4"/>
+<rect x="425" y="700" width="50" height="34" rx="4"/>
+<rect x="230" y="646" width="50" height="34" rx="4"/>
+<rect x="174" y="500" width="50" height="34" rx="4"/>
+<rect x="174" y="330" width="50" height="34" rx="4"/>
+<rect x="230" y="140" width="50" height="34" rx="4"/>
+<rect x="330" y="86" width="50" height="34" rx="4" stroke="#8fcbb2"/>
+<rect x="560" y="688" width="50" height="34" rx="4" stroke="#8fcbb2"/>
+</g>
+<g fill="#f1ead8" font-size="12" text-anchor="middle" font-weight="600">
+<text x="450" y="99">1</text><text x="645" y="161">2</text><text x="701" y="351">3</text><text x="701" y="521">4</text><text x="645" y="667">5</text><text x="450" y="721">6</text><text x="255" y="667">7</text><text x="199" y="521">8</text><text x="199" y="351">9</text><text x="255" y="161">10</text><text x="355" y="107">11</text><text x="585" y="709">12</text>
+</g>
+<text x="450" y="60" fill="#a8a48d" font-size="11" text-anchor="middle">R = 1.150 · keliling 7.226 · satu titik tiap ~602 stud</text>
+<text x="450" y="748" fill="#8fcbb2" font-size="11" text-anchor="middle">1 Kampung Melati · 2 Pasar Lama · 3 Terminal · 4 Pantai · 5–11 varian · 12 Pasar Akbar</text>
+<path d="M450 380 L450 112" stroke="#d8c48a" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="458" y="250" fill="#d8c48a" font-size="10">600 stud antar titik petak</text>
+</svg></div>
+<p>Titik muncul pemain adalah bak truk di petaknya sendiri, bukan spawn pad global. Server memberi satu dari delapan petak saat join; petak 1–8 melingkar di tepi petak, jadi delapan pemain tidak pernah berbagi satu garis antrean.</p>
+</section>
+
+<section><h2>2. Satu petak (arketipe A: Kampung Melati)</h2>
+<div class="plan"><svg viewBox="0 0 900 780" role="img" aria-label="Denah atas satu petak pasar 220 kali 220 stud dengan truk, hookup, jalur kerumunan, dan patokan." font-family="Inter,Segoe UI,sans-serif">
+<rect width="900" height="780" fill="#0f1210"/>
+<!-- lot -->
+<rect x="60" y="60" width="780" height="660" fill="#161911" stroke="#4a4a3a" stroke-width="2"/>
+<text x="72" y="82" fill="#7f7a63" font-size="10">PETAK 220 × 220 · titik nol di tengah</text>
+<!-- road at north -->
+<rect x="60" y="36" width="780" height="24" fill="#2a2a22"/>
+<text x="450" y="52" fill="#8f8a72" font-size="10" text-anchor="middle">jalan lingkar, lebar 80 (sisi utara)</text>
+<!-- market floor -->
+<rect x="160" y="250" width="580" height="330" fill="#1d2017" stroke="#6b6446" stroke-dasharray="7 6"/>
+<text x="450" y="272" fill="#8f8a72" font-size="10" text-anchor="middle">lantai pasar 140 × 120 (tanah terbuka, grid 4 stud)</text>
+<!-- truck park -->
+<rect x="380" y="120" width="140" height="110" rx="6" fill="#1b1d14" stroke="#d8c48a"/>
+<rect x="410" y="140" width="80" height="44" rx="3" fill="#33465a" stroke="#8fb4d0"/>
+<text x="450" y="168" fill="#dbe9f3" font-size="9" text-anchor="middle">TRUK</text>
+<text x="450" y="191" fill="#9a9478" font-size="8.5" text-anchor="middle">parkir · hidung ke utara</text>
+<text x="450" y="214" fill="#7f7a63" font-size="8.5" text-anchor="middle">pemain muncul di bak</text>
+<!-- premium hookups -->
+<g fill="#2b2a1c" stroke="#f0c060">
+<rect x="330" y="295" width="38" height="30" rx="3"/><rect x="532" y="295" width="38" height="30" rx="3"/>
+</g>
+<text x="349" y="314" fill="#f0c060" font-size="9" text-anchor="middle">P1</text>
+<text x="551" y="314" fill="#f0c060" font-size="9" text-anchor="middle">P2</text>
+<!-- standard hookups row 1 -->
+<g fill="#23261c" stroke="#8fcbb2">
+<rect x="250" y="380" width="38" height="30" rx="3"/><rect x="330" y="380" width="38" height="30" rx="3"/><rect x="410" y="380" width="38" height="30" rx="3"/><rect x="490" y="380" width="38" height="30" rx="3"/>
+</g>
+<g fill="#cfe9df" font-size="9" text-anchor="middle">
+<text x="269" y="399">S1</text><text x="349" y="399">S2</text><text x="429" y="399">S3</text><text x="509" y="399">S4</text>
+</g>
+<!-- standard hookups row 2 -->
+<g fill="#23261c" stroke="#8fcbb2">
+<rect x="350" y="480" width="38" height="30" rx="3"/><rect x="450" y="480" width="38" height="30" rx="3"/>
+</g>
+<g fill="#cfe9df" font-size="9" text-anchor="middle">
+<text x="369" y="499">S5</text><text x="469" y="499">S6</text>
+</g>
+<!-- entrance + crowd path -->
+<path d="M450 230 L450 295 M450 325 L450 380 M450 410 L450 480 M450 510 L450 580" stroke="#ffd34d" stroke-width="3" stroke-dasharray="8 7" fill="none"/>
+<text x="458" y="250" fill="#ffd34d" font-size="9">masuk</text>
+<text x="458" y="600" fill="#ffd34d" font-size="9">keluar kerumunan ke gang</text>
+<!-- crowd loop arrows -->
+<path d="M450 580 C 330 580 300 520 300 450 C 300 400 330 380 360 380" stroke="#7fa88f" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M450 580 C 570 580 600 520 600 450 C 600 400 570 380 540 380" stroke="#7fa88f" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0l10 5-10 5z" fill="#7fa88f"/></marker></defs>
+<!-- generator -->
+<rect x="640" y="300" width="34" height="24" fill="#7c2f2f" stroke="#d98c8c"/>
+<text x="657" y="316" fill="#f2d6d6" font-size="8" text-anchor="middle">GENSET</text>
+<rect x="690" y="300" width="30" height="24" fill="#2f4f58" stroke="#8fb4c0"/>
+<text x="705" y="316" fill="#d6eef2" font-size="8" text-anchor="middle">AIR</text>
+<!-- papan + book -->
+<rect x="425" y="240" width="50" height="16" fill="#3a2f1d" stroke="#d8c48a"/>
+<text x="450" y="251" fill="#e8dcb0" font-size="8" text-anchor="middle">PAPAN</text>
+<!-- landmarks -->
+<g>
+<circle cx="120" cy="300" r="26" fill="#1d2620" stroke="#6b8f72"/>
+<text x="120" y="296" fill="#bfe0c8" font-size="8.5" text-anchor="middle">MASJID</text>
+<text x="120" y="308" fill="#6b8f72" font-size="7.5" text-anchor="middle">patokan</text>
+<rect x="92" y="420" width="56" height="70" fill="#241f18" stroke="#6b5a45"/>
+<text x="120" y="452" fill="#c9b79c" font-size="8" text-anchor="middle">RUMAH</text>
+<text x="120" y="464" fill="#6b5a45" font-size="7.5" text-anchor="middle">tembok</text>
+<rect x="92" y="520" width="56" height="40" fill="#241f18" stroke="#6b5a45"/>
+<text x="120" y="544" fill="#c9b79c" font-size="8" text-anchor="middle">RUMAH</text>
+<rect x="700" y="420" width="70" height="46" fill="#241f18" stroke="#6b5a45"/>
+<text x="735" y="441" fill="#c9b79c" font-size="8" text-anchor="middle">WARUNG</text>
+<text x="735" y="453" fill="#6b5a45" font-size="7.5" text-anchor="middle">tutup malam</text>
+<rect x="700" y="500" width="70" height="52" fill="#241f18" stroke="#6b5a45"/>
+<text x="735" y="524" fill="#c9b79c" font-size="8" text-anchor="middle">RUMAH</text>
+</g>
+<!-- village lane -->
+<rect x="300" y="640" width="300" height="34" fill="#25261d"/>
+<text x="450" y="662" fill="#8f8a72" font-size="9" text-anchor="middle">gang kampung (kerumunan masuk dari sini)</text>
+<!-- NPC spawns -->
+<g fill="#ffd34d">
+<circle cx="330" cy="657" r="4"/><circle cx="370" cy="657" r="4"/><circle cx="410" cy="657" r="4"/><circle cx="490" cy="657" r="4"/><circle cx="530" cy="657" r="4"/><circle cx="570" cy="657" r="4"/>
+</g>
+<text x="450" y="700" fill="#a8a48d" font-size="9" text-anchor="middle">titik spawn NPC: 6 titik, jarak 40, z +197</text>
+<!-- cycle line -->
+<text x="72" y="116" fill="#7f7a63" font-size="9">U</text><path d="M72 122 L72 100 M66 108 L72 100 L78 108" stroke="#7f7a63" fill="none"/>
+</svg></div>
+<div class="legend">
+<span><i class="sw" style="background:#33465a;border:1px solid #8fb4d0"></i>truk + spawn</span>
+<span><i class="sw" style="background:#2b2a1c;border:1px solid #f0c060"></i>hookup premium</span>
+<span><i class="sw" style="background:#23261c;border:1px solid #8fcbb2"></i>hookup standar</span>
+<span><i class="sw" style="background:#7c2f2f"></i>genset</span>
+<span><i class="sw" style="background:#25261d"></i>jalur kerumunan</span>
+<span><i class="sw" style="background:#1d2017;border:1px dashed #6b6446"></i>lantai pasar</span>
+</div>
+<p class="note">Lubang empat sisi di antara barisan hookup adalah jalan setapak: minimal 16 stud lebarnya supaya dua jalur kerumunan bisa bersilangan tanpa tersangkut. Lapak berukuran 14 × 10 stud di grid 4 stud, jadi S1–S4 bisa menampung dua lapak masing-masing kalau truk pemain sudah cukup besar.</p>
+</section>
+
+<section><h2>3. Koordinat</h2>
+<h3>Titik nol petak dan bagian yang tidak pernah pindah</h3>
+<table class="tight num"><thead><tr><th>Bagian</th><th>X</th><th>Z</th><th>Ukuran (stud)</th><th>Catatan</th></tr></thead><tbody>
+<tr><td>Sudut petak (barat laut)</td><td>−110</td><td>−110</td><td>220 × 220</td><td>Titik nol adalah tengah petak</td></tr>
+<tr><td>Parkir truk</td><td>0</td><td>−75</td><td>40 × 30</td><td>Hidung ke +Z, buritan ke pasar</td></tr>
+<tr><td>Spawn pemain</td><td>0</td><td>−80</td><td>—</td><td>Di dalam bak truk, y +4</td></tr>
+<tr><td>Lantai pasar</td><td>0</td><td>+30</td><td>140 × 120</td><td>Tanah padat, y 0, grid 4 stud</td></tr>
+<tr><td>Papan Nama</td><td>0</td><td>−32</td><td>6 × 2</td><td>Menghadap pintu masuk</td></tr>
+<tr><td>Landasan genset</td><td>+62</td><td>−20</td><td>6 × 5</td><td>Hookup listrik dalam radius 40</td></tr>
+<tr><td>Tandon air</td><td>+76</td><td>−20</td><td>5 × 5</td><td>Hookup air dalam radius 40</td></tr>
+<tr><td>Tempat sampah + wastafel</td><td>+55</td><td>+82</td><td>8 × 4</td><td>Membersihkan menaikkan Nama sedikit</td></tr>
+<tr><td>Gang kampung</td><td>0</td><td>+112</td><td>120 × 18</td><td>Masuk/keluar kerumunan, spawn NPC</td></tr>
+<tr><td>Masjid</td><td>−95</td><td>−20</td><td>36 × 36</td><td>Patokan, siluet terlihat dari jalan</td></tr>
+</tbody></table>
+<h3>Hookup</h3>
+<table class="tight num"><thead><tr><th>ID</th><th>X</th><th>Z</th><th>Jenis</th><th>Premium</th><th>Kenapa di sini</th></tr></thead><tbody>
+<tr><td>P1</td><td>−46</td><td>−35</td><td>kering</td><td>ya</td><td>Hal pertama yang dilewati pembeli; lalu lintas tinggi</td></tr>
+<tr><td>P2</td><td>+46</td><td>−35</td><td>kering</td><td>ya</td><td>Cermin P1 untuk jalur kerumunan satunya</td></tr>
+<tr><td>S1</td><td>−56</td><td>+30</td><td>kering</td><td>tidak</td><td>Gorengan, antrean utama</td></tr>
+<tr><td>S2</td><td>−24</td><td>+30</td><td>air</td><td>tidak</td><td>Es teh di samping antrean</td></tr>
+<tr><td>S3</td><td>+8</td><td>+30</td><td>listrik</td><td>tidak</td><td>Sate, asap dijauhkan dari kerumunan</td></tr>
+<tr><td>S4</td><td>+40</td><td>+30</td><td>kering</td><td>tidak</td><td>Kembang api / mainan</td></tr>
+<tr><td>S5</td><td>−20</td><td>+70</td><td>listrik</td><td>tidak</td><td>Karaoke, suaranya sampai ke gang</td></tr>
+<tr><td>S6</td><td>+20</td><td>+70</td><td>air</td><td>tidak</td><td>Indomie, dekat wastafel</td></tr>
+</tbody></table>
+<p>Hookup premium terbuka di Nama 100 dan menambah 2 × 2 stud ruang antrean. Jenis hookup disimpan sebagai atribut (<em>HookupType</em>, <em>Premium</em>) pada Part bernama <code>Hookup_S1</code>, jadi peta dan kode penempatan membaca sumber yang sama.</p>
+<h3>Jalur kerumunan (waypoint)</h3>
+<ol>
+<li>Titik spawn: enam titik di z +197, x −60…+60, satu NPC tiap 1,5 detik.</li>
+<li>Mulut gang: (0, +112). Bercabang kiri/kanan di (0, +96).</li>
+<li>Lingkar kiri: (−46, +84) → (−58, +46) → (−46, +8) → (−46, −20) → (−30, −40) → keluar ke utara.</li>
+<li>Lingkar kanan: (+46, +84) → (+58, +46) → (+46, +8) → (+46, −20) → (+30, −40) → keluar ke utara.</li>
+<li>Regular memakai jalur tengah khusus: (0, +112) → (0, +30) → (0, −30), lalu ke titik antrean lapaknya.</li>
+</ol>
+</section>
+
+<section><h2>4. Empat arketipe</h2>
+<table class="tight"><thead><tr><th>Arketipe</th><th>Petak</th><th>Lantai pasar</th><th>Patokan</th><th>Zona event</th><th>Beda yang penting</th></tr></thead><tbody>
+<tr><td><strong>A · Kampung Melati</strong></td><td>220 × 220</td><td>140 × 120, rata</td><td>Masjid, tiga rumah kayu, warung tutup</td><td>Hujan di seluruh petak</td><td>Gang sempit, kerumunan kecil, selera murah</td></tr>
+<tr><td><strong>B · Pasar Lama</strong></td><td>240 × 200</td><td>150 × 110, batu</td><td>Atap pasar tua, sungai + jembatan di timur</td><td>Mati lampu: satu lampu hidup di aula</td><td>Atap aula menutupi S1–S4, jadi hujan gratis di situ; hookup listrik mati</td></tr>
+<tr><td><strong>C · Terminal</strong></td><td>260 × 220</td><td>160 × 120, beton</td><td>Jalur bus, tiga angkot, jembatan penyeberangan</td><td>Jalur pencopet di tepi utara</td><td>Dua jalur kerumunan, maksimal 72, selera tercepat, paling tidak sabar</td></tr>
+<tr><td><strong>D · Pantai</strong></td><td>240 × 240</td><td>150 × 130, pasir</td><td>Dermaga, mercusuar, perahu nelayan</td><td>Angin dari sisi laut, pasir bergeser</td><td>Langit terbuka, tanpa atap, selera foto, angin mencuri stok lepas</td></tr>
+</tbody></table>
+<p>Tiap arketipe dibangun sekali lalu disalin ke tiga posisi lingkar dengan varian: warna rumah berbeda, satu lapak tutup, rotasi patokan berbeda. Hasilnya 12 petak yang terlihat berbeda dari empat bangunan, dan profil kerumunan berubah per posisi.</p>
+</section>
+
+<section><h2>5. Penempatan properti dan NPC</h2>
+<table class="tight"><thead><tr><th>Properti / NPC</th><th>Di mana</th><th>Jumlah</th><th>Catatan</th></tr></thead><tbody>
+<tr><td>Truk</td><td>Parkir, (0, −75)</td><td>1 per pemain</td><td>8 petak per lapangan; tingkat mengganti model, bukan tempat parkir</td></tr>
+<tr><td>Peti (terkemas)</td><td>Di bak truk</td><td>0–20</td><td>Model fisik, data di atribut</td></tr>
+<tr><td>Lapak</td><td>Hookup</td><td>0–8 per petak</td><td>14 × 10, grid 4 stud, pratinjau hantu</td></tr>
+<tr><td>Truk pasokan Koh Ahong</td><td>Tepi petak (+90, −60)</td><td>1</td><td>Toko stok, tutup saat Jualan</td></tr>
+<tr><td>Kursi Pak Darto</td><td>Pintu masuk (+60, +96)</td><td>1</td><td>Potongan parkir, peringatan razia</td></tr>
+<tr><td>Lapak pesaing Bu Lastri</td><td>Seberang gang (−75, +112)</td><td>0–1</td><td>Hanya saat malam pesaing, menghadap pintu masukmu</td></tr>
+<tr><td>Bu Tini / Jaka / Rara / Haji</td><td>Jalur tengah, khusus</td><td>1 masing-masing</td><td>Jalurnya sendiri, tidak pernah masuk pool</td></tr>
+<tr><td>Si Bulat</td><td>Lapak terhangat, lalu kabin truk</td><td>1</td><td>Tidur di amplifier karaoke kalau menyala</td></tr>
+<tr><td>NPC kerumunan</td><td>Titik spawn → lingkar</td><td>24–80</td><td>Di-pool, batas 90 aktif untuk seluruh lapangan</td></tr>
+<tr><td>Tiang lampu</td><td>Empat sudut lantai</td><td>4</td><td>Mati saat mati lampu kecuali ada genset</td></tr>
+<tr><td>Tempat sampah</td><td>+55, +82</td><td>2</td><td>Tempat sampah penuh: −1 Nama per malam</td></tr>
+</tbody></table>
+</section>
+
+<section><h2>6. Urutan pembangunan di Studio</h2>
+<ol>
+<li><strong>Blockout:</strong> jalan lingkar (r 1.150, lebar 80), 12 pad petak di koordinat §1, satu petak 220 × 220, parkir truk, dan lantai pasar. Periksa perjalanan dalam 10 detik.</li>
+<li><strong>Arketipe A:</strong> lantai, masjid, tiga rumah, warung, gang, tiang lampu. Periksa siluet dari truk.</li>
+<li><strong>Hookup:</strong> 8 Part dengan atribut dan pratinjau berwarna; uji penempatan di kedelapannya.</li>
+<li><strong>Kerumunan:</strong> enam titik spawn, dua lingkar, satu jalur regular khusus; jalani dengan NPC uji.</li>
+<li><strong>Arketipe B–D:</strong> aula + sungai, terminal + jembatan, dermaga + mercusuar; salin ke lingkar dengan varian.</li>
+<li><strong>Event:</strong> volume hujan, grup lampu mati, bidang banjir di z +60 pada A, zona angin di D.</li>
+<li><strong>Optimisasi:</strong> StreamingEnabled, 25 ribu part per petak, batas 90 NPC, 60 fps di HP menengah.</li>
+</ol>
+</section>
+</main></body></html>

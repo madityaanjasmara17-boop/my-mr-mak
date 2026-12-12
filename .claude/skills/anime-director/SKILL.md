@@ -1,19 +1,36 @@
 ---
 name: anime-director
-description: 'Direct an anime film or scene the way Japanese anime directors (kantoku / enshutsu) do, not Western film: theme and emotion per scene, jo-ha-kyu pacing, an e-konte (cut list) with shot size, angle, view, camera move, lens, Japanese dialogue, sound and time in seconds+frames, anime dialogue staging (180° line, over-the-shoulder, reaction cuts, off-screen lines, ma pauses), anime signature devices (pillow shots, holds, inserts of hands and feet, impact frames, postcard stills, match cuts) and a directing check. konte.mjs checks the konte, writes a readable storyboard and one blender-flow-vids-director plan per cut with the camera placed from the shot words. Use for "sutradara anime", "ganti sudut kamera", "atur percakapan", "storyboard / e-konte", "shot list anime", "bikin film anime", or before any anime video in Google Vids.'
+description: 'Direct an anime film or scene the way Japanese anime directors (kantoku / enshutsu) do, not Western film: theme and emotion per scene, jo-ha-kyu pacing, an e-konte (cut list) with shot size, angle, view, camera move, lens, Japanese dialogue, sound and time in seconds+frames, anime dialogue staging (180° line, over-the-shoulder, reaction cuts, off-screen lines, ma pauses), anime signature devices (pillow shots, holds, inserts of hands and feet, impact frames, postcard stills, match cuts) and a directing check. konte.mjs checks the konte, writes a readable storyboard and one blender-flow-vids-director plan per cut with the camera placed from the shot words. Use for "sutradara anime", "ganti sudut kamera", "atur percakapan", "storyboard / e-konte", "shot list anime", "bikin film anime", "sutradara episode", an OP/ED cut list, or before any anime video in Google Vids. A series (more than one episode, "buat anime", "lanjutkan anime") starts with anime-series-adaptation, not here.'
+card-type: animation
 ---
 
 # Anime director
+
+Starting a **series** (more than one episode), or "buat anime" / "lanjutkan
+anime"? Stop here and run
+[anime-series-adaptation](../anime-series-adaptation/SKILL.md) first: the novel
+arc is written before any cut list, one arc is 1-6 episodes of exactly 21:00,
+"buat/lanjutkan anime" always makes 6 episodes, and once episode 6 exists the
+opening, the ending and both songs are made. This skill then directs each
+episode or each 90 s OP/ED cut list.
 
 You are the *kantoku*: you decide what each cut makes the audience **feel**, then
 how the camera shows it. Anime grammar, not Hollywood coverage: fewer, designed
 cuts; feeling carried by the listener, hands, feet, sky and silence; motion spent
 only where it matters. Dialogue is **Japanese**, spoken by the characters inside
-the Google Vids clip itself; that original sound is the film's sound (no MiniMax,
-no voice swap, no voice generated again). Each character's `voice` is one short
+the Google Vids clip itself and kept through every take and the join (no MiniMax
+while generating, no per-take voice swap). After the join, the final stage
+cleans the film's voices on Cleanvoice and converts every character with a line
+to its own sample with Seed-VC in the Colab notebook
+([film-voice-cast](../film-voice-cast/SKILL.md)), then puts every
+line back at its exact time; that is the only place a voice is replaced. Each
+character's `voice` is one short
 description ("soft, clear young female voice, speaking Japanese") that goes into
 every prompt unchanged so Vids keeps the voice close. The mandatory workflow
-still applies (five documents, execution log).
+still applies: an **animation** card carries characters and roles, novel, manga,
+anime, series bible, execution log, execution plan and cast & voices — or, for
+one episode, characters, the episode, cast & voices, log and plan — and only
+that type's skills are used.
 
 Script: `scripts/konte.mjs` (Node), template `scripts/konte.example.json`.
 
@@ -92,11 +109,18 @@ Omni, 1080p, Lanskap, Durasi video** = the cut rounded up to whole seconds
 (up to 15 s); when that is longer than the cut, `plan.konte.trim` says what to
 keep in the join.
 Then per cut: blender-flow-vids-director Stages 1–4 (one Vids take per cut, no
-cuts inside a take, the lines spoken in the take). Keep the Vids sound as it is.
-Join all accepted cuts in order **with their audio** into one film of one
-continuous duration (`vse_edit.py`, `crossfade=0`, `durations` from each
+cuts inside a take, the lines spoken in the take). Keep the Vids sound through
+every take. Join all accepted cuts in order **with their audio** into one film
+of one continuous duration (`vse_edit.py`, `crossfade=0`, `durations` from each
 `trim`), following `transition`. Music/SFX via the ElevenLabs API only when the
-user asks for them.
+user asks for them. **After the join**, run the voice cast
+([film-voice-cast](../film-voice-cast/SKILL.md)): the joined film's voices are
+cleaned on Cleanvoice, each kept character's lines become one track (3 s between
+different cuts), the Seed-VC Colab notebook converts that
+track to the character's sample (the user's, else the vault's, else the first
+line in this film), and the converted lines go back at their original times.
+Then the cast tab with photo,
+description, personality and a playable sample goes into the Workspace card.
 
 ## 6. Review every take as the director
 Does the cut do its `purpose`? Same side of the line as the cut before? Eyelines

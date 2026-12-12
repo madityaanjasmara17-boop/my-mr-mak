@@ -6,16 +6,16 @@
 <title>Klip Studio - edit video dengan kalimat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0d0e12; --surface: #15171d; --raised: #1c1f27;
     --line: rgb(255 255 255 / .08); --line-strong: rgb(255 255 255 / .14);
     --text: #e7e8ec; --muted: #8f94a3; --faint: #5d6170;
-    --accent: #ff6a2b; --accent-ink: #1a0a03; --accent-soft: rgb(255 106 43 / .12);
+    --accent: #ff6a2b; --accent-hover: #ff7d45; --accent-ink: #1a0a03; --accent-soft: rgb(255 106 43 / .12);
     --clip-a: #3a4256; --clip-b: #2c4a46; --clip-c: #4a3a2c;
-    --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-    --mono: "Geist Mono", ui-monospace, monospace;
+    --sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
     --r-s: 6px; --r-m: 8px; --r-l: 12px;
   }
   * { box-sizing: border-box; margin: 0; }
@@ -40,15 +40,12 @@
   .btn:hover { background: var(--raised); }
   .btn:active { transform: translateY(1px); }
   .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600; }
-  .btn.primary:hover { background: #ff7d45; }
+  .btn.primary:hover { background: var(--accent-hover); }
   kbd { font: 500 11px/1 var(--mono); padding: 4px 6px; border-radius: 4px; border: 1px solid var(--line-strong); color: var(--muted); }
   .btn.primary kbd { border-color: rgb(0 0 0 / .2); color: var(--accent-ink); }
 
   .hero { display: grid; grid-template-columns: 6fr 7fr; gap: 48px; align-items: center; padding: 56px 0 64px; }
-  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font: 500 12px/1 var(--mono); color: var(--muted);
-             letter-spacing: .06em; text-transform: uppercase; }
-  .eyebrow b { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-  h1 { margin: 20px 0 20px; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+  h1 { margin: 0 0 20px; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.02; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
   h1 em { font-style: normal; color: var(--accent); }
   .lede { color: var(--muted); font-size: 18px; max-width: 44ch; text-wrap: pretty; }
   .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
@@ -75,7 +72,7 @@
   .clip.c { background: var(--clip-c); flex: 3; }
   .clip.d { background: var(--clip-a); flex: 1.6; }
   .track.audio { height: 22px; }
-  .wave { flex: 1; border-radius: 4px; background: repeating-linear-gradient(90deg, #2a3140 0 2px, transparent 2px 4px); opacity: .9; }
+  .wave { flex: 1; border-radius: 4px; background: repeating-linear-gradient(90deg, #2a3140 0 2px, transparent 2px 4px); opacity: .9; } /* slop-ignore: repeating-stripes - audio waveform, not decoration */
   .playhead { position: absolute; top: -14px; bottom: -48px; left: 38%; width: 1.5px; background: var(--accent); }
   .playhead::before { content: ""; position: absolute; top: 0; left: -4px; width: 9px; height: 9px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 
@@ -123,21 +120,20 @@
 
   <section class="hero">
     <div>
-      <span class="eyebrow"><b></b>Editor video lokal · v0.5</span>
       <h1>Bilang mau dipotong di mana. <em>Klip Studio</em> yang motong.</h1>
       <p class="lede">Editor timeline di komputer Anda sendiri, dengan asisten yang paham "klip kedua", "tiga detik" dan "yang ada suaranya". Tanpa upload, tanpa watermark.</p>
       <div class="cta">
         <a class="btn primary" href="#">Unduh gratis <kbd>.exe</kbd></a>
         <a class="btn" href="#cara">Lihat cara kerjanya</a>
       </div>
-      <p class="note">Windows 10/11 · 210 MB · file Anda tidak pernah keluar dari komputer</p>
+      <p class="note">Windows 10/11, 210 MB, versi 0.5. File Anda tidak pernah keluar dari komputer.</p>
     </div>
 
     <div class="editor" role="img" aria-label="Tampilan Klip Studio: asisten memotong klip kedua menjadi tiga detik di timeline">
       <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="title">trailer-horror.klip</span><span class="tc mono">00:00:07:12</span></div>
       <div class="chat">
         <div class="msg you">Potong klip kedua jadi 3 detik, mulai pas pintunya kebuka</div>
-        <div class="msg ai"><span class="mono">klip_edit · trim clip 2 → 3.0 s @ 00:05:04</span>Sudah. Klip 2 sekarang 3 detik, mulai di frame pintu terbuka. Musiknya saya geser ikut.</div>
+        <div class="msg ai"><span class="mono">klip_edit: trim clip 2 → 3.0 s @ 00:05:04</span>Sudah. Klip 2 sekarang 3 detik, mulai di frame pintu terbuka. Musiknya saya geser ikut.</div>
       </div>
       <div class="timeline">
         <div class="ruler mono"><span>0:00</span><span>0:02</span><span>0:04</span><span>0:06</span><span>0:08</span><span>0:10</span><span>0:12</span><span>0:14</span></div>
@@ -172,7 +168,7 @@
     <div><div class="big"><small>Rp</small>0</div><p>biaya langganan</p></div>
   </section>
 
-  <footer><span>Klip Studio · bagian dari Mr. Mak Workspace</span><span class="mono">build 0.5.2 · Windows x64</span></footer>
+  <footer><span>Klip Studio, bagian dari Mr. Mak Workspace</span><span class="mono">build 0.5.2, Windows x64</span></footer>
 </div>
 </body>
 </html>

@@ -1,9 +1,12 @@
 ---
 name: motion-reference-workflow
-description: Prepare and select character motion references, or transfer approved motion to a human reference for a later mocap workflow.
+description: Optional workflow (use only when the user explicitly requests motion reference videos or mocap extraction; Mr. Mak's default animation pipeline keys clips by hand in Blender with no video or mocap). Prepare and select character motion references, or transfer approved motion to a human reference for a later mocap workflow.
+card-type: game, animation
 ---
 
 # Motion references
+
+> **Mr. Mak default:** character animations are keyed by hand in Blender with no video or mocap (`processes/animation-pipeline.md`). Use this workflow only when the user explicitly requests motion reference videos or mocap extraction.
 
 Resolve whether the user needs a character reference video for authored animation
 or human footage for a later mocap tool. The camera follows that purpose.

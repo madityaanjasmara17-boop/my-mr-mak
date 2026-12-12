@@ -1,6 +1,7 @@
 ---
 name: character-sheet-pipeline
 description: Prepare strict-front character sheets, isolated parts and optional multiview references for 3D modeling from an approved image.
+card-type: game, animation
 ---
 
 # Character sheets and isolated parts
@@ -8,6 +9,13 @@ description: Prepare strict-front character sheets, isolated parts and optional 
 Create a consistent reference pack from the user's supplied character. This is
 an agent-guided workflow with prompts and visual inspection; it does not bundle
 a standalone classifier or an automatic mesh-generation service.
+
+Write every prompt as a short caption
+([simple-image-prompts](../simple-image-prompts/SKILL.md)). The skeletons under
+`prompts/` say what the picture must show, so turn each into one line — the
+subject tag plus the view, pose and background words. A long block makes Flow's
+pictures stiffer; open one in full only after its short line has failed the
+checklist twice.
 
 Use the supplied design as authority. Establish the relevant parts, symmetry,
 pose and downstream use. Preserve already approved scope; do not ask again for

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Elaina Modular 3D (Blender Only) · Visuals, Models &amp; Verification</title>
+  <link href="../_shared/report.css" rel="stylesheet"/>
+  <link href="../_shared/examples.css" rel="stylesheet"/>
+  <script defer="" src="../_shared/report.js"></script>
+</head>
+<body>
+<main class="container">
+  <div class="eyebrow">Elaina Modular 3D (Blender Only) · Visuals &amp; 3D Models</div>
+  <h1>Visuals, Reference Blueprints &amp; 3D Verification Gallery</h1>
+  <p class="subtitle">100% Blender-modeled modular character (zero Hyper3D). Every part was built in live Blender 5.1.2 MCP and checked side-by-side against the 10 extracted PDF blueprint plates (<code>ELN-01</code>..<code>ELN-10</code>).</p>
+
+  <section class="section">
+    <h2>1. Hero Preview &amp; Final Turnaround</h2>
+    <div class="grid">
+      <figure class="card">
+        <a href="assets/elaina/preview.png" target="_blank"><img alt="Elaina Hero Preview" src="assets/elaina/preview.png"/></a>
+        <figcaption><strong>Hero Beauty Preview</strong> · Posed Elaina (Full Witch LOD0, 42.4k active tris, baked Stylized PBR). <a href="assets/elaina/elaina_modular.glb">Download GLB</a> · <a href="assets/elaina/elaina_modular.fbx">Download FBX</a></figcaption>
+      </figure>
+      <figure class="card">
+        <a href="review/elaina/12_final_showcase/full_eln02_final_sbs.png" target="_blank"><img alt="Final ELN-02 Side-by-Side Comparison" src="review/elaina/12_final_showcase/full_eln02_final_sbs.png"/></a>
+        <figcaption><strong>Blueprint Match (ELN-02 vs Final 3D)</strong> · Side-by-side front orthographic check confirming proportions, notched hat, violet eyes, bow, brooch, pleated skirt + lace, plum-lined robe &amp; ankle boots.</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="review/elaina/12_final_showcase/turnaround_360.png" target="_blank"><img alt="360 Turnaround Sheet" src="review/elaina/12_final_showcase/turnaround_360.png"/></a>
+        <figcaption><strong>360° Four-Angle Turnaround</strong> · Front, 3/4, Right Side, and Back views with split high-low robe tails, layered ash-silver back hair, and double crown hat bands.</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="review/elaina/12_final_showcase/modular_wardrobe_layers.png" target="_blank"><img alt="Modular Wardrobe Progression" src="review/elaina/12_final_showcase/modular_wardrobe_layers.png"/></a>
+        <figcaption><strong>Modular 6-Layer Wardrobe Progression</strong> · Headless BaseBody (<code>ELN-04</code>) → +Underwear, Head, Hair &amp; Ahoge (<code>ELN-03</code>) → +Blouse, Gold Bow &amp; Skirt (<code>ELN-06/07</code>) → +Full Witch Robe, Boots, Hat &amp; Brooch (<code>ELN-02</code>).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>2. Topology, Facial Rig, Walk Cycle &amp; Pose Stress Tests</h2>
+    <div class="grid">
+      <figure class="card">
+        <a href="review/elaina/12_final_showcase/wireframe_topology.png" target="_blank"><img alt="Wireframe Topology Review" src="review/elaina/12_final_showcase/wireframe_topology.png"/></a>
+        <figcaption><strong>LOD0 Wireframe Topology</strong> · Clean game-ready edge distribution across body, head, hair, pleated skirt, flared robe, boots, and witch hat (~42.4k active tris, QA PASS 0 errors).</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="review/elaina/11_rig_shapekeys_anim/facial_viseme_sheet_v3.png" target="_blank"><img alt="Facial & Viseme Verification Sheet" src="review/elaina/11_rig_shapekeys_anim/facial_viseme_sheet_v3.png"/></a>
+        <figcaption><strong>3D Eyes, Blink, Gaze &amp; Visemes</strong> · Rest, Half-Blink (0.45), Full 3D Blink (1.0), Parallel Gaze Left-Up, <code>vis_A</code>, <code>vis_I</code>, <code>vis_O</code> (exposing 3D teeth/cavity/jaw), and Smile + BrowUp.</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="review/elaina/11_rig_shapekeys_anim/walk_cycle_sheet_v2.png" target="_blank"><img alt="Walk Cycle 8-Frame Contact Sheet" src="review/elaina/11_rig_shapekeys_anim/walk_cycle_sheet_v2.png"/></a>
+        <figcaption><strong>Hand-Keyed Walk Cycle (24 fps)</strong> · Frames 1, 4, 7, 10, 13, 16, 19, 22 (Contact/Down/Passing/Up, <code>loop_diff = 0.000000</code>) with skirt, robe, hair &amp; hat-charm follow-through.</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="review/elaina/11_rig_shapekeys_anim/pose_stress_sheet_v2.png" target="_blank"><img alt="Extreme Pose Stress Sheet" src="review/elaina/11_rig_shapekeys_anim/pose_stress_sheet_v2.png"/></a>
+        <figcaption><strong>Deformation Stress Test</strong> · Rest A-Pose, Idle, Walk Stride 3/4, and Expressive Witch Spell Pose (arm raised, knee 70°, head turned, secondary sway — zero tearing or clipping).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3. Part-by-Part Build Verification Renders</h2>
+    <div class="grid">
+      <figure class="card">
+        <a href="review/elaina/01_base_body/silhouette_overlay_v4.png" target="_blank"><img alt="BaseBody Silhouette IoU Check" src="review/elaina/01_base_body/silhouette_overlay_v4.png"/></a>
+        <figcaption><strong>P01 · Elaina_BaseBody</strong> · Front silhouette IoU 0.889 vs <code>ELN-04</code>, flat neck cut <code>Z = 1.3253 m</code>, 5-finger hands &amp; 5-toe bare feet.</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="review/elaina/02_underwear/front_underwear_sbs_v3.png" target="_blank"><img alt="Underwear Side-by-Side" src="review/elaina/02_underwear/front_underwear_sbs_v3.png"/></a>
+        <figcaption><strong>P02 · Modular Underwear</strong> · Fitted white camisole (U-scoop + straps) and white spats shorts checked side-by-side against <code>ELN-04</code>.</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="review/elaina/07_head_eyes_mouth/interior_eyes_mouth_v2.png" target="_blank"><img alt="3D Eyes and Interior Mouth" src="review/elaina/07_head_eyes_mouth/interior_eyes_mouth_v2.png"/></a>
+        <figcaption><strong>P07 · 3D Eyes &amp; Interior Mouth</strong> · Fitted eyeballs, packed violet irises, 3D lids, inward-normal cavity, upper/lower gums, 8+8 teeth &amp; tongue.</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="review/elaina/09_accessories/hat_upper_eln02_sbs_v4.png" target="_blank"><img alt="Hat & Brooch Closeup SBS" src="review/elaina/09_accessories/hat_upper_eln02_sbs_v4.png"/></a>
+        <figcaption><strong>P08/P09 · Hair, Notched Hat &amp; Brooch</strong> · Ash-silver bangs &amp; braid, notched pink-lined witch hat, ray-projected crown ribbons, gold charm &amp; crescent chest brooch.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>4. Source Blueprint Plates (Extracted from PDF) &amp; Export Inventory</h2>
+    <div class="grid">
+      <figure class="card"><a href="visuals/elaina/ELN-02.png" target="_blank"><img alt="ELN-02 Full Witch Blueprint" src="visuals/elaina/ELN-02.png"/></a><figcaption><code>ELN-02.png</code> · Full Witch Hero (1.58 m A-Pose)</figcaption></figure>
+      <figure class="card"><a href="visuals/elaina/ELN-03.png" target="_blank"><img alt="ELN-03 Base with Underwear" src="visuals/elaina/ELN-03.png"/></a><figcaption><code>ELN-03.png</code> · Head + Hair + Ahoge + Underwear</figcaption></figure>
+      <figure class="card"><a href="visuals/elaina/ELN-04.png" target="_blank"><img alt="ELN-04 Headless Base Body" src="visuals/elaina/ELN-04.png"/></a><figcaption><code>ELN-04.png</code> · Headless BaseBody (Flat Neck Seam)</figcaption></figure>
+      <figure class="card"><a href="visuals/elaina/ELN-05.png" target="_blank"><img alt="ELN-05 Head & Hair Sheet" src="visuals/elaina/ELN-05.png"/></a><figcaption><code>ELN-05.png</code> · Anime Head, Eyes &amp; Ash-Silver Hair</figcaption></figure>
+      <figure class="card"><a href="visuals/elaina/ELN-06.png" target="_blank"><img alt="ELN-06 Blouse & Ribbon" src="visuals/elaina/ELN-06.png"/></a><figcaption><code>ELN-06.png</code> · White Blouse &amp; Gold Bow Ribbon</figcaption></figure>
+      <figure class="card"><a href="visuals/elaina/ELN-07.png" target="_blank"><img alt="ELN-07 Pleated Skirt" src="visuals/elaina/ELN-07.png"/></a><figcaption><code>ELN-07.png</code> · Pleated Charcoal Skirt &amp; White Lace</figcaption></figure>
+      <figure class="card"><a href="visuals/elaina/ELN-08.png" target="_blank"><img alt="ELN-08 Witch Robe" src="visuals/elaina/ELN-08.png"/></a><figcaption><code>ELN-08.png</code> · Outer Witch Robe &amp; Plum Lining</figcaption></figure>
+      <figure class="card"><a href="visuals/elaina/ELN-09.png" target="_blank"><img alt="ELN-09 Ankle Boots" src="visuals/elaina/ELN-09.png"/></a><figcaption><code>ELN-09.png</code> · Brown Leather Ankle Boots</figcaption></figure>
+      <figure class="card"><a href="visuals/elaina/ELN-10.png" target="_blank"><img alt="ELN-10 Witch Hat & Brooch" src="visuals/elaina/ELN-10.png"/></a><figcaption><code>ELN-10.png</code> · Notched Witch Hat, Charm &amp; Gold Brooch</figcaption></figure>
+    </div>
+
+    <h3>Modular Export Package (<code>assets/elaina/</code>)</h3>
+    <table>
+      <thead>
+        <tr><th>File</th><th>Route</th><th>Contents</th><th>Size</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><a href="assets/blender/elaina_modular.blend">assets/blender/elaina_modular.blend</a></td><td>Live Blender 5.1.2 MCP</td><td>Master rigged LOD0 scene, 108 bones, drivers, NLA clips, packed textures</td><td>Editable Source</td></tr>
+        <tr><td><a href="assets/blender/elaina_01_high_modular.blend">assets/blender/elaina_01_high_modular.blend</a></td><td>Live Blender 5.1.2 MCP</td><td>Untouched pre-optimization high-density modular meshes</td><td>Editable Backup</td></tr>
+        <tr><td><a href="assets/elaina/elaina_modular.glb">assets/elaina/elaina_modular.glb</a></td><td>glTF 2.0 Export</td><td>Full Witch (35 meshes, 25 PNGs, 104 joints, 13 morphs, 3 animations)</td><td>2.88 MB</td></tr>
+        <tr><td><a href="assets/elaina/elaina_modular.fbx">assets/elaina/elaina_modular.fbx</a></td><td>FBX Skeletal Export</td><td>Unity/Unreal skeletal FBX (1.0× scale, 108 bones, 35 meshes, 10 shape keys, 3 clips)</td><td>9.33 MB</td></tr>
+        <tr><td><code>assets/elaina/modular_glb/01..09_*.glb</code></td><td>Per-Part Modular GLB Kit</td><td>9 independently loadable modules sharing the exact 104-joint skeleton</td><td>3.06 MB total</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

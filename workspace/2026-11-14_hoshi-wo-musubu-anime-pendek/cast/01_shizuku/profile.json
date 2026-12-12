@@ -1,0 +1,38 @@
+{
+  "id": "shizuku",
+  "name": "Shizuku",
+  "role": "main",
+  "importance": "Main character",
+  "description": "young woman, very long dark-brown hair with loose strands and side bangs, soft violet eyes, gold eight-point star hairpin with a violet-blue crystal on the left side of her head (screen right when she faces the camera) with gold chain tassels, long gold-and-crystal drop earrings, off-shoulder white lace bodice, high black sheer collar and long black sheer sleeves covered in gold thorn-vine ornaments with small crystals",
+  "personality": "quiet and tender, with a quiet resolve; keeps a small light alive even when she is alone",
+  "voice": {
+    "site": "minimax",
+    "language": "Japanese",
+    "description": "soft, clear young female voice",
+    "sample": "cast/01_shizuku/voice_sample.wav",
+    "sample_source": "reference sample",
+    "reference": null,
+    "reference_source": null
+  },
+  "scenes": [
+    "S01"
+  ],
+  "cuts": 7,
+  "lines": [
+    {
+      "id": "L001",
+      "cut": "C003",
+      "text": "…まだ、消えないで。",
+      "en": "...Don't go out yet."
+    },
+    {
+      "id": "L002",
+      "cut": "C007",
+      "text": "おかえり。",
+      "en": "Welcome back."
+    }
+  ],
+  "productions": [
+    "hoshi_wo_musubu"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "universeId": 1234567890,
+  "lobby": {
+    "name": "My Game - Lobby (Main)",
+    "placeId": 1111111111,
+    "role": "LOBBY",
+    "isStartPlace": true,
+    "requireReservedServer": false,
+    "allowDirectAccess": true
+  },
+  "play": {
+    "name": "My Game - Play (Private)",
+    "placeId": 2222222222,
+    "role": "PLAY",
+    "isStartPlace": false,
+    "requireReservedServer": true,
+    "allowDirectAccess": false
+  },
+  "extraPlayPlaces": []
+}

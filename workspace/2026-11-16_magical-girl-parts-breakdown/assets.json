@@ -1,0 +1,85 @@
+{
+  "card": "magical-girl-parts-breakdown",
+  "assetDirs": [
+    "assets/magical_girl"
+  ],
+  "assets": [
+    {
+      "id": "angles",
+      "name": "Angles",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/angles/01_sudut_front.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/angles/01_sudut_front_full.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/angles/02_sudut_side.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/angles/02_sudut_side_full.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/angles/03_sudut_back.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/angles/03_sudut_back_full.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/angles/01_sudut_front.png"
+    },
+    {
+      "id": "crops",
+      "name": "Crops",
+      "kind": "prop",
+      "route": null,
+      "stages": {
+        "ref": "done",
+        "model": "todo",
+        "check": "todo",
+        "rig": "skip",
+        "anim": "skip",
+        "export": "todo",
+        "roblox": "todo"
+      },
+      "evidence": {
+        "ref": [
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/baju_front.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/baju_side.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/jubah_back.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/jubah_front.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/jubah_side.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/kepala_wajah_front.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/kepala_wajah_side.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/rambut_back.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/rambut_front.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/rambut_side.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/rok_back.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/rok_front.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/rok_side.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/sarung_tangan_kanan_front.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/sarung_tangan_kiri_front.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/sarung_tangan_side.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/sepatu_back.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/sepatu_front.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/sepatu_side.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/tongkat_sihir_back.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/tongkat_sihir_front.png",
+          "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/tongkat_sihir_side.png"
+        ]
+      },
+      "robloxId": null,
+      "note": "",
+      "auto": true,
+      "thumb": "workspace/2026-11-16_magical-girl-parts-breakdown/visuals/crops/baju_front.png"
+    }
+  ],
+  "title": "Magical Girl Parts Breakdown",
+  "folder": "2026-11-16_magical-girl-parts-breakdown",
+  "scanned": "2026-11-25T08:06:31.646Z"
+}

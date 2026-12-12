@@ -31,7 +31,8 @@
 
 - Seedance 2.5 / Artlist → Google Vids Edit tab in the user's AdFree Browser
   (AGENTS.md: fixed web tools live in AdFree Browser; Vids is the workspace's AI
-  video route). Vids Omni clips are up to 15 s (1080p, Lanskap, duration set to the need), so the cut is split into segments of whole
+  video route). Vids Omni Edit clips are 10 s (1080p, Lanskap; the picker says
+  "Pilih segmen 10 detik untuk diedit"), so the cut is split into segments of whole
   shots instead of one 30 s reference, and the camera changes in under 15 s.
 - Nano Banana 2 storyboard → Google Flow (the workspace's image route).
 - Artlist character tags → Character Mapping (block → name → sheet file), since

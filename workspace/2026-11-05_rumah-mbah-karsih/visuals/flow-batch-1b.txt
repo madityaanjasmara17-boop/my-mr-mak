@@ -1,0 +1,11 @@
+Generate 10 images, one per item, in this order. Stylized 3D game asset look for a Roblox horror game, realistic proportions, muted dark colours.
+Image 25: A small old brown glass bottle of rat poison with a torn paper label showing a skull symbol only. Front view, whole object in frame. Plain light grey background, even studio light, no shadow, no text, exactly one object.
+Image 26: A dried salted fish, whole, silver and brown. Side view, whole object in frame. Plain light grey background, even studio light, no shadow, no text, exactly one object.
+Image 27: A carved wooden Javanese mask with a pale white face, narrow eyes and thin smile, cracked paint. Front view, whole object in frame. Plain light grey background, even studio light, no shadow, no text, exactly one object.
+Image 28: A tall old dark teak wardrobe with two doors and thin slits in the doors. Front view, doors closed, whole object in frame. Plain light grey background, even studio light, no shadow, no text, exactly one object.
+Image 29: A plain old dark wooden coffin with a closed lid and iron handles. Three-quarter view, whole object in frame. Plain light grey background, even studio light, no shadow, no text, exactly one object.
+Image 30: A rusty old 1970s pickup truck, faded green paint, Indonesian village style, parked, wheels straight, doors closed. Three-quarter front view, whole vehicle in frame. Plain light grey background, even studio light, no shadow, no text, exactly one vehicle.
+Image 31: Key location: exterior of an old two-storey Javanese house at night in the rain, dark teak walls, tiled roof, one lit window, overgrown yard, stone well in front. Cinematic horror mood, no people, no text.
+Image 32: Key location: inside the living room of an old Javanese house at night, teak furniture, batik on walls, old portrait of a grandmother, dusty, one dim hanging lamp. Cinematic horror mood, no people, no text.
+Image 33: Key location: a dark attic in an old Javanese house, small altar with offerings, incense smoke, old doll on it, moonlight through a small window. Cinematic horror mood, no people, no text.
+Image 34: Key location: a stone basement of an old Javanese house, a single coffin in the middle, candles, roots through the walls, old fuse box on the wall. Cinematic horror mood, no people, no text.

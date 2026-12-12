@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Gothic Vampire Lolita 3D · Map blueprint</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Gothic Vampire Lolita 3D</div><h1>Scene Layout &amp; Coordinate Blueprint</h1>
+<p class="subtitle">Blender world-space coordinate map (metres, Z-up, facing -Y) for reference planes, orthographic review cameras, lighting rig, and character assembly origin.</p>
+
+<section>
+  <h2>1. Spatial Coordinate Blueprint</h2>
+  <table>
+    <thead>
+      <tr><th>Element</th><th>Object Name</th><th>World Location (X, Y, Z m)</th><th>Orientation / Role</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Character Root</td><td><code>GothicLolita_Rig</code> / <code>Body_Base</code></td><td><code>(0.000, 0.000, 0.000)</code></td><td>Soles on Z=0 plane, facing -Y, Left arm toward +X (0.768 m span).</td></tr>
+      <tr><td>Front Reference Plane</td><td><code>REF_front</code></td><td><code>(0.000, +1.000, 0.753)</code></td><td>Behind character in Front Ortho view (numpad 1), width 1.641 m.</td></tr>
+      <tr><td>Back Reference Plane</td><td><code>REF_back</code></td><td><code>(0.000, -1.000, 0.753)</code></td><td>Behind character in Back Ortho view (Ctrl+numpad 1), width 1.605 m.</td></tr>
+      <tr><td>Side Reference Plane</td><td><code>REF_side</code></td><td><code>(-1.000, 0.000, 0.753)</code></td><td>Behind character in Right/Left Ortho view (numpad 3), width 1.605 m.</td></tr>
+      <tr><td>Front Ortho Camera</td><td><code>Review_front</code></td><td><code>(0.000, -6.000, 0.753)</code></td><td>1024×1024 orthographic pixel-for-pixel overlay camera looking +Y.</td></tr>
+      <tr><td>Back Ortho Camera</td><td><code>Review_back</code></td><td><code>(0.000, +6.000, 0.753)</code></td><td>1024×1024 orthographic camera looking -Y.</td></tr>
+      <tr><td>Side Ortho Camera</td><td><code>Review_left</code> / <code>Review_right</code></td><td><code>(±6.000, 0.000, 0.753)</code></td><td>1024×1024 orthographic profile camera looking ∓X.</td></tr>
+      <tr><td>Close-Up Camera</td><td><code>Review_shot</code></td><td>Dynamic target + offset</td><td>50 mm perspective camera for face, hand, boot, and accessory inspection.</td></tr>
+    </tbody>
+  </table>
+</section>
+</main></body></html>

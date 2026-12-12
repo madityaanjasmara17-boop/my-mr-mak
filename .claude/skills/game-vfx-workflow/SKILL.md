@@ -1,6 +1,7 @@
 ---
 name: game-vfx-workflow
 description: Develop game effects from visual references and motion studies through an engine handoff, with event timing, lifecycle, readability and native review. Use for combat, status, environment or object effects.
+card-type: game
 ---
 
 # Game VFX workflow

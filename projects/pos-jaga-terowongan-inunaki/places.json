@@ -1,0 +1,30 @@
+{
+  "game": "Pos Jaga: Terowongan Inunaki",
+  "slug": "pos-jaga-terowongan-inunaki",
+  "universeId": 10782067917,
+  "universeDisplayName": "pejaga terowongan horor",
+  "creatorId": 8242146670,
+  "creatorType": "user",
+  "creatorMatchesUniverseOwner": true,
+  "verifiedAt": "2026-12-07T07:15:00Z",
+  "lobby": {
+    "code": "p1",
+    "name": "Pos Induk Proyek Inunaki",
+    "robloxDisplayName": "pejaga terowongan horor",
+    "placeId": 98727808635834,
+    "role": "LOBBY",
+    "isStartPlace": true,
+    "requireReservedServer": false
+  },
+  "play": {
+    "code": "p2",
+    "name": "Kompleks Terowongan Lama Inunaki",
+    "robloxDisplayName": "kingofbatbar's Place: 12072026_2",
+    "placeId": 78528422610752,
+    "role": "PLAY",
+    "isStartPlace": false,
+    "requireReservedServer": true,
+    "allowDirectAccess": false
+  },
+  "extraPlayPlaces": []
+}

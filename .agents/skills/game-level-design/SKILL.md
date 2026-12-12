@@ -1,6 +1,7 @@
 ---
 name: game-level-design
 description: Turn a game-level brief or existing scene snapshot into a reviewable spatial plan, then apply approved changes with coordinate, navigation and scene checks. Use for layouts, encounter placement and terrain plans.
+card-type: game
 ---
 
 # Game level design

@@ -1,0 +1,109 @@
+{
+ "videoId": "SLh3hUIxv1s",
+ "from": 0,
+ "to": 20,
+ "step": 2,
+ "dedupe": 0.012,
+ "frames": [
+  {
+   "index": 1,
+   "t": 0,
+   "time": "00:00",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=0",
+   "file": "frames-00m00s-00m20s/0001_00m00s.jpg",
+   "sheet": "sheets-00m00s-00m20s/sheet-01.jpg",
+   "change": 1,
+   "said": "Hi everyone, this is Pierrick from P2"
+  },
+  {
+   "index": 2,
+   "t": 2,
+   "time": "00:02",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=2",
+   "file": "frames-00m00s-00m20s/0002_00m02s.jpg",
+   "sheet": "sheets-00m00s-00m20s/sheet-01.jpg",
+   "change": 0.043,
+   "said": "Hi everyone, this is Pierrick from P2 Design. A new version of Blender just"
+  },
+  {
+   "index": 3,
+   "t": 4,
+   "time": "00:04",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=4",
+   "file": "frames-00m00s-00m20s/0003_00m04s.jpg",
+   "sheet": "sheets-00m00s-00m20s/sheet-01.jpg",
+   "change": 0.05,
+   "said": "Hi everyone, this is Pierrick from P2 Design. A new version of Blender just"
+  },
+  {
+   "index": 4,
+   "t": 6,
+   "time": "00:06",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=6",
+   "file": "frames-00m00s-00m20s/0004_00m06s.jpg",
+   "sheet": "sheets-00m00s-00m20s/sheet-01.jpg",
+   "change": 0.04,
+   "said": "Hi everyone, this is Pierrick from P2 Design. A new version of Blender just released today and I thought that would be nice to make a little animation with"
+  },
+  {
+   "index": 5,
+   "t": 8,
+   "time": "00:08",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=8",
+   "file": "frames-00m00s-00m20s/0005_00m08s.jpg",
+   "sheet": "sheets-00m00s-00m20s/sheet-01.jpg",
+   "change": 0.06,
+   "said": "released today and I thought that would be nice to make a little animation with it. In this video, we'll do this simple"
+  },
+  {
+   "index": 6,
+   "t": 10,
+   "time": "00:10",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=10",
+   "file": "frames-00m00s-00m20s/0006_00m10s.jpg",
+   "sheet": "sheets-00m00s-00m20s/sheet-01.jpg",
+   "change": 0.262,
+   "said": "be nice to make a little animation with it. In this video, we'll do this simple"
+  },
+  {
+   "index": 7,
+   "t": 14,
+   "time": "00:14",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=14",
+   "file": "frames-00m00s-00m20s/0007_00m14s.jpg",
+   "sheet": "sheets-00m00s-00m20s/sheet-01.jpg",
+   "change": 0.257,
+   "said": "it. In this video, we'll do this simple walk cycle. If you're a beginner, it's a great exercise to practice and warm up,"
+  },
+  {
+   "index": 8,
+   "t": 16,
+   "time": "00:16",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=16",
+   "file": "frames-00m00s-00m20s/0008_00m16s.jpg",
+   "sheet": "sheets-00m00s-00m20s/sheet-01.jpg",
+   "change": 0.036,
+   "said": "walk cycle. If you're a beginner, it's a great exercise to practice and warm up,"
+  },
+  {
+   "index": 9,
+   "t": 18,
+   "time": "00:18",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=18",
+   "file": "frames-00m00s-00m20s/0009_00m18s.jpg",
+   "sheet": "sheets-00m00s-00m20s/sheet-01.jpg",
+   "change": 0.106,
+   "said": "walk cycle. If you're a beginner, it's a great exercise to practice and warm up, focusing on the most important poses"
+  },
+  {
+   "index": 10,
+   "t": 19.5,
+   "time": "00:19",
+   "link": "https://youtu.be/SLh3hUIxv1s?t=19",
+   "file": "frames-00m00s-00m20s/0010_00m19s.jpg",
+   "sheet": "sheets-00m00s-00m20s/sheet-01.jpg",
+   "change": 0.034,
+   "said": "great exercise to practice and warm up, focusing on the most important poses without the struggle of the graph"
+  }
+ ]
+}

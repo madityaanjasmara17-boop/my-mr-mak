@@ -1,12 +1,33 @@
+export interface WorkspacePlace {
+  /** 1-based place index (1, 2, 3, ...). */
+  number: number
+  /** Shorthand code ("p1", "p2", ...). */
+  code: string
+  /** Readable place name (e.g. "Lobby Menara Cakra"). */
+  name: string
+  /** Optional role note (e.g. "Start Place · Lobby / Main Server"). */
+  role?: string
+  /** Relative path to this place's GDD inside the entity folder. */
+  gddPath?: string
+  /** Original GDD filename from the ZIP/PDF import. */
+  gddSource?: string
+  /** Roblox PlaceId once created/published. */
+  placeId?: string
+}
+
 export interface WorkspaceStep {
   name: string
   path: string
   /**
-   * Omitted = HTML in an iframe, formatted Markdown, or an image preview,
+   * Omitted = HTML in an iframe, formatted Markdown, PDF viewer, or an image preview,
    * selected by file extension. `compare3d` = a Compare3DManifest JSON and
    * the step renders the side-by-side 3D viewer instead.
    */
   viewer?: 'compare3d'
+  /** Optional 1-based place number this tab belongs to; omitted = project-wide. */
+  place?: number
+  /** Semantic role for mandatory core docs or flexible AI-organized tabs. */
+  kind?: 'gdd' | 'plan' | 'log' | 'visuals' | 'audio' | 'map' | 'custom'
 }
 
 export interface WorkspaceEntity {
@@ -30,6 +51,29 @@ export interface WorkspaceEntity {
   sample?: boolean
   /** The chat group whose chats "Open group" opens in Chats. */
   chatGroup?: string
+  /**
+   * What the card is: `game` (flexible tabs from GDD + mandatory realtime GDD, Plan, Log),
+   * `animation` (characters, novel, manga, anime, bible, log, plan, cast & voices) or
+   * `other` (notes, sources, log, plan).
+   */
+  cardType?: 'game' | 'animation' | 'other'
+  /**
+   * Which documents an animation card carries: `series` (all eight), `episode`
+   * (characters, episode, cast, log, plan) or `voices` (characters, cast, log,
+   * plan). An animation card without a scope is a series card.
+   */
+  cardScope?: 'series' | 'episode' | 'voices'
+  /** Embedded multi-place index for game cards (P1, P2, ...). */
+  places?: WorkspacePlace[]
+  /** Source ZIP archive name if imported from a game bundle. */
+  bundleSource?: string
+  /** Legacy per-place card grouping fields (preserved for backward compatibility). */
+  placeGame?: string
+  placeGameName?: string
+  placeNumber?: number
+  placeName?: string
+  gddSource?: string
+  gddAccess?: string
 }
 
 export interface WorkspaceState {

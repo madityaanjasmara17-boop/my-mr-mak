@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>AdFree Browser · Tampilan</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">AdFree Browser</div><h1>Tampilan & hasil uji</h1>
+<p class="subtitle">Aplikasi ini tidak punya karakter, model 3D atau prop. Yang ditampilkan: tangkapan layar dari uji otomatis aplikasi yang berjalan (<code>npm run selftest</code>).</p>
+
+<h2>Tab baru dengan latar video</h2>
+<p>Video uji 1280×720 berulang tanpa suara, jam, sapaan, pencarian, pintasan, chip profil dan tombol "Sesuaikan latar".</p>
+<img src="visuals/home-video-bg.png" alt="Tab baru dengan latar video" style="max-width:100%"/>
+
+<h2>YouTube tanpa iklan</h2>
+<p>Video langsung diputar dari 0:00; data iklan kosong, tidak ada <code>ad-showing</code>, tidak ada dialog anti-adblock, konsol bersih.</p>
+<img src="visuals/youtube-no-ads.png" alt="YouTube tanpa iklan" style="max-width:100%"/>
+
+<h2>Pendeteksi adblock tidak menyadari</h2>
+<p>blockads.fivefilters.org memuat gambar iklan Outbrain lalu mengecek ukurannya. Gambar itu tetap diblokir (diganti 2×2 transparan), tapi halaman menyimpulkan tidak ada adblock.</p>
+<img src="visuals/detector-not-detected.png" alt="No ad blocking detected" style="max-width:100%"/>
+
+<h2>Situs berita Indonesia</h2>
+<p>kompas.com: 55 permintaan iklan/pelacak diblokir; slot iklan kosong.</p>
+<img src="visuals/kompas-blocked.png" alt="Kompas tanpa iklan" style="max-width:100%"/>
+
+<h2>Pengaturan akun</h2>
+<p>Akun tanpa email punya tombol "Masuk dengan email"; akun yang sudah login bisa "Tambah email lain". Lencana Default dan Terakhir dipakai.</p>
+<img src="visuals/settings-accounts.png" alt="Pengaturan akun" style="max-width:100%"/>
+
+<h2>AI & MCP</h2>
+<p>Saklar kontrol AI, prompt pemasangan otomatis dengan tombol salin, dan perintah manual per aplikasi AI.</p>
+<img src="visuals/settings-mcp.png" alt="Pengaturan AI dan MCP" style="max-width:100%"/>
+
+<h2>Android 0.4.0: tampilan ala Chrome</h2>
+<p>Beranda dengan maskot, menu dengan Undo/Redo, pengalih tab dengan gambar mini, Setelan, dan Akun.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<img src="visuals/android-home.png" alt="Beranda" style="width:180px"/>
+<img src="visuals/android-menu.png" alt="Menu" style="width:180px"/>
+<img src="visuals/android-tabs.png" alt="Tab" style="width:180px"/>
+<img src="visuals/android-settings.png" alt="Setelan" style="width:180px"/>
+<img src="visuals/android-accounts.png" alt="Akun" style="width:180px"/>
+</div>
+
+<h2>Android: YouTube tanpa iklan</h2>
+<p>APK di emulator Android 17: video langsung diputar, data iklan kosong, 10 permintaan iklan diblokir.</p>
+<img src="visuals/android-youtube.png" alt="YouTube di APK Android" style="max-width:360px;width:100%"/>
+
+<h2>Android: pendeteksi adblock</h2>
+<img src="visuals/android-detector.png" alt="Pendeteksi adblock di Android" style="max-width:360px;width:100%"/>
+
+<h2>Dikendalikan lewat MCP</h2>
+<p>Hasil <code>browser_open</code> Bing → <code>browser_type</code> "adfree browser electron" + submit → <code>browser_screenshot</code>.</p>
+<img src="visuals/mcp-bing-search.jpg" alt="Pencarian Bing lewat MCP" style="max-width:100%"/>
+
+<h2>Toolbar</h2>
+<p>Tab dengan ikon suara, kolom alamat dengan bintang bookmark, perisai + hitungan, avatar profil, menu.</p>
+<img src="visuals/toolbar.png" alt="Toolbar" style="max-width:100%"/>
+<p><code>workspace/2026-11-11_adfree-browser/visuals/</code></p>
+</main></body></html>

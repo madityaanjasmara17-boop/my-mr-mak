@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Anime Malam di Menara · Visuals</title><link href="../_shared/report.css" rel="stylesheet"/><link href="../_shared/examples.css" rel="stylesheet"/><script defer="" src="../_shared/report.js"></script></head>
+<body><main class="container"><div class="eyebrow">Anime Malam di Menara</div><h1>Visuals: karakter, latar, blocking</h1>
+<p class="subtitle">Gambar dibuat di Google Flow (AdFree Browser, Nano Banana 2.1) dari layout Blender dan gambar asli user. Tidak ada model 3D final: Blender hanya untuk blocking gerak dan kamera.</p>
+
+<h2>Seren — referensi asli (dari user)</h2>
+<img src="visuals/ref_karakter_asli.webp" alt="Referensi asli Seren" style="max-width:420px;width:100%"/>
+
+<h2>Seren — lembar karakter 3 panel (Flow)</h2>
+<img src="visuals/seren_character_sheet.jpg" alt="Lembar karakter Seren" style="width:100%"/>
+<p>File: <code>mr_mak/productions/malam_menara_s01/characters/seren_character_sheet.jpg</code>. Referensi: <code>ref_karakter_asli.webp</code>. Bagian bawah (rok berlapis, sepatu bot) dirancang menyambung kostum.</p>
+<details><summary>Prompt</summary><p>character sheet of Seren: young anime woman, long flowing dark brown hair with soft side bangs, gentle violet eyes, gold eight-pointed star hair ornament with a blue-violet crystal on the right side and thin gold chains, long gold earrings with diamond-shaped blue crystals, high sheer dark collar with gold vine filigree, off-shoulder white lace bodice with gold embroidery, long sheer dark brown detached sleeves with gold leaf-shaped armor and small crystals, long layered white and dark brown skirt with gold embroidery, dark low-heeled boots; hand-drawn 2D anime feature film look; ONE image, THREE panels: head-and-shoulders front, full body front, full body back; neutral grey #808080; same person in all panels.</p></details>
+
+<h2>Balkon menara — environment master (Flow)</h2>
+<img src="visuals/balkon_menara_env_master.jpg" alt="Balkon menara malam" style="width:100%"/>
+<p>File: <code>mr_mak/productions/malam_menara_s01/environments/balkon_menara_env_master.jpg</code>. Referensi layout: <code>mr_mak/temp_disposable/malam_menara_s01/layout_temp_malam_menara_s01_v2.png</code> (frame 1 Blender). Lock lingkungan disalin verbatim ke tiap prompt Vids (<code>vids_prompts.md</code>).</p>
+
+<h2>Blocking Blender (animasi)</h2>
+<p>Scene <code>BLK_malam_menara_s01</code>: manekin hitam bersendi (Seren) dengan gerak dikunci manual (<code>blender_masters/seren_mannequin.py</code>), cangkir kuning, kamera di rail. 8 video: <code>mr_mak/temp_disposable/malam_menara_s01/blocking_chunk_malam_menara_s01_seg01..08.mp4</code> (7,5 dtk tiap segmen, 24 fps).</p>
+</main></body></html>

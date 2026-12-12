@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html data-mak-report="document" lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>Parasite Woods: Survive 100+ Days · Map blueprint</title>
+  <link href="../_shared/report.css" rel="stylesheet"/>
+  <link href="../_shared/examples.css" rel="stylesheet"/>
+  <script defer src="../_shared/report.js"></script>
+  <style>
+    .gdd-callout{padding:16px 20px;border-radius:10px;margin:18px 0;border:1px solid var(--mak-border);border-left:4px solid #3c8c62;background:#245a3d14}
+    .gdd-callout-title{display:block;font-weight:700;margin-bottom:6px;color:#8ee4b2}
+    html[data-mrmak-theme=light] .gdd-callout{background:#edf7f1!important;border-color:#245a3d33!important;border-left-color:#245a3d!important}
+    html[data-mrmak-theme=light] .gdd-callout-title{color:#17472e!important}
+    .table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--mak-border);border-radius:10px;margin:14px 0}
+    html[data-mak-report=document] .table-wrap table{display:table;width:100%;min-width:560px;margin:0;border-collapse:collapse}
+    html[data-mak-report=document] .table-wrap th{white-space:normal;overflow-wrap:normal;word-break:normal;background:#1c3829;color:#edf7f1}
+    html[data-mak-report=document] .table-wrap td{overflow-wrap:break-word;word-break:normal}
+    html[data-mrmak-theme=light][data-mak-report=document] .table-wrap th{background:#e4eee8!important;color:#173826!important}
+    .gdd-figure{margin:18px 0;padding:12px;border:1px solid var(--mak-border);border-radius:12px;background:#ffffff03}
+    .gdd-figure img{width:100%;display:block;border-radius:8px;background:#eceff1}
+    .gdd-figure figcaption{margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--mak-muted);text-align:center}
+    .tile-strip{margin-top:10px;padding:12px 14px;border:1px solid #3c8c6244;border-radius:9px;background:#245a3d1c;font-size:13px;line-height:1.6}
+    .tile-strip strong{display:block;margin-bottom:4px;color:#bdecd0}
+    .tile-strip.center{text-align:center}
+    .tile-strip p{margin:3px 0 0}
+    html[data-mrmak-theme=light] .tile-strip{background:#eef5f0!important;border-color:#245a3d33!important;color:#223128!important}
+    html[data-mrmak-theme=light] .tile-strip strong{color:#174a2e!important}
+    .figure-actions{display:flex;justify-content:flex-end;margin-top:6px}
+    .gdd-diagram{margin:6px 0;border:1px solid var(--mak-border);border-radius:10px;background:#f8faf9;overflow-x:auto;padding:12px}
+    .gdd-diagram svg{display:block;width:100%;min-width:680px;height:auto}
+  </style>
+</head>
+<body>
+<main class="container">
+  <div class="eyebrow">Parasite Woods: Survive 100+ Days · Bab 2 &amp; Bab 9 GDD (Revisi V8 — Tile Bebas Air/Pohon &amp; Roblox R6)</div>
+  <h1>Map blueprint</h1>
+  <p class="subtitle">Arsitektur Peta 100% Acak, 10 Lokasi per Biome (total 50 model di <code>ServerStorage/Biomes/</code>), aturan <em>seamless</em> tile kering tanpa air/pohon, katalog visual lengkap (<code>Gambar 1A–1H</code>), serta kedua Arena Bos 300×300 — disalin utuh dari GDD Revisi V8.</p>
+
+  <section class="mak-card">
+    <h2>1. Aturan Keras Generasi Acak &amp; Klarifikasi Ukuran</h2>
+    <p><strong>Aturan Keras Generasi Acak:</strong> Hanya <strong>Base Tanah 300×300 studs</strong> yang memiliki posisi tetap di titik tengah <code>(0, 0, 0)</code>. Seluruh slot biome di luar Base — termasuk posisi 3 Biome Biasa, Tower Radio, 4 Secret Documents, 3 NPC Class, serta kedua Biome Bos — <strong>diacak 100% setiap kali memulai sesi baru</strong> (baik koordinat slot maupun rotasi 0°/90°/180°/270°).</p>
+    <div class="gdd-callout">
+      <span class="gdd-callout-title">Klarifikasi Ukuran Lokasi untuk Implementasi (Anti Salah Paham)</span>
+      Setiap biome memiliki <strong>10 model blueprint lokasi terpisah</strong> yang masing-masing <strong>berukuran 100×100 studs</strong> (bukan 1000×1000 studs). Khusus untuk 2 Biome Bos, 9 lokasi berukuran <strong>100×100 studs</strong> per lokasi dan 1 lokasi khusus Arena Bos berukuran <strong>300×300 studs</strong>. <strong>Aturan Seamless:</strong> Seluruh blueprint 100×100 wajib berupa daratan kering rata tanpa air/sungai/kolam dan tanpa pohon agar tepiannya menyatu natural saat diacak; pohon hutan di-<em>scatter</em> terpisah oleh skrip.
+    </div>
+
+    <figure class="gdd-figure">
+      <div class="gdd-diagram">
+        <svg viewBox="0 0 920 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skema konsep peta acak Parasite Woods 2500 studs">
+          <rect x="0" y="0" width="920" height="430" rx="10" fill="#fbfcfa"/>
+          <rect x="14" y="14" width="892" height="402" rx="10" fill="none" stroke="#c8d6cc" stroke-width="1.5"/>
+          <text x="460" y="38" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#b4373e">Batas Api Unggun Lvl 6 (Radius 2500 Studs — Seluruh Map Terbuka)</text>
+          <ellipse cx="265" cy="212" rx="235" ry="165" fill="#fffdf9" stroke="#b4373e" stroke-width="2" stroke-dasharray="7 5"/>
+          <g font-family="Inter,Segoe UI,sans-serif" font-size="10.5" text-anchor="middle" fill="#3a453f">
+            <rect x="150" y="74" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="185" y="93" font-weight="700">? Acak</text><text x="185" y="108" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="230" y="74" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="265" y="93" font-weight="700">? Acak</text><text x="265" y="108" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="310" y="74" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="345" y="93" font-weight="700">? Acak</text><text x="345" y="108" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="150" y="302" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="185" y="321" font-weight="700">? Acak</text><text x="185" y="336" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="230" y="302" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="265" y="321" font-weight="700">? Acak</text><text x="265" y="336" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="310" y="302" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="345" y="321" font-weight="700">? Acak</text><text x="345" y="336" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="64" y="138" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="99" y="157" font-weight="700">? Acak</text><text x="99" y="172" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="64" y="190" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="99" y="209" font-weight="700">? Acak</text><text x="99" y="224" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="64" y="242" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="99" y="261" font-weight="700">? Acak</text><text x="99" y="276" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="396" y="138" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="431" y="157" font-weight="700">? Acak</text><text x="431" y="172" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="396" y="190" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="431" y="209" font-weight="700">? Acak</text><text x="431" y="224" font-size="9.5" fill="#5e6b64">100×100</text>
+            <rect x="396" y="242" width="70" height="44" rx="5" fill="#eef4ef" stroke="#859a8d" stroke-dasharray="4 3"/><text x="431" y="261" font-weight="700">? Acak</text><text x="431" y="276" font-size="9.5" fill="#5e6b64">100×100</text>
+          </g>
+          <rect x="150" y="132" width="230" height="156" rx="10" fill="#e6cfa8" stroke="#996828" stroke-width="2.5"/>
+          <g font-family="Inter,Segoe UI,sans-serif" text-anchor="middle">
+            <text x="265" y="160" font-size="14" font-weight="800" fill="#4f330f">BASE TANAH</text>
+            <text x="265" y="178" font-size="11.5" font-weight="700" fill="#4f330f">300 × 300 (Tetap 0,0,0)</text>
+            <text x="265" y="202" font-size="10.5" fill="#5c3e18">Meja Crafting (Kayu &amp; Besi)</text>
+            <text x="265" y="220" font-size="10.5" fill="#5c3e18">Api Unggun Lvl 1–6</text>
+            <text x="265" y="238" font-size="10.5" fill="#5c3e18">Kasur (2) • Mesin Waktu (4)</text>
+            <text x="265" y="258" font-size="11" font-weight="700" fill="#9a2b2b">Tombol Flare Escape</text>
+          </g>
+          <g stroke="#2a6845" stroke-width="1.5" stroke-dasharray="3 2" fill="none">
+            <path d="M265 130 V119"/><path d="M185 130 V119"/><path d="M345 130 V119"/>
+            <path d="M265 289 V300"/><path d="M185 289 V300"/><path d="M345 289 V300"/>
+            <path d="M148 212 H136"/><path d="M382 212 H394"/>
+          </g>
+          <rect x="518" y="56" width="372" height="154" rx="8" fill="#ffffff" stroke="#cbd6cf" stroke-width="1.5"/>
+          <g font-family="Inter,Segoe UI,sans-serif" fill="#233029">
+            <text x="534" y="78" font-size="12.5" font-weight="700" fill="#174a2e">Aturan Peta 100% Acak (No Fixed Coords)</text>
+            <text x="534" y="100" font-size="10.5">• Hanya Base 300×300 yang tetap di (0,0,0).</text>
+            <text x="534" y="119" font-size="10.5">• Semua slot ? Acak di-spawn random setiap</text>
+            <text x="543" y="133" font-size="10.5">mulai run baru (posisi &amp; rotasi acak).</text>
+            <text x="534" y="152" font-size="10.5">• 3 Biome Biasa: masing-masing 10 lokasi</text>
+            <text x="543" y="166" font-size="10.5">terpisah berukuran 100×100 studs.</text>
+            <text x="534" y="185" font-size="10.5">• 2 Biome Bos: masing-masing 9 lokasi</text>
+            <text x="543" y="199" font-size="10.5">(100×100) + 1 Arena Bos (300×300).</text>
+          </g>
+          <rect x="518" y="218" width="372" height="104" rx="8" fill="#fdf2f2" stroke="#d56464" stroke-width="1.5"/>
+          <g font-family="Inter,Segoe UI,sans-serif" fill="#2b2021">
+            <text x="534" y="240" font-size="12.5" font-weight="700" fill="#9a2328">Arena Bos 300×300 (Posisi Acak)</text>
+            <text x="534" y="259" font-size="10.5">Di-spawn di arah acak (radius Lvl 5 &amp; Lvl 6).</text>
+            <text x="534" y="277" font-size="10.5">Memiliki Ruangan Rahasia Terkunci berisi:</text>
+            <text x="534" y="295" font-size="10.5">• 2× Epic Chest  • 2× Diamond Chest</text>
+            <text x="534" y="311" font-size="10.5">• 1× Secret Weapon Chest (RPG / Laser)</text>
+          </g>
+          <rect x="518" y="330" width="372" height="46" rx="7" fill="#eef4f0" stroke="#cbd6cf"/>
+          <text x="534" y="350" font-family="Inter,Segoe UI,sans-serif" font-size="10.5" fill="#2b3831">Semua 50 model blueprint disimpan di:</text>
+          <text x="534" y="366" font-family="Cascadia Code,Consolas,monospace" font-size="11.5" font-weight="700" fill="#174a2e">ServerStorage/Biomes/</text>
+          <rect x="26" y="385" width="868" height="24" rx="5" fill="#eef3ef"/>
+          <text x="460" y="401" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="700" fill="#1b4730">Api Unggun: Lvl 1 (500) → Lvl 2 (900) → Lvl 3 (1300) → Lvl 4 (1700) → Lvl 5 (2100) → Lvl 6 (2500)</text>
+        </svg>
+      </div>
+      <figcaption>Gambar 2: Skema konsep peta acak — hanya Base 300×300 di pusat yang tetap; seluruh slot 100×100 dan kedua Arena Bos 300×300 diacak koordinat serta arahnya setiap memulai run baru.</figcaption>
+    </figure>
+  </section>
+
+  <section class="mak-card">
+    <h2>2. Katalog Visual Area Utama, 5 Biome &amp; 2 Arena Bos</h2>
+
+    <figure class="gdd-figure">
+      <img loading="lazy" src="visuals/gambar-01a-area-base-utama.jpg" alt="Referensi visual Area Base Utama 300×300 studs"/>
+      <div class="tile-strip center">
+        <strong>Area Base Utama — 300×300 Studs (Posisi Tetap 0,0,0)</strong>
+        <p>Lahan Kosong Full Tanah Rata • Api Unggun Lvl 1–6 • Meja Crafting Kayu &amp; Besi • Tombol Flare Escape</p>
+      </div>
+      <figcaption>Gambar 1A: Referensi visual Base Utama (300×300 studs) — lahan tanah kosong rata siap bangun di pusat peta.</figcaption>
+      <div class="figure-actions"><a class="media-download" download="gambar-01a-area-base-utama.jpg" href="visuals/gambar-01a-area-base-utama.jpg">Unduh gambar</a></div>
+    </figure>
+
+    <figure class="gdd-figure">
+      <img loading="lazy" src="visuals/gambar-01b-biome-1-hutan-pinus.jpg" alt="Katalog lengkap 10 lokasi 100×100 studs Biome Biasa 1 Hutan Pinus Gelap"/>
+      <div class="tile-strip">
+        <strong>Biome Biasa 1: Hutan Pinus Gelap — 10 Lokasi Berbeda (Masing-Masing 100×100 Studs)</strong>
+        <p><strong>Baris Atas (1–5):</strong> (1) Kabin Kayu • (2) Kawah Meteor Kecil • (3) Menara Pandang • (4) Gudang Penebang • (5) Reruntuhan Gerobak &amp; Pagar</p>
+        <p><strong>Baris Bawah (6–10):</strong> (6) Pos Penjaga Hutan • (7) Kapel Hutan Tua • (8) Gua Tambang Besi • (9) Truk Kayu • (10) Perkemahan NPC Explorer</p>
+      </div>
+      <figcaption>Gambar 1B: Katalog lengkap 10 lokasi 100×100 studs berbeda untuk Biome Biasa 1 (Hutan Pinus Gelap).</figcaption>
+      <div class="figure-actions"><a class="media-download" download="gambar-01b-biome-1-hutan-pinus.jpg" href="visuals/gambar-01b-biome-1-hutan-pinus.jpg">Unduh gambar</a></div>
+    </figure>
+
+    <figure class="gdd-figure">
+      <img loading="lazy" src="visuals/gambar-01c-biome-2-lahan-spora.jpg" alt="Katalog lengkap 10 lokasi 100×100 studs Biome Biasa 2 Lahan Spora Berkabut"/>
+      <div class="tile-strip">
+        <strong>Biome Biasa 2: Lahan Spora Berkabut — 10 Lokasi Berbeda (Masing-Masing 100×100 Studs)</strong>
+        <p><strong>Baris Atas (1–5):</strong> (1) Rumah Kayu Tua • (2) Kawah Meteor Spora • (3) Menara Radio/Tower • (4) Reruntuhan Gudang • (5) Stasiun Generator Tua</p>
+        <p><strong>Baris Bawah (6–10):</strong> (6) Truk Kontainer Karat • (7) Retakan Kristal Spora • (8) Pos Penelitian • (9) Tembok Karantina • (10) Gardu Listrik Tua</p>
+      </div>
+      <figcaption>Gambar 1C: Katalog lengkap 10 lokasi 100×100 studs berbeda untuk Biome Biasa 2 (Lahan Spora Berkabut).</figcaption>
+      <div class="figure-actions"><a class="media-download" download="gambar-01c-biome-2-lahan-spora.jpg" href="visuals/gambar-01c-biome-2-lahan-spora.jpg">Unduh gambar</a></div>
+    </figure>
+
+    <figure class="gdd-figure">
+      <img loading="lazy" src="visuals/gambar-01d-biome-3-perkemahan.jpg" alt="Katalog lengkap 10 lokasi 100×100 studs Biome Biasa 3 Perkemahan Terbengkalai"/>
+      <div class="tile-strip">
+        <strong>Biome Biasa 3: Perkemahan Terbengkalai — 10 Lokasi Berbeda (Masing-Masing 100×100 Studs)</strong>
+        <p><strong>Baris Atas (1–5):</strong> (1) Rumah Barak Militer • (2) Kawah Meteor Logam • (3) Konvoi Truk Evakuasi • (4) Bunker Bawah Tanah Mini • (5) Helipad Retak</p>
+        <p><strong>Baris Bawah (6–10):</strong> (6) Klinik Tenda Medis • (7) Gudang Senjata • (8) Menara Air Besi • (9) Pos Pemeriksaan Polisi • (10) Bengkel Mekanik</p>
+      </div>
+      <figcaption>Gambar 1D: Katalog lengkap 10 lokasi 100×100 studs berbeda untuk Biome Biasa 3 (Perkemahan Terbengkalai).</figcaption>
+      <div class="figure-actions"><a class="media-download" download="gambar-01d-biome-3-perkemahan.jpg" href="visuals/gambar-01d-biome-3-perkemahan.jpg">Unduh gambar</a></div>
+    </figure>
+
+    <figure class="gdd-figure">
+      <img loading="lazy" src="visuals/gambar-01e-biome-bos-1-sarang-spora.jpg" alt="Katalog lengkap 9 lokasi pendukung 100×100 studs Biome Bos 1 Sarang Spora Raksasa"/>
+      <div class="tile-strip">
+        <strong>Biome Bos 1: Sarang Spora Raksasa — 9 Lokasi Pendukung (100×100 Studs) + #10 Arena 300×300</strong>
+        <p><strong>Baris 1 (1–3):</strong> (1) Rumah Akar Spora • (2) Kawah Meteor Jamur • (3) Terowongan Spora | <strong>Baris 2 (4–6):</strong> (4) Koloni Telur Parasit • (5) Tumpukan Akar &amp; Tulang • (6) Pos Peneliti Hancur | <strong>Baris 3 (7–9):</strong> (7) Monolit Jamur Raksasa • (8) Lubang Kristal Spora • (9) Gerbang Duri</p>
+      </div>
+      <figcaption>Gambar 1E: Katalog lengkap 9 lokasi pendukung 100×100 studs untuk Biome Bos 1 (lokasi ke-10 adalah Arena Bos 1 300×300 di bawah).</figcaption>
+      <div class="figure-actions"><a class="media-download" download="gambar-01e-biome-bos-1-sarang-spora.jpg" href="visuals/gambar-01e-biome-bos-1-sarang-spora.jpg">Unduh gambar</a></div>
+    </figure>
+
+    <figure class="gdd-figure">
+      <img loading="lazy" src="visuals/gambar-01f-biome-bos-2-reruntuhan-lab.jpg" alt="Katalog lengkap 9 lokasi pendukung 100×100 studs Biome Bos 2 Reruntuhan Lab Parasit"/>
+      <div class="tile-strip">
+        <strong>Biome Bos 2: Reruntuhan Lab Parasit — 9 Lokasi Pendukung (100×100 Studs) + #10 Arena 300×300</strong>
+        <p><strong>Baris 1 (1–3):</strong> (1) Rumah Mess Ilmuwan • (2) Kawah Meteor Void Ungu • (3) Parabola Tumbang | <strong>Baris 2 (4–6):</strong> (4) Koridor Karantina Pecah • (5) Reaktor Kristal Retak • (6) Gudang Tabung Kering | <strong>Baris 3 (7–9):</strong> (7) Helipad Lab Hancur • (8) Pos Keamanan Baja • (9) Jalur Kereta Tambang</p>
+      </div>
+      <figcaption>Gambar 1F: Katalog lengkap 9 lokasi pendukung 100×100 studs untuk Biome Bos 2 (lokasi ke-10 adalah Arena Bos 2 300×300 di bawah).</figcaption>
+      <div class="figure-actions"><a class="media-download" download="gambar-01f-biome-bos-2-reruntuhan-lab.jpg" href="visuals/gambar-01f-biome-bos-2-reruntuhan-lab.jpg">Unduh gambar</a></div>
+    </figure>
+
+    <figure class="gdd-figure">
+      <img loading="lazy" src="visuals/gambar-01g-arena-bos-1.jpg" alt="Referensi visual Arena Bos 1 300×300 studs"/>
+      <div class="tile-strip center">
+        <strong>Area Bos 1: Kawah Sarang Spora Raksasa — 300×300 Studs (Posisi Acak)</strong>
+        <p>Arena Fungal Parasite Behemoth (4× R6) + Pintu Baja Ruangan Rahasia Terkunci (2 Epic, 2 Diamond, 1 Secret Weapon)</p>
+      </div>
+      <figcaption>Gambar 1G: Referensi visual Arena Bos 1 (Lokasi #10 Biome Bos 1 — (300×300 studs) — kawah jamur beracun dengan pintu vault keycard di tebing belakang.</figcaption>
+      <div class="figure-actions"><a class="media-download" download="gambar-01g-arena-bos-1.jpg" href="visuals/gambar-01g-arena-bos-1.jpg">Unduh gambar</a></div>
+    </figure>
+
+    <figure class="gdd-figure">
+      <img loading="lazy" src="visuals/gambar-01h-arena-bos-2.jpg" alt="Referensi visual Arena Bos 2 300×300 studs"/>
+      <div class="tile-strip center">
+        <strong>Area Bos 2: Reruntuhan Lab Parasit — 300×300 Studs (Posisi Acak)</strong>
+        <p>Arena Void Parasite Alpha (4,5× R6) + Pintu Bunker Baja Terkunci (2 Epic, 2 Diamond, 1 Secret Weapon)</p>
+      </div>
+      <figcaption>Gambar 1H: Referensi visual Arena Bos 2 (Lokasi #10 Biome Bos 2 — (300×300 studs) — reruntuhan laboratorium berkristal void ungu-merah dengan bunker hadiah kill bos.</figcaption>
+      <div class="figure-actions"><a class="media-download" download="gambar-01h-arena-bos-2.jpg" href="visuals/gambar-01h-arena-bos-2.jpg">Unduh gambar</a></div>
+    </figure>
+  </section>
+
+  <section class="mak-card">
+    <h2>3. Spesifikasi Zona Peta &amp; Daftar 50 Model Blueprint</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Zona / Biome</th><th>Kategori</th><th>Jumlah &amp; Ukuran Lokasi</th><th>Konten &amp; Aturan Penempatan</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Lahan Base Utama</strong></td><td>Pusat Tetap</td><td>1 lokasi (300×300 studs)</td><td>Full tanah rata di <code>(0,0,0)</code>. Berisi <strong>Meja Crafting, Api Unggun Lvl 1–6</strong>, Kasur (maks 2), Mesin Waktu (maks 4), dan Flare Escape.</td></tr>
+          <tr><td><strong>Hutan Pinus Gelap</strong></td><td>Biome Biasa 1</td><td>10 lokasi terpisah (masing-masing 100×100 studs)</td><td>Sumber utama <strong>Kayu</strong>, batu, Common–Rare Chest, lore, dan NPC Explorer. Posisi acak di zona dalam/tengah.</td></tr>
+          <tr><td><strong>Lahan Spora Berkabut</strong></td><td>Biome Biasa 2</td><td>10 lokasi terpisah (masing-masing 100×100 studs)</td><td>Sumber bijih <strong>Besi</strong> &amp; bahan kimia ammo, Uncommon–Epic Chest, serta lokasi Tower Radio (posisi acak).</td></tr>
+          <tr><td><strong>Perkemahan Terbengkalai</strong></td><td>Biome Biasa 3</td><td>10 lokasi terpisah (masing-masing 100×100 studs)</td><td>Sumber besi tua, Rare–Legendary Chest, Secret Documents, dan NPC Polisi/Engineer (posisi acak).</td></tr>
+          <tr><td><strong>Sarang Spora Raksasa</strong></td><td>Biome Bos 1</td><td>9 lokasi (100×100 studs) + 1 Arena Bos <strong>(300×300 studs)</strong></td><td>Posisi acak di zona luar (terbuka Api Unggun Lvl 5). Arena 300×300 memuat Bos 1 &amp; Ruangan Rahasia Terkunci.</td></tr>
+          <tr><td><strong>Reruntuhan Lab Parasit</strong></td><td>Biome Bos 2</td><td>9 lokasi (100×100 studs) + 1 Arena Bos <strong>(300×300 studs)</strong></td><td>Posisi acak di zona terluar (terbuka Api Unggun Lvl 6 / 2500 studs). Arena 300×300 memuat Bos 2 &amp; Ruangan Rahasia Terkunci.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Biome &amp; Ukuran Lokasi</th><th>10 Model Blueprint yang Di-Generate Acak (Rumah, Meteor, Struktur &amp; Arena)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Biome Biasa 1: Hutan Pinus Gelap</strong><br/><em>(10 lokasi terpisah, masing-masing 100×100 studs)</em></td><td>(1) Kabin Kayu Terbengkalai, (2) Kawah Meteor Kecil, (3) Menara Pandang Kayu, (4) Gudang Penebang &amp; Tumpukan Log, (5) Reruntuhan Gerobak &amp; Pagar, (6) Pos Penjaga Hutan, (7) Kapel Hutan Tua, (8) Gua Tambang Besi Dangkal, (9) Truk Kayu Terbalik, (10) Perkemahan NPC Explorer.</td></tr>
+          <tr><td><strong>Biome Biasa 2: Lahan Spora Berkabut</strong><br/><em>(10 lokasi terpisah, masing-masing 100×100 studs)</em></td><td>(1) Rumah Kayu Tua, (2) Kawah Meteor Spora Kering, (3) Menara Radio / Tower Utama, (4) Reruntuhan Gudang Spora, (5) Stasiun Generator Tua Berkarat, (6) Bangkai Truk Kontainer Besi, (7) Retakan Kristal Spora Kering, (8) Pos Penelitian Lapangan, (9) Reruntuhan Tembok Karantina, (10) Gardu Listrik Tua.</td></tr>
+          <tr><td><strong>Biome Biasa 3: Perkemahan Terbengkalai</strong><br/><em>(10 lokasi terpisah, masing-masing 100×100 studs)</em></td><td>(1) Rumah Barak Militer, (2) Kawah Meteor Logam Langka, (3) Konvoi Truk Evakuasi Rusak, (4) Bunker Bawah Tanah Mini, (5) Helipad Darurat Retak, (6) Klinik Tenda Medis, (7) Gudang Senjata Terbuka, (8) Menara Air Besi, (9) Pos Pemeriksaan Polisi (NPC Polisi), (10) Bengkel Mekanik (NPC Engineer).</td></tr>
+          <tr><td><strong>Biome Bos 1: Sarang Spora Raksasa</strong><br/><em>(9 lokasi 100×100 studs + 1 Arena Bos 300×300 studs)</em></td><td><strong>9 Lokasi 100×100 studs (#1–#9):</strong> (1) Rumah Tertutup Akar Spora, (2) Kawah Meteor Jamur Raksasa, (3) Terowongan Spora, (4) Koloni Telur Parasit, (5) Tumpukan Akar &amp; Tulang, (6) Pos Peneliti Hancur, (7) Monolit Jamur Raksasa, (8) Lubang Kristal Spora Kering, (9) Gerbang Duri.<br/><strong>(#10 Khusus 300×300 studs):</strong> Kawah Sarang Agung Bos 1 — arena <em>Fungal Parasite Behemoth</em> + <strong>Ruangan Rahasia Terkunci</strong> (2 Epic, 2 Diamond, 1 Secret Weapon Chest).</td></tr>
+          <tr><td><strong>Biome Bos 2: Reruntuhan Lab Parasit</strong><br/><em>(9 lokasi 100×100 studs + 1 Arena Bos 300×300 studs)</em></td><td><strong>9 Lokasi 100×100 studs (#1–#9):</strong> (1) Rumah Mess Ilmuwan, (2) Kawah Meteor Void Ungu, (3) Parabola Satelit Tumbang, (4) Koridor Karantina Pecah, (5) Reaktor Kristal Retak, (6) Gudang Tabung Kering, (7) Helipad Lab Hancur, (8) Pos Keamanan Baja, (9) Jalur Kereta Tambang.<br/><strong>(#10 Khusus 300×300 studs):</strong> Kompleks Inti Lab Bos 2 — arena <em>Void Parasite Alpha</em> + <strong>Bunker Rahasia Terkunci</strong> (2 Epic, 2 Diamond, 1 Secret Weapon Chest).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">Struktur folder <code>ServerStorage/Biomes/</code> (Bab 10): <code>Normal1_Pine/</code>, <code>Normal2_SporeWastes/</code>, <code>Normal3_Camp/</code>, <code>Boss1_SporeNest/</code>, <code>Boss2_DarkLab/</code>. Parameter streaming peta (Bab 9): <code>Workspace.StreamingEnabled = true</code>, <code>StreamOutBehavior = Opportunistic</code>, <code>MinRadius = 256</code>, <code>TargetRadius = 512</code> untuk 50 blueprint dalam radius 2500 studs.</p>
+  </section>
+</main>
+</body>
+</html>
